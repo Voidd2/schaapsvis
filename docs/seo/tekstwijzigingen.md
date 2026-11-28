@@ -259,3 +259,43 @@ Search Console meldt op 28 november één ongeldig recept: makreel-aardappel-ove
 Recepten mét gerechtfoto behouden Recipe-gegevens. Bereidingsstappen krijgen een beschrijvende naam uit hun eerste zin en een werkende ankerlink. Bij ontbrekende keywords wordt de recepttitel gebruikt. De zichtbare instructies blijven ongewijzigd. Geen beoordelingen, voedingswaarden of video’s verzonnen.
 
 Terugdraaien: revert de commit/PR van deze wijziging; de eerdere teksten staan hierboven en in Git.
+
+
+## 28 november 2026 — huidige geldigheid studentenkorting
+
+Op verzoek van Lucas: momenteel uitsluitend woensdag bij de Botermarkt in Leiden; uitbreiding naar meer dagen of locaties is een mogelijkheid, geen toezegging. De uitleg staat bovenaan de landingspagina, op de pas en in nieuwe goedkeuringsmails (HTML en platte tekst). Afwijzingsmails blijven inhoudelijk gelijk.
+
+### NL
+
+- Was (offer): Met je studentenpas krijg je elke woensdag 10% korting op het hele assortiment bij onze kraam op de Botermarkt in Leiden.
+- Is: Met je studentenpas krijg je momenteel uitsluitend op woensdag 10% korting op het hele assortiment bij onze marktkraam op de Botermarkt in Leiden.
+
+- Was (pass): Elke woensdag op de Botermarkt in Leiden
+- Is: Momenteel alleen op woensdag · Botermarkt, Leiden
+
+- Was (future): Als er marktdagen bijkomen, vind je de nieuwe dagen op deze pagina.
+- Is: Mogelijk breiden we de studentenkorting binnenkort uit naar meer dagen of locaties. Op onze studentenkortingpagina vind je altijd de actuele geldigheid.
+
+### EN
+
+- Was (offer): Your student pass gives you 10% off our entire range every Wednesday at our stall on the Botermarkt in Leiden.
+- Is: Your student pass currently gives you 10% off our entire range on Wednesdays only, at our market stall on the Botermarkt in Leiden.
+
+- Was (pass): Every Wednesday at the Botermarkt in Leiden
+- Is: Currently Wednesdays only · Botermarkt, Leiden
+
+- Was (future): If we add any market days, you’ll find them on this page.
+- Is: We may extend the student discount to more days or locations soon. Our student discount page always shows where and when it is valid.
+
+### DE
+
+- Was (offer): Mit deinem Studentenpass bekommst du jeden Mittwoch 10 % Rabatt auf unser gesamtes Sortiment an unserem Stand auf dem Botermarkt in Leiden.
+- Is: Mit deinem Studentenpass bekommst du derzeit ausschließlich mittwochs 10 % Rabatt auf unser gesamtes Sortiment an unserem Marktstand auf dem Botermarkt in Leiden.
+
+- Was (pass): Jeden Mittwoch auf dem Botermarkt in Leiden
+- Is: Derzeit nur mittwochs · Botermarkt, Leiden
+
+- Was (future): Wenn weitere Markttage hinzukommen, findest du sie auf dieser Seite.
+- Is: Möglicherweise erweitern wir den Studentenrabatt bald auf weitere Tage oder Standorte. Auf unserer Seite zum Studentenrabatt findest du immer die aktuellen Gültigkeitsbedingungen.
+
+Terugdraaien: revert de bijbehorende commit/PR. De eenmalige aanvullende mail staat los van deze softwarewijziging en wordt niet bij een deployment opnieuw verstuurd.
