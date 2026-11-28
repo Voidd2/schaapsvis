@@ -336,3 +336,11 @@ Nieuw: een locatiekaart onder de pas in het studentenaccount en in toekomstige g
 - locations: Alle Standorte ansehen
 
 Route: Dille & Kamille, Botermarkt 10, Leiden (Google Maps). Link alle locaties: /{locale}/bezoek-ons. De bestaande tekst over mogelijke uitbreiding blijft behouden. Terugdraaien: revert de bijbehorende PR.
+
+
+## 28 november 2026 — viskraamfoto bij studentenlocatie
+
+- Aan de locatiekaart onder de studentenpas is de bestaande foto `schaaps-viskraam.webp` toegevoegd. De hele foto blijft zichtbaar in de oorspronkelijke verhouding 16:9, ook op mobiel.
+- Nederlandse beeldbeschrijving: “Klanten bij de viskraam van Schaap’s op de Leidse markt”. Engels: “Customers at Schaap’s fish stall at the Leiden market”. Duits: “Kunden am Fischstand von Schaap’s auf dem Leidener Markt”. De foto wordt niet als bewijs van een specifieke weekdag aangeduid.
+- Sitebron gecontroleerd op “viswagen” en “viskar”. Er stond geen “viswagen” in de sitebron. De resterende interne foto-instructie “de viskar” is “de viskraam” geworden; de ongebruikte vertaalcode `viskarAlt` heet nu `viskraamAlt` in alle drie talen. De bijbehorende zichtbare beeldbeschrijvingen gebruikten al de juiste benaming.
+- Alleen de accountkaart krijgt deze foto. Geen e-mails verstuurd.
