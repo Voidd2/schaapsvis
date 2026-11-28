@@ -1,3 +1,4 @@
+import studentLocation from "../../../src/lib/student-location.json" with { type: "json" };
 import studentMarket from "../../../src/lib/student-market.json" with { type: "json" };
 
 // Presentation only: no delivery, tracking, account state or token generation.
@@ -106,13 +107,24 @@ export function studentDecisionEmail(locale, decision, recipient, origin) {
   const [subject, intro, button] = copy[decision];
   const approved = decision === "approved";
   const notes = approved ? [studentMarket[language].offer, studentMarket[language].future, copy.show] : [];
+  const location = studentLocation.copy[language];
+  const locationsUrl = new URL(`/${language}/bezoek-ons`, origin).href;
+  const locationText = approved ? `${location.heading}\n${location.day} — ${location.discount}\n${location.name}\n${location.details}\n${location.note}\n${location.route}: ${studentLocation.mapsUrl}\n${location.locations}: ${locationsUrl}` : "";
+  const locationHtml = approved ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;table-layout:fixed"><tr><td bgcolor="#edf6fa" style="padding:22px;background:#edf6fa;border:1px solid #c9e2ed;border-radius:12px">
+<h2 style="margin:0 0 16px;font:700 22px/1.3 Georgia,serif;color:#08445b;overflow-wrap:anywhere">${escapeHtml(location.heading)}</h2>
+<p style="margin:0;color:#075c7c;font-size:13px;font-weight:700;letter-spacing:1px">${escapeHtml(location.day)}</p>
+<p style="margin:6px 0 16px;color:#08445b;font-size:18px;line-height:26px;font-weight:700">${escapeHtml(location.discount)}</p>
+<p style="margin:0;color:#355566;font-size:16px;line-height:26px"><strong>${escapeHtml(location.name)}</strong><br>${escapeHtml(location.details)}</p>
+<p style="margin:12px 0;color:#355566;font-size:14px;line-height:23px">${escapeHtml(location.note)}</p>
+<p style="margin:16px 0 0;font-size:15px;line-height:28px"><a href="${escapeHtml(studentLocation.mapsUrl)}" style="color:#075c7c;font-weight:700;text-decoration:underline">${escapeHtml(location.route)} ↗</a><br><a href="${escapeHtml(locationsUrl)}" style="color:#075c7c;font-weight:700;text-decoration:underline">${escapeHtml(location.locations)} →</a></p>
+</td></tr></table>` : "";
   const note = notes.join("\n\n");
   const url = new URL(`/${language}/account${approved ? "#studentenpas" : ""}`, origin).href;
   return {
     subject,
-    text: accountEmailText(language, [intro, note, button + " ➝ " + url].filter(Boolean).join("\n\n"), recipient),
+    text: accountEmailText(language, [intro, note, locationText, button + " ➝ " + url].filter(Boolean).join("\n\n"), recipient),
     html: brandedEmail({ locale: language, title: subject, intro, buttonLabel: button, buttonUrl: url, recipient,
-      contentHtml: notes.map((paragraph, index) => `<p style="margin:0 0 14px;color:#355566;font-size:16px;line-height:27px;${index === 0 ? "font-weight:700" : ""}">${escapeHtml(paragraph)}</p>`).join(""),
+      contentHtml: notes.map((paragraph, index) => `<p style="margin:0 0 14px;color:#355566;font-size:16px;line-height:27px;${index === 0 ? "font-weight:700" : ""}">${escapeHtml(paragraph)}</p>`).join("") + locationHtml,
     }),
   };
 }
