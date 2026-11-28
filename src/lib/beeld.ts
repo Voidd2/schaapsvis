@@ -180,7 +180,7 @@ export const BEELD = {
      geloofwaardigheid dan twintig keer "sinds 1938" in de tekst. */
   historie1938: {
     waar: "Homepage familieblok en Ons verhaal, bij 1938",
-    wat: "De oudste foto die je hebt: de winkel, de viskar, Gerrit Schaap, een oud prijsbord. Scheef, korrelig of vergeeld mag — dat maakt het juist echt.",
+    wat: "De oudste foto die je hebt: de winkel, de viskraam, Gerrit Schaap, een oud prijsbord. Scheef, korrelig of vergeeld mag — dat maakt het juist echt.",
     bestand: "",
     alt: "Schaap's Vishandel in Leiden rond de oprichting in 1938",
     verhouding: "liggend",
