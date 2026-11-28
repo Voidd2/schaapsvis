@@ -179,3 +179,83 @@ Alleen de Nederlandse meta descriptions zijn aangepast.
 - Was — Teriyaki-zalm met rijst en broccoli. Plakkerig-zoete glazuurlaag, klaar in 20 minuten
 - Is — Maak teriyaki-zalm met rijst en broccoli in 20 minuten. Bekijk het recept voor vier personen met sojasaus, honing, knoflook en gember bij Schaap’s Vishandel.
 - Reden — Bing meldt een te korte beschrijving. Ingrediënten, porties en tijd volgen het bestaande recept.
+
+
+## 28 november 2026 — Kibbeling en lekkerbek; receptgegevens
+
+Lucas bevestigt: kibbeling is bij Schaap’s pollak, lekkerbek is heek. Dit vervangt de eerdere instructie om pollak niet te noemen. Bestaande titel en URL behouden. De gewijzigde intro verschijnt ook in de beschrijving voor zoekmachines en Article-gegevens.
+
+### src/lib/blog-counter-updates.ts
+
+- Was: Kibbeling bestaat bij Schaap’s uit stukjes vis in beslag.
+- Is: Bij Schaap’s maken we kibbeling van stukjes pollak in beslag.
+
+### src/lib/blog-counter-updates.ts
+
+- Was: At Schaap’s, we dip bite-sized pieces of fish in batter and fry them to make kibbeling.
+- Is: At Schaap’s, kibbeling is made from bite-sized pieces of pollack in batter.
+
+### src/lib/blog-counter-updates.ts
+
+- Was: Bei Schaap’s besteht Kibbeling aus kleinen Fischstücken im Backteig.
+- Is: Bei Schaap’s besteht Kibbeling aus kleinen Pollackstücken im Backteig.
+
+### src/lib/blog-corrections.ts
+
+- Was: Aan de toonbank krijgen we regelmatig de vraag wat het verschil is tussen kibbeling en lekkerbek. Hieronder leggen we uit wat u krijgt en hoe u een keuze maakt.
+- Is: Het verschil zit bij ons in de vissoort en de vorm: pollak in kleine stukjes voor kibbeling, een hele heekfilet voor lekkerbek. Beide gaan door beslag en worden goudbruin gebakken.
+
+### src/lib/blog-corrections.ts
+
+- Was: Kibbeling: stukjes
+- Is: Kibbeling: stukjes pollak
+
+### src/lib/blog-corrections.ts
+
+- Was: Voor onze kibbeling halen we stukjes vis door beslag en bakken we ze goudbruin.
+- Is: Voor onze kibbeling snijden we pollak in kleine stukken. Die halen we door beslag en bakken we goudbruin.
+
+### src/lib/blog-translations.ts
+
+- Was: Customers regularly ask about the difference between kibbeling and lekkerbek. Here is what you get and how to choose.
+- Is: At Schaap’s, the difference is the fish and the shape: small pieces of pollack for kibbeling, a whole hake fillet for lekkerbek. Both are coated in batter and fried until golden.
+
+### src/lib/blog-translations.ts
+
+- Was: Kibbeling: small pieces
+- Is: Kibbeling: pieces of pollack
+
+### src/lib/blog-translations.ts
+
+- Was: For our kibbeling, we dip small pieces of fish in batter and fry them until golden.
+- Is: For our kibbeling, we cut pollack into small pieces, coat them in batter and fry them until golden.
+
+### src/lib/blog-translations.ts
+
+- Was: An der Theke werden wir regelmäßig nach dem Unterschied zwischen Kibbeling und Lekkerbek gefragt. Hier erklären wir, was Sie bekommen und wie Sie wählen können.
+- Is: Bei Schaap’s unterscheiden sich Fischart und Form: kleine Pollackstücke für Kibbeling, ein ganzes Seehechtfilet für Lekkerbek. Beides wird in Backteig gewendet und goldbraun frittiert.
+
+### src/lib/blog-translations.ts
+
+- Was: Kibbeling: kleine Stücke
+- Is: Kibbeling: kleine Pollackstücke
+
+### src/lib/blog-translations.ts
+
+- Was: Für unseren Kibbeling wenden wir kleine Fischstücke in Backteig und frittieren sie goldbraun.
+- Is: Für unseren Kibbeling schneiden wir Pollack in kleine Stücke, wenden sie in Backteig und frittieren sie goldbraun.
+
+### Bijschriften bij de twee productfoto’s
+
+Nieuw onder de bestaande productnaam:
+- NL: “Stukjes pollak in beslag” / “Een hele heekfilet in beslag”.
+- EN: “Pieces of pollack in batter” / “One whole hake fillet in batter”.
+- DE: “Pollackstücke im Backteig” / “Ein ganzes Seehechtfilet im Backteig”.
+
+### Recepten en Search Console
+
+Search Console meldt op 28 november één ongeldig recept: makreel-aardappel-ovenschotel (laatst gecrawld 18 november). Er is geen gerechtfoto beschikbaar voor dit recept, haringsalade-appel-biet of haring-komkommer-borrelhapjes. Deze drie pagina’s blijven gewoon bereikbaar en indexeerbaar, met WebPage-gegevens in plaats van onvolledige Recipe-gegevens. Ze komen pas voor recept-rich-results in aanmerking zodra een passende gerechtfoto beschikbaar is. Geen willekeurige afbeelding toegevoegd.
+
+Recepten mét gerechtfoto behouden Recipe-gegevens. Bereidingsstappen krijgen een beschrijvende naam uit hun eerste zin en een werkende ankerlink. Bij ontbrekende keywords wordt de recepttitel gebruikt. De zichtbare instructies blijven ongewijzigd. Geen beoordelingen, voedingswaarden of video’s verzonnen.
+
+Terugdraaien: revert de commit/PR van deze wijziging; de eerdere teksten staan hierboven en in Git.

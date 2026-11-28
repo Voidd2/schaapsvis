@@ -2,11 +2,11 @@ import type { BlogPost } from "./blog";
 type Revision={updated?:string;intro?:string[];heading?:string[];text?:string[];photo?:string[];links:string[][]};
 const revisions:Record<string,Revision>={
   "kibbeling-vs-lekkerbek-het-verschil": {
-    updated: "2026-11-24",
+    updated: "2026-11-28",
     "intro": [
-      "Kibbeling bestaat bij Schaap’s uit stukjes vis in beslag. Een lekkerbek is één hele heekfilet in een krokant jasje.",
-      "At Schaap’s, we dip bite-sized pieces of fish in batter and fry them to make kibbeling. A lekkerbek is one whole hake fillet in a crisp coating.",
-      "Bei Schaap’s besteht Kibbeling aus kleinen Fischstücken im Backteig. Ein Lekkerbek ist ein ganzes Seehechtfilet in knuspriger Hülle."
+      "Bij Schaap’s maken we kibbeling van stukjes pollak in beslag. Een lekkerbek is één hele heekfilet in een krokant jasje.",
+      "At Schaap’s, kibbeling is made from bite-sized pieces of pollack in batter. A lekkerbek is one whole hake fillet in a crisp coating.",
+      "Bei Schaap’s besteht Kibbeling aus kleinen Pollackstücken im Backteig. Ein Lekkerbek ist ein ganzes Seehechtfilet in knuspriger Hülle."
     ],
     "links": [
       [
