@@ -152,6 +152,7 @@ export default async function StudentenkortingPage({ params }: { params: Promise
           <p className="kapitaal">{l.local}</p>
           <h1>{c.heading}</h1>
           <p className="fresh-intro">{offer.offer}</p>
+          <p>{offer.future}</p>
           <p className="student-fine">{l.fine}</p>
           <div className="student-actions"><Link href={registerHref} className="knop knop-rood">{c.account} →</Link><a href="#aanmelden" className="knop knop-lijn">{l.how} ↓</a></div>
           <Link href={loginHref} className="student-login">{l.login} →</Link>
@@ -181,7 +182,7 @@ export default async function StudentenkortingPage({ params }: { params: Promise
       </div>
     </section>
     <section id="marktdag" className="student-section student-local scroll-mt-36" aria-labelledby="student-local-heading"><div className="section-wrap student-local-grid">
-      <div><p className="kapitaal">{l.local}</p><h2 id="student-local-heading">{l.visit}</h2><p>{l.visitText} {offer.future}</p><div className="student-actions"><Link className="knop knop-navy" href={`/${locale}/marktkraam-leiden`}>{l.locations} →</Link><Link className="knop knop-lijn" href={`/${locale}/assortiment`}>{c.home} →</Link></div></div>
+      <div><p className="kapitaal">{l.local}</p><h2 id="student-local-heading">{l.visit}</h2><p>{l.visitText}</p><div className="student-actions"><Link className="knop knop-navy" href={`/${locale}/marktkraam-leiden`}>{l.locations} →</Link><Link className="knop knop-lijn" href={`/${locale}/assortiment`}>{c.home} →</Link></div></div>
       <div className="student-shop"><h3>{offer.market}</h3><p>{offer.hours} · <time>08:30</time>–<time>17:00</time></p><a className="knop knop-lijn" href={market.mapsUrl} target="_blank" rel="noopener noreferrer">{l.directions} ↗</a></div>
     </div></section>
     <section className="section-wrap student-section student-faq" aria-labelledby="student-faq-heading"><h2 id="student-faq-heading">{l.faq}</h2>{l.questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}<Link className="student-login" href={`/${locale}/privacyverklaring`}>{c.privacyPage} →</Link></section>

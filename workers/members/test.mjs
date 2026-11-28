@@ -602,7 +602,11 @@ assert.equal(sentEmails.length, approvalMailOffset + 1);
 assert.equal(sentEmails.at(-1).to, application.email);
 assert.match(sentEmails.at(-1).subject, /studentenpas.*goedgekeurd/);
 assert.match(sentEmails.at(-1).html, /Open je studentenpas/);
-assert.match(sentEmails.at(-1).text, /woensdag.*Botermarkt/);
+assert.match(sentEmails.at(-1).text, /momenteel uitsluitend op woensdag.*Botermarkt/);
+for (const format of ["text", "html"]) {
+  assert.match(sentEmails.at(-1)[format], /Mogelijk.*meer dagen of locaties/);
+  assert.match(sentEmails.at(-1)[format], /actuele geldigheid/);
+}
 assert.match(sentEmails.at(-1).html, /\/nl\/account#studentenpas/);
 assert.equal((await call(`/api/members/admin/student-applications/${application.id}/decision`, {method:"POST", cookie:sessionCookie, body:{decision:"approved"}})).status, 409);
 assert.equal(sentEmails.length, approvalMailOffset + 1, "repeated approval cannot send a second mail");

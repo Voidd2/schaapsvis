@@ -105,12 +105,15 @@ export function studentDecisionEmail(locale, decision, recipient, origin) {
   const copy = reviewCopy[language];
   const [subject, intro, button] = copy[decision];
   const approved = decision === "approved";
-  const note = approved ? `${studentMarket[language].offer} ${copy.show}` : "";
+  const notes = approved ? [studentMarket[language].offer, studentMarket[language].future, copy.show] : [];
+  const note = notes.join("\n\n");
   const url = new URL(`/${language}/account${approved ? "#studentenpas" : ""}`, origin).href;
   return {
     subject,
     text: accountEmailText(language, [intro, note, button + " ➝ " + url].filter(Boolean).join("\n\n"), recipient),
-    html: actionEmail(language, subject, intro, button, url, note, recipient),
+    html: brandedEmail({ locale: language, title: subject, intro, buttonLabel: button, buttonUrl: url, recipient,
+      contentHtml: notes.map((paragraph, index) => `<p style="margin:0 0 14px;color:#355566;font-size:16px;line-height:27px;${index === 0 ? "font-weight:700" : ""}">${escapeHtml(paragraph)}</p>`).join(""),
+    }),
   };
 }
 
