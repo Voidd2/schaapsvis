@@ -1,0 +1,35 @@
+{
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Dille+%26+Kamille+Botermarkt+10+Leiden",
+  "copy": {
+    "nl": {
+      "heading": "Hier gebruik je je studentenkorting",
+      "day": "Woensdag",
+      "discount": "10% korting op het hele assortiment",
+      "name": "Botermarkt, Leiden",
+      "details": "Bij Dille & Kamille · 08:30–17:00",
+      "note": "Momenteel alleen geldig op deze marktdag en locatie.",
+      "route": "Plan je route",
+      "locations": "Bekijk alle locaties"
+    },
+    "en": {
+      "heading": "Where to use your student discount",
+      "day": "Wednesday",
+      "discount": "10% off our entire range",
+      "name": "Botermarkt, Leiden",
+      "details": "Near Dille & Kamille · 08:30–17:00",
+      "note": "Currently valid only on this market day and at this location.",
+      "route": "Get directions",
+      "locations": "View all locations"
+    },
+    "de": {
+      "heading": "Hier gilt dein Studentenrabatt",
+      "day": "Mittwoch",
+      "discount": "10 % Rabatt auf das gesamte Sortiment",
+      "name": "Botermarkt, Leiden",
+      "details": "Bei Dille & Kamille · 08:30–17:00",
+      "note": "Derzeit nur an diesem Markttag und an diesem Standort gültig.",
+      "route": "Route planen",
+      "locations": "Alle Standorte ansehen"
+    }
+  }
+}

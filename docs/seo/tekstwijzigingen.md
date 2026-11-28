@@ -299,3 +299,40 @@ Op verzoek van Lucas: momenteel uitsluitend woensdag bij de Botermarkt in Leiden
 - Is: Möglicherweise erweitern wir den Studentenrabatt bald auf weitere Tage oder Standorte. Auf unserer Seite zum Studentenrabatt findest du immer die aktuellen Gültigkeitsbedingungen.
 
 Terugdraaien: revert de bijbehorende commit/PR. De eenmalige aanvullende mail staat los van deze softwarewijziging en wordt niet bij een deployment opnieuw verstuurd.
+
+
+## 28 november 2026 — locatiekaart bij studentenpas en toekomstige goedkeuringsmail
+
+Nieuw: een locatiekaart onder de pas in het studentenaccount en in toekomstige goedkeuringsmails, met route naar de woensdagkraam en een link naar alle locaties. Alleen zichtbaar bij een goedgekeurde aanvraag met pas; geen wijziging in pascontrole of kortingsdagen. Geen bestaande student opnieuw mailen.
+
+### NL — nieuwe teksten
+- heading: Hier gebruik je je studentenkorting
+- day: Woensdag
+- discount: 10% korting op het hele assortiment
+- name: Botermarkt, Leiden
+- details: Bij Dille & Kamille · 08:30–17:00
+- note: Momenteel alleen geldig op deze marktdag en locatie.
+- route: Plan je route
+- locations: Bekijk alle locaties
+
+### EN — nieuwe teksten
+- heading: Where to use your student discount
+- day: Wednesday
+- discount: 10% off our entire range
+- name: Botermarkt, Leiden
+- details: Near Dille & Kamille · 08:30–17:00
+- note: Currently valid only on this market day and at this location.
+- route: Get directions
+- locations: View all locations
+
+### DE — nieuwe teksten
+- heading: Hier gilt dein Studentenrabatt
+- day: Mittwoch
+- discount: 10 % Rabatt auf das gesamte Sortiment
+- name: Botermarkt, Leiden
+- details: Bei Dille & Kamille · 08:30–17:00
+- note: Derzeit nur an diesem Markttag und an diesem Standort gültig.
+- route: Route planen
+- locations: Alle Standorte ansehen
+
+Route: Dille & Kamille, Botermarkt 10, Leiden (Google Maps). Link alle locaties: /{locale}/bezoek-ons. De bestaande tekst over mogelijke uitbreiding blijft behouden. Terugdraaien: revert de bijbehorende PR.

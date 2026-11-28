@@ -6,6 +6,7 @@ import { visitAtSignup, signupVisitComplete } from "@/lib/signup-visit";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { PassQrCode } from "./PassQrCode";
+import { StudentLocation } from "./StudentLocation";
 import Image from "next/image";
 import { BEELD } from "@/lib/beeld";
 
@@ -599,6 +600,7 @@ export function AccountPortal({ locale, initialMode = "login" }: { locale: strin
                 <p className="mt-2 text-xs text-sky-100 sm:mt-4">{t.date}: {new Date(data.discountPass.issuedAt).toLocaleDateString(language)}{data.discountPass.expiresAt && <> · {t.expiry}: {new Date(data.discountPass.expiresAt).toLocaleDateString(language)}</>}</p>
               </div>
             )}
+            {data.studentApplication?.status === "approved" && data.discountPass && <StudentLocation language={language} />}
             {data.studentApplication?.status === "approved" && data.discountPass && (data.wallet?.apple?.available || data.wallet?.google?.available) && (
               <div className="flex flex-wrap gap-3">
                 {data.wallet?.apple?.available && <form method="post" action={`/api/members/wallet/apple?locale=${language}`}>

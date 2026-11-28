@@ -9,7 +9,21 @@ import { reviewMailSchema } from "./src/student-review-store.mjs";
 import memberWorker, { studentMarketDay } from "./src/index.mjs";
 import { analyticsReport as buildAnalyticsReport, publicAnalyticsPath, analyticsTarget } from "./src/analytics.mjs";
 import { clientDeviceInfo } from "./src/device-info.mjs";
-import { actionEmail, verificationCodeEmail, accountEmailText } from "./src/email-templates.mjs";
+import { actionEmail, verificationCodeEmail, accountEmailText, studentDecisionEmail } from "./src/email-templates.mjs";
+
+// Approved students receive the correct localized location and route links; rejections do not advertise a valid discount.
+for (const locale of ["nl", "en", "de"]) {
+  const approved = studentDecisionEmail(locale, "approved", {first_name:"Sam"}, "https://schaapsvishandel.nl");
+  for (const format of ["text", "html"]) {
+    assert.ok(approved[format].includes(`https://schaapsvishandel.nl/${locale}/bezoek-ons`));
+    assert.match(approved[format], /Botermarkt, Leiden/);
+    assert.match(approved[format], /08:30–17:00/);
+    assert.match(approved[format], /https:\/\/www\.google\.com\/maps\/search/);
+  }
+  const rejected = studentDecisionEmail(locale, "rejected", {first_name:"Sam"}, "https://schaapsvishandel.nl");
+  assert.doesNotMatch(rejected.html, /Botermarkt, Leiden|google\.com\/maps/);
+  assert.doesNotMatch(rejected.text, /Botermarkt, Leiden|google\.com\/maps/);
+}
 
 // Rendering must preserve single-use links without interpreting user content.
 for (const [locale, codeLabel, linkLabel] of [["nl", "Uw verificatiecode", "Werkt de knop niet?"], ["en", "Your verification code", "Button not working?"], ["de", "Ihr Bestätigungscode", "Die Schaltfläche funktioniert nicht?"]]) {
