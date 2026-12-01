@@ -413,3 +413,11 @@ Enige nieuwe bezoekerskop, boven de verwante artikelkaarten:
 De kaarttitels, categorieën en foto-altteksten zijn bestaande vertaalde artikelgegevens. Er zijn geen nieuwe voorraad-, prijs- of kwaliteitsclaims. De mobiele afbreking van lange titels is een opmaakwijziging. Korte artikelen krijgen geen inhoudsopgave met maar één resterend hoofdstuk. De overzichtsgegevens beschrijven nu de zichtbare negen kaarten per pagina.
 
 [Onderzoek, 21 videobronnen en controle](blogs-en-youtube-onderzoek-2026-12-01.md). De concrete koppelingen staan in `src/lib/blog-reading.ts`; de per-taal gecontroleerde linkteksten en bestemmingen staan in [linkinventaris](bloglinks-2026-12-01.md). Terugdraaien: revert de PR voor `codex/blog-reading-and-links`.
+
+### 1 december — productfoto Zeeuwse mosselen
+
+| Plek | Voorheen | Nieuw |
+| --- | --- | --- |
+| Productfoto Zeeuwse mosselen | Verwijzing naar `/images/dirks/zeeuwse-mosselen.webp` | Eigen lokale foto `/images/editorial/zeeuwse-mosselen.webp` |
+
+De oude bestandskeuze verwees naar de beeldmap van een andere viswinkel. Er is geen zichtbare tekst gewijzigd. Terugdraaien: herstel de regel voor `zeeuwse-mosselen` in `dirksPhotoMap` in `src/lib/product-beeld.ts`.
