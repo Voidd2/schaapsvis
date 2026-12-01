@@ -57,6 +57,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   };
   return <>
     <JsonLd locale={locale} />
+    <Schema data={{
+      "@context": "https://schema.org", "@type": "WebPage",
+      "@id": `${BEDRIJF.domein}/${locale}/viswinkel-voorschoten#webpage`,
+      url: `${BEDRIJF.domein}/${locale}/viswinkel-voorschoten`,
+      name: t("Visboer Voorschoten: elke vrijdag bij Hoogvliet"),
+      description: localSchema.description, inLanguage: locale,
+      mainEntity: { "@id": localSchema["@id"] },
+      isPartOf: { "@id": `${BEDRIJF.domein}/#website` },
+      primaryImageOfPage: { "@type": "ImageObject", url: localSchema.image },
+    }} />
     <Schema data={[localSchema, kruimelSchema(locale, [{ naam: BEDRIJF.naamKort, pad: "/" }, { naam: t("Viswinkel Voorschoten"), pad: "/viswinkel-voorschoten" }])]} />
     <header className="fresh-hero"><div className="section-wrap fresh-hero-grid">
       <div><p className="kapitaal">{t("Schaap’s Vishandel · sinds 1938")}</p><h1>{t("Visboer Voorschoten: elke vrijdag bij Hoogvliet")}</h1><p className="fresh-intro">{t("Bij onze viskraam haalt u haring met uitjes, een portie warme kibbeling of verse zalm om thuis te bereiden.")}</p><div className="mt-6 rounded-xl border border-sky-200 bg-white p-5"><p className="font-semibold text-lg">{t("Elke vrijdag · 08:30–17:30")}</p><p className="mt-1">{t("Parkeerplaats Hoogvliet · Veurseweg 18")}<br />{t("2252 AA Voorschoten")}</p><p className="mt-3 text-sm">{t("Ook aan het einde van de middag nog vis halen voor het avondeten.")}</p></div><div className="flex flex-wrap gap-3 mt-6"><a className="knop knop-rood" href={kraam.mapsUrl} target="_blank" rel="noopener noreferrer">{t("Route naar Hoogvliet")}</a><Link className="knop knop-lijn" href={`/${locale}/assortiment`}>{t("Bekijk ons visassortiment")}</Link></div></div>

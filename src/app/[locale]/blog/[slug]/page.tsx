@@ -1,4 +1,5 @@
 import { publicLink } from "@/lib/seasonal-availability";
+import { LocationLinks } from "@/components/LocationLinks";
 import { localizedProduct } from "@/lib/product-localization";
 import { productPhoto } from "@/lib/product-beeld";
 import { StaticResponsiveImage as Image } from "@/components/StaticResponsiveImage";
@@ -40,6 +41,7 @@ export default async function BlogDetail({params}:Props){
  <div className="lees">{p.secties.map((s,i)=><div key={i} className={i>0?"mt-9":undefined}>{s.kop&&<h2 id={`onderdeel-${i}`} className="text-[1.5rem] mb-3 scroll-mt-32">{s.kop}</h2>}{s.alineas.map((a,j)=><p key={j}>{a}</p>)}</div>)}</div>
  {p.vragen?.length?<section className="mt-12"><h2 className="text-2xl mb-5">{c.faq}</h2><Vragen vragen={p.vragen} /></section>:null}
  {(related.length>0||readingLinks.length)?<div className="mt-12 pt-6" style={{borderTop:"2px solid var(--navy)"}}><p className="kapitaal mb-4">{c.readMore}</p><ul className="grid sm:grid-cols-2 gap-x-10 gap-y-2">{related.map(r=><li key={r.slug}><Link href={`/${locale}/recepten/${r.slug}`} className="font-semibold underline underline-offset-4">{c.recipe}: {r.title} →</Link></li>)}{readingLinks.map(link=><li key={link.href}>{link.href.startsWith("http")?<a href={link.href} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">{link.label} ↗</a>:<Link href={`/${locale}${link.href}`} className="font-semibold underline underline-offset-4">{link.label} →</Link>}</li>)}</ul></div>:null}
+ {!stall && <section className="mt-10 rounded-xl border border-sky-100 bg-sky-50 p-6"><h2 className="text-2xl">{locale === "en" ? "Visit Schaap’s" : locale === "de" ? "Besuchen Sie Schaap’s" : "Kom langs bij Schaap’s"}</h2><LocationLinks locale={locale} /></section>}
  <Link href={`/${locale}/blog`} className="inline-block mt-10 font-semibold underline underline-offset-4">← {c.back}</Link></Sectie>
  <Sectie grond="zand" smal><h2 className="text-[1.6rem] mb-2">{c.news}</h2><p className="mb-6 leading-relaxed">{c.newsIntro}</p><a href={BEDRIJF.socials.facebook} className="knop knop-navy" target="_blank" rel="noopener noreferrer">{c.follow} ↗</a></Sectie>
  <PaginaSlot titel={stall?c.slotLocal:c.slot} tekst={c.policy} knoppen={[{label:contact.label,href:contact.href,extern:true},...(stall?[{label:c.route,href:stall.mapsUrl,extern:true,soort:"lijn" as const}]:[]),{label:c.platter,href:`/${locale}/visschalen`,soort:"lijn"},{label:c.hours,href:`/${locale}/bezoek-ons`,soort:"lijn"}]} />
