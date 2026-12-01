@@ -14,7 +14,7 @@ const copy = {
     description:
       "Vraag je studentenpas aan voor 10% korting op het hele assortiment bij Schaap’s op de woensdagmarkt aan de Botermarkt in Leiden.",
     eyebrow: "Voor Nederlandse én internationale studenten",
-    heading: "10% studentenkorting op woensdag",
+    heading: "10% studentenkorting, elke woensdag!",
     intro:
       "Volg je een mbo-, hbo- of wo-opleiding? Vraag je studentenpas aan.",
     card: "Je digitale studentenpas",
@@ -34,7 +34,7 @@ const copy = {
     description:
       "Apply for your student pass for 10% off our entire range at Schaap’s Wednesday market stall on the Botermarkt in Leiden.",
     eyebrow: "For Dutch and international students",
-    heading: "10% student discount on Wednesdays",
+    heading: "10% student discount, every Wednesday!",
     intro:
       "Are you an MBO, HBO or university student? Apply for your student pass.",
     card: "Your digital student pass",
@@ -54,7 +54,7 @@ const copy = {
     description:
       "Beantrage deinen Studentenpass für 10 % Rabatt auf das gesamte Sortiment am Mittwochsstand von Schaap’s auf dem Botermarkt in Leiden.",
     eyebrow: "Für niederländische und internationale Studierende",
-    heading: "10 % Studentenrabatt am Mittwoch",
+    heading: "10 % Studentenrabatt, jeden Mittwoch!",
     intro:
       "Studierst du an einer MBO, HBO oder Universität? Beantrage deinen Studentenpass.",
     card: "Ihr digitaler Studentenausweis",
