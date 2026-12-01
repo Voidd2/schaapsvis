@@ -24,7 +24,16 @@ Lokale vergelijking na wijziging: 81 artikelen en negen overzichtspagina's gecon
 
 Daarnaast: contentintegriteitscontrole, gerichte ESLint-controle, test van de linkselectie (taal, woordgrenzen, dubbele doelen en tekstbehoud), Next-productiebouw en Cloudflare-bouw. De builds moeten na elkaar: een eerste gelijktijdige poging veroorzaakte een conflict in gegenereerde `.next/types`; de opeenvolgende build slaagde. Browsercontrole van NL/EN/DE, lange en korte artikelen, desktop en telefoon. De bestaande nieuwsbriefpop-up verschijnt ook op blogs; er is geen formulier verstuurd.
 
-Ruwe nulmeting, lokale HTML-vergelijkingen en transcripties staan privé buiten Git onder `design-preview/december-2026/blog-seo-research/` in de bovenliggende projectmap. Nieuwe bezoekerskop en linkinventaris staan in [tekstwijzigingen](tekstwijzigingen.md). Uitrolbewijs wordt hieronder toegevoegd zodra de productiecontrole gereed is.
+Ruwe nulmeting, lokale HTML-vergelijkingen en transcripties staan privé buiten Git onder `design-preview/december-2026/blog-seo-research/` in de bovenliggende projectmap. Nieuwe bezoekerskop en linkinventaris staan in [tekstwijzigingen](tekstwijzigingen.md).
+
+### Productiecontrole afgerond
+
+- [PR 233](https://github.com/Voidd2/schaapsvis/pull/233) is gemerged als `866cb9828c7cb4b7e01e7125ae46ae399e65695a`. GitHub Build site is geslaagd.
+- Cloudflare `schaapsvis-members`: versie `855db13f`, Ready, 100% verkeer, 1 december 2026 15:50:01 UTC (16:50:01 Nederlandse tijd).
+- Cloudflare `schaapsvis`: versie `4096738c`, Ready, 100% verkeer, 15:50:26 UTC. Beide dashboards verwijzen naar dezelfde merge-commit.
+- De volledige vergelijking is opnieuw tegen **https://schaapsvishandel.nl** uitgevoerd: 81 artikelen, negen overzichtspagina's, 50 contextuele links, 156 verwante-artikelverwijzingen en 110 verschillende bereikbare bestemmingen. Oorspronkelijke alinea's, H1, title en canonical zijn behouden; taalverwijzingen, ankers en ItemList zijn gecontroleerd. Resultaat: `verification-after.json` in de privé-bewijsmap.
+- De live Nederlandse blog is ook op 390 CSS-pixels en desktop bekeken. Geen horizontale documentoverflow gemeten. De mobiele screenshot staat als `blog-live-mobiel.jpg` in dezelfde bewijsmap. De visuele controle gebruikt representatieve artikelen; niet alle 81 pagina's zijn afzonderlijk gefotografeerd.
+- IndexNow accepteerde de 81 artikel-URLs en drie taaloverzichten met HTTP 200 op 1 december 2026 om 15:55:50 UTC. Bewijs: `indexnow-blog-update.json`. Dit bevestigt ontvangst door IndexNow, niet indexering door Google of een positieverbetering.
 
 ## Onderzoek: 21 video's gelezen
 
