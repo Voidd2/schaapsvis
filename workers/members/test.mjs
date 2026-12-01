@@ -616,7 +616,7 @@ assert.equal(sentEmails.length, approvalMailOffset + 1);
 assert.equal(sentEmails.at(-1).to, application.email);
 assert.match(sentEmails.at(-1).subject, /studentenpas.*goedgekeurd/);
 assert.match(sentEmails.at(-1).html, /Open je studentenpas/);
-assert.match(sentEmails.at(-1).text, /momenteel uitsluitend op woensdag.*Botermarkt/);
+assert.match(sentEmails.at(-1).text, /elke woensdag 10% studentenkorting.*Botermarkt/);
 for (const format of ["text", "html"]) {
   assert.match(sentEmails.at(-1)[format], /Mogelijk.*meer dagen of locaties/);
   assert.match(sentEmails.at(-1)[format], /actuele geldigheid/);
