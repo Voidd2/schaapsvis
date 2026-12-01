@@ -397,3 +397,19 @@ Exacte linkteksten, hergebruikt uit `src/components/LocationLinks.tsx`:
 De links gaan in iedere taal naar de eigen locatiepagina. Voorschotense blogs behouden hun bestaande lokale verwijzing; daar komt geen extra blok. Bij recepten blijven eventuele voorraadvragen staan. De links beloven geen beschikbaarheid van ieder ingrediënt op iedere locatie.
 
 Technisch: de Voorschotense pagina krijgt een WebPage-object waarvan `mainEntity` naar de bestaande vrijdagkraam verwijst. Dit sluit aan bij de Leidse pagina. Geen nieuwe voorraad-, beoordelings- of prijsclaims. [Onderzoek en prioriteiten](lokale-seo-vervolg-2026-12-01.md). Terugdraaien: revert de PR voor `codex/local-seo-connections`.
+
+### 1 december — blogindeling en relevante leeslinks
+
+Alle 27 artikelen in NL/EN/DE: de eerste bestaande sectie is boven de foto en inhoudsopgave gezet. Bestaande titels, samenvattingen en artikelalinea's zijn niet herschreven; de lokale vergelijking bevestigt hetzelfde teken voor teken voor alle 81 taalversies. Bestaande woorden zijn op geselecteerde plaatsen links geworden. De oorspronkelijke koppen en hoofdstukankers blijven behouden.
+
+Enige nieuwe bezoekerskop, boven de verwante artikelkaarten:
+
+| Taal | Voorheen | Nieuw |
+| --- | --- | --- |
+| NL | Niet aanwezig | Meer over dit onderwerp |
+| EN | Niet aanwezig | More about this topic |
+| DE | Niet aanwezig | Mehr zu diesem Thema |
+
+De kaarttitels, categorieën en foto-altteksten zijn bestaande vertaalde artikelgegevens. Er zijn geen nieuwe voorraad-, prijs- of kwaliteitsclaims. De mobiele afbreking van lange titels is een opmaakwijziging. Korte artikelen krijgen geen inhoudsopgave met maar één resterend hoofdstuk. De overzichtsgegevens beschrijven nu de zichtbare negen kaarten per pagina.
+
+[Onderzoek, 21 videobronnen en controle](blogs-en-youtube-onderzoek-2026-12-01.md). De concrete koppelingen staan in `src/lib/blog-reading.ts`; de per-taal gecontroleerde linkteksten en bestemmingen staan in [linkinventaris](bloglinks-2026-12-01.md). Terugdraaien: revert de PR voor `codex/blog-reading-and-links`.
