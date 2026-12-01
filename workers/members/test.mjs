@@ -1085,7 +1085,7 @@ assert.equal((await expiredPassCheck.json()).valid, false, "the expired former p
   const consent = (action,body) => call("/api/members/signup-visit/"+action,{method:"POST",headers,body});
   const grant = async (v=version, previousToken) => (await (await consent("grant",{version:v,consent:true,previousToken})).json()).token;
   const read = async () => (await (await call("/api/members/admin/signup-visit",{method:"POST",cookie:sessionCookie,body:{email}})).json()).visit;
-  const row = async () => (await (await call("/api/members/admin/email-addresses",{method:"POST",cookie:sessionCookie,body:{after:email.slice(0,-1)}})).json()).emails.find(row=>row.email===email);
+  const row = async () => (await (await call("/api/members/admin/email-addresses",{method:"POST",cookie:sessionCookie,body:{}})).json()).emails.find(row=>row.email===email);
   const subscribe = (visit) => call("/api/members/newsletter/subscribe",{method:"POST",headers,cf:{city:"Leiden"},body:{
     email,form:"sitewide",consent:true,consentVersion:"sitewide-news-and-offers-v1",visit,
   }});
@@ -1316,6 +1316,7 @@ assert.equal(sqlite.prepare("SELECT region_tag FROM newsletter_subscriptions WHE
   assert.equal((await call(directory,{method:"POST",cookie,body:{}})).status,403);
   for (let i=0;i<105;i++) sqlite.prepare("INSERT INTO newsletter_subscriptions(email,status,consent_text_version,consented_at,source,created_at,updated_at) VALUES (?,'unsubscribed','test',?,'test',?,?)")
     .run(`directory-${i}@example.test`,"2026-10-01","2026-10-01","2026-10-01");
+  sqlite.prepare("UPDATE newsletter_subscriptions SET consented_at='2030-01-01T10:00:00.000Z' WHERE email='directory-99@example.test'").run();
   const addresses=[];
   let after="";
   do {
@@ -1324,6 +1325,10 @@ assert.equal(sqlite.prepare("SELECT region_tag FROM newsletter_subscriptions WHE
     const page=await resp.json();addresses.push(...page.emails);after=page.next;
   } while(after);
   assert.ok(addresses.length>100);
+  assert.equal(addresses[0].email,"directory-99@example.test","newest signup wins over alphabetical ordering");
+  assert.equal(new Set(addresses.map(row=>row.email)).size,addresses.length,"date pagination does not duplicate entries");
+  assert.ok(addresses.every((row,i)=>!i || addresses[i-1].signup_at>=row.signup_at),"newest signups first across pages");
+  assert.equal((await call(directory,{method:"POST",cookie:sessionCookie,body:{after:"invalid"}})).status,400);
   assert.equal(addresses.find(row=>row.email==="directory-99@example.test").marketing,"unsubscribed");
   const remove = (row, options={}) => call(directory,{method:"DELETE",cookie:sessionCookie,body:{email:row.email,revision:row.revision},...options});
   const standalone = addresses.find(row=>row.email==="directory-99@example.test");
@@ -1624,6 +1629,25 @@ seedAnalytics.run("2026-11-03", "link_click", "/nl", "contact:phone", 5, "2026-1
 seedAnalytics.run("2026-10-28", "page_view", "/nl", "", 99, "2026-10-28T12:00:00Z");
 seedAnalytics.run("2026-11-05", "page_view", "/nl", "", 99, "2026-11-05T12:00:00Z");
 const fullAnalytics = await buildAnalyticsReport(env, 7, new Date("2026-11-04T15:00:00Z"));
+// Saved signups are operational records, even without any analytics journey.
+{
+  const baseline = fullAnalytics.subscriptions;
+  const seed = sqlite.prepare("INSERT INTO newsletter_subscriptions(email,status,consent_text_version,consented_at,source,created_at,updated_at) VALUES (?,?,'test',?,'test',?,?)");
+  for (const [email, status, date] of [
+    ["report-start@example.test", "subscribed", "2026-10-29T00:00:00.000Z"],
+    ["report-end@example.test", "pending", "2026-11-04T23:59:59.999Z"],
+    ["report-before@example.test", "unsubscribed", "2026-10-28T23:59:59.999Z"],
+    ["report-after@example.test", "subscribed", "2026-11-05T00:00:00.000Z"],
+  ]) seed.run(email, status, date, date, date);
+  const report = await buildAnalyticsReport({...env, ANALYTICS_ENABLED:"off"}, 7, new Date("2026-11-04T15:00:00Z"));
+  assert.equal(report.subscriptions.saved, baseline.saved + 4);
+  assert.equal(report.subscriptions.active, baseline.active + 2);
+  assert.equal(report.subscriptions.newInPeriod, baseline.newInPeriod + 2, "date boundaries include the selected UTC days only");
+  assert.equal(report.summary.views, fullAnalytics.summary.views, "saved email records do not fabricate tracked visits");
+  sqlite.prepare("UPDATE newsletter_subscriptions SET consented_at='2026-11-04T12:00:00.000Z' WHERE email='report-before@example.test'").run();
+  assert.equal((await buildAnalyticsReport(env,7,new Date("2026-11-04T15:00:00Z"))).subscriptions.newInPeriod, report.subscriptions.newInPeriod, "a repeated consent does not count an existing address as new");
+  sqlite.prepare("DELETE FROM newsletter_subscriptions WHERE email LIKE 'report-%@example.test'").run();
+}
 assert.equal(fullAnalytics.summary.views, 5002, "totals include every row but exclude dates outside the selected range");
 assert.equal(fullAnalytics.summary.whatsapp, 7, "old and new WhatsApp destinations contribute to one contact total");
 assert.equal(fullAnalytics.summary.phone, 5);

@@ -643,21 +643,29 @@ async function adminEmailAddresses(request, env) {
   if (!sameOrigin(request, env) || !await requireAdmin(request, env)) return json({error:"forbidden"}, 403);
   const body = await readJson(request);
   const after = body?.after ?? "";
-  if (typeof after !== "string" || after.length > 254) return json({error:"invalid_cursor"}, 400);
+  if (typeof after !== "string" || after.length > 400) return json({error:"invalid_cursor"}, 400);
+  let cursor = null;
+  if (after) {
+    try { cursor = JSON.parse(after); } catch { return json({error:"invalid_cursor"}, 400); }
+    if (!Array.isArray(cursor) || cursor.length !== 2 || typeof cursor[0] !== "string" || cursor[0].length > 32 || !normalizeEmail(cursor[1])) return json({error:"invalid_cursor"}, 400);
+  }
   const rows = await env.DB.prepare(`
     WITH addresses AS (
-      SELECT u.email FROM users u WHERE ${listedAccount} AND u.email > ?
-      UNION SELECT email FROM newsletter_subscriptions WHERE email > ?
-    )
+      SELECT u.email FROM users u WHERE ${listedAccount}
+      UNION SELECT email FROM newsletter_subscriptions
+    ), entries AS (
     SELECT a.email, u.id IS NOT NULL AS has_account, COALESCE(n.status,'not-subscribed') AS marketing,
       n.source, n.region_tag, v.city AS visit_city, v.traffic_source, ${directoryRevision} AS revision,
-      CASE WHEN n.status='unsubscribed' THEN n.unsubscribed_at ELSE n.consented_at END AS marketing_at
+      CASE WHEN n.status='unsubscribed' THEN n.unsubscribed_at ELSE n.consented_at END AS marketing_at,
+      COALESCE(n.consented_at,n.created_at,u.created_at,'') AS signup_at
     FROM addresses a LEFT JOIN users u ON u.email=a.email AND u.account_status IN ('active','locked')
     LEFT JOIN newsletter_subscriptions n ON n.email=a.email
     LEFT JOIN signup_visits v ON v.email=n.email AND v.expires_at>?
-    ORDER BY a.email COLLATE NOCASE LIMIT 101`).bind(after,after,nowIso()).all();
+    ) SELECT * FROM entries
+    WHERE ?='' OR signup_at < ? OR (signup_at = ? AND email > ?)
+    ORDER BY signup_at DESC, email ASC LIMIT 101`).bind(nowIso(),after,cursor?.[0] ?? "",cursor?.[0] ?? "",cursor?.[1] ?? "").all();
   const emails = (rows.results || []).slice(0,100);
-  return json({emails, next:rows.results?.length > 100 ? emails.at(-1).email : null});
+  return json({emails, next:rows.results?.length > 100 ? JSON.stringify([emails.at(-1).signup_at,emails.at(-1).email]) : null});
 }
 
 async function removeDirectoryEmail(request, env) {

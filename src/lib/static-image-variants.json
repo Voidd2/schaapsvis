@@ -956,32 +956,6 @@
       }
     ]
   },
-  "/images/assortiment-internet/tilapiafilet-serving-commons.jpg": {
-    "sha256": "e743ff98cf3d03b4a14968ac45d5ddcf8e936cdfdd0db9138e23389a6aca0cbc",
-    "originalBytes": 338671,
-    "variants": [
-      {
-        "src": "/images/responsive/tilapiafilet-serving-commons-e743ff98cf3d-320.webp",
-        "width": 320,
-        "bytes": 22522
-      },
-      {
-        "src": "/images/responsive/tilapiafilet-serving-commons-e743ff98cf3d-640.webp",
-        "width": 640,
-        "bytes": 72120
-      },
-      {
-        "src": "/images/responsive/tilapiafilet-serving-commons-e743ff98cf3d-960.webp",
-        "width": 960,
-        "bytes": 141240
-      },
-      {
-        "src": "/images/responsive/tilapiafilet-serving-commons-e743ff98cf3d-1280.webp",
-        "width": 1280,
-        "bytes": 226974
-      }
-    ]
-  },
   "/images/assortiment-internet/verse-heilbot-body-commons.webp": {
     "sha256": "54c7bf8bc567f995bc1bd0d4f2a72e379d46c82986a9fcf0d85aac02a2543bd3",
     "originalBytes": 378056,
@@ -3249,6 +3223,58 @@
         "src": "/images/responsive/gourmet-inktvisringen-naturel-ad84ed7aed71-320.webp",
         "width": 320,
         "bytes": 3620
+      }
+    ]
+  },
+  "/images/editorial/tilapiafilet-rauw.webp": {
+    "sha256": "6ce802e683dd182529f91f3e1724c4aa88268730890088c740fa585673b56c88",
+    "originalBytes": 166602,
+    "variants": [
+      {
+        "src": "/images/responsive/tilapiafilet-rauw-6ce802e683dd-320.webp",
+        "width": 320,
+        "bytes": 7072
+      },
+      {
+        "src": "/images/responsive/tilapiafilet-rauw-6ce802e683dd-640.webp",
+        "width": 640,
+        "bytes": 22372
+      },
+      {
+        "src": "/images/responsive/tilapiafilet-rauw-6ce802e683dd-960.webp",
+        "width": 960,
+        "bytes": 44826
+      },
+      {
+        "src": "/images/responsive/tilapiafilet-rauw-6ce802e683dd-1280.webp",
+        "width": 1280,
+        "bytes": 68606
+      }
+    ]
+  },
+  "/images/editorial/black-tiger-gepeld.webp": {
+    "sha256": "a1c87858ba3dbd680f215b7825a9c44d42a838ad33eeafb764280b8bbe4f4ac4",
+    "originalBytes": 316448,
+    "variants": [
+      {
+        "src": "/images/responsive/black-tiger-gepeld-a1c87858ba3d-320.webp",
+        "width": 320,
+        "bytes": 10134
+      },
+      {
+        "src": "/images/responsive/black-tiger-gepeld-a1c87858ba3d-640.webp",
+        "width": 640,
+        "bytes": 37000
+      },
+      {
+        "src": "/images/responsive/black-tiger-gepeld-a1c87858ba3d-960.webp",
+        "width": 960,
+        "bytes": 82070
+      },
+      {
+        "src": "/images/responsive/black-tiger-gepeld-a1c87858ba3d-1280.webp",
+        "width": 1280,
+        "bytes": 132414
       }
     ]
   },

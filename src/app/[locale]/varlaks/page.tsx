@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { paginaMetadata, kruimelSchema } from "@/lib/seo";
 import { BEDRIJF } from "@/lib/bedrijf";
+import { productGuide } from "@/lib/product-guides";
 import { VarlaksFilm } from "@/components/shared/VarlaksFilm";
 import { StaticResponsiveImage } from "@/components/StaticResponsiveImage";
 import { BEELD } from "@/lib/beeld";
@@ -102,7 +103,7 @@ export default async function VarlaksPage({ params }: Props) {
     <VarlaksLocations locale={lang}/>
     <section className={styles.serving} aria-labelledby="varlaks-cooking">
       <Photo name="zalm-aan-tafel" alt={c.dishAlt}/>
-      <div><p className={styles.eyebrow}>{c.serving}</p><h2 id="varlaks-cooking">{c.dish}</h2><p>{c.cooking}</p>
+      <div><p className={styles.eyebrow}>{c.serving}</p><h2 id="varlaks-cooking">{c.dish}</h2><p>{c.cooking}</p><p>{productGuide("varlaks-zalm", lang).text}</p>
         <Link className={styles.inlineLink} href={"/" + lang + "/recepten/zalm-citroen-dille"}>{c.recipe} →</Link></div>
     </section>
     <section className={styles.faq} aria-labelledby="varlaks-questions">

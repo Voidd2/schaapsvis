@@ -344,3 +344,10 @@ Route: Dille & Kamille, Botermarkt 10, Leiden (Google Maps). Link alle locaties:
 - Nederlandse beeldbeschrijving: “Klanten bij de viskraam van Schaap’s op de Leidse markt”. Engels: “Customers at Schaap’s fish stall at the Leiden market”. Duits: “Kunden am Fischstand von Schaap’s auf dem Leidener Markt”. De foto wordt niet als bewijs van een specifieke weekdag aangeduid.
 - Sitebron gecontroleerd op “viswagen” en “viskar”. Er stond geen “viswagen” in de sitebron. De resterende interne foto-instructie “de viskar” is “de viskraam” geworden; de ongebruikte vertaalcode `viskarAlt` heet nu `viskraamAlt` in alle drie talen. De bijbehorende zichtbare beeldbeschrijvingen gebruikten al de juiste benaming.
 - Alleen de accountkaart krijgt deze foto. Geen e-mails verstuurd.
+
+
+## 1 december 2026 — assortiment, woensdagkorting en meetoverzicht
+
+Alle 64 producten hebben een eigen aanvullend bereidings- of serveeradvies in Nederlands, Engels en Duits en links naar twee passende producten. De door Lucas opgegeven assortimentcorrecties zijn verwerkt. [Alle oude/nieuwe teksten en de nieuwe adviezen](tekstcontrole-assortiment-2026-12-01.md). [Technische controle, beperkingen en terugdraaien](controle-2026-12-01.md).
+
+De studentenkorting op woensdag aan de Botermarkt staat nu in de hoofdkop en een opvallend kader. Het e-mailoverzicht sorteert op nieuwste aanmelding; de statistieken maken onderscheid tussen opgeslagen inschrijvingen en gemeten bezoeken. Persoonlijke bezoekmeting begint nog steeds pas na toestemming. Er zijn geen klantmails verzonden.

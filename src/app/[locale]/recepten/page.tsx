@@ -13,7 +13,7 @@ import { BEDRIJF } from "@/lib/bedrijf";
 type Props={params:Promise<{locale:string}>;searchParams:Promise<{pagina?:string|string[]}>};
 export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{const {locale}=await params,c=recipeCopy(locale);const {page}=listPage((await searchParams).pagina,recepten.length);return paginaMetadata({locale,pad:pagePath("/recepten",page),title:page===1?c.metaTitle:c.metaTitle+" · "+page,description:c.metaDescription});}
 export default async function RecipeIndex({params,searchParams}:Props){
- const {locale}=await params,c=recipeCopy(locale),items=recepten.map(r=>localizeRecipe(r,locale)),contact=bestelContact(locale);
+ const {locale}=await params,c=recipeCopy(locale),items=recepten.map(r=>localizeRecipe(r,locale)).sort((a,b)=>Number(Boolean(b.fotoUrl))-Number(Boolean(a.fotoUrl))),contact=bestelContact(locale);
  const findRecipe=locale==="de"?"Rezept suchen":locale==="en"?"Find a recipe":"Zoek een recept";
  const {page,last}=listPage((await searchParams).pagina,recepten.length);
  return <><Schema data={{"@context":"https://schema.org","@type":"ItemList",name:c.recipes,itemListElement:items.map((r,i)=>({"@type":"ListItem",position:i+1,url:`${BEDRIJF.domein}/${locale}/recepten/${r.slug}`,name:r.title}))}} />

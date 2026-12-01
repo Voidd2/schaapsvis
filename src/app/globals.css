@@ -1459,3 +1459,9 @@ body:has(#mobile-navigation) .catalog-cart-trigger { visibility: hidden; }
   .discount-panel { grid-template-columns:minmax(0,1fr); }
   .discount-panel img { max-height:12rem; }
 }
+
+/* Current student offer: visible before the application button on every screen. */
+.student-market-notice { margin: 1.5rem 0; padding: 1.25rem; border-left: 5px solid var(--navy); border-radius: .5rem; background: white; }
+.student-market-notice strong { display:block; font-size:clamp(1.15rem, 2vw, 1.5rem); line-height:1.35; }
+.student-market-notice p { margin:.75rem 0; }
+.student-market-notice a { text-decoration:underline; font-weight:600; }

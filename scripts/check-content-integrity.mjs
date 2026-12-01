@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
@@ -31,6 +32,16 @@ const productSource = read("src/lib/assortiment-data.ts");
 const productsBlock = productSource.match(/export const products: Product\[\] = \[([\s\S]*?)\n\];/)?.[1];
 if (!productsBlock) throw new Error("Could not locate the product data array.");
 const productSlugs = new Set([...productsBlock.matchAll(/"slug":\s*"([^"]+)"/g)].map((match) => match[1]));
+const guideModule = {exports:{}};
+const guideCode = ts.transpileModule(read("src/lib/product-guides.ts"), {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
+new Function("exports", "require", guideCode)(guideModule.exports, () => ({siteLanguage:locale=>locale}));
+const guides = guideModule.exports.PRODUCT_GUIDES;
+for (const slug of productSlugs) {
+  const guide = guides[slug];
+  if (!guide || guide.text.length !== 3 || guide.text.some(text => text.trim().split(/\s+/).length < 20)) failures.push(`Product guide or translation missing: ${slug}`);
+  for (const related of guide?.related || []) if (!productSlugs.has(related) || related === slug) failures.push(`Invalid related product: ${slug} -> ${related}`);
+}
+for (const slug of Object.keys(guides)) if (!productSlugs.has(slug)) failures.push(`Guide for removed product: ${slug}`);
 
 const recipeSource = [read("src/lib/recepten.ts"), read("src/lib/recepten-praktisch.ts"), read("src/lib/quality-recipes.ts")].join("\n");
 const recipeSlugs = new Set([...recipeSource.matchAll(/["']?slug["']?:\s*"([^"]+)"/g)].map((match) => match[1]));
