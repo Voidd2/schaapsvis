@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
@@ -32,10 +31,10 @@ const productSource = read("src/lib/assortiment-data.ts");
 const productsBlock = productSource.match(/export const products: Product\[\] = \[([\s\S]*?)\n\];/)?.[1];
 if (!productsBlock) throw new Error("Could not locate the product data array.");
 const productSlugs = new Set([...productsBlock.matchAll(/"slug":\s*"([^"]+)"/g)].map((match) => match[1]));
-const guideModule = {exports:{}};
-const guideCode = ts.transpileModule(read("src/lib/product-guides.ts"), {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
-new Function("exports", "require", guideCode)(guideModule.exports, () => ({siteLanguage:locale=>locale}));
-const guides = guideModule.exports.PRODUCT_GUIDES;
+// Keep this check dependency-free: the standalone CI job runs before npm ci.
+const guideObject = read("src/lib/product-guides.ts").match(/export const PRODUCT_GUIDES:[^=]+?= (\{[\s\S]*?\n\});/)?.[1];
+if (!guideObject) throw new Error("Could not locate the product guide data object.");
+const guides = new Function(`return (${guideObject});`)();
 for (const slug of productSlugs) {
   const guide = guides[slug];
   if (!guide || guide.text.length !== 3 || guide.text.some(text => text.trim().split(/\s+/).length < 20)) failures.push(`Product guide or translation missing: ${slug}`);
