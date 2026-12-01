@@ -356,3 +356,15 @@ De studentenkorting op woensdag aan de Botermarkt staat nu in de hoofdkop en een
 ### Correctie op 1 december — publieke beeldlabels verwijderd
 
 Op expliciet verzoek van Lucas zijn de net toegevoegde bijschriften “Productillustratie”, “Product illustration” en “Produktillustration” weer verwijderd. Ook ongebruikte illustratielabels in de catalogusteksten zijn verwijderd. Alt-teksten beschrijven alleen het afgebeelde product. Productieherkomst staat uitsluitend in de interne controlebestanden. Deze voorkeur is in AGENTS.md vastgelegd.
+
+### 1 december — studentenkorting positief aankondigen
+
+Op verzoek van Lucas leggen de kop en het kader de nadruk op het voordeel iedere woensdag.
+
+- NL kop: “10% studentenkorting op woensdag” → “10% studentenkorting, elke woensdag!”
+- NL kader/pas: “Momenteel alleen op woensdag · Botermarkt, Leiden” → “Elke woensdag studentenkorting! · Botermarkt, Leiden”.
+- NL aanbod: “Met je studentenpas krijg je momenteel uitsluitend op woensdag 10% korting op het hele assortiment bij onze marktkraam op de Botermarkt in Leiden.” → “Pak elke woensdag 10% studentenkorting op ons hele assortiment! Laat je studentenpas zien bij onze viskraam op de Botermarkt in Leiden en geniet van je voordeel.”
+- EN kop: “10% student discount, every Wednesday!”; kader/pas: “Student discount every Wednesday! · Botermarkt, Leiden”; aanbod: “Enjoy 10% student discount on our entire range every Wednesday! Show your student pass at our fish stall on the Botermarkt in Leiden and enjoy the savings.”
+- DE kop: “10 % Studentenrabatt, jeden Mittwoch!”; kader/pas: “Jeden Mittwoch Studentenrabatt! · Botermarkt, Leiden”; aanbod: “Hol dir jeden Mittwoch 10 % Studentenrabatt auf unser gesamtes Sortiment! Zeig deinen Studentenpass an unserem Fischstand auf dem Botermarkt in Leiden und spare bei deinem Einkauf.”
+
+De gedeelde aanbodtekst wordt ook gebruikt op de homepage en in toekomstige goedkeuringsmails; de pastekst wordt gebruikt in de accountomgeving en Wallet-passen. Er is geen klantmail verstuurd. De geldigheid, locatie, beoordeling en kortingscontrole zijn ongewijzigd. Terugdraaien kan via de bijbehorende commit/PR.
