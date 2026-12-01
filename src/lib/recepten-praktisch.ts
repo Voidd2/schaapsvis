@@ -7,7 +7,7 @@ export const receptenPraktisch: Recept[] = [
   {
     slug: "pasta-gerookte-zalm-roomsaus",
     hoofdproduct: "gerookte-zalm-high-seas",
-    geschiktVoor: ["gerookte-zalm-snippers", "gerookte-wilde-zalm"],
+    geschiktVoor: ["gerookte-zalm-snippers"],
     title: "Pasta met gerookte zalm en roomsaus",
     subtitle: "Romige pasta met gerookte zalm, klaar in 20 minuten",
     tijd: "20 min",
@@ -715,7 +715,7 @@ export const receptenPraktisch: Recept[] = [
   {
     slug: "gerookte-zalm-rolletjes-roomkaas",
     hoofdproduct: "gerookte-zalm-high-seas",
-    geschiktVoor: ["gerookte-zalm-snippers", "gerookte-wilde-zalm"],
+    geschiktVoor: ["gerookte-zalm-snippers"],
     title: "Gerookte zalmrolletjes met roomkaas en dille",
     subtitle: "Feestelijk voorgerecht: 15 minuten werk en 30 minuten koelen",
     tijd: "45 min",

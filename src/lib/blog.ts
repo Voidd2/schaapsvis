@@ -669,7 +669,7 @@ const bestaandePosts: BlogPost[] = [
       {
         kop: "Bij Schaap's: echt gerookt",
         alineas: [
-          "Onze gerookte producten zijn écht gerookt, niet met aroma opgeleukt. Onze gerookte zalm (High Seas) komt via W.G. Den Heijer & Zn uit Scheveningen en wordt in Urk boven hout gerookt — ASC-gecertificeerd. Onze bokking en andere gerookte klassiekers volgen dezelfde eerlijke route: vis, zout en rook, meer niet.",
+          "Onze luxe gerookte zalm is koudgerookt en dun gesneden. De zachte structuur en volle rooksmaak passen goed bij toast, een brunch of een frisse salade. Gerookte zalmsnippers zijn handig voor pasta of roerei. Aan de toonbank vertellen we u graag meer over de bereiding en ingrediënten van onze gerookte vis.",
           "Kom gerust langs in de Herenstraat of op de markt en proef het verschil. Wilt u meer weten over hoe wij duurzaamheid en eerlijkheid combineren? Lees dan onze pagina over biologische en duurzame vis.",
         ],
       },

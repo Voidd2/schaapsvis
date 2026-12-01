@@ -111,15 +111,15 @@ export const products: Product[] = [
   },
   {
     "slug": "dorade-filet",
-    "naam": "Dorade Filet",
-    "desc": "Verse dorade filet, soepel van structuur met een licht zoete smaak. Snel klaar in de pan.",
+    "naam": "Doradefilet",
+    "desc": "Verse doradefilet met een zachte structuur en een lichtzoete smaak. We fileren de dorade graag voor u; lekker op de huid gebakken of uit de oven.",
     "categorie": "verse-vis",
     "photo": "/images/producten-hd/dorade-filet.webp",
     "ingredienten": "Dorade (Sparus aurata) [VIS]. Geen toegevoegde stoffen.",
     "bevat": [
       "VIS"
     ],
-    "beschikbaar": "request"
+    "beschikbaar": "shop-always"
   },
   {
     "slug": "tarbot",
@@ -157,17 +157,17 @@ export const products: Product[] = [
   {
     "slug": "wijtingfilet",
     "naam": "Wijtingfilet",
-    "desc": "Gefileerde wijting — dun, mals en snel klaar. Lekker gebakken in de pan of bereid in de oven.",
+    "desc": "Wijtingfilet is dun, mals en mild van smaak. Als we hele wijting hebben, kunnen we deze voor u fileren. Lekker gebakken in de pan of bereid in de oven.",
     "categorie": "verse-vis",
     "ingredienten": "Wijting (Merlangius merlangus) [VIS]. Geen toegevoegde stoffen.",
     "bevat": [
       "VIS"
     ],
-    "beschikbaar": "request"
+    "beschikbaar": "fillet-from-whole"
   },
   {
     "slug": "rode-poon",
-    "naam": "Rode Poon",
+    "naam": "Rode poon",
     "desc": "Rode poon (Trigla lucerna) met zijn opvallende rode vinnen. Vast, zacht wit vlees dat uitstekend gebakken of gegrild kan worden.",
     "categorie": "verse-vis",
     "photo": "/images/producten-hd/rode-poon.webp",
@@ -215,7 +215,7 @@ export const products: Product[] = [
   },
   {
     "slug": "varlaks-zalm",
-    "naam": "Verse Zalm — VÅRLAKS",
+    "naam": "Verse zalm — VÅRLAKS",
     "desc": "Een stevige filet met een volle zalmsmaak, afkomstig van een ASC-gecertificeerd familiebedrijf in Noord-Noorwegen. Wij snijden uw portie aan de toonbank.",
     "categorie": "verse-vis",
     "badge": "VÅRLAKS",
@@ -241,8 +241,8 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-zalm-high-seas",
-    "naam": "Gerookte Zalm — High Seas",
-    "desc": "Dun gesneden, koudgerookte Atlantische zalm (Salmo salar) van High Seas, gerookt door W.G. den Heijer & Zn. Lekker op toast, bij een brunch of in een salade. Vraag naar de herkomst en certificering op de actuele verpakking.",
+    "naam": "Luxe gerookte zalm",
+    "desc": "Dun gesneden, koudgerookte Atlantische zalm met een zachte structuur en verfijnde rooksmaak. Lekker op toast, bij een brunch of in een frisse salade.",
     "categorie": "gerookte-vis",
     "omega3": true,
     "bestelId": "zalm-gerookt",
@@ -254,21 +254,8 @@ export const products: Product[] = [
     "beschikbaar": "dagelijks"
   },
   {
-    "slug": "gerookte-wilde-zalm",
-    "naam": "Gerookte Wilde Zalm",
-    "desc": "Koud gerookte wilde zalm (Oncorhynchus spp.) uit Alaska — dieper van smaak dan kweekzalm. Een echte delicatesse voor bijzondere gelegenheden.",
-    "categorie": "gerookte-vis",
-    "omega3": true,
-    "photo": "/images/producten-hd/gerookte-wilde-zalm.webp",
-    "ingredienten": "Wilde Pacifische zalm (Oncorhynchus spp.) [VIS], zout, rook.",
-    "bevat": [
-      "VIS"
-    ],
-    "beschikbaar": "quality"
-  },
-  {
     "slug": "gravad-lax",
-    "naam": "Gravad Lax",
+    "naam": "Gravad lax",
     "desc": "Zalm gepekeld met zout, suiker en dille. Verkrijgbaar wanneer de rokerij goede kwaliteit kan leveren; neem contact op voor de actuele voorraad of een aanvraag.",
     "categorie": "gerookte-vis",
     "omega3": true,
@@ -281,7 +268,7 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-bokking",
-    "naam": "Gerookte Bokking",
+    "naam": "Gerookte bokking",
     "desc": "Warm gerookte haring — een eeuwenoud Hollands product. Volle, rokerige smaak. Zowel heel als als bosje bokking verkrijgbaar.",
     "categorie": "gerookte-vis",
     "photo": "/images/producten-hd/gerookte-bokking.webp",
@@ -293,7 +280,7 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-forelfilet",
-    "naam": "Gerookte Forelfilet",
+    "naam": "Gerookte forelfilet",
     "desc": "Warm gerookte forelfilet (Oncorhynchus mykiss) — delicaat, mild rokerig en rijk van smaak. Heerlijk op een broodje of in een salade.",
     "categorie": "gerookte-vis",
     "ingredienten": "Forel (Oncorhynchus mykiss) [VIS], zout, rook.",
@@ -304,7 +291,7 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-heilbot",
-    "naam": "Gerookte Heilbotfilet",
+    "naam": "Gerookte heilbotfilet",
     "desc": "Fijnmazig, vet gerookt heilbotvlees (Hippoglossus hippoglossus) — bijna boterachtig van textuur. Een echte delicatesse op een borrelplank.",
     "categorie": "gerookte-vis",
     "photo": "/images/producten-hd/gerookte-heilbot.webp",
@@ -316,7 +303,7 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-kipper",
-    "naam": "Gerookte Kipper",
+    "naam": "Gerookte kipper",
     "desc": "Traditioneel gerookte haring, gespleten en koud gerookt. De kipper is een van de oudste conserveringsmethoden voor vis.",
     "categorie": "gerookte-vis",
     "photo": "/images/producten-hd/gerookte-kipper.webp",
@@ -328,7 +315,7 @@ export const products: Product[] = [
   },
   {
     "slug": "bosje-sprot",
-    "naam": "Bosje Sprot",
+    "naam": "Bosje sprot",
     "desc": "Gerookte sprot (Sprattus sprattus) is een kleine, vette vis met een uitgesproken rooksmaak. Lekker bij de borrel of op donker brood.",
     "categorie": "gerookte-vis",
     "photo": "/images/producten-hd/bosje-sprot.webp",
@@ -355,7 +342,7 @@ export const products: Product[] = [
   },
   {
     "slug": "noorse-garnalen",
-    "naam": "Noorse Garnalen",
+    "naam": "Noorse garnalen",
     "desc": "Noorse garnalen (Pandalus borealis) uit de koude Noord-Atlantische Oceaan — gepeld en direct klaar voor gebruik. Klein, zoet en mals van smaak.",
     "categorie": "schaal-schelp",
     "photo": "/images/producten-hd/noorse-garnalen.webp",
@@ -367,7 +354,7 @@ export const products: Product[] = [
   },
   {
     "slug": "zeeuwse-mosselen",
-    "naam": "Zeeuwse Mosselen",
+    "naam": "Zeeuwse mosselen",
     "desc": "Verse Zeeuwse mosselen (Mytilus edulis) — gekweekt in de Zeeuwse wateren. Het Zeeuwse mosselseizoen loopt meestal van juli tot april. De start en beschikbaarheid kunnen per jaar verschillen.",
     "categorie": "schaal-schelp",
     "ingredienten": "Mosselen (Mytilus edulis) [WEEKDIEREN].",
@@ -378,7 +365,7 @@ export const products: Product[] = [
   },
   {
     "slug": "creuse-oesters",
-    "naam": "Creuse Oesters",
+    "naam": "Creuse oesters",
     "desc": "Franse creuse oesters (Crassostrea gigas) — zout, fris en romig van smaak. Verkrijgbaar per dozijn. De maat kan per levering verschillen.",
     "categorie": "schaal-schelp",
     "ingredienten": "Oesters (Crassostrea gigas) [WEEKDIEREN].",
@@ -450,10 +437,10 @@ export const products: Product[] = [
   {
     "slug": "krabsalade",
     "naam": "Krabsalade",
-    "desc": "Verse krabsalade met surimi of echte krab, romige mayonaise en lenteui. Fris en smaakvol.",
+    "desc": "Romige krabsalade met surimi en lente-ui. Lekker op brood, toast of als hapje bij de borrel.",
     "categorie": "vissalades",
     "photo": "/images/producten-hd/krabsalade.webp",
-    "ingredienten": "Krab / surimi [VIS, SCHAALDIEREN], mayonaise (EIEREN, MOSTERD), lenteui, zout, paprika.",
+    "ingredienten": "Surimi [VIS, SCHAALDIEREN], mayonaise (EIEREN, MOSTERD), lente-ui, zout, paprika.",
     "bevat": [
       "VIS",
       "SCHAALDIEREN",
@@ -477,7 +464,7 @@ export const products: Product[] = [
   },
   {
     "slug": "zeewiersalade",
-    "naam": "Zeewiersalade (Wakame)",
+    "naam": "Zeewiersalade (wakame)",
     "desc": "Frisse wakame zeewiersalade met sesamolie en sojasaus — een Japanse klassieker die uitstekend past bij gerookte vis.",
     "categorie": "vissalades",
     "ingredienten": "Wakame zeewier (Undaria pinnatifida), sesamolie, SOJA saus (water, sojabonen [SOJA], tarwe [GLUTEN], zout), azijn, suiker, sesamzaad [SESAMZAAD].",
@@ -518,7 +505,7 @@ export const products: Product[] = [
   },
   {
     "slug": "broodje-haring",
-    "naam": "Broodje Haring",
+    "naam": "Broodje haring",
     "desc": "Haring op een zacht broodje met fijngehakte ui en knapperige augurk.",
     "categorie": "bereid",
     "omega3": true,
@@ -560,8 +547,8 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-zalm-snippers",
-    "naam": "Gerookte Zalm Snippers",
-    "desc": "Smaakvolle snippers van koudgerookte Atlantische zalm van High Seas, gerookt door W.G. den Heijer & Zn. Lekker door pasta, op toast of door roerei. Vraag naar de herkomst en certificering op de actuele verpakking.",
+    "naam": "Gerookte zalmsnippers",
+    "desc": "Kleine stukjes koudgerookte Atlantische zalm met een volle rooksmaak. Makkelijk te verdelen door pasta, roerei of een salade, en lekker op toast.",
     "categorie": "gerookte-vis",
     "omega3": true,
     "photo": "/images/producten-hd/gerookte-zalm-snippers.webp",
@@ -573,7 +560,7 @@ export const products: Product[] = [
   },
   {
     "slug": "fine-de-claire-oesters",
-    "naam": "Fine de Claire Oesters",
+    "naam": "Fine de claire-oesters",
     "desc": "Franse Fine de Claire oesters (Crassostrea gigas) uit Marennes-Oléron, IGP-beschermd. Mild en licht nootachtig — rijpen na in de kleirijke claires. Per dozijn.",
     "categorie": "schaal-schelp",
     "badge": "IGP",
@@ -582,19 +569,6 @@ export const products: Product[] = [
       "WEEKDIEREN"
     ],
     "beschikbaar": "oyster-choice"
-  },
-  {
-    "slug": "surimisalade",
-    "naam": "Surimisalade",
-    "desc": "Frisse, romige salade van surimi met huisgemaakte dressing. Lekker op brood of als borrelhapje.",
-    "categorie": "vissalades",
-    "ingredienten": "Surimi (witvis [VIS], zetmeel, suiker), mayonaise (zonnebloemolie, EIEREN, azijn, MOSTERD), ui, kruiden, zout. Kan SCHAALDIEREN en SOJA bevatten.",
-    "bevat": [
-      "VIS",
-      "EIEREN",
-      "MOSTERD"
-    ],
-    "beschikbaar": "dagelijks"
   },
   {
     "slug": "garnalenkroketten",
@@ -613,7 +587,7 @@ export const products: Product[] = [
   },
   {
     "slug": "calamares",
-    "naam": "Calamares (Inktvisringen)",
+    "naam": "Calamares (inktvisringen)",
     "desc": "Knapperig gefrituurde inktvisringen in een luchtig beslag. Heerlijk met een knoflook- of aioli-dip — zo van de borrelplank.",
     "categorie": "bereid",
     "ingredienten": "Inktvis (Loligo vulgaris) [WEEKDIEREN], TARWEBLOEM [GLUTEN], water, zout, plantaardige olie. Bereid in frituurvet.",
@@ -625,7 +599,7 @@ export const products: Product[] = [
   },
   {
     "slug": "verse-heilbot",
-    "naam": "Verse Heilbot",
+    "naam": "Verse heilbot",
     "desc": "Heilbot (Hippoglossus hippoglossus), de grootste platvis van de noordelijke zeeën. Fijn, boterzacht wit vlees — een echte delicatesse, mals en mager.",
     "categorie": "verse-vis",
     "ingredienten": "Heilbot (Hippoglossus hippoglossus) [VIS]. Geen toegevoegde stoffen.",
@@ -636,7 +610,7 @@ export const products: Product[] = [
   },
   {
     "slug": "hele-kreeft",
-    "naam": "Levende Kreeft",
+    "naam": "Levende kreeft",
     "desc": "Levende kreeft, uitsluitend op aanvraag. We nemen een levend dier alleen voor een aanvraag mee, zodat het niet onverkocht blijft. Bespreek uw gewenste datum en ophaallocatie vooraf met ons.",
     "categorie": "schaal-schelp",
     "ingredienten": "Levende kreeft [SCHAALDIEREN]. Vraag naar de soort en de actuele productinformatie.",
@@ -647,7 +621,7 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-forel-heel",
-    "naam": "Gerookte Forel (heel)",
+    "naam": "Gerookte forel (heel)",
     "desc": "Hele warm gerookte forel (Oncorhynchus mykiss) — mild rokerig, sappig en direct klaar om te eten. Heerlijk met een frisse mierikswortelsaus.",
     "categorie": "gerookte-vis",
     "omega3": true,
@@ -671,7 +645,7 @@ export const products: Product[] = [
   },
   {
     "slug": "sardines",
-    "naam": "Verse Sardines",
+    "naam": "Verse sardines",
     "desc": "Verse sardines (Sardina pilchardus) zijn kleine, vette vissen die van nature rijk zijn aan omega-3. Lekker van de grill met zeezout en citroen.",
     "categorie": "verse-vis",
     "omega3": true,
@@ -683,7 +657,7 @@ export const products: Product[] = [
   },
   {
     "slug": "ansjovis",
-    "naam": "Verse Ansjovis",
+    "naam": "Verse ansjovis",
     "desc": "Verse ansjovis (Engraulis encrasicolus) — klein, vet en vol van smaak. Kort gebakken of gemarineerd (boquerones) een echte delicatesse.",
     "categorie": "verse-vis",
     "omega3": true,
@@ -696,7 +670,7 @@ export const products: Product[] = [
   {
     "slug": "tilapiafilet",
     "naam": "Tilapiafilet",
-    "desc": "Tilapiafilet (Oreochromis niloticus) — mild, mager en graatvrij wit visvlees. Neutraal van smaak en dankbaar in currygerechten of gepaneerd.",
+    "desc": "Tilapiafilet heeft mild, mager wit visvlees. De zachte smaak past goed bij currygerechten, een bereiding in de oven of een krokant paneerlaagje.",
     "categorie": "verse-vis",
     "ingredienten": "Tilapia (Oreochromis niloticus) [VIS]. Geen toegevoegde stoffen.",
     "bevat": [
@@ -717,7 +691,7 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-zalmmoot",
-    "naam": "Warm Gerookte Zalmmoot",
+    "naam": "Warmgerookte zalmmoot",
     "desc": "Een stevige moot warmgerookte Atlantische zalmfilet (Salmo salar), met een volle rooksmaak. Direct te eten of kort warm te serveren met aardappelen en groenten. Vraag naar de certificering op de actuele verpakking.",
     "categorie": "gerookte-vis",
     "omega3": true,
@@ -729,7 +703,7 @@ export const products: Product[] = [
   },
   {
     "slug": "gerookte-sprotfilet",
-    "naam": "Gerookte Sprotfilet",
+    "naam": "Gerookte sprotfilet",
     "desc": "Filets van gerookte sprot (Sprattus sprattus), zonder graten en met een zilte rooksmaak. Lekker op donker brood of door een aardappelsalade.",
     "categorie": "gerookte-vis",
     "ingredienten": "Sprot (Sprattus sprattus) [VIS], zout, rook.",
@@ -741,17 +715,17 @@ export const products: Product[] = [
   {
     "slug": "gamba-spiesen",
     "naam": "Gambaspiesen",
-    "desc": "Spiesjes van grote gamba's (Penaeus vannamei), kant-en-klaar om te grillen of te bakken. Ideaal voor de barbecue of een borrelplank.",
+    "desc": "Gambaspiesen zijn op aanvraag verkrijgbaar. We hebben Black Tiger-garnalen en bespreken graag hoeveel spiesen u wilt en wanneer u ze wilt ophalen.",
     "categorie": "schaal-schelp",
-    "ingredienten": "Gamba's (Penaeus vannamei) [SCHAALDIEREN], kruiden, olie.",
+    "ingredienten": "Black Tiger-garnalen [SCHAALDIEREN]. Vraag naar de ingrediënten en allergenen van de eventuele marinade.",
     "bevat": [
       "SCHAALDIEREN"
     ],
-    "beschikbaar": "unavailable"
+    "beschikbaar": "request"
   },
   {
     "slug": "gamba-tempura",
-    "naam": "Gamba Tempura",
+    "naam": "Gamba’s in tempura",
     "desc": "Gamba's in een luchtig tempurabeslag, knapperig gefrituurd. Direct van de frituur het lekkerst, met een zoetzure dip.",
     "categorie": "bereid",
     "ingredienten": "Gamba's (Penaeus vannamei) [SCHAALDIEREN], tempurabeslag (TARWEBLOEM [GLUTEN], water, rijsmiddel), plantaardige olie. Bereid in frituurvet.",
@@ -763,7 +737,7 @@ export const products: Product[] = [
   },
   {
     "slug": "gebakken-mosselen",
-    "naam": "Gebakken Mosselen",
+    "naam": "Gebakken mosselen",
     "desc": "Gepaneerde en gebakken mosselen, knapperig van buiten en zacht van binnen. Lekker met knoflooksaus.",
     "categorie": "bereid",
     "ingredienten": "Mosselen (Mytilus edulis) [WEEKDIEREN], paneermeel/TARWEBLOEM [GLUTEN], EIEREN, plantaardige olie. Knoflooksaus: mayonaise (EIEREN, MOSTERD). Bereid in frituurvet.",
@@ -777,7 +751,7 @@ export const products: Product[] = [
   },
   {
     "slug": "wilde-zalmfilet",
-    "naam": "Wilde Zalmfilet — ongerookt",
+    "naam": "Wilde zalmfilet — ongerookt",
     "desc": "Wilde Pacifische zalm (Oncorhynchus spp.) — dieper van kleur en smaak dan kweekzalm, iets steviger van structuur. Een puur, natuurlijk product.",
     "categorie": "verse-vis",
     "omega3": true,
@@ -822,7 +796,7 @@ export const products: Product[] = [
     "bevat": [
       "SCHAALDIEREN"
     ],
-    "beschikbaar": "current"
+    "beschikbaar": "stocked"
   },
   {
     "slug": "gebakken-ansjovis",
@@ -837,12 +811,12 @@ export const products: Product[] = [
   },
   {
     "slug": "zeekraal",
-    "naam": "Verse Zeekraal",
-    "desc": "Verse zeekraal om zelf te bereiden, bijvoorbeeld kort gebakken bij vis. We verkopen zeekraal als groente, niet als kant-en-klare zeekraalsalade.",
+    "naam": "Verse zeekraal",
+    "desc": "Verse zeekraal is knapperig en zilt van smaak. Bak de zeekraal kort mee als groente bij zalm of kabeljauw, of gebruik hem in een salade.",
     "categorie": "zeegroenten",
     "ingredienten": "Zeekraal. Vraag naar de actuele productinformatie.",
     "bevat": [],
-    "beschikbaar": "current"
+    "beschikbaar": "always"
   }
 ];
 

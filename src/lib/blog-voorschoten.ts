@@ -32,7 +32,7 @@ export const VOORSCHOTEN_ARTIKELEN: BlogPost[] = [
     vragen: [
       { v: "Waar kan ik vrijdag kibbeling halen in Voorschoten?", a: "Bij Schaap’s Vishandel op de parkeerplaats bij Hoogvliet, vrijdag van 08:30 tot 17:30." },
       { v: "Welke saus serveren jullie bij kibbeling?", a: "Ravigotte-, Knoflook- of cocktailsaus." },
-      { v: "Kan ik losse kibbeling online bestellen?", a: "Kibbeling haalt u op vrijdag direct bij onze verkoopwagen bij Hoogvliet." }
+      { v: "Kan ik losse kibbeling online bestellen?", a: "Kibbeling haalt u op vrijdag direct bij onze viskraam bij Hoogvliet." }
     ],
     gerelateerdeRecepten: ["kibbeling-ravigotesaus-salade", "lekkerbek-koolsalade"],
     gerelateerdeLinks: [
@@ -74,7 +74,7 @@ export const VOORSCHOTEN_ARTIKELEN: BlogPost[] = [
     vragen: [
       { v: "Tot hoe laat kan ik vrijdag vis halen in Voorschoten?", a: "Onze kraam bij Hoogvliet is vrijdag open tot 17:30, vanaf 08:30." },
       { v: "Welke vis is handig voor een eenvoudig avondeten?", a: "Een verse filet voor een ovenpakketje, zalm uit de oven of kabeljauw uit de pan zijn drie mogelijkheden. Kies het recept en bespreek de porties aan de kraam." },
-      { v: "Waar haal ik vrijdag verse zalm in Voorschoten?", a: "Bij onze verkoopwagen op de parkeerplaats van Hoogvliet, Veurseweg 18. Onze VÅRLAKS-zalm hoort bij het vaste assortiment." }
+      { v: "Waar haal ik vrijdag verse zalm in Voorschoten?", a: "Bij onze viskraam op de parkeerplaats van Hoogvliet, Veurseweg 18. Onze VÅRLAKS-zalm hoort bij het vaste assortiment." }
     ],
     gerelateerdeRecepten: ["vispakketje-oven-groenten", "zalm-citroen-dille", "gebakken-kabeljauw-botersaus"],
     gerelateerdeLinks: [

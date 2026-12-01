@@ -7,6 +7,8 @@ import { products, getVoeding, getSeizoen, CATEGORIE_KLEUR } from "@/lib/assorti
 import { localizedProduct, CATEGORY_NAMES, siteLanguage } from "@/lib/product-localization";
 import { productCopy, productNote } from "@/lib/product-copy";
 import { productAvailability } from "@/lib/product-availability";
+import { productGuide } from "@/lib/product-guides";
+import { productHref } from "@/lib/product-href";
 import { counterGuides } from "@/lib/blog-counter-guides";
 import { localizeBlog } from "@/lib/blog-localization";
 import { Schema } from "@/components/Schema";
@@ -52,6 +54,8 @@ export default async function ProductDetailPage({params}: Props) {
   const c = productCopy(lang), category = CATEGORY_NAMES[lang][product.categorie], photo = productPhoto(product,lang), voeding = getVoeding(slug);
   const seizoen = productNote(getSeizoen(slug), lang);
   const availability = productAvailability(product,lang);
+  const guide = productGuide(slug, lang);
+  const relatedProducts = guide.related.map(relatedSlug => localizedProduct(relatedSlug, lang)).filter(p => p !== undefined);
   const enquiry = slug === "blacktiger-garnalen"
     ? {
         nl: { label: "App ons voor ongepelde garnalen", href: whatsappLink("Hallo, hebben jullie op dit moment ongepelde Black Tiger-garnalen?") },
@@ -126,6 +130,12 @@ export default async function ProductDetailPage({params}: Props) {
       </div>
       </div>
     </div></Sectie>
+    <Sectie grond="papier"><div className="mx-auto max-w-3xl">
+      <h2 className="text-2xl mb-4">{{nl:"Bereiden en serveren",en:"Preparing and serving",de:"Zubereiten und servieren"}[lang]}</h2>
+      <p className="leading-relaxed text-lg">{guide.text}</p>
+      <h3 className="text-xl mt-7 mb-3">{{nl:"Ook het bekijken waard",en:"Also worth a look",de:"Auch einen Blick wert"}[lang]}</h3>
+      <ul className="flex flex-wrap gap-x-6 gap-y-3">{relatedProducts.map(related => <li key={related.slug}><Link className="underline underline-offset-4 font-semibold" href={productHref(lang, related.slug)}>{related.naam} →</Link></li>)}</ul>
+    </div></Sectie>
     <Sectie grond="zand"><div className="mx-auto max-w-3xl">
       <h2 className="text-2xl mb-3">{c.nutrition}</h2>{voeding?<><p className="kapitaal mb-4">{c.per100}</p><table className="w-full"><tbody>{nutritionRows.map(([label,value],i)=><tr key={label} className="border-b border-sky-100"><th scope="row" className={`py-2.5 text-left font-normal ${[2,4].includes(i)?"pl-6":""}`}>{label}</th><td className="py-2.5 text-right">{value}</td></tr>)}</tbody></table><p className="text-sm mt-3">{c.nutritionNote}</p></>:<p>{c.nutritionRequest}</p>}
       <div className="mt-8 border-t border-sky-100 pt-7"><h2 className="text-xl mb-3">{c.ingredients}</h2><p className="mb-4 leading-relaxed">{product.ingredienten}</p>{product.bevat.length>0 && <p className="kapitaal mb-4">{c.contains}: {product.bevat.join(" · ")}</p>}<p className="text-sm leading-relaxed">{c.allergenNote}</p></div>
@@ -134,7 +144,7 @@ export default async function ProductDetailPage({params}: Props) {
       {recipeIdeas.length > 0 ? <div className="mb-8"><h3 className="text-xl mb-3">{c.recipes}</h3><ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{recipeIdeas.map(r=>{const image=receptBeeld(r);return <li key={r.slug} className="overflow-hidden rounded-xl border border-sky-100 bg-white"><Link href={`/${lang}/recepten/${r.slug}`} className="block h-full"><div className="relative aspect-[3/2] w-full bg-sky-50">{image.src&&<Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 100vw, 30vw" className="object-cover" />}</div><div className="p-4"><span className="font-semibold underline">{r.title}</span><p className="text-sm mt-2">{r.tijd} · {recipeLabel(r.moeilijkheid,lang)}</p></div></Link></li>})}</ul></div> : <p className="mb-4">{c.noRecipe}</p>}
       <Link href={`/${lang}/recepten`} className="underline font-semibold">{c.recipes} →</Link><p className="mt-3">{c.recipesNote}</p>
     </div></Sectie>
-    {availability.regular && <PaginaSlot titel={c.hours} tekst={lang==="nl" ? "Bezoek onze winkel in Leiden of onze verkoopwagen in Leiden en Voorschoten." : lang==="en" ? "Visit our shop in Leiden or our mobile fish shop in Leiden and Voorschoten." : "Besuchen Sie unser Geschäft in Leiden oder unseren Verkaufswagen in Leiden und Voorschoten."} knoppen={[{label:c.hours,href:`/${lang}/bezoek-ons`}]} />}
+    {availability.regular && <PaginaSlot titel={c.hours} tekst={lang==="nl" ? "Bezoek onze winkel in Leiden of onze viskraam in Leiden en Voorschoten." : lang==="en" ? "Visit our shop in Leiden or our fish stall in Leiden and Voorschoten." : "Besuchen Sie unser Geschäft in Leiden oder unseren Marktstand in Leiden und Voorschoten."} knoppen={[{label:c.hours,href:`/${lang}/bezoek-ons`}]} />}
   </>;
 }
 

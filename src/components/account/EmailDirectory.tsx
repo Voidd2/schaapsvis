@@ -7,7 +7,7 @@ import styles from "./EmailDirectory.module.css";
 const copy = {
   nl: {
     title: "E-mailadressen",
-    intro: "Persoonlijke accountadressen en adressen uit het kortingsformulier. De status geeft aan wie kortingsmails mag ontvangen.",
+    intro: "Persoonlijke accountadressen en adressen uit het kortingsformulier. Nieuwste aanmeldingen staan bovenaan. De status geeft aan wie kortingsmails mag ontvangen.",
     address: "E-mailadres",
     remove: "Verwijder uit e-maillijst", removing: "Verwijderen…", removed: "Verwijderd uit de e-maillijst.",
     confirmRemoval: "Verwijder dit adres uit de e-maillijst, inclusief de kortingsinschrijving en eventuele bezoekgegevens?",
@@ -30,7 +30,7 @@ const copy = {
   },
   en: {
     title: "Email addresses",
-    intro: "Personal account and discount signup addresses. The status shows who can receive marketing emails.",
+    intro: "Personal account and discount signup addresses. Newest signups appear first. The status shows who can receive marketing emails.",
     address: "Email address",
     remove: "Remove from email list", removing: "Removing…", removed: "Removed from the email list.",
     confirmRemoval: "Remove this address from the email list, including the discount subscription and any visit data?",
@@ -53,7 +53,7 @@ const copy = {
   },
   de: {
     title: "E-Mail-Adressen",
-    intro: "Private Kontoadressen und Anmeldungen für Rabatte. Der Status zeigt, wer Angebotsmails erhalten darf.",
+    intro: "Private Kontoadressen und Anmeldungen für Rabatte. Neueste Anmeldungen stehen oben. Der Status zeigt, wer Angebotsmails erhalten darf.",
     address: "E-Mail-Adresse",
     remove: "Aus E-Mail-Liste entfernen", removing: "Wird entfernt…", removed: "Aus der E-Mail-Liste entfernt.",
     confirmRemoval: "Diese Adresse mit der Rabattanmeldung und etwaigen Besuchsdaten aus der E-Mail-Liste entfernen?",
@@ -85,6 +85,7 @@ type Entry = {
   region_tag: string | null;
   revision: string;
   marketing_at: string | null;
+  signup_at: string;
 };
 const statusLabel = {
   subscribed: "subscribed",
@@ -180,7 +181,7 @@ export function EmailDirectory({ locale }: { locale: string }) {
                 <td data-label={t.city} className="py-3 pr-3"><span>{row.visit_city || signupRegionLabel(row.region_tag, locale) || t.missing}
                   {(row.visit_city || row.region_tag) && <small className="block">{row.visit_city ? t.estimate : t.reported}</small>}</span></td>
                 <td data-label={t.offers} className="py-3"><span>{t[statusLabel[row.marketing]]}
-                  {row.marketing_at && <time className="block text-sm" dateTime={row.marketing_at}>{new Intl.DateTimeFormat(locale, {dateStyle:"medium", timeStyle:"short", timeZone:"Europe/Amsterdam"}).format(new Date(row.marketing_at))}</time>}
+                  {(row.signup_at || row.marketing_at) && <time className="block text-sm" dateTime={row.signup_at || row.marketing_at!}>{new Intl.DateTimeFormat(locale, {dateStyle:"medium", timeStyle:"short", timeZone:"Europe/Amsterdam"}).format(new Date(row.signup_at || row.marketing_at!))}</time>}
                 </span></td>
               </tr>{opened===row.email && <tr><td colSpan={4}>
                 <SignupVisitDetails email={row.email} locale={locale} accountOnly={Boolean(row.has_account) && row.marketing === "not-subscribed"}

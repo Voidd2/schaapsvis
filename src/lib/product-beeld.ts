@@ -288,7 +288,7 @@ const PRODUCT_BEELDEN: Record<string, Pick<ProductPhoto, "src" | "alt" | "credit
   "gebakken-mosselen": { src: "/images/editorial/gebakken-mosselen-serveervoorbeeld.webp", alt: "Gebakken mosselen met citroen en peterselie — serveervoorbeeld" },
   "creuse-oesters": { src: "/images/editorial/creuse-oesters-serveervoorbeeld.png", alt: "Creuse oesters op ijs met citroen — serveerinspiratie" },
   "bosje-sprot": { src: "/images/producten-hd/sprot-garitzko.jpg", alt: "Gerookte sprot, Sprattus sprattus", credit: { author: "Garitzko", source: "https://commons.wikimedia.org/wiki/File:Kieler_Sprotten_(Sprattus_sprattus).jpg", license: "Public domain", licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/" } },
-  "krabsalade": { src: "/images/editorial/krabsalade.webp", alt: "Romige krabsalade met lenteui — serveerinspiratie" },
+  "krabsalade": { src: "/images/editorial/krabsalade.webp", alt: "Romige krabsalade met lente-ui — serveerinspiratie" },
   "noorse-garnalen": { src: "/images/editorial/noorse-garnalen.webp", alt: "Gepelde Noorse garnalen met citroen — serveerinspiratie" },
   "schol": {
     src: "/images/producten-hd/schol-hans-hillewaert.jpg",
@@ -303,7 +303,7 @@ const PRODUCT_BEELDEN: Record<string, Pick<ProductPhoto, "src" | "alt" | "credit
   "schar": { src: "/images/editorial/schar-serveervoorbeeld.webp", alt: "Schar (Limanda limanda) op ijs — voorbeeldfoto", caption: "Schar (Limanda limanda)" },
   "surimisalade": { src: "/images/editorial/surimisalade-serveervoorbeeld.webp", alt: "Romige surimisalade met surimi en bieslook — serveervoorbeeld", caption: "Surimisalade met bieslook" },
   "bot": { src: "/images/editorial/bot-serveervoorbeeld.webp", alt: "Bot (Platichthys flesus) op ijs — voorbeeldfoto", caption: "Bot (Platichthys flesus)" },
-  "wijtingfilet": { src: "/images/editorial/wijtingfilet-serveervoorbeeld.webp", alt: "Verse wijtingfilets op ijs — voorbeeldfoto", caption: "Voorbeeldfoto; wijtingfilet is op aanvraag beschikbaar." },
+  "wijtingfilet": { src: "/images/editorial/wijtingfilet-serveervoorbeeld.webp", alt: "Verse wijtingfilets op ijs — voorbeeldfoto", caption: "Wijtingfilet; we fileren hele wijting wanneer deze beschikbaar is." },
   "victoriabaars": { src: "/images/editorial/victoriabaars-serveervoorbeeld.webp", alt: "Verse filets van Victoriabaars op ijs — voorbeeldfoto", caption: "Victoriabaarsfilet" },
   "gerookte-zalmmoot": { src: "/images/editorial/gerookte-zalmmoot-eigen-product.png", alt: "Warmgerookte zalm met citroen en dille", caption: "Warmgerookte zalm — serveervoorbeeld." },
   "gerookte-sprotfilet": { src: "/images/editorial/gerookte-sprotfilet-serveervoorbeeld.webp", alt: "Kleine gerookte sprotfilets op een schaal — serveervoorbeeld", caption: "Gerookte sprotfilet" },
@@ -372,6 +372,13 @@ function accessiblePhotoAlt(value:string):string {
   .trim();
 }
 export function productPhoto(product:Product,locale="nl"):ProductPhoto|null{
+ const generated: Record<string, {src:string;alt:readonly[string,string,string]}> = {
+   tilapiafilet: {src:"/images/editorial/tilapiafilet-rauw.webp",alt:["Twee rauwe tilapiafilets","Two raw tilapia fillets","Zwei rohe Tilapiafilets"]},
+   "blacktiger-garnalen": {src:"/images/editorial/black-tiger-gepeld.webp",alt:["Rauwe gepelde Black Tiger-garnalen zonder staart","Raw peeled tail-off black tiger prawns","Rohe geschälte Black-Tiger-Garnelen ohne Schwanz"]},
+ };
+ const illustration=generated[product.slug];
+ if(illustration) {const i=locale==="en"?1:locale==="de"?2:0;return {src:illustration.src,alt:illustration.alt[i],caption:["Productillustratie","Product illustration","Produktillustration"][i],editorial:true,whole:false};}
+
  const salad = SALAD_REQUESTS.find(item => item.productSlug === product.slug);
  if (salad?.image) {
    const i = locale === "en" ? 1 : locale === "de" ? 2 : 0;
@@ -395,7 +402,7 @@ export function productPhoto(product:Product,locale="nl"):ProductPhoto|null{
    schar:{nl:"Schar (Limanda limanda).",en:"European dab (Limanda limanda).",de:"Kliesche (Limanda limanda)."},
    surimisalade:{nl:"Surimisalade met bieslook.",en:"Surimi salad with chives.",de:"Surimisalat mit Schnittlauch."},
    bot:{nl:"Bot (Platichthys flesus).",en:"European flounder (Platichthys flesus).",de:"Flunder (Platichthys flesus)."},
-   wijtingfilet:{nl:"Voorbeeldfoto; wijtingfilet is op aanvraag beschikbaar.",en:"Illustrative photo; whiting fillets are available on request.",de:"Beispielfoto; Wittlingsfilet ist auf Anfrage erhältlich."},
+   wijtingfilet:{nl:"Wijtingfilet; we fileren hele wijting wanneer deze beschikbaar is.",en:"Whiting fillet; we fillet whole whiting when available.",de:"Wittlingfilet; wir filetieren ganzen Wittling, wenn er verfügbar ist."},
    victoriabaars:{nl:"Victoriabaarsfilet.",en:"Nile perch fillet.",de:"Nilbarschfilet."},
    "gerookte-zalmmoot":{nl:"Warmgerookte zalmmoten van Schaap’s Vishandel.",en:"Warm-smoked salmon portions from Schaap’s Fishmonger.",de:"Warmgeräucherte Lachsportionen von Schaap’s Fischgeschäft."},
    "gerookte-sprotfilet":{nl:"Gerookte sprotfilet.",en:"Smoked sprat fillets.",de:"Geräucherte Sprottenfilets."},

@@ -14,7 +14,7 @@ const copy = {
     description:
       "Vraag je studentenpas aan voor 10% korting op het hele assortiment bij Schaap’s op de woensdagmarkt aan de Botermarkt in Leiden.",
     eyebrow: "Voor Nederlandse én internationale studenten",
-    heading: "10% studentenkorting op het hele assortiment",
+    heading: "10% studentenkorting op woensdag",
     intro:
       "Volg je een mbo-, hbo- of wo-opleiding? Vraag je studentenpas aan.",
     card: "Je digitale studentenpas",
@@ -34,7 +34,7 @@ const copy = {
     description:
       "Apply for your student pass for 10% off our entire range at Schaap’s Wednesday market stall on the Botermarkt in Leiden.",
     eyebrow: "For Dutch and international students",
-    heading: "10% student discount on our entire range",
+    heading: "10% student discount on Wednesdays",
     intro:
       "Are you an MBO, HBO or university student? Apply for your student pass.",
     card: "Your digital student pass",
@@ -54,7 +54,7 @@ const copy = {
     description:
       "Beantrage deinen Studentenpass für 10 % Rabatt auf das gesamte Sortiment am Mittwochsstand von Schaap’s auf dem Botermarkt in Leiden.",
     eyebrow: "Für niederländische und internationale Studierende",
-    heading: "10 % Studentenrabatt auf das gesamte Sortiment",
+    heading: "10 % Studentenrabatt am Mittwoch",
     intro:
       "Studierst du an einer MBO, HBO oder Universität? Beantrage deinen Studentenpass.",
     card: "Ihr digitaler Studentenausweis",
@@ -151,7 +151,7 @@ export default async function StudentenkortingPage({ params }: { params: Promise
         <div>
           <p className="kapitaal">{l.local}</p>
           <h1>{c.heading}</h1>
-          <p className="fresh-intro">{offer.offer}</p>
+          <div className="student-market-notice"><strong>{offer.pass}</strong><p>{offer.offer}</p><a href="#marktdag">{l.directions} ↓</a></div>
           <p>{offer.future}</p>
           <p className="student-fine">{l.fine}</p>
           <div className="student-actions"><Link href={registerHref} className="knop knop-rood">{c.account} →</Link><a href="#aanmelden" className="knop knop-lijn">{l.how} ↓</a></div>

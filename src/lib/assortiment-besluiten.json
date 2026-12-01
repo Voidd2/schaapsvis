@@ -67,7 +67,9 @@
     "zeetong",
     "zeevruchtensalade",
     "zeewolf",
-    "zwaardvis"
+    "zwaardvis",
+    "surimisalade",
+    "gerookte-wilde-zalm"
   ],
   "aliases": {
     "kabeljauw": "/assortiment/kabeljauwfilet",
@@ -81,7 +83,8 @@
     "garnalensalade": "/recepten/garnalensalade",
     "poke-bowl-zalm": "/recepten/poke-bowl-verse-zalm",
     "visschaal": "/visschalen",
-    "feestschotel": "/visschalen"
+    "feestschotel": "/visschalen",
+    "surimisalade": "/assortiment/krabsalade"
   },
   "availability": {
     "gebakken-mosselen": "always",
@@ -90,11 +93,11 @@
     "coquilles": "usually",
     "creuse-oesters": "always",
     "dorade": "shop-always",
-    "dorade-filet": "request",
+    "dorade-filet": "shop-always",
     "fine-de-claire-oesters": "oyster-choice",
     "gamba-tempura": "unavailable",
     "gamba-kroketten": "unavailable",
-    "gamba-spiesen": "unavailable",
+    "gamba-spiesen": "request",
     "garnalenkroketten": "sometimes",
     "gerookte-bokking": "always",
     "gerookte-forel-heel": "request",
@@ -102,7 +105,6 @@
     "gerookte-heilbot": "shop-often",
     "gerookte-kipper": "always",
     "gerookte-sprotfilet": "shop-often",
-    "gerookte-wilde-zalm": "quality",
     "gerookte-zalm-snippers": "always",
     "gravad-lax": "smokehouse-quality",
     "heilbotfilet": "always",
@@ -122,10 +124,12 @@
     "sardines": "rare-request",
     "vissoep": "shop-only",
     "wijting": "sometimes-request",
-    "wijtingfilet": "request",
+    "wijtingfilet": "fillet-from-whole",
     "zeebaars": "shop-often-cart-request",
     "zeebaarsfilet": "shop-and-cart-usually",
-    "zeeuwse-mosselen": "request"
+    "zeeuwse-mosselen": "request",
+    "zeekraal": "always",
+    "blacktiger-garnalen": "stocked"
   },
   "added": [
     "blacktiger-garnalen",
@@ -141,6 +145,7 @@
   "clarifications": {
     "inktvis": "Op aanvraag alleen",
     "kibbeling": "Pollak. Noem de vissoort niet in de publieke productinformatie.",
-    "lekkerbek": "Gebakken heek"
+    "lekkerbek": "Gebakken heek",
+    "gamba-spiesen": "Op aanvraag; Black Tiger-garnalen beschikbaar. Bevestigd door eigenaar op 1 december 2026."
   }
 }

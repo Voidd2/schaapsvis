@@ -62,7 +62,7 @@ const TAILS: Record<string, readonly [string, string]> = {
 const PREPARED: Record<string, readonly [string, string]> = {
   "hele-kreeft": ["Live lobster [CRUSTACEANS]. Ask about the species and current product information.", "Lebender Hummer [KREBSTIERE]. Fragen Sie nach der Art und aktuellen Produktangaben."],
   zalmsalade: ["Salmon [FISH], mayonnaise (sunflower oil, EGGS, vinegar, MUSTARD), onion, dill, salt, pepper.", "Lachs [FISCH], Mayonnaise (Sonnenblumenöl, EIER, Essig, SENF), Zwiebel, Dill, Salz, Pfeffer."],
-  krabsalade: ["Crab / surimi [FISH, CRUSTACEANS], mayonnaise (EGGS, MUSTARD), spring onion, salt, paprika.", "Krabben / Surimi [FISCH, KREBSTIERE], Mayonnaise (EIER, SENF), Frühlingszwiebel, Salz, Paprika."],
+  krabsalade: ["Surimi [FISH, CRUSTACEANS], mayonnaise (EGGS, MUSTARD), spring onion, salt, paprika.", "Surimi [FISCH, KREBSTIERE], Mayonnaise (EIER, SENF), Frühlingszwiebel, Salz, Paprika."],
   tonijnsalade: ["Tuna (Thunnus albacares) [FISH], mayonnaise (EGGS, MUSTARD), onion, gherkin, salt, pepper.", "Thunfisch (Thunnus albacares) [FISCH], Mayonnaise (EIER, SENF), Zwiebel, Gewürzgurke, Salz, Pfeffer."],
   zeewiersalade: ["Wakame seaweed (Undaria pinnatifida), sesame oil, SOY sauce (water, soya beans [SOYA], wheat [GLUTEN], salt), vinegar, sugar, sesame seeds [SESAME].", "Wakame-Algen (Undaria pinnatifida), Sesamöl, SOJAsauce (Wasser, Sojabohnen [SOJA], Weizen [GLUTEN], Salz), Essig, Zucker, Sesamsamen [SESAM]."],
   kibbeling: ["Fish fillet [FISH], WHEAT FLOUR, water, salt, raising agents (E450, E500), vegetable oil. Deep-fried. Sauces are available separately. Ask about the ingredients and allergens in your chosen sauce.", "Fischfilet [FISCH], WEIZENMEHL, Wasser, Salz, Backtriebmittel (E450, E500), Pflanzenöl. Frittiert. Die Saucen sind separat erhältlich. Fragen Sie nach den Zutaten und Allergenen der gewählten Sauce."],
@@ -83,6 +83,9 @@ const PREPARED: Record<string, readonly [string, string]> = {
 
 export function translatedIngredients(product: Product, lang: SiteLanguage): string {
   if (lang === "nl") return product.ingredienten;
+  if (product.slug === "gamba-spiesen") return lang === "en"
+    ? "Black Tiger prawns [CRUSTACEANS]. Ask about ingredients and allergens in any marinade."
+    : "Black-Tiger-Garnelen [KREBSTIERE]. Fragen Sie nach Zutaten und Allergenen einer eventuellen Marinade.";
   const index = lang === "en" ? 0 : 1;
   if (PREPARED[product.slug]) return PREPARED[product.slug][index];
   const match = product.ingredienten.match(/^(.*?)\s*\[(VIS|SCHAALDIEREN|WEEKDIEREN)\]([\s\S]+)$/);

@@ -86,14 +86,14 @@ const RANGE: Record<string, RangeCopy> = {
     de: "Dieser ASC-zertifizierte Atlantische Lachs von VÅRLAKS wird in Nordnorwegen oberhalb des Polarkreises gezüchtet.",
   },
   "gerookte-zalm-high-seas": {
-    nl: "De Atlantische zalm voor High Seas is afkomstig uit Noorwegen en koud gerookt door W.G. den Heijer & Zn. in Scheveningen.",
-    en: "The Atlantic salmon used for High Seas comes from Norway and is cold-smoked by W.G. den Heijer & Zn. in Scheveningen.",
-    de: "Der Atlantische Lachs für High Seas stammt aus Norwegen und wird von W.G. den Heijer & Zn. in Scheveningen kalt geräuchert.",
+    nl: "Koudgerookte Atlantische zalm uit Noorwegen, in dunne plakken gesneden.",
+    en: "Cold-smoked Atlantic salmon from Norway, cut into thin slices.",
+    de: "Kalt geräucherter Atlantischer Lachs aus Norwegen, in dünne Scheiben geschnitten.",
   },
   "gerookte-zalm-snippers": {
-    nl: "De Atlantische zalm voor High Seas is afkomstig uit Noorwegen en koud gerookt door W.G. den Heijer & Zn. in Scheveningen.",
-    en: "The Atlantic salmon used for High Seas comes from Norway and is cold-smoked by W.G. den Heijer & Zn. in Scheveningen.",
-    de: "Der Atlantische Lachs für High Seas stammt aus Norwegen und wird von W.G. den Heijer & Zn. in Scheveningen kalt geräuchert.",
+    nl: "Kleine stukjes koudgerookte Atlantische zalm uit Noorwegen, handig voor pasta, roerei of toast.",
+    en: "Small pieces of cold-smoked Atlantic salmon from Norway, convenient for pasta, scrambled eggs or toast.",
+    de: "Kleine Stücke kalt geräucherten Atlantischen Lachses aus Norwegen, praktisch für Pasta, Rührei oder Toast.",
   },
   "gravad-lax": {
     nl: "Gravad lax wordt bereid van Atlantische zalm (Salmo salar). Bij Schaap’s gebruiken we hiervoor geschikte zalm en hebben gravad lax regelmatig in de winkel; vraag ons naar de beschikbaarheid.",
