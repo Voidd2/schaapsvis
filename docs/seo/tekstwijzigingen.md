@@ -368,3 +368,13 @@ Op verzoek van Lucas leggen de kop en het kader de nadruk op het voordeel iedere
 - DE kop: “10 % Studentenrabatt, jeden Mittwoch!”; kader/pas: “Jeden Mittwoch Studentenrabatt! · Botermarkt, Leiden”; aanbod: “Hol dir jeden Mittwoch 10 % Studentenrabatt auf unser gesamtes Sortiment! Zeig deinen Studentenpass an unserem Fischstand auf dem Botermarkt in Leiden und spare bei deinem Einkauf.”
 
 De gedeelde aanbodtekst wordt ook gebruikt op de homepage en in toekomstige goedkeuringsmails; de pastekst wordt gebruikt in de accountomgeving en Wallet-passen. Er is geen klantmail verstuurd. De geldigheid, locatie, beoordeling en kortingscontrole zijn ongewijzigd. Terugdraaien kan via de bijbehorende commit/PR.
+
+### Aanvullende correctie — locatiekaart en mailblok
+
+De aparte locatiekaart bevatte nog een beperkende zin. Deze is nu ook aangepast in het studentenaccount en in de HTML- én tekstversie van toekomstige goedkeuringsmails:
+
+- NL: “Woensdag” → “Elke woensdag”; “Momenteel alleen geldig op deze marktdag en locatie.” → “Neem je studentenpas mee en pak je voordeel bij onze viskraam op de Botermarkt!”
+- EN: “Wednesday” → “Every Wednesday”; “Currently valid only on this market day and at this location.” → “Bring your student pass and enjoy your discount at our fish stall on the Botermarkt!”
+- DE: “Mittwoch” → “Jeden Mittwoch”; “Derzeit nur an diesem Markttag und an diesem Standort gültig.” → “Bring deinen Studentenpass mit und sichere dir deinen Rabatt an unserem Fischstand auf dem Botermarkt!”
+
+Bronbreed gezocht naar achtergebleven beperkende studentenkortingteksten. De voorkeur om tekstcorrecties op alle verwante plekken en talen toe te passen staat nu in AGENTS.md. Bestaande screenshots en eerder verstuurde mails veranderen niet achteraf. Geen klantmail verstuurd.
