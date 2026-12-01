@@ -378,3 +378,22 @@ De aparte locatiekaart bevatte nog een beperkende zin. Deze is nu ook aangepast 
 - DE: “Mittwoch” → “Jeden Mittwoch”; “Derzeit nur an diesem Markttag und an diesem Standort gültig.” → “Bring deinen Studentenpass mit und sichere dir deinen Rabatt an unserem Fischstand auf dem Botermarkt!”
 
 Bronbreed gezocht naar achtergebleven beperkende studentenkortingteksten. De voorkeur om tekstcorrecties op alle verwante plekken en talen toe te passen staat nu in AGENTS.md. Bestaande screenshots en eerder verstuurde mails veranderen niet achteraf. Geen klantmail verstuurd.
+
+### 1 december — artikelen verbinden met onze locaties
+
+Doel: lezers van recepten en algemene blogs rechtstreeks naar de juiste winkel of vrijdagkraam helpen. Bestaande artikelen, paginatitels en productclaims zijn behouden.
+
+| Plek | Voorheen | Nieuw |
+| --- | --- | --- |
+| Algemene blogs, na het artikel | Geen apart locatieblok in de artikelkolom | Kop NL: “Kom langs bij Schaap’s”; EN: “Visit Schaap’s”; DE: “Besuchen Sie Schaap’s” |
+| Locatieblok blogs en naast de receptingrediënten | Alleen de bestaande algemene contact-/locatieroute | Twee bestaande, gedeelde locatielinks, zie hieronder |
+
+Exacte linkteksten, hergebruikt uit `src/components/LocationLinks.tsx`:
+
+- NL: “Viswinkel Leiden · Herenstraat 48” en “Viskraam bij Hoogvliet in Voorschoten · vrijdag”.
+- EN: “Fish shop in Leiden · Herenstraat 48” en “Fish stall at Hoogvliet in Voorschoten · Fridays”.
+- DE: “Fischgeschäft Leiden · Herenstraat 48” en “Fischstand bei Hoogvliet in Voorschoten · freitags”.
+
+De links gaan in iedere taal naar de eigen locatiepagina. Voorschotense blogs behouden hun bestaande lokale verwijzing; daar komt geen extra blok. Bij recepten blijven eventuele voorraadvragen staan. De links beloven geen beschikbaarheid van ieder ingrediënt op iedere locatie.
+
+Technisch: de Voorschotense pagina krijgt een WebPage-object waarvan `mainEntity` naar de bestaande vrijdagkraam verwijst. Dit sluit aan bij de Leidse pagina. Geen nieuwe voorraad-, beoordelings- of prijsclaims. [Onderzoek en prioriteiten](lokale-seo-vervolg-2026-12-01.md). Terugdraaien: revert de PR voor `codex/local-seo-connections`.
