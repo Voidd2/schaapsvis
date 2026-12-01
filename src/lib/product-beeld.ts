@@ -300,11 +300,11 @@ const PRODUCT_BEELDEN: Record<string, Pick<ProductPhoto, "src" | "alt" | "credit
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     },
   },
-  "schar": { src: "/images/editorial/schar-serveervoorbeeld.webp", alt: "Schar (Limanda limanda) op ijs — voorbeeldfoto", caption: "Schar (Limanda limanda)" },
+  "schar": { src: "/images/editorial/schar-serveervoorbeeld.webp", alt: "Schar (Limanda limanda) op ijs", caption: "Schar (Limanda limanda)" },
   "surimisalade": { src: "/images/editorial/surimisalade-serveervoorbeeld.webp", alt: "Romige surimisalade met surimi en bieslook — serveervoorbeeld", caption: "Surimisalade met bieslook" },
-  "bot": { src: "/images/editorial/bot-serveervoorbeeld.webp", alt: "Bot (Platichthys flesus) op ijs — voorbeeldfoto", caption: "Bot (Platichthys flesus)" },
-  "wijtingfilet": { src: "/images/editorial/wijtingfilet-serveervoorbeeld.webp", alt: "Verse wijtingfilets op ijs — voorbeeldfoto", caption: "Wijtingfilet; we fileren hele wijting wanneer deze beschikbaar is." },
-  "victoriabaars": { src: "/images/editorial/victoriabaars-serveervoorbeeld.webp", alt: "Verse filets van Victoriabaars op ijs — voorbeeldfoto", caption: "Victoriabaarsfilet" },
+  "bot": { src: "/images/editorial/bot-serveervoorbeeld.webp", alt: "Bot (Platichthys flesus) op ijs", caption: "Bot (Platichthys flesus)" },
+  "wijtingfilet": { src: "/images/editorial/wijtingfilet-serveervoorbeeld.webp", alt: "Verse wijtingfilets op ijs", caption: "Wijtingfilet; we fileren hele wijting wanneer deze beschikbaar is." },
+  "victoriabaars": { src: "/images/editorial/victoriabaars-serveervoorbeeld.webp", alt: "Verse filets van Victoriabaars op ijs", caption: "Victoriabaarsfilet" },
   "gerookte-zalmmoot": { src: "/images/editorial/gerookte-zalmmoot-eigen-product.png", alt: "Warmgerookte zalm met citroen en dille", caption: "Warmgerookte zalm — serveervoorbeeld." },
   "gerookte-sprotfilet": { src: "/images/editorial/gerookte-sprotfilet-serveervoorbeeld.webp", alt: "Kleine gerookte sprotfilets op een schaal — serveervoorbeeld", caption: "Gerookte sprotfilet" },
   "gerookte-heilbot": { src: "/images/editorial/gerookte-heilbot-serveervoorbeeld.webp", alt: "Plakjes gerookte heilbot met dille en citroen — serveersuggestie", caption: "Gerookte heilbot met dille en citroen" },
@@ -338,11 +338,11 @@ const ALTS:Record<string,readonly[string,string,string]>={
 "krabsalade":["Romige krabsalade met lente-ui — serveersuggestie","Creamy crab salad with spring onion, serving suggestion","Cremiger Krabbensalat mit Frühlingszwiebeln, Serviervorschlag"],
 "noorse-garnalen":["Gepelde Noorse garnalen met citroen — serveersuggestie","Peeled northern shrimp with lemon, serving suggestion","Geschälte nordische Garnelen mit Zitrone, Serviervorschlag"],
 "schol":["Noordzeeschol (Pleuronectes platessa), gefotografeerd door Hans Hillewaert","North Sea plaice, Pleuronectes platessa, photographed by Hans Hillewaert","Nordseescholle, Pleuronectes platessa, fotografiert von Hans Hillewaert"],
-"schar":["Schar (Limanda limanda) op ijs — voorbeeldfoto","European dab (Limanda limanda) on ice — illustrative photo","Kliesche (Limanda limanda) auf Eis — Beispielfoto"],
+"schar":["Schar (Limanda limanda) op ijs","European dab (Limanda limanda) on ice","Kliesche (Limanda limanda) auf Eis"],
 "surimisalade":["Romige surimisalade met bieslook — serveersuggestie","Creamy surimi salad with chives, serving suggestion","Cremiger Surimisalat mit Schnittlauch, Serviervorschlag"],
-"bot":["Bot (Platichthys flesus) op ijs — voorbeeldfoto","European flounder (Platichthys flesus) on ice — illustrative photo","Flunder (Platichthys flesus) auf Eis — Beispielfoto"],
-"wijtingfilet":["Verse wijtingfilets op ijs — voorbeeldfoto","Fresh whiting fillets on ice — illustrative photo","Frische Wittlingsfilets auf Eis — Beispielfoto"],
-"victoriabaars":["Verse Victoriabaarsfilets op ijs — voorbeeldfoto","Fresh Nile perch fillets on ice — illustrative photo","Frische Nilbarschfilets auf Eis — Beispielfoto"],
+"bot":["Bot (Platichthys flesus) op ijs","European flounder (Platichthys flesus) on ice","Flunder (Platichthys flesus) auf Eis"],
+"wijtingfilet":["Verse wijtingfilets op ijs","Fresh whiting fillets on ice","Frische Wittlingsfilets auf Eis"],
+"victoriabaars":["Verse Victoriabaarsfilets op ijs","Fresh Nile perch fillets on ice","Frische Nilbarschfilets auf Eis"],
 "gerookte-zalmmoot":["Warmgerookte zalmmoten van Schaap’s Vishandel","Warm-smoked salmon portions from Schaap’s Fishmonger","Warmgeräucherte Lachsportionen von Schaap’s Fischgeschäft"],
 "gerookte-sprotfilet":["Kleine gerookte sprotfilets op een schaal — serveersuggestie","Small smoked sprat fillets on a dish — serving suggestion","Kleine geräucherte Sprottenfilets auf einer Schale — Serviervorschlag"],
 "gerookte-kipper":["Gerookte kippers op een bord met brood — serveervoorbeeld","Smoked kippers served with bread — serving suggestion","Geräucherte Kipper mit Brot — Serviervorschlag"],
@@ -377,7 +377,7 @@ export function productPhoto(product:Product,locale="nl"):ProductPhoto|null{
    "blacktiger-garnalen": {src:"/images/editorial/black-tiger-gepeld.webp",alt:["Rauwe gepelde Black Tiger-garnalen zonder staart","Raw peeled tail-off black tiger prawns","Rohe geschälte Black-Tiger-Garnelen ohne Schwanz"]},
  };
  const illustration=generated[product.slug];
- if(illustration) {const i=locale==="en"?1:locale==="de"?2:0;return {src:illustration.src,alt:illustration.alt[i],caption:["Productillustratie","Product illustration","Produktillustration"][i],editorial:true,whole:false};}
+ if(illustration) {const i=locale==="en"?1:locale==="de"?2:0;return {src:illustration.src,alt:illustration.alt[i],editorial:true,whole:false};}
 
  const salad = SALAD_REQUESTS.find(item => item.productSlug === product.slug);
  if (salad?.image) {
@@ -422,7 +422,7 @@ export function productPhoto(product:Product,locale="nl"):ProductPhoto|null{
    "zeekraalsalade":{nl:"Verse zeekraal, het hoofdingrediënt van zeekraalsalade",en:"Fresh samphire, the main ingredient of samphire salad",de:"Frischer Queller, die Hauptzutat von Quellersalat"},
    "hele-kreeft":{nl:"Europese kreeften (Homarus gammarus), vóór het koken",en:"European lobsters (Homarus gammarus), before cooking",de:"Europäische Hummer (Homarus gammarus), vor dem Kochen"},
    skrei:{nl:"Atlantische kabeljauw (Gadus morhua), de vissoort waartoe skrei behoort",en:"Atlantic cod (Gadus morhua), the species to which skrei belongs",de:"Atlantischer Kabeljau (Gadus morhua), die Fischart, zu der Skrei gehört"},
-   "verse-heilbot":{nl:"Heilbot op ijs — voorbeeldfoto",en:"Halibut on ice — illustrative photo",de:"Heilbutt auf Eis — Beispielfoto"},
+   "verse-heilbot":{nl:"Heilbot op ijs",en:"Halibut on ice",de:"Heilbutt auf Eis"},
   };
   const caption=product.slug==="verse-heilbot"
    ? {nl:"Heilbot op ijs.",en:"Halibut on ice.",de:"Heilbutt auf Eis."}[l]

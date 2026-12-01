@@ -21,7 +21,7 @@
   "dependencies": {
     "@vinext/cloudflare": "1.1.1",
     "lucide-react": "^1.8.0",
-    "next": "16.2.4",
+    "next": "16.4.6",
     "next-intl": "^4.9.1",
     "next-seo": "^7.2.0",
     "passmint": "0.7.0",
@@ -43,7 +43,7 @@
     "@vitejs/plugin-rsc": "0.5.38",
     "cf": "1.0.0-beta.18",
     "eslint": "^9",
-    "eslint-config-next": "16.2.4",
+    "eslint-config-next": "16.4.6",
     "fflate": "0.8.3",
     "jsqr": "1.4.0",
     "tailwindcss": "^4",

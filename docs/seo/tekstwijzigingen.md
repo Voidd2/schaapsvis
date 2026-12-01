@@ -351,3 +351,8 @@ Route: Dille & Kamille, Botermarkt 10, Leiden (Google Maps). Link alle locaties:
 Alle 64 producten hebben een eigen aanvullend bereidings- of serveeradvies in Nederlands, Engels en Duits en links naar twee passende producten. De door Lucas opgegeven assortimentcorrecties zijn verwerkt. [Alle oude/nieuwe teksten en de nieuwe adviezen](tekstcontrole-assortiment-2026-12-01.md). [Technische controle, beperkingen en terugdraaien](controle-2026-12-01.md).
 
 De studentenkorting op woensdag aan de Botermarkt staat nu in de hoofdkop en een opvallend kader. Het e-mailoverzicht sorteert op nieuwste aanmelding; de statistieken maken onderscheid tussen opgeslagen inschrijvingen en gemeten bezoeken. Persoonlijke bezoekmeting begint nog steeds pas na toestemming. Er zijn geen klantmails verzonden.
+
+
+### Correctie op 1 december — publieke beeldlabels verwijderd
+
+Op expliciet verzoek van Lucas zijn de net toegevoegde bijschriften “Productillustratie”, “Product illustration” en “Produktillustration” weer verwijderd. Ook ongebruikte illustratielabels in de catalogusteksten zijn verwijderd. Alt-teksten beschrijven alleen het afgebeelde product. Productieherkomst staat uitsluitend in de interne controlebestanden. Deze voorkeur is in AGENTS.md vastgelegd.

@@ -996,6 +996,6 @@ Gerelateerde producten: Kabeljauwfilet; Verse zalm — VÅRLAKS
 - Verkoopwagen/viswagen is in de aangepaste openbare bron vervangen door viskraam. “Bijna altijd in winkel en verkoopwagen” wordt “Bijna altijd in de winkel en de viskraam”. Productnamen gebruiken gewone Nederlandse hoofdletters en samenstellingen, onder andere doradefilet en zalmsnippers.
 - Leveranciersnamen zijn uit de luxe gerookte zalm en zalmsnippers verwijderd, ook in de herkomstteksten en de betrokken blogalinea. De product-URL voor luxe zalm blijft gelijk om bestaande links te behouden.
 - Recepten zonder foto staan na recepten met foto, ook binnen een gefilterde lijst.
-- Nieuwe tilapia- en Black Tiger-afbeeldingen worden als “Productillustratie” aangeduid.
+- De nieuwe tilapia- en Black Tiger-afbeeldingen hebben geen publiek illustratie- of AI-label. Het aanvankelijk toegevoegde label is op verzoek van Lucas op dezelfde dag verwijderd.
 
 Voor een volledige technische vergelijking: de bijbehorende Git-commit/PR bevat ook de exacte vertaal- en labelwijzigingen.
