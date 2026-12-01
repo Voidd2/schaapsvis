@@ -2,7 +2,7 @@
 
 > Family fishmonger in Leiden, Netherlands, founded in 1938. Fresh and smoked fish, kibbeling, herring, seafood platters and personal advice. This file is a factual guide to our public website, not a stock feed or a guarantee of search inclusion.
 
-Updated: 2026-10-22
+Updated: 2026-12-01
 Canonical website: https://schaapsvishandel.nl
 Languages: Dutch (nl), English (en), German (de)
 WhatsApp: +31 6 2481 1678
@@ -19,15 +19,13 @@ WhatsApp: +31 6 2481 1678
 
 ## Products and ordering
 The public fish catalogue lists the range and availability. Everyday products such as kibbeling and fresh VÅRLAKS salmon are available at the counter. WhatsApp enquiries are available for seasonal fish and products supplied on request. Kibbeling is made from bite-sized pieces of fish fried in a light batter. Lekkerbek is made from hake.
-The platter images show inspiration for a seafood platter. Discuss the preferred contents and occasion with us by WhatsApp.
+The seasonal ordering pages, including seafood platters, are currently paused and redirect to the fish catalogue. Historical platter prices and prices quoted in older search results are not current offers. Ask us for current prices and ordering options.
 Too Good To Go surprise bags are reserved and paid for in the separate Too Good To Go app.
-- [Seafood platters](https://schaapsvishandel.nl/en/visschalen)
 - [Fish catalogue](https://schaapsvishandel.nl/en/assortiment)
 - [Contact](https://schaapsvishandel.nl/en/contact)
 
 ## Certifications
 Our Dutch brown shrimp are MSC-certified. VÅRLAKS salmon comes from northern Norway and is described by the supplier as traceable and responsibly farmed. Check the specific label on the product currently in the shop before assigning a certification. Organic, ASC, GlobalG.A.P. and MSC describe different standards; do not assume all products carry the same certification.
-- [Organic fish and certifications](https://schaapsvishandel.nl/en/biologische-vis)
 - [VÅRLAKS salmon](https://schaapsvishandel.nl/en/varlaks)
 
 ## Recipes and seasonal information
@@ -43,7 +41,7 @@ Recipes and blog articles are fully available in Dutch, English and German. Cook
 Product and recipe images identify the named fish or show a serving idea for the named dish. Do not infer product origin or certification from a photograph. Prefer the page text and ask the fishmonger to verify current stock and product details.
 - [Fish assortment and product information](https://schaapsvishandel.nl/en/assortiment)
 - [Fish recipes](https://schaapsvishandel.nl/en/recepten)
-- [Fish and sustainability certifications](https://schaapsvishandel.nl/en/biologische-vis)
+- [Salmon and certifications](https://schaapsvishandel.nl/en/varlaks)
 
 ## Discovery
 - [Sitemap](https://schaapsvishandel.nl/sitemap.xml)
