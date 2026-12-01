@@ -22,6 +22,7 @@ Geen RSS/Atom-implementatie in de websitebron en geen feed-autodiscovery op de l
 - Geen 4,25 / 4,95 / 55,90 in de opgehaalde uiteindelijke pagina's.
 - Oude bedragen 4,25 en 4,95 bestaan nog in de bron van de uitgeschakelde seizoensfunctie. Ze zijn geen bevestigde actuele prijs. Niet gewijzigd naar verzonnen nieuwe prijzen. Controleer alle prijsgegevens vóór eventuele heropening.
 - De tijdelijke redirect past bij de bestaande bewuste seizoenspauze. Niet veranderd in een permanente verhuizing zonder dat het aanbod definitief vervallen is. Tijdelijke redirects kunnen de oorspronkelijke URL in zoekresultaten laten staan; de exacte oorzaak van dit AI-antwoord is niet vast te stellen uit het screenshot.
+- Aanvullende externe zoekcontrole: de zoekdienst retourneert nog de oude www-versies in NL/EN/DE, met titel “drie schalen vanaf € 55,90” en bedragen € 4,95 voor paling en € 4,25 voor Hollandse garnalen. De zoekdienst vermeldt “Crawled: 2 months ago”. Dit bevestigt dat oude inhoud nog in zoekresultaten beschikbaar is; het bewijst niet welke specifieke zoekdienst het eerdere AI-antwoord gebruikte.
 
 ## Hersteld in llms.txt
 
