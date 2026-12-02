@@ -52,19 +52,24 @@
     ],
     "heroAvif": [
       {
-        "src": "/images/responsive/winkel-herenstraat-home-e62168bee392-400.avif",
+        "src": "/images/responsive/winkel-herenstraat-home-e62168bee392-q39-400.avif",
         "width": 400,
-        "bytes": 12936
+        "bytes": 6561
       },
       {
-        "src": "/images/responsive/winkel-herenstraat-home-e62168bee392-640.avif",
+        "src": "/images/responsive/winkel-herenstraat-home-e62168bee392-q39-640.avif",
         "width": 640,
-        "bytes": 27547
+        "bytes": 14062
       },
       {
-        "src": "/images/responsive/winkel-herenstraat-home-e62168bee392-800.avif",
+        "src": "/images/responsive/winkel-herenstraat-home-e62168bee392-q39-720.avif",
+        "width": 720,
+        "bytes": 17466
+      },
+      {
+        "src": "/images/responsive/winkel-herenstraat-home-e62168bee392-q39-800.avif",
         "width": 800,
-        "bytes": 39708
+        "bytes": 20460
       },
       {
         "src": "/images/responsive/winkel-herenstraat-home-e62168bee392-960.avif",

@@ -70,7 +70,10 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  // Server-rendered copy is already in the HTML. Only send message groups used
+  // by interactive components to the browser.
+  const { bestel, bezorgen, contactPage, footer, gedeeld, nav, status, visschaal, visschaalItems, winkelwagen } = await getMessages();
+  const clientMessages = { bestel, bezorgen, contactPage, footer, gedeeld, nav, status, visschaal, visschaalItems, winkelwagen };
 
   // Besloten preview: alleen zichtbaar voor wie is ingelogd terwijl de
   // onderhoudsmodus (wachtwoordslot) nog aanstaat. Zo verwar je je eigen
@@ -84,7 +87,7 @@ export default async function LocaleLayout({
         <meta property="og:locale" content={OG_LOCALE[locale] ?? "nl_NL"} />
       </head>
       <body className="antialiased min-h-screen flex flex-col">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           {isPreview && (
             <div
               className="w-full text-center px-4 py-2 text-xs font-semibold"

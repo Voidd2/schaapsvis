@@ -96,11 +96,13 @@ for(const src of sources){
  if(src === '/images/schaaps/winkel-herenstraat.webp'){
   // The homepage shows a landscape crop. Encode only its visible pixels for the LCP image.
   entry.heroAvif=[];
-  for(const width of [400,640,800,960,1280].filter(w=>w<=metadata.width)){
+  for(const width of [400,640,720,800,960,1280].filter(w=>w<=metadata.width)){
    const height=Math.round(width*9/16);
-   const url=`/images/responsive/winkel-herenstraat-home-${hash.slice(0,12)}-${width}.avif`;
+   const quality = width <= 800 ? 39 : 49;
+   const variant = width <= 800 ? `q${quality}-` : "";
+   const url=`/images/responsive/winkel-herenstraat-home-${hash.slice(0,12)}-${variant}${width}.avif`;
    const output='public'+url;
-   if(!check) await sharp(original).resize(width,height,{fit:'cover'}).avif({quality:49,effort:6}).toFile(output);
+   if(!check) await sharp(original).resize(width,height,{fit:'cover'}).avif({quality,effort:6}).toFile(output);
    const bytes=await fs.readFile(output), image=await sharp(bytes).metadata();
    assert.equal(image.width,width,output);
    assert.equal(image.height,height,output);

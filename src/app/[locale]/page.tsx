@@ -94,7 +94,7 @@ export default async function HomePage({
           {/* De winkel zelf, zodra die foto er is. Geen close-up van vis: die
               heeft elke vishandel, een gevel aan de Herenstraat niet. */}
           <div className="home-hero-image-wrap">
-            <Image storefrontHero src={heroBeeld.src} alt={heroBeeld.alt} width={1280} height={720} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 48vw, 810px" className="home-hero-image" loading="eager" fetchPriority="high" />
+            <Image storefrontHero src={heroBeeld.src} alt={heroBeeld.alt} width={1280} height={720} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 48vw, 810px" className="home-hero-image" loading="eager" decoding="sync" fetchPriority="high" />
             <span className="home-hero-image-label">{heroBeeld.caption}</span>
           </div>
         </div>
@@ -111,7 +111,7 @@ export default async function HomePage({
           </div>
           <div className="home-counter-photo">
             <Image src={toonbank.bestand} alt={toonbankAlt} width={870} height={580}
-              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 63vw, 1050px" loading="eager" />
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 63vw, 1050px" loading="lazy" fetchPriority="low" />
           </div>
         </header>
           <ul className="home-products grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8">
