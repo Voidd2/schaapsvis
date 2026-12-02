@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const consentInfo = locale === "en"
     ? "You can unsubscribe using the link in every email."
     : locale === "de"
-      ? "Eine Abmeldung ist über den Link in jeder E-Mail möglich."
+      ? "Abmelden können Sie sich direkt in jeder E-Mail."
       : "Afmelden kan altijd via de link in elke e-mail.";
   return paginaMetadata({ locale, pad: "/aanbiedingen", title: t.title + " | Schaap’s Vishandel", description: `${t.intro} ${consentInfo}`, image: photo });
 }

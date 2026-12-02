@@ -16,7 +16,6 @@ const COPY = {
     source: "Bron",
     license: "Licentie",
     credit: "Beeldverantwoording | Schaap’s Vishandel",
-    description: "Bron- en licentiegegevens van externe productfoto’s op de website van Schaap’s Vishandel.",
   },
   en: {
     title: "Image credits",
@@ -24,7 +23,6 @@ const COPY = {
     source: "Source",
     license: "License",
     credit: "Image credits | Schaap’s Vishandel",
-    description: "Source and license details for external product images on the Schaap’s Vishandel website.",
   },
   de: {
     title: "Bildnachweise",
@@ -32,7 +30,6 @@ const COPY = {
     source: "Quelle",
     license: "Lizenz",
     credit: "Bildnachweise | Schaap’s Vishandel",
-    description: "Quellen- und Lizenzangaben für externe Produktbilder auf der Website von Schaap’s Vishandel.",
   },
 } as const;
 
@@ -41,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = locale === "en" || locale === "de" ? locale : "nl";
   const copy = COPY[lang];
   return {
-    ...paginaMetadata({ locale: lang, pad: "/beeldverantwoording", title: copy.credit, description: copy.description, geenIndex: true }),
+    ...paginaMetadata({ locale: lang, pad: "/beeldverantwoording", title: copy.credit, description: copy.intro, geenIndex: true }),
     robots: { index: false, follow: true },
   };
 }

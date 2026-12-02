@@ -8,7 +8,7 @@ import { paginaMetadata } from "@/lib/seo";
 const copy = {
   nl: {
     title: "Privacy bij Schaap’s Vishandel",
-    description: "Hoe Schaap’s Vishandel omgaat met gegevens voor accounts, studentenkorting en kortingsmails.",
+    description: "Lees welke gegevens Schaap’s Vishandel gebruikt voor uw account, studentenkorting en kortingsmails, hoe lang we ze bewaren en hoe u contact opneemt.",
     eyebrow: "Bijgewerkt op 24 november 2026",
     visitTitle:"Uw bezoek delen bij inschrijving",
     visitText:"Na uw keuze onthoudt dit tabblad maximaal twintig openbare pagina’s. Alleen bij een nieuwe inschrijving voor kortingsmails koppelen we ze aan het e-mailadres dat u invult, samen met het IP-adres bij inschrijving en de plaats die onze hostingprovider Cloudflare daarbij schat. Een mobiel netwerk of VPN kan een andere plaats aangeven. We gebruiken deze gegevens om te begrijpen welke producten belangstelling wekken en uit welke plaatsen inschrijvingen komen. Tijdens dit bezoek kunnen tot dertig minuten na de inschrijving nieuwe openbare pagina’s worden toegevoegd. Alleen bevoegde beheerders kunnen het overzicht bekijken. We bewaren het maximaal dertig dagen vanaf uw keuze. Kies op deze browser ‘Weigeren’ of zet de aparte keuze uit en sla op om de gegevens te wissen. Dat kan ook via uw privacyverzoek of bij afmelding van de kortingsmails. De keuze is vrijwillig.",
@@ -38,7 +38,7 @@ const copy = {
   },
   en: {
     title: "Privacy at Schaap’s Vishandel",
-    description: "How Schaap’s Vishandel uses data for accounts, student discounts and discount emails.",
+    description: "Learn how Schaap’s Vishandel uses information for accounts, student discounts and marketing emails, how long we keep it and how to contact us.",
     eyebrow: "Updated 24 November 2026",
     visitTitle:"Sharing your visit when you sign up",
     visitText:"Your tab remembers up to twenty public pages after you opt in. On a new discount email signup we link these pages to the email you enter, your signup IP address and the approximate city provided by our host Cloudflare. Mobile networks and VPNs may show another city. We use this to understand product interest and where signups come from. Public pages may be added during this visit for up to thirty minutes after signup. Only authorised administrators can view the record. It expires within thirty days of your choice. Reject in this browser’s cookie settings, or turn off this choice and save, to erase it. You may also request erasure or unsubscribe from offers. Sharing is optional.",
@@ -68,7 +68,7 @@ const copy = {
   },
   de: {
     title: "Datenschutz bei Schaap’s Vishandel",
-    description: "Wie Schaap’s Vishandel Daten für Konten, Studentenrabatte und Rabatt-E-Mails verarbeitet.",
+    description: "So verarbeitet Schaap’s Vishandel Daten für Konten, Studentenrabatte und Angebotsmails. Lesen Sie mehr über die Speicherdauer und Ihre Kontaktmöglichkeiten.",
     eyebrow: "Aktualisiert am 24. November 2026",
     visitTitle:"Besuch bei der Anmeldung teilen",
     visitText:"Nach der Einwilligung merkt sich dieser Tab bis zu zwanzig öffentliche Seiten. Bei einer neuen Anmeldung für Angebotsmails verknüpfen wir die Seiten mit der angegebenen E-Mail-Adresse, der IP-Adresse bei Anmeldung und dem vom Hostinganbieter Cloudflare geschätzten Ort. Bei Mobilfunk oder VPN kann ein anderer Ort angezeigt werden. Damit möchten wir das Interesse an Produkten und die regionale Herkunft der Anmeldungen verstehen. Bis zu dreißig Minuten nach der Anmeldung können weitere öffentliche Seiten dieses Besuchs hinzukommen. Nur berechtigte Administratoren haben Zugriff. Das Protokoll verfällt spätestens dreißig Tage nach Ihrer Einwilligung. Mit ‘Ablehnen’ oder durch Abwählen und Speichern in den Cookie-Einstellungen dieses Browsers löschen Sie die Daten. Das geht auch per Löschanfrage oder durch Abmelden von den Angebotsmails.",
@@ -104,7 +104,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const c = copy[locale as keyof typeof copy];
   return {
     ...paginaMetadata({ locale, pad: "/privacyverklaring", title: c.title, description: c.description }),
-    robots: { index: false, follow: false },
+    robots: { index: false, follow: true },
   };
 }
 
