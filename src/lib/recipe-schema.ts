@@ -12,6 +12,7 @@ export function recipeSchema(r: Recept, options: {
   const base = {
     "@context": "https://schema.org", name: r.title, description: r.subtitle,
     url: options.url, inLanguage: options.language,
+    dateModified: r.bijgewerkt,
     author: { "@type": "Organization", name: options.author, url: options.origin },
   };
   // Google requires an image of the completed dish. Keep photo-less pages

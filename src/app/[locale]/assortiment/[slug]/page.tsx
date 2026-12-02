@@ -1,4 +1,5 @@
 import { metaSnippet } from "@/lib/meta-snippet";
+import { CONTENT_DATES } from "@/lib/content-dates";
 import Link from "next/link";
 import { LocationLinks } from "@/components/LocationLinks";
 import { StaticResponsiveImage as Image } from "@/components/StaticResponsiveImage";
@@ -94,6 +95,7 @@ export default async function ProductDetailPage({params}: Props) {
     // This in-store catalogue has no published offers or product-specific reviews.
     "@type": "ItemPage",
     inLanguage: lang,
+    dateModified: CONTENT_DATES[`/assortiment/${slug}`],
     about: { "@type": "Thing", name: product.naam },
     name: product.naam,
     description: product.desc,

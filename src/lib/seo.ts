@@ -1,4 +1,5 @@
 import { openingHours } from "@/lib/openingHours";
+import { CONTENT_DATES } from "@/lib/content-dates";
 import type { Metadata } from "next";
 import { BEDRIJF, ADRES_REGEL } from "@/lib/bedrijf";
 import { BEZORGING, GEMEENTEN, kostenVoor } from "@/lib/bezorging";
@@ -50,6 +51,7 @@ export function paginaMetadata({
     title,
     description,
     alternates: alternates(locale, pad),
+    ...(CONTENT_DATES[pad] ? { other: { "dcterms.modified": CONTENT_DATES[pad] } } : {}),
     openGraph: {
       title,
       description,
