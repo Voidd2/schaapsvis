@@ -91,8 +91,10 @@ export default async function ProductDetailPage({params}: Props) {
   const url = `${BEDRIJF.domein}/${lang}/assortiment/${slug}`;
   const productSchema = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    category,
+    // This in-store catalogue has no published offers or product-specific reviews.
+    "@type": "ItemPage",
+    inLanguage: lang,
+    about: { "@type": "Thing", name: product.naam },
     name: product.naam,
     description: product.desc,
     image: photo ? BEDRIJF.domein + photo.src : undefined,
