@@ -1,3 +1,4 @@
+import { metaSnippet } from "@/lib/meta-snippet";
 import { publicLink } from "@/lib/seasonal-availability";
 import { LocationLinks } from "@/components/LocationLinks";
 import { localizedProduct } from "@/lib/product-localization";
@@ -22,7 +23,7 @@ type Props={params:Promise<{slug:string;locale:string}>};
 export function generateStaticParams(){return blogPosts.map(p=>({slug:p.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug,locale}=await params,raw=getBlogPost(slug);if(!raw)return {};
- const p=localizeBlog(raw,locale),title=p.title.length<36?`${p.title} | Schaap’s Vishandel Leiden`:p.title,meta=paginaMetadata({locale,pad:`/blog/${slug}`,title,description:p.excerpt.slice(0,160),image:p.fotoUrl});
+ const p=localizeBlog(raw,locale),title=p.title.length<36?`${p.title} | Schaap’s Vishandel Leiden`:p.title,meta=paginaMetadata({locale,pad:`/blog/${slug}`,title,description:metaSnippet(p.excerpt.length < 100 ? `${p.title}. ${p.excerpt}` : p.excerpt),image:p.fotoUrl});
  return {...meta,keywords:p.seoKeywords,openGraph:{...meta.openGraph,type:"article"}};
 }
 export default async function BlogDetail({params}:Props){

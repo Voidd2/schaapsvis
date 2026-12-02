@@ -1,3 +1,4 @@
+import { metaSnippet } from "@/lib/meta-snippet";
 import { productHref } from "@/lib/product-href";
 import { getProduct } from "@/lib/assortiment-data";
 import { productAvailability } from "@/lib/product-availability";
@@ -24,12 +25,17 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
  const {slug,locale}=await params,raw=recepten.find(r=>r.slug===slug);if(!raw)return {};
  const r=localizeRecipe(raw,locale);
  const shortTitleSuffix=locale==="en"?"Fish recipe from Schaap’s":locale==="de"?"Fischrezept von Schaap’s":"Visrecept van Schaap’s";
- const title=r.title.length<30?`${r.title} | ${shortTitleSuffix}`:`${r.title} | Schaap’s Vis`;
+ const title=r.title.length > 42 ? r.title : r.title.length<30?`${r.title} | ${shortTitleSuffix}`:`${r.title} | Schaap’s Vis`;
  // Short taglines alone can describe unrelated dishes; keep the recipe identity
  // in the snippet in every language, using the same visible title and subtitle.
+ const practical = locale === "en"
+   ? `Prepare this dish in ${r.tijd} with our ingredients and step-by-step method.`
+   : locale === "de"
+     ? `In ${r.tijd} zubereitet. Hier finden Sie die Zutaten und die einzelnen Schritte.`
+     : `In ${r.tijd} op tafel. Bekijk de ingrediënten en volg het recept stap voor stap.`;
  const description = locale === "nl" && slug === "teriyaki-zalm-rijst"
    ? "Maak teriyaki-zalm met rijst en broccoli in 20 minuten. Bekijk het recept voor vier personen met sojasaus, honing, knoflook en gember bij Schaap’s Vishandel."
-   : `${r.title}. ${r.subtitle}`.slice(0,160);
+   : metaSnippet(`${r.title}. ${r.subtitle.replace(/[.!?]?$/, ".")} ${practical}`);
  const meta=paginaMetadata({locale,pad:`/recepten/${slug}`,title,description,image:r.fotoUrl||"/og-image.png"});
  return {...meta,keywords:r.seoKeywords,openGraph:{...meta.openGraph,type:"article"}};
 }

@@ -32,7 +32,7 @@ export const campaign = {
   de: {
     title: "VÅRLAKS-Lachs in Voorschoten und Leiden kaufen",
     heading: "VÅRLAKS-Lachs", place: "in Voorschoten und Leiden", since: "Schaap’s · Ihr Fischhändler in Leiden seit 1938",
-    intro: "Festes Filet, voller Geschmack. Unser ASC-zertifizierter Lachs stammt aus einem Familienbetrieb in Nordnorwegen. An der Theke schneiden wir Ihre Portion nach Wunsch.",
+    intro: "Unser ASC-zertifizierter VÅRLAKS kommt aus einem Familienbetrieb in Nordnorwegen. Entdecken Sie den Geschmack und lassen Sie Ihr Filet nach Wunsch zuschneiden.",
     locations: "Unsere Standorte ansehen", video: "Video ansehen",
     film: "Film ansehen", fileAlt: "Zwei VÅRLAKS-Lachsfilets auf dunklem Untergrund",
     why: "Warum VÅRLAKS?", originTitle: "Lachs aus einem Familienbetrieb",

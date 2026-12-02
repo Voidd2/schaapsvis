@@ -541,7 +541,7 @@ export function AccountPortal({ locale, initialMode = "login" }: { locale: strin
     } finally { setBusy(false); }
   }
 
-  if (!data) return <div className="section-wrap py-20"><p role="status">{language === "en" ? "Loading your account…" : language === "de" ? "Konto wird geladen…" : "Uw account wordt geladen…"}</p></div>;
+  if (!data) return <div className="section-wrap py-20"><h1 className="font-display text-4xl font-bold text-slate-900 md:text-5xl">{t.title}</h1><p role="status">{language === "en" ? "Loading your account…" : language === "de" ? "Konto wird geladen…" : "Uw account wordt geladen…"}</p></div>;
 
   return (
     <div className="section-wrap py-12 md:py-16">

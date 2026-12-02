@@ -1,3 +1,4 @@
+import { metaSnippet } from "@/lib/meta-snippet";
 import { PlatterPhotoNote } from "@/components/PlatterPhotoNote";
 import { platterPhotoAlt, platterPresentation, platterPrice } from "@/lib/platter-presentation";
 import { connection } from "next/server";
@@ -60,11 +61,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!source) notFound();
   if (source.categorie === "visschalen") permanentRedirect(`/${locale}/visschalen#${slug.includes("-luxe-") ? "schalen-luxe" : "schalen-klassiek"}`);
   const product = catalogProduct(source.slug, locale);
+  const detail = locale === "en"
+    ? "See the contents, price and allergen information for this version at Schaap’s Vishandel."
+    : locale === "de"
+      ? "Zusammensetzung, Preis und Allergene dieser Variante bei Schaap’s Vishandel."
+      : "Bekijk de samenstelling, prijs en allergenen van deze uitvoering bij Schaap’s Vishandel.";
+  const description = product.intro.length < 120
+    ? metaSnippet(`${product.intro} ${detail}`)
+    : metaSnippet(product.intro);
   return paginaMetadata({
     locale,
     pad: `/feestdagen/${product.slug}`,
     title: `${product.naam} | Schaap’s Vishandel Leiden`,
-    description: product.intro,
+    description,
     image: product.afbeelding,
   });
 }

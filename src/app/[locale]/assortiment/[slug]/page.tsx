@@ -1,3 +1,4 @@
+import { metaSnippet } from "@/lib/meta-snippet";
 import Link from "next/link";
 import { LocationLinks } from "@/components/LocationLinks";
 import { StaticResponsiveImage as Image } from "@/components/StaticResponsiveImage";
@@ -25,14 +26,6 @@ import { paginaMetadata, kruimelSchema } from "@/lib/seo";
 
 type Props = {params: Promise<{locale: string; slug: string}>};
 export function generateStaticParams() { return products.filter(p => p.slug !== "varlaks-zalm").map(p => ({slug: p.slug})); }
-function metaSnippet(value: string, max = 160) {
-  const text = value.replace(/\s+/g, " ").trim();
-  if (text.length <= max) return text;
-  const sentenceEnd = text.lastIndexOf(". ", max - 1);
-  if (sentenceEnd >= Math.floor(max * 0.65)) return text.slice(0, sentenceEnd + 1);
-  const wordEnd = text.lastIndexOf(" ", max - 2);
-  return `${text.slice(0, Math.max(1, wordEnd)).replace(/[,:;—–-]+$/, "")}…`;
-}
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {locale, slug} = await params;
   const product = localizedProduct(slug, locale);
@@ -43,7 +36,11 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     locale,
     pad: `/assortiment/${slug}`,
     title: `${product.naam} in Leiden | ${storeName}`,
-    description: metaSnippet(`${product.naam}: ${availability.label}. ${product.desc}`),
+    description: slug === "haring" ? {
+      nl: "Onze haring wordt dagelijks vers gesneden. Ontdek hoe u hem serveert en waar u bij Schaap’s in Leiden en Voorschoten terechtkunt voor een verse haring.",
+      en: "Our Dutch herring is freshly filleted every day. Find serving ideas and discover where to buy herring from Schaap’s in Leiden and Voorschoten.",
+      de: "Unser Matjes wird täglich frisch filetiert. Entdecken Sie Serviervorschläge und erfahren Sie, wo Sie ihn bei Schaap’s in Leiden und Voorschoten bekommen.",
+    }[siteLanguage(locale)] : metaSnippet(`${product.naam}: ${availability.label}. ${product.desc}`),
     image: productPhoto(product)?.src || "/og-image.png",
   });
 }
@@ -94,7 +91,8 @@ export default async function ProductDetailPage({params}: Props) {
   const url = `${BEDRIJF.domein}/${lang}/assortiment/${slug}`;
   const productSchema = {
     "@context": "https://schema.org",
-    "@type": "WebPage", inLanguage: lang,
+    "@type": "Product",
+    category,
     name: product.naam,
     description: product.desc,
     image: photo ? BEDRIJF.domein + photo.src : undefined,

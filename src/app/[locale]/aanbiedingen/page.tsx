@@ -11,7 +11,12 @@ const photo = "/images/schaaps/toonbank-marktkraam.webp";
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = discountSignupCopy(locale);
-  return paginaMetadata({ locale, pad: "/aanbiedingen", title: t.title + " | Schaap’s Vishandel", description: t.intro, image: photo });
+  const consentInfo = locale === "en"
+    ? "You can unsubscribe using the link in every email."
+    : locale === "de"
+      ? "Eine Abmeldung ist über den Link in jeder E-Mail möglich."
+      : "Afmelden kan altijd via de link in elke e-mail.";
+  return paginaMetadata({ locale, pad: "/aanbiedingen", title: t.title + " | Schaap’s Vishandel", description: `${t.intro} ${consentInfo}`, image: photo });
 }
 
 export default async function AanbiedingenPage({ params }: Props) {

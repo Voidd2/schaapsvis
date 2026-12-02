@@ -5,6 +5,7 @@ import { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
 import { products } from "@/lib/assortiment-data";
 import { recepten } from "@/lib/recepten";
+import { listPage, pagePath } from "@/lib/list-page";
 import { productPhoto } from "@/lib/product-beeld";
 import { legacyTrioSlugs } from "@/lib/seafood-catalog";
 import { FEESTDAGEN_PRODUCTEN } from "@/lib/feestdagen-producten";
@@ -179,6 +180,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         alternates,
         images: locatieBeelden[pad]?.map(src => basis + src),
       });
+    }
+  }
+
+  for (const [section, count] of [["/blog", blogPosts.length], ["/recepten", recepten.length]] as const) {
+    const { last } = listPage(undefined, count);
+    for (let page = 2; page <= last; page++) {
+      const path = pagePath(section, page);
+      for (const locale of LOCALES) {
+        regels.push({ url: `${basis}/${locale}${path}`, alternates: meertaligeAlternates(path) });
+      }
     }
   }
 

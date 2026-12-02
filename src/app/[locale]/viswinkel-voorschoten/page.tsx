@@ -23,7 +23,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
     locale, pad: "/viswinkel-voorschoten",
     title: t("Visboer Voorschoten bij Hoogvliet op vrijdag | Schaap’s"),
     image: kraamFoto.bestand,
-    description: t("Visboer Voorschoten? Schaap’s staat elke vrijdag bij Hoogvliet, Veurseweg 18. Verse vis, haring en kibbeling in Voorschoten. Bekijk adres, openingstijden en route."),
+    description: t("Elke vrijdag verse vis, haring en kibbeling bij Schaap’s in Voorschoten. Onze viskraam staat van 08:30 tot 17:30 bij Hoogvliet aan de Veurseweg 18."),
   });
 }
 
