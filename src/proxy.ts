@@ -13,7 +13,9 @@ const permanentPublicPaths: Record<string, string> = {
   "/viswinkel-leiden": "/nl/viswinkel-leiden",
   "/viswinkel-voorschoten": "/nl/viswinkel-voorschoten",
   "/marktkraam-leiden": "/nl/marktkraam-leiden",
+  "/assortiment/surimisalade": "/nl/assortiment/krabsalade",
 };
+const dutchPublicPath = /^\/(?:assortiment|blog|recepten)(?:\/[^/]+)?$|^\/(?:aanbiedingen|bezoek-ons|contact|ons-verhaal|studentenkorting|too-good-to-go|varlaks|viskalender)$/;
 
 /**
  * Wat er ook achter het slot bereikbaar moet blijven.
@@ -86,7 +88,12 @@ export function proxy(request: NextRequest) {
   }
 
   if (!opSlot && (request.method === "GET" || request.method === "HEAD")) {
-    const destination = permanentPublicPaths[pathname];
+    if (pathname === "/assortiment/gerookte-wilde-zalm") {
+      return new NextResponse(request.method === "HEAD" ? null :
+        '<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product vervallen | Schaap’s Vishandel</title><main><h1>Gerookte wilde zalm is uit ons assortiment</h1><p><a href="/nl/assortiment">Bekijk ons huidige visassortiment</a></p></main></html>',
+        { status: 410, headers: { "Content-Type": "text/html; charset=utf-8" } });
+    }
+    const destination = permanentPublicPaths[pathname] ?? (dutchPublicPath.test(pathname) ? `/nl${pathname}` : undefined);
     if (destination) {
       const url = request.nextUrl.clone();
       url.pathname = destination;
