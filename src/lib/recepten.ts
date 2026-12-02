@@ -64,6 +64,7 @@ import { receptenPraktisch } from "./recepten-praktisch";
 const receptenOrigineel: Recept[] = [
   {
     slug: "zomerse-zalmsalade",
+    bijgewerkt: "2026-12-01",
     hoofdproduct: "gerookte-zalm-high-seas",
     geschiktVoor: ["gerookte-zalm-snippers"],
     title: "Zomerse zalmsalade",
@@ -100,6 +101,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "zalm-citroen-dille",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "varlaks-zalm",
     title: "Zalm in de oven met citroen en dille",
     subtitle: "Simpel, snel en verrassend lekker",
@@ -169,6 +171,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "gravlaks",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "varlaks-zalm",
     title: "Gravlaks van Varlaks zalm",
     subtitle: "48 uur geduld — het meest indrukwekkende voorgerecht dat u ooit serveert",
@@ -209,6 +212,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "romige-vissoep",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "kabeljauwfilet",
     title: "Romige vissoep",
     subtitle: "Verwarmend, vol van smaak en vol vis",
@@ -247,6 +251,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "gegrilde-schol",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "scholfilet",
     title: "Gebakken scholfilet met groene kruiden",
     subtitle: "Licht, gezond en in 20 minuten klaar",
@@ -282,6 +287,7 @@ const receptenOrigineel: Recept[] = [
 
   {
     slug: "kabeljauw-zeekraal-venkel",
+    bijgewerkt: "2026-11-10",
     hoofdproduct: "kabeljauwfilet",
     title: "Kabeljauw met zeekraal en venkel",
     subtitle: "Knapperig vel, frisse groenten — in 30 minuten",
@@ -312,6 +318,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "garnalensalade-pompoen",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "hollandse-garnalen",
     title: "Hollandse garnalensalade met geroosterde pompoen",
     subtitle: "Garnalen op hun best — met edamame en zwarte bonen",
@@ -345,6 +352,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "gebakken-schol-tomaat-olijven",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "scholfilet",
     title: "Gebakken schol met tomaat en olijven",
     subtitle: "Lichte scholfilet met een mediterrane saus",
@@ -379,6 +387,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "roggebrood-paling-appelsalsa",
+    bijgewerkt: "2026-10-27",
     title: "Roggebrood met paling en appelsalsa",
     subtitle: "Gerookte paling als amuse — klaar in 10 minuten",
     tijd: "10 min",
@@ -409,6 +418,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "krabsalade-avocado",
+    bijgewerkt: "2026-10-27",
     title: "Surimisalade met avocado",
     subtitle: "Licht, fris zomervoorgerecht",
     tijd: "20 min",
@@ -442,6 +452,7 @@ const receptenOrigineel: Recept[] = [
   },
   {
     slug: "witlof-garnalen-oesterzwam",
+    bijgewerkt: "2026-11-10",
     hoofdproduct: "hollandse-garnalen",
     title: "Witlof-oesterzwamsalade met Hollandse garnalen",
     subtitle: "Knapperige oesterzwam, romige garnalen, frisse witlof",

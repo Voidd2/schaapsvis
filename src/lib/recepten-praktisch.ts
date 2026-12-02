@@ -6,6 +6,7 @@ export const receptenPraktisch: Recept[] = [
   // ── SNEL DOORDEWEEKS ──────────────────────────────────────────────
   {
     slug: "pasta-gerookte-zalm-roomsaus",
+    bijgewerkt: "2026-12-01",
     hoofdproduct: "gerookte-zalm-high-seas",
     geschiktVoor: ["gerookte-zalm-snippers"],
     title: "Pasta met gerookte zalm en roomsaus",
@@ -43,6 +44,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "gebakken-kabeljauw-botersaus",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "kabeljauwfilet",
     title: "Gebakken kabeljauw met citroen-botersaus",
     subtitle: "Gebakken vis met een eenvoudige citroen-botersaus",
@@ -76,6 +78,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "gebakken-wijting-citroen",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "wijtingfilet",
     title: "Gebakken wijting met citroen en peterselie",
     subtitle: "Een eenvoudige Noordzeevis met aardappelen en sperziebonen",
@@ -108,6 +111,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "tonijnsteak-grillen-sesam",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "tonijnfilet",
     title: "Gegrilde tonijnsteak met sesam en sojadip",
     subtitle: "Kort en krachtig grillen — van binnen mooi rosé",
@@ -144,6 +148,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "gestoomde-makreel-puree",
+    bijgewerkt: "2026-10-27",
     title: "Gestoomde makreel met aardappelpuree en spinazie",
     subtitle: "Reeds gegaarde makreel met aardappelpuree en spinazie",
     tijd: "30 min",
@@ -175,6 +180,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "snelle-viscurry-kabeljauw",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "kabeljauwfilet",
     title: "Snelle viscurry met kabeljauw",
     subtitle: "Milde kokoscurry waar ook kinderen blij van worden",
@@ -211,6 +217,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "poke-bowl-verse-zalm",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "varlaks-zalm",
     title: "Poké bowl met verse zalm",
     subtitle: "Rijstbowl met zalm, avocado, komkommer en edamame",
@@ -246,6 +253,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "teriyaki-zalm-rijst",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "varlaks-zalm",
     title: "Teriyaki-zalm met rijst en broccoli",
     subtitle: "Plakkerig-zoete glazuurlaag, klaar in 20 minuten",
@@ -279,6 +287,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "pasta-verse-tonijn-tomaat",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "tonijnfilet",
     title: "Pasta met verse tonijn, tomaat en olijven",
     subtitle: "Siciliaanse klassieker met verse tonijn in plaats van blik",
@@ -314,6 +323,7 @@ export const receptenPraktisch: Recept[] = [
   // ── HOLLANDSE KLASSIEKERS ─────────────────────────────────────────
   {
     slug: "broodje-haring-uitjes",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "haring",
     geschiktVoor: ["broodje-haring"],
     title: "Broodje Hollandse Nieuwe met uitjes",
@@ -339,6 +349,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "kibbeling-ravigotesaus-salade",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "kibbeling",
     title: "Kibbeling met zelfgemaakte ravigotesaus en frisse salade",
     subtitle: "Haal de kibbeling warm bij ons — maak thuis alleen de saus en salade",
@@ -372,6 +383,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "lekkerbek-koolsalade",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "lekkerbek",
     title: "Lekkerbek met frisse koolsalade en remoulade",
     subtitle: "Knapperige lekkerbek als volwaardige maaltijd",
@@ -408,6 +420,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "vissoep-rouille-croutons",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "vissoep",
     title: "Rijke vissoep met rouille en croutons",
     subtitle: "Onze huisgemaakte vissoep, opgediend zoals in Frankrijk",
@@ -441,6 +454,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "hollandse-garnalencocktail",
+    bijgewerkt: "2026-11-10",
     hoofdproduct: "hollandse-garnalen",
     title: "Hollandse garnalencocktail",
     subtitle: "Retro-klassieker die nooit verveelt — in 15 minuten klaar",
@@ -471,6 +485,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "toast-gerookte-paling",
+    bijgewerkt: "2026-10-27",
     title: "Toast met gerookte paling en mierikswortelcrème",
     subtitle: "Het luxe borrelhapje dat in 10 minuten op tafel staat",
     tijd: "10 min",
@@ -501,6 +516,7 @@ export const receptenPraktisch: Recept[] = [
   // ── GEZOND ────────────────────────────────────────────────────────
   {
     slug: "kabeljauw-oven-tomaat-olijven",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "kabeljauwfilet",
     title: "Kabeljauw uit de oven met tomaat en olijven",
     subtitle: "Mediterrane ovenschotel — alles in één schaal",
@@ -536,6 +552,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "vispakketje-oven-groenten",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "kabeljauwfilet",
     geschiktVoor: ["scholfilet", "zeebaarsfilet", "dorade-filet", "tarbotfilet", "wijtingfilet", "tilapiafilet", "victoriabaars", "wilde-zalmfilet", "heilbotfilet"],
     title: "Vispakketje uit de oven met groenten",
@@ -571,6 +588,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "zalm-traybake-groenten",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "varlaks-zalm",
     title: "Zalm-traybake met geroosterde groenten",
     subtitle: "Alles op één bakplaat, de oven doet het werk",
@@ -608,6 +626,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "makreelsalade-brood",
+    bijgewerkt: "2026-10-27",
     title: "Huisgemaakte makreelsalade voor op brood",
     subtitle: "In 10 minuten een lunchspread vol omega-3",
     tijd: "10 min",
@@ -638,6 +657,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "viskoekjes-wijting",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "wijtingfilet",
     title: "Viskoekjes van wijting met citroenmayo",
     subtitle: "Krokante viskoekjes — budgetvriendelijk en kindvriendelijk",
@@ -678,6 +698,7 @@ export const receptenPraktisch: Recept[] = [
   // ── FEESTELIJK MAAR SIMPEL ────────────────────────────────────────
   {
     slug: "oesters-sjalottenazijn",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "fine-de-claire-oesters",
     geschiktVoor: ["creuse-oesters"],
     title: "Oesters klassiek met sjalottenazijn",
@@ -714,6 +735,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "gerookte-zalm-rolletjes-roomkaas",
+    bijgewerkt: "2026-12-01",
     hoofdproduct: "gerookte-zalm-high-seas",
     geschiktVoor: ["gerookte-zalm-snippers"],
     title: "Gerookte zalmrolletjes met roomkaas en dille",
@@ -752,6 +774,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "tonijntartaar-avocado",
+    bijgewerkt: "2026-10-27",
     hoofdproduct: "tonijnfilet",
     title: "Tonijntartaar met avocado en sesam",
     subtitle: "Chic voorgerecht zonder kookwerk — alleen snijden en stapelen",
@@ -787,6 +810,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "toast-hollandse-garnalen-avocado",
+    bijgewerkt: "2026-11-10",
     hoofdproduct: "hollandse-garnalen",
     title: "Toast met Hollandse garnalen en avocado",
     subtitle: "Luxe lunch of voorgerecht met de smaak van de Noordzee",
@@ -819,6 +843,7 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "garnalensalade",
+    bijgewerkt: "2026-11-10",
     hoofdproduct: "hollandse-garnalen",
     title: "Zelfgemaakte garnalensalade met citroen en bieslook",
     subtitle: "Een frisse salade voor op toast — zelf thuis maken",

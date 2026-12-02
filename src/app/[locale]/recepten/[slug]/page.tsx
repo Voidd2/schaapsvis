@@ -1,4 +1,5 @@
 import { metaSnippet } from "@/lib/meta-snippet";
+import { EditorialDate } from "@/components/EditorialDate";
 import { productHref } from "@/lib/product-href";
 import { getProduct } from "@/lib/assortiment-data";
 import { productAvailability } from "@/lib/product-availability";
@@ -37,7 +38,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
    ? "Maak teriyaki-zalm met rijst en broccoli in 20 minuten. Bekijk het recept voor vier personen met sojasaus, honing, knoflook en gember bij Schaap’s Vishandel."
    : metaSnippet(`${r.title}. ${r.subtitle.replace(/[.!?]?$/, ".")} ${practical}`);
  const meta=paginaMetadata({locale,pad:`/recepten/${slug}`,title,description,image:r.fotoUrl||"/og-image.png"});
- return {...meta,keywords:r.seoKeywords,openGraph:{...meta.openGraph,type:"article"}};
+ return {...meta,keywords:r.seoKeywords,openGraph:{...meta.openGraph,type:"article",modifiedTime:r.bijgewerkt}};
 }
 export default async function RecipeDetail({params}:Props){
  const {slug,locale}=await params,raw=recepten.find(r=>r.slug===slug);
@@ -63,6 +64,7 @@ export default async function RecipeDetail({params}:Props){
  <ol className="border-t border-sky-100">{r.bereidingswijze.map((step,i)=><li key={i} id={`stap-${i+1}`} className="scroll-mt-32 grid grid-cols-[2.5rem_1fr] gap-x-4 py-4 border-b border-sky-100"><span className="text-xl" style={{color:"var(--navy)"}}>{i+1}</span><p className="leading-relaxed">{step}</p></li>)}</ol>
  <aside className="mt-8 rounded-xl p-5" style={{background:"var(--linen)"}}><h3 className="mb-2 text-lg">{c.safe}</h3><p className="text-sm leading-relaxed">{r.veiligheid??c.safety}</p><a className="inline-block mt-3 text-sm underline underline-offset-4" href="https://www.voedingscentrum.nl/nl/thema/5xveilig/vis.aspx" target="_blank" rel="noopener noreferrer">{c.source}</a><p className="mt-4 text-sm leading-relaxed">{c.pregnancy}</p><a className="inline-block mt-2 text-sm underline underline-offset-4" href="https://www.voedingscentrum.nl/encyclopedie/vis.aspx" target="_blank" rel="noopener noreferrer">{c.pregnancyLink}</a></aside>
  <p className="mt-8 text-sm"><span className="kapitaal">{recipeLabel(r.moeilijkheid,locale)}</span> {recipeDifficultyNote(r.moeilijkheid,locale)}</p>
+ {r.bijgewerkt && <EditorialDate date={r.bijgewerkt} locale={locale} />}
  </div><div>
  {r.hoofdproduct&&<Link className="inline-block mb-5 underline font-semibold" href={productHref(locale, r.hoofdproduct)}>{c.more} →</Link>}
  <div id="ingredienten" className="pt-4 scroll-mt-28" style={{borderTop:"2px solid var(--navy)"}}><p className="kapitaal mb-3">{c.shop}</p><ul className="mb-5">{r.vanSchaap.map(item=><li key={item} className="py-2 border-b border-sky-100">{item}</li>)}</ul>{!inRegularRange && <p className="text-sm mb-4">{c.checkAvailability}</p>}<a href={fishLink.href} className="knop knop-navy">{fishLink.label}</a></div>

@@ -67,7 +67,7 @@ const MEERTALIG: {
   { pad: "/contact", gewijzigd: new Date("2026-11-24"), prioriteit: 0.6, frequentie: "yearly" as const },
   { pad: "/recepten", prioriteit: 0.6, frequentie: "monthly" as const },
   { pad: "/blog", prioriteit: 0.6, frequentie: "monthly" as const },
-  { pad: "/viskalender", gewijzigd: new Date("2026-11-24"), prioriteit: 0.6, frequentie: "monthly" as const },
+  { pad: "/viskalender", prioriteit: 0.6, frequentie: "monthly" as const },
   { pad: "/viswinkel-voorschoten", gewijzigd: new Date("2026-11-24"), prioriteit: 0.8, frequentie: "monthly" as const },
   { pad: "/viswinkel-leiden", gewijzigd: new Date("2026-11-24"), prioriteit: 0.8, frequentie: "monthly" as const },
   { pad: "/studentenkorting", gewijzigd: new Date("2026-11-24"), prioriteit: 0.6, frequentie: "monthly" as const },
