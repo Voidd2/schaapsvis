@@ -15,7 +15,7 @@ export type Recept = {
   tijd: string;
   moeilijkheid: "Makkelijk" | "Gemiddeld" | "Uitdagend";
   tags: ReceptTag[];
-  porties?: number;
+  porties: number;
   seizoen?: string;
   keuken?: string;
   veiligheid?: string;
