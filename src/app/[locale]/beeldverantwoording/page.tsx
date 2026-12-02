@@ -12,7 +12,7 @@ type Props = { params: Promise<{ locale: string }> };
 const COPY = {
   nl: {
     title: "Beeldverantwoording",
-    intro: "Een deel van de productbeelden is afkomstig van externe fotografen en wordt lokaal op deze website getoond. Hieronder staan de bijbehorende bron- en licentiegegevens.",
+    intro: "Sommige productfoto’s zijn gemaakt door externe fotografen. Hier leest u per foto wie de maker is, wat de bron is en welke licentie geldt.",
     source: "Bron",
     license: "Licentie",
     credit: "Beeldverantwoording | Schaap’s Vishandel",
