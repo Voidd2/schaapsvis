@@ -16,7 +16,7 @@ const copy = {
     success: "U bent aangemeld!", next: "U staat op onze mailinglijst. Zodra we nieuws of een actie hebben, hoort u van ons per e-mail.",
     range: "Bekijk het assortiment", retry: "Aanmelden is niet gelukt. Probeer het opnieuw.",
     limited: "U heeft het meerdere keren geprobeerd. Probeer het later opnieuw.",
-    photo: "De toonbank van Schaap’s Vishandel op de markt",
+    photo: "Een medewerker toont verse oesters achter de toonbank van onze viswinkel aan de Herenstraat in Leiden",
     js: "Zet JavaScript aan om u aan te melden.",
   },
   en: {
@@ -31,7 +31,7 @@ const copy = {
     success: "You’re signed up!", next: "You’re on our mailing list. We’ll email you when we have news or an offer to share.",
     range: "Explore our range", retry: "We couldn’t sign you up. Please try again.",
     limited: "You’ve tried several times. Please try again later.",
-    photo: "The fish counter at Schaap’s market stall", js: "Enable JavaScript to sign up.",
+    photo: "A member of our team showing fresh oysters behind the counter at our fish shop on Herenstraat in Leiden", js: "Enable JavaScript to sign up.",
   },
   de: {
     offerIntro: "Melden Sie sich für Neuigkeiten, Angebote und Rabatt-E-Mails von Schaap’s Vis an und bleiben Sie informiert.",
@@ -45,7 +45,7 @@ const copy = {
     success: "Sie sind angemeldet!", next: "Sie stehen auf unserer Mailingliste. Sobald wir Neuigkeiten oder ein Angebot haben, informieren wir Sie per E-Mail.",
     range: "Zum Sortiment", retry: "Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     limited: "Sie haben es mehrmals versucht. Bitte versuchen Sie es später erneut.",
-    photo: "Die Fischtheke am Marktstand von Schaap’s", js: "Aktivieren Sie JavaScript, um sich anzumelden.",
+    photo: "Ein Mitarbeiter zeigt frische Austern hinter der Theke unseres Fischgeschäfts in der Herenstraat in Leiden", js: "Aktivieren Sie JavaScript, um sich anzumelden.",
   },
 } as const;
 

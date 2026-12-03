@@ -6,7 +6,7 @@ import { discountSignupCopy } from "@/lib/discount-signup";
 import { paginaMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
-const photo = "/images/schaaps/toonbank-marktkraam.webp";
+const photo = "/images/schaaps/oesters-in-de-winkel.webp";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -30,7 +30,7 @@ export default async function AanbiedingenPage({ params }: Props) {
         <p className="discount-intro">{t.intro}</p>
         <DiscountSignup locale={locale}/>
       </div>
-      <StaticResponsiveImage src={photo} alt={t.photo} width={1200} height={900} sizes="(max-width:760px) 100vw, 50vw" />
+      <StaticResponsiveImage src={photo} alt={t.photo} width={1600} height={1066} sizes="(max-width:760px) 100vw, 960px" />
     </div>
   </section>;
 }
