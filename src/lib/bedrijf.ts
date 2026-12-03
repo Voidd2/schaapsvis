@@ -57,7 +57,8 @@ export const BEDRIJF = {
   },
 
   maps: {
-    route: "https://maps.google.com/?q=Herenstraat+48,+2313+AL+Leiden",
+    route: "https://www.google.com/maps/dir/?api=1&destination=Schaap%27s+Vishandel%2C+Herenstraat+48%2C+2313+AL+Leiden&destination_place_id=ChIJMVt8MovGxUcR9VMl5eZLNgs",
+    kraamVoorschoten: "https://www.google.com/maps/place/Schaaps+Vis+voorschoten/@52.1225829,4.4419771,17z/data=!4m6!3m5!1s0x47c5c74635b61e77:0x78b108764457b2c3!8m2!3d52.1225829!4d4.4419771!16s%2Fg%2F11zxz9d9fv",
     profiel:
       "https://www.google.com/maps/place/Schaap%27s+Vishandel/@52.1517798,4.4891644,17z/data=!4m6!3m5!1s0x47c5c68b327c5b31:0xb364be6e52553f5!8m2!3d52.1517798!4d4.4891644!16s%2Fg%2F1ptw4b069",
   },
@@ -132,7 +133,7 @@ export const VERKOOPPUNTEN: Verkooppunt[] = [
     postcode: "2252 AA",
     plaats: "Voorschoten",
     dagen: "vrijdag 08:30–17:30",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Hoogvliet+Veurseweg+18+2252+AA+Voorschoten",
+    mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Schaaps+Vis+Voorschoten%2C+Veurseweg+18%2C+2252+AA+Voorschoten&destination_place_id=ChIJdx62NUbHxUcRw7JXRHYIsXg",
   },
 ];
 

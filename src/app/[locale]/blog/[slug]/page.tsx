@@ -14,7 +14,7 @@ import { blogCopy,blogCategory } from "@/lib/blog-copy";
 import { localizeRecipe } from "@/lib/recipe-localization";
 import { recepten } from "@/lib/recepten";
 import { paginaMetadata,kruimelSchema } from "@/lib/seo";
-import { bestelContact } from "@/lib/bestel-contact";
+import { bestelContact, voorschotenPickupUrl } from "@/lib/bestel-contact";
 import { Schema } from "@/components/Schema";
 import { Sectie,Vragen } from "@/components/ui/Sectie";
 import { PaginaKop,PaginaSlot } from "@/components/ui/PaginaKop";
@@ -53,7 +53,18 @@ export default async function BlogDetail({params}:Props){
  {nextArticles.length>0&&<section aria-labelledby="verder-lezen" className="mt-12"><h2 id="verder-lezen" className="text-2xl mb-5">{locale==="en"?"More about this topic":locale==="de"?"Mehr zu diesem Thema":"Meer over dit onderwerp"}</h2><ul className="grid sm:grid-cols-2 gap-5">{nextArticles.map(post=><li key={post.slug}><Link className="recipe-card group h-full" href={`/${locale}/blog/${post.slug}`}>{post.fotoUrl&&<Image src={post.fotoUrl} alt={post.fotoAlt} width={640} height={427} sizes="(max-width:640px) 100vw, 360px" className="w-full aspect-[3/2] object-cover" />}<div className="p-5"><p className="kapitaal mb-2">{blogCategory(post.categorie,locale)}</p><h3 className="text-xl leading-snug group-hover:underline underline-offset-4">{post.title} →</h3></div></Link></li>)}</ul></section>}
  <Link href={`/${locale}/blog`} className="inline-block mt-10 font-semibold underline underline-offset-4">← {c.back}</Link></Sectie>
  <Sectie grond="zand" smal><h2 className="text-[1.6rem] mb-2">{c.news}</h2><p className="mb-6 leading-relaxed">{c.newsIntro}</p><a href={BEDRIJF.socials.facebook} className="knop knop-navy" target="_blank" rel="noopener noreferrer">{c.follow} ↗</a></Sectie>
- <PaginaSlot titel={stall?c.slotLocal:c.slot} tekst={c.policy} knoppen={[{label:contact.label,href:contact.href,extern:true},...(stall?[{label:c.route,href:stall.mapsUrl,extern:true,soort:"lijn" as const}]:[]),{label:c.platter,href:`/${locale}/visschalen`,soort:"lijn"},{label:c.hours,href:`/${locale}/bezoek-ons`,soort:"lijn"}]} />
+ {stall ? (
+   <PaginaSlot titel={c.slotLocal} tekst={c.friday} knoppen={[
+     {label:contact.label,href:voorschotenPickupUrl(locale),extern:true},
+     {label:c.route,href:stall.mapsUrl,extern:true,soort:"lijn"},
+   ]} />
+ ) : (
+   <PaginaSlot titel={c.slot} tekst={c.policy} knoppen={[
+     {label:contact.label,href:contact.href,extern:true},
+     {label:c.platter,href:`/${locale}/visschalen`,soort:"lijn"},
+     {label:c.hours,href:`/${locale}/bezoek-ons`,soort:"lijn"},
+   ]} />
+ )}
  </>;
 }
 

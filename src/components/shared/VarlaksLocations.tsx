@@ -44,8 +44,10 @@ export function VarlaksLocations({ locale }: { locale: keyof typeof copy }) {
       <p className="varlaks-locations-intro">{c.intro}</p>
       <div className="varlaks-location-grid">{places.map(place => {
         const point = VERKOOPPUNTEN.find(item => item.id === place.id)!;
+        const detail = place.id === "winkel" ? "viswinkel-leiden"
+          : place.id === "voorschoten" ? "viswinkel-voorschoten" : "marktkraam-leiden";
         return <article key={place.id} className="varlaks-location-card">
-          <h3>{place.title}</h3>
+          <h3><Link className="underline underline-offset-4" href={`/${locale}/${detail}`}>{place.title}</Link></h3>
           <p>{point.adres.replace(", bij ", `, ${c.near} `).replace("Parkeerplaats", c.parking)}<br />{place.id === "winkel" ? `${BEDRIJF.adres.postcode} ` : ""}{point.plaats}</p>
           <ul>{place.hours.map(row => <li key={row.label}><span>{row.label}</span><strong>{row.time}</strong></li>)}</ul>
           {place.id === "winkel" && <p className="varlaks-location-closed">{c.closed}</p>}

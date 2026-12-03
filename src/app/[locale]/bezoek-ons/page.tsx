@@ -42,11 +42,6 @@ export default async function BezoekOnsPage({ params }: Props) {
     { id: "zaterdag", point: locations.find(point => point.id === "markt")!, day: 6 },
   ];
   const marketHours = openingRows("markt", locale);
-  const mapsRoute = new URL("https://www.google.com/maps/dir/");
-  mapsRoute.search = new URLSearchParams({
-    api: "1",
-    destination: `Hoogvliet, ${stall.straat}, ${stall.postcode} ${stall.plaats}`,
-  }).toString();
   await connection();
   const visit = scheduledCounters(new Date());
   const weekday = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "Europe/Amsterdam" }).format(visit.date);
@@ -107,7 +102,7 @@ export default async function BezoekOnsPage({ params }: Props) {
                 {openingRows("voorschoten", locale).map(row => <strong key={row.day}>{row.label} · {row.time}</strong>)}
               </div>
               <div className={styles.actions}>
-                <a className="knop knop-navy" href={mapsRoute.href}>{t("route")} ↗</a>
+                <a className="knop knop-navy" href={stall.mapsUrl}>{t("route")} ↗</a>
               </div>
               <Link className={styles.textLink} href={`/${locale}/viswinkel-voorschoten`}>{t("details")} →</Link>
             </div>

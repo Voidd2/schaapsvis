@@ -25,3 +25,12 @@ export function bestelContact(locale: string, product?: string) {
   const c = teksten[locale as keyof typeof teksten] ?? teksten.nl;
   return { label: c.label, href: whatsappLink(c.tekst) };
 }
+
+export function voorschotenPickupUrl(locale: string) {
+  const message = {
+    nl: "Hallo Schaap’s Vishandel, ik wil vrijdag graag vis afhalen bij de kraam in Voorschoten. Kunt u mij helpen met de beschikbaarheid en de prijs?",
+    en: "Hello Schaap’s Vishandel, I’d like to pick up fish at your Voorschoten stall on Friday. Could you tell me about availability and prices?",
+    de: "Hallo Schaap’s Vishandel, ich möchte am Freitag Fisch an Ihrem Stand in Voorschoten abholen. Können Sie mir sagen, was verfügbar ist und wie viel es kostet?",
+  };
+  return whatsappLink(message[locale === "en" || locale === "de" ? locale : "nl"]);
+}
