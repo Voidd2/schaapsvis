@@ -284,11 +284,6 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Prawn skewers are convenient for a barbecue or grill pan. Discuss the quantity and any marinade in advance. We stock Black Tiger prawns and arrange skewers on request. For making your own skewers or cooking loose prawns, choose our peeled Black Tiger prawns.",
     "Garnelenspieße eignen sich für Grill und Grillpfanne. Besprechen Sie Menge und eine eventuelle Marinade vorab. Wir führen Black-Tiger-Garnelen und bieten die Spieße auf Anfrage an. Zum eigenen Aufspießen oder losen Braten wählen Sie unsere geschälten Black-Tiger-Garnelen."
   ], related:["blacktiger-garnalen","coquilles"] },
-  "gamba-tempura": { text:[
-    "Tempura geeft garnalen een luchtige, krokante buitenkant. Het past als warm hapje met een dip of als aanvulling bij een rijstgerecht. Dit product is momenteel niet beschikbaar in ons assortiment. Zoekt u garnalen om zelf te bereiden, dan zijn de gepelde Black Tiger-garnalen een andere mogelijkheid; die hebben geen tempurabeslag.",
-    "Tempura gives prawns a light, crisp coating for warm snacks with a dip or rice dishes. This product is currently unavailable in our range. For prawns to cook yourself, peeled Black Tiger prawns are another option; they do not have a tempura coating.",
-    "Tempura gibt Garnelen eine leichte, knusprige Hülle für warme Häppchen mit Dip oder Reisgerichte. Dieses Produkt ist derzeit nicht in unserem Sortiment verfügbar. Zum eigenen Zubereiten sind geschälte Black-Tiger-Garnelen eine Alternative, allerdings ohne Tempurateig."
-  ], related:["blacktiger-garnalen","calamares"] },
   "gebakken-mosselen": { text:[
     "Gebakken mosselen hebben een krokant laagje rondom het zachte mosselvlees. Serveer ze als warme snack met saus apart of naast een frisse salade. Ze smaken het knapperigst kort na het bakken. Wilt u thuis een klassieke mosselpan maken, kies dan Zeeuwse mosselen in de schelp in plaats van deze bereide variant.",
     "Fried mussels have a crisp coating around soft mussel meat. Serve as a warm snack with sauce on the side or alongside a fresh salad. They are crunchiest soon after frying. For a classic mussel pot at home, choose mussels in their shells instead.",

@@ -211,16 +211,6 @@ const INTERNET_BEELDEN: Record<string, InternetPhoto> = {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
   },
-  "gamba-tempura": {
-    "src": "/images/assortiment-internet/gamba-tempura.jpg",
-    "kind": "serving",
-    "credit": {
-      "author": "些細な日常",
-      "source": "https://commons.wikimedia.org/wiki/File:Prawn-tempura-box.jpg",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-    }
-  },
   "wilde-zalmfilet": {
     "src": "/images/assortiment-internet/wilde-zalmfilet.png",
     "kind": "product",

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProductLinks } from "@/components/ProductLinks";
 import Image from "next/image";
 import { StaticResponsiveImage } from "@/components/StaticResponsiveImage";
 import type { Metadata } from "next";
@@ -28,6 +29,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
 }
 
 const FAQNL = [
+  { v: "Wilt u vrijdag vis ophalen in Voorschoten?", a: "Stuur ons via WhatsApp welke vis u wilt, voor hoeveel personen en hoe laat u vrijdag bij Hoogvliet wilt langskomen. We bespreken de beschikbaarheid en de prijs met u. Uw bestelling staat vast zodra we die hebben bevestigd." },
   { v: "Waar staat jullie visboer in Voorschoten?", a: "Schaap’s Vishandel staat elke vrijdag op de parkeerplaats bij Hoogvliet aan de Veurseweg 18, 2252 AA Voorschoten. Onze viskraam is open van 08:30 tot 17:30. Het is een wekelijkse kraam, geen vaste winkel die iedere dag open is." },
   { v: "Wat zijn de openingstijden in Voorschoten?", a: "Elke vrijdag van 08:30 tot 17:30. U kunt ’s ochtends langskomen of aan het einde van de middag nog vis meenemen voor het avondeten. Op andere dagen vindt u onze winkel aan de Herenstraat 48 in Leiden, dinsdag tot en met zaterdag." },
   { v: "Kan ik kibbeling en haring halen bij Hoogvliet?", a: "Ja, kibbeling en haring horen bij ons vaste assortiment. Bij de kibbeling kunt u kiezen uit ravigottesaus, knoflooksaus of cocktailsaus." },
@@ -57,7 +59,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     }} />
     <Schema data={[localSchema, kruimelSchema(locale, [{ naam: BEDRIJF.naamKort, pad: "/" }, { naam: t("Viswinkel Voorschoten"), pad: "/viswinkel-voorschoten" }])]} />
     <header className="fresh-hero"><div className="section-wrap fresh-hero-grid">
-      <div><p className="kapitaal">{t("Schaap’s Vishandel · sinds 1938")}</p><h1>{t("Visboer Voorschoten: elke vrijdag bij Hoogvliet")}</h1><p className="fresh-intro">{t("Bij onze viskraam haalt u haring met uitjes, een portie warme kibbeling of verse zalm om thuis te bereiden.")}</p><div className="mt-6 rounded-xl border border-sky-200 bg-white p-5"><p className="font-semibold text-lg">{t("Elke vrijdag · 08:30–17:30")}</p><p className="mt-1">{t("Parkeerplaats Hoogvliet · Veurseweg 18")}<br />{t("2252 AA Voorschoten")}</p><p className="mt-3 text-sm">{t("Ook aan het einde van de middag nog vis halen voor het avondeten.")}</p></div><div className="flex flex-wrap gap-3 mt-6"><a className="knop knop-rood" href={kraam.mapsUrl} target="_blank" rel="noopener noreferrer">{t("Route naar de viskraam")}</a><Link className="knop knop-lijn" href={`/${locale}/assortiment`}>{t("Bekijk ons visassortiment")}</Link></div></div>
+      <div><p className="kapitaal">{t("Schaap’s Vishandel · sinds 1938")}</p><h1>{t("Visboer Voorschoten: elke vrijdag bij Hoogvliet")}</h1><p className="fresh-intro">{t("Bij onze viskraam haalt u haring met uitjes, een portie warme kibbeling of verse zalm om thuis te bereiden.")}</p><div className="mt-6 rounded-xl border border-sky-200 bg-white p-5"><p className="font-semibold text-lg">{t("Elke vrijdag · 08:30–17:30")}</p><p className="mt-1">{t("Parkeerplaats Hoogvliet · Veurseweg 18")}<br />{t("2252 AA Voorschoten")}</p><p className="mt-3 text-sm">{t("Ook aan het einde van de middag nog vis halen voor het avondeten.")}</p></div><div className="flex flex-wrap gap-3 mt-6"><a className="knop knop-rood" href={kraam.mapsUrl} target="_blank" rel="noopener noreferrer">{t("Route naar de viskraam")}</a><Link prefetch={false} className="knop knop-lijn" href={`/${locale}/assortiment`}>{t("Bekijk ons visassortiment")}</Link></div></div>
       <figure>
         <StaticResponsiveImage src={kraamFoto.bestand} alt={fotoTaal.alt} width={1600} height={900}
           sizes="(max-width: 800px) 100vw, 50vw" loading="eager" fetchPriority="high" />
@@ -69,8 +71,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <p className="kapitaal mb-3">{t("Vis voor uw vrijdagavond")}</p>
         <h2 className="text-3xl mb-5">{t("Welke vis neemt u mee uit Voorschoten?")}</h2>
         <div className="lees">
-          <p>{t("Zoekt u een viswinkel in Voorschoten? Onze wekelijkse viskraam staat op vrijdag op de parkeerplaats bij de Hoogvliet. Tot 17.30 uur kunt u bij ons terecht voor verse vis, gebakken vis en heerlijke broodjes.")}</p>
-          <p>{t("Zalm uit de oven, gebakken kabeljauw of een snelle maaltijd met kibbeling? Vertel ons wat u wilt maken! We denken graag met u mee over de juiste porties, de bereiding en welke vis het beste bij uw maaltijd past.")}</p>
+          <p>{t("Wilt u vanavond vis uit de oven maken? Vraag bij onze blauw-witte kraam om een stuk zalm of kabeljauwfilet. Vertel ons met hoeveel mensen u eet en wat u erbij serveert. Dan helpen we u de porties te kiezen.")}</p>
+          <p>{t("Eet u de kibbeling meteen? Dan bakken we die graag vers voor u. Voor later raden we aan om de kibbeling koud mee te nemen. Zo blijven de stukjes in de zak minder aan elkaar plakken.")}</p>
+          <ProductLinks locale={locale} slugs={["kibbeling", "haring", "kabeljauwfilet"]} />
           <p>
             {t("In Leiden vindt u onze")} <Link className="underline" href={`/${locale}/viswinkel-leiden`}>{t("viswinkel aan de Herenstraat 48")}</Link>.{" "}
             {t("Op woensdag en zaterdag staan we ook op de")} <Link className="underline" href={`/${locale}/marktkraam-leiden`}>{t("Leidse markt")}</Link>.

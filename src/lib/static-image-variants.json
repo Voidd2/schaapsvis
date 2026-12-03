@@ -107,6 +107,48 @@
         "width": 1280,
         "bytes": 221304
       }
+    ],
+    "avif": [
+      {
+        "src": "/images/responsive/viskraam-hoogvliet-voorschoten-q48-b5b671c502bf-240.avif",
+        "width": 240,
+        "bytes": 3849
+      },
+      {
+        "src": "/images/responsive/viskraam-hoogvliet-voorschoten-q48-b5b671c502bf-320.avif",
+        "width": 320,
+        "bytes": 6608
+      },
+      {
+        "src": "/images/responsive/viskraam-hoogvliet-voorschoten-q48-b5b671c502bf-400.avif",
+        "width": 400,
+        "bytes": 10233
+      },
+      {
+        "src": "/images/responsive/viskraam-hoogvliet-voorschoten-q48-b5b671c502bf-480.avif",
+        "width": 480,
+        "bytes": 13980
+      },
+      {
+        "src": "/images/responsive/viskraam-hoogvliet-voorschoten-q48-b5b671c502bf-640.avif",
+        "width": 640,
+        "bytes": 24579
+      },
+      {
+        "src": "/images/responsive/viskraam-hoogvliet-voorschoten-q48-b5b671c502bf-768.avif",
+        "width": 768,
+        "bytes": 34565
+      },
+      {
+        "src": "/images/responsive/viskraam-hoogvliet-voorschoten-q48-b5b671c502bf-960.avif",
+        "width": 960,
+        "bytes": 53672
+      },
+      {
+        "src": "/images/responsive/viskraam-hoogvliet-voorschoten-q48-b5b671c502bf-1280.avif",
+        "width": 1280,
+        "bytes": 90136
+      }
     ]
   },
   "/images/schaaps/parkeerplaats-viskraam-voorschoten.webp": {
@@ -259,6 +301,48 @@
         "src": "/images/responsive/toonbank-herenstraat-leiden-258edbd4a8e1-960.webp",
         "width": 960,
         "bytes": 91958
+      }
+    ],
+    "avif": [
+      {
+        "src": "/images/responsive/toonbank-herenstraat-leiden-q48-258edbd4a8e1-240.avif",
+        "width": 240,
+        "bytes": 4047
+      },
+      {
+        "src": "/images/responsive/toonbank-herenstraat-leiden-q48-258edbd4a8e1-320.avif",
+        "width": 320,
+        "bytes": 6632
+      },
+      {
+        "src": "/images/responsive/toonbank-herenstraat-leiden-q48-258edbd4a8e1-400.avif",
+        "width": 400,
+        "bytes": 9848
+      },
+      {
+        "src": "/images/responsive/toonbank-herenstraat-leiden-q48-258edbd4a8e1-480.avif",
+        "width": 480,
+        "bytes": 13127
+      },
+      {
+        "src": "/images/responsive/toonbank-herenstraat-leiden-q48-258edbd4a8e1-640.avif",
+        "width": 640,
+        "bytes": 21017
+      },
+      {
+        "src": "/images/responsive/toonbank-herenstraat-leiden-q48-258edbd4a8e1-768.avif",
+        "width": 768,
+        "bytes": 28376
+      },
+      {
+        "src": "/images/responsive/toonbank-herenstraat-leiden-q48-258edbd4a8e1-960.avif",
+        "width": 960,
+        "bytes": 40836
+      },
+      {
+        "src": "/images/responsive/toonbank-herenstraat-leiden-q48-258edbd4a8e1-1200.avif",
+        "width": 1200,
+        "bytes": 68491
       }
     ]
   },

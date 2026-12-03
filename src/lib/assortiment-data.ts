@@ -724,18 +724,6 @@ export const products: Product[] = [
     "beschikbaar": "request"
   },
   {
-    "slug": "gamba-tempura",
-    "naam": "Gamba’s in tempura",
-    "desc": "Gamba's in een luchtig tempurabeslag, knapperig gefrituurd. Direct van de frituur het lekkerst, met een zoetzure dip.",
-    "categorie": "bereid",
-    "ingredienten": "Gamba's (Penaeus vannamei) [SCHAALDIEREN], tempurabeslag (TARWEBLOEM [GLUTEN], water, rijsmiddel), plantaardige olie. Bereid in frituurvet.",
-    "bevat": [
-      "SCHAALDIEREN",
-      "GLUTEN (tarwe)"
-    ],
-    "beschikbaar": "unavailable"
-  },
-  {
     "slug": "gebakken-mosselen",
     "naam": "Gebakken mosselen",
     "desc": "Gepaneerde en gebakken mosselen, knapperig van buiten en zacht van binnen. Lekker met knoflooksaus.",
@@ -889,7 +877,7 @@ const VOEDING_MAP: Record<string, keyof typeof VOEDING_PROFIELEN> = {
   rivierkreeftstaartjes: "schaaldier", krabpoten: "schaaldier", "halve-kreeft": "schaaldier",
   alikruiken: "schelp", "gamba-spiesen": "gamba",
   "zalm-dillesalade": "vissalade", haringsalade: "vissalade", mosselsalade: "vissalade",
-  "poke-bowl-zalm": "gemengd", "gamba-tempura": "kibbeling", visnuggets: "kibbeling",
+  "poke-bowl-zalm": "gemengd", visnuggets: "kibbeling",
   "gebakken-mosselen": "mossel",
   // uitbreiding 4
   tongfilet: "platvis", "wilde-zalmfilet": "zalm", heilbotfilet: "platvis",

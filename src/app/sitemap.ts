@@ -102,7 +102,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const taal of LOCALES) {
       regels.push({
         url: `${basis}/${taal}${pad}`,
-        lastModified: CONTENT_DATES[pad] ? new Date(CONTENT_DATES[pad]) : gewijzigd,
+        lastModified: CONTENT_DATES[pad || "/"] ? new Date(CONTENT_DATES[pad || "/"]) : gewijzigd,
         changeFrequency: frequentie,
         priority: prioriteit,
         alternates,
@@ -116,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (let page = 2; page <= last; page++) {
       const path = pagePath(section, page);
       for (const locale of LOCALES) {
-        regels.push({ url: `${basis}/${locale}${path}`, alternates: meertaligeAlternates(path) });
+        regels.push({ url: `${basis}/${locale}${path}`, lastModified: new Date(CONTENT_DATES[section]), alternates: meertaligeAlternates(path) });
       }
     }
   }

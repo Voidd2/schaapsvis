@@ -1,6 +1,6 @@
 "use client";
 import { PageLinks } from "@/components/PageLinks";
-import { PAGE_SIZE } from "@/lib/list-page";
+import { pageItems } from "@/lib/list-page";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useInteractive } from "@/lib/use-interactive";
@@ -29,7 +29,7 @@ export function ReceptenClient({items,locale,page,last}:{items:LocalizedRecipe[]
  const reset=()=>{setFilter(null);setSearch("");setFish("");setTime("");setLevel("");};
  const visible=items.filter(r=>(!filter||r.tags.includes(filter))&&(!fish||r.fishType===fish)&&(!time||r.minutes<=Number(time))&&(!level||r.moeilijkheid===level)&&[r.title,r.subtitle,...r.vanSchaap].join(" ").toLowerCase().includes(search.toLowerCase().trim()));
  const filtered=Boolean(filter||fish||time||level||search.trim());
- const shown=filtered?visible:visible.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ const shown=filtered?visible:pageItems(visible, page);
  return <><div id="recipe-filters" className="recipe-filters scroll-mt-32">
  <label className="recipe-search"><Search size={20} aria-hidden /><span className="sr-only">{c.search}</span><input type="search" disabled={!interactive} value={search} onChange={e=>setSearch(e.target.value)} placeholder={c.placeholder} /></label>
  <div className="recipe-selects"><label>{c.fish}<select disabled={!interactive} value={fish} onChange={e=>setFish(e.target.value)}><option value="">{c.allFish}</option>{fishTypes.map(({type,label})=><option key={type} value={type}>{label}</option>)}</select></label><label>{c.duration}<select disabled={!interactive} value={time} onChange={e=>setTime(e.target.value)}><option value="">{c.allTime}</option>{[15,20,30,45].map(t=><option key={t} value={t}>{c.upTo} {t} {c.minutes}</option>)}</select></label><label>{c.difficulty}<select disabled={!interactive} value={level} onChange={e=>setLevel(e.target.value)}><option value="">{c.allLevels}</option>{["Makkelijk","Gemiddeld","Uitdagend"].map(n=><option key={n} value={n}>{recipeLabel(n,locale)}</option>)}</select></label></div>

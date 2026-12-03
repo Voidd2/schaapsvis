@@ -83,14 +83,14 @@ export default async function HomePage({
               style={{ color: "var(--charcoal)" }}
             >
               {h.rich("inleiding", {
-                shop: text => <Link href={`/${locale}/viswinkel-leiden`} className="underline underline-offset-4">{text}</Link>,
-                market: text => <Link href={`/${locale}/marktkraam-leiden`} className="underline underline-offset-4">{text}</Link>,
-                stall: text => <Link href={`/${locale}/viswinkel-voorschoten`} className="underline underline-offset-4">{text}</Link>,
+                shop: text => <Link prefetch={false} href={`/${locale}/viswinkel-leiden`} className="underline underline-offset-4">{text}</Link>,
+                market: text => <Link prefetch={false} href={`/${locale}/marktkraam-leiden`} className="underline underline-offset-4">{text}</Link>,
+                stall: text => <Link prefetch={false} href={`/${locale}/viswinkel-voorschoten`} className="underline underline-offset-4">{text}</Link>,
               })}
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href={`/${locale}/bezoek-ons`} className="knop knop-navy">{locale === "nl" ? "Route en openingstijden" : locale === "de" ? "Anfahrt und Öffnungszeiten" : "Directions and opening hours"} →</Link>
-              <Link href={`/${locale}/assortiment`} className="knop knop-lijn">{h("knopVandaag")}</Link>
+              <Link prefetch={false} href={`/${locale}/bezoek-ons`} className="knop knop-navy">{locale === "nl" ? "Route en openingstijden" : locale === "de" ? "Anfahrt und Öffnungszeiten" : "Directions and opening hours"} →</Link>
+              <Link prefetch={false} href={`/${locale}/assortiment`} className="knop knop-lijn">{h("knopVandaag")}</Link>
             </div>
 
           </div>
@@ -126,7 +126,7 @@ export default async function HomePage({
               if(!photo) return null;
               return (
                 <li key={slug}>
-                  <Link href={productHref(locale, p.slug)} className="home-product-card block group">
+                  <Link prefetch={false} href={productHref(locale, p.slug)} className="home-product-card block group">
                     {/* Geen kader en geen eigen achtergrond: de uitsnede staat
                         al op wit, dus zo lijkt de vis op de pagina te liggen. */}
                     <Image

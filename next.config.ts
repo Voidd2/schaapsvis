@@ -42,6 +42,14 @@ const nextConfig: NextConfig = {
           permanent: true,
         })),
       ),
+      // Retired city pages now point directly to the local pickup information.
+      ...["leiden", "voorschoten"].flatMap(city =>
+        ["nl", "en", "de", ""].map(locale => ({
+          source: `${locale ? "/" + locale : ""}/bezorgen/${city}`,
+          destination: `/${locale || "nl"}/viswinkel-${city}`,
+          permanent: true,
+        })),
+      ),
       // Algemene bezorgpagina's zijn vervallen: alleen visschalen zijn online te bestellen.
       ...["nl", "en", "de"].map((locale) => ({
         source: `/${locale}/bezorgen/:pad*`,

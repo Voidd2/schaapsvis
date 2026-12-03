@@ -11,6 +11,10 @@ const counterPhotos = [
  '/images/schaaps/haring-viskraam-voorschoten.webp',
  '/images/schaaps/vrijdag-bij-de-viskraam.webp',
 ];
+const locationPhotos = [
+ '/images/schaaps/viskraam-hoogvliet-voorschoten.webp',
+ '/images/schaaps/toonbank-herenstraat-leiden.webp',
+];
 const homepagePhotos = [
  '/images/schaaps/haring-oesters-viskraam-voorschoten.webp',
  '/images/varlaks/zalmfilet-1200.webp',
@@ -78,7 +82,7 @@ for(const src of sources){
   variants.push({src:url,width,bytes:bytes.length});
  }
  const entry={sha256:hash,originalBytes:original.length,variants};
- if (homepagePhotos.includes(src)) {
+ if (homepagePhotos.includes(src) || locationPhotos.includes(src)) {
    entry.avif = [];
    const maxWidth = Math.min(metadata.width, 1280);
    const avifWidths = [240, 320, 400, 480, 640, 768, 960].filter(w => w < maxWidth).concat(maxWidth);

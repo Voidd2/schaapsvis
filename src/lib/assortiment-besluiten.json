@@ -69,7 +69,8 @@
     "zeewolf",
     "zwaardvis",
     "surimisalade",
-    "gerookte-wilde-zalm"
+    "gerookte-wilde-zalm",
+    "gamba-tempura"
   ],
   "aliases": {
     "kabeljauw": "/assortiment/kabeljauwfilet",
@@ -95,7 +96,6 @@
     "dorade": "shop-always",
     "dorade-filet": "shop-always",
     "fine-de-claire-oesters": "oyster-choice",
-    "gamba-tempura": "unavailable",
     "gamba-kroketten": "unavailable",
     "gamba-spiesen": "request",
     "garnalenkroketten": "sometimes",

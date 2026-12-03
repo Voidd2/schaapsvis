@@ -1,4 +1,4 @@
-import { PAGE_SIZE, pagePath, listPage } from "@/lib/list-page";
+import { PAGE_SIZE, pageItems, pagePath, listPage, listDescription } from "@/lib/list-page";
 import { PageLinks } from "@/components/PageLinks";
 import Link from "next/link";
 import { StaticResponsiveImage as Image } from "@/components/StaticResponsiveImage";
@@ -13,11 +13,25 @@ import { paginaMetadata } from "@/lib/seo";
 import { BEDRIJF } from "@/lib/bedrijf";
 import { Schema } from "@/components/Schema";
 type Props={params:Promise<{locale:string}>;searchParams:Promise<{pagina?:string|string[]}>};
-export async function generateMetadata({params,searchParams}:Props):Promise<Metadata>{const {locale}=await params,c=blogCopy(locale);const {page}=listPage((await searchParams).pagina,blogPostsGesorteerd.length);return paginaMetadata({locale,pad:pagePath("/blog",page),title:page===1?c.metaTitle:c.metaTitle+" · "+page,description:c.metaDescription});}
+function orderedItems(locale: string) {
+  return blogPostsGesorteerd.map(p=>localizeBlog(p,locale));
+}
+
+export async function generateMetadata({params, searchParams}: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const c = blogCopy(locale);
+  const { page } = listPage((await searchParams).pagina, blogPostsGesorteerd.length);
+  return paginaMetadata({
+    locale, pad: pagePath("/blog", page),
+    title: page === 1 ? c.metaTitle : c.metaTitle + " · " + page,
+    description: page === 1 ? c.metaDescription
+      : listDescription(locale, page, pageItems(orderedItems(locale), page), "blog"),
+  });
+}
 export default async function BlogIndex({params,searchParams}:Props){
- const {locale}=await params,c=blogCopy(locale),posts=blogPostsGesorteerd.map(p=>localizeBlog(p,locale)),contact=bestelContact(locale);
+ const {locale}=await params,c=blogCopy(locale),posts=orderedItems(locale),contact=bestelContact(locale);
  const {page,last}=listPage((await searchParams).pagina,blogPostsGesorteerd.length);
- const visiblePosts=posts.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ const visiblePosts=pageItems(posts, page);
  return <><Schema data={{"@context":"https://schema.org","@type":"ItemList",name:c.blog,itemListElement:visiblePosts.map((p,i)=>({"@type":"ListItem",position:(page-1)*PAGE_SIZE+i+1,url:`${BEDRIJF.domein}/${locale}/blog/${p.slug}`,name:p.title}))}} />
  <PaginaKop kruimels={[{naam:BEDRIJF.naamKort,href:`/${locale}`},{naam:c.blog}]} label={c.label} titel={c.title} intro={c.intro} knoppen={[{label:c.calendar,href:`/${locale}/viskalender`},{label:contact.label,href:contact.href,extern:true,soort:"lijn"}]} feiten={[{label:c.articles,waarde:String(posts.length)},{label:c.topics,waarde:c.topicsValue},{label:c.language,waarde:c.languageValue}]} />
  <Sectie grond="papier"><Kop label={c.overview} titel={c.knowledge} intro={c.knowledgeIntro} /><ul id="lijst" className="scroll-mt-32 grid sm:grid-cols-2 lg:grid-cols-3 gap-7">{visiblePosts.map(p=><li key={p.slug}><Link href={`/${locale}/blog/${p.slug}`} className="recipe-card group">
