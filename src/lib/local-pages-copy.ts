@@ -9,7 +9,7 @@ const LEIDEN = {
     description: "Bezoek Schaap’s Vishandel aan de Herenstraat 48 in Leiden voor verse kabeljauw, zalm, oesters, haring en warme kibbeling. Bekijk de openingstijden en route.",
     name: "Viswinkel Leiden",
     title: "Viswinkel in Leiden aan de Herenstraat",
-    intro: "In 1938 opende Gerrit Schaap zijn viswinkel aan de Herenstraat 48. Vandaag kunt u op datzelfde adres terecht voor verse vis, haring van het mes en warme kibbeling.",
+    intro: "Gerrit Schaap opende in 1938 onze viswinkel aan de Herenstraat 48. Als visboer in Leiden helpen we u daar nog steeds graag aan verse vis voor het avondeten. Trek in iets voor onderweg? We snijden de haring voor u aan de toonbank en bakken de kibbeling goudbruin.",
     heading: "Verse vis voor thuis",
     paragraphs: ["Aan de toonbank vindt u kabeljauwfilet, VÅRLAKS-zalm uit Noord-Noorwegen en oesters. Vertel ons wat u wilt maken en voor hoeveel personen. We snijden de zalm voor u op maat en geven graag advies over de bereiding."],
     shop: {

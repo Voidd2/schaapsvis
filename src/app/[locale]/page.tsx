@@ -82,7 +82,11 @@ export default async function HomePage({
               className="text-[1.1rem] leading-relaxed max-w-xl mb-8"
               style={{ color: "var(--charcoal)" }}
             >
-              {h("inleiding")}
+              {h.rich("inleiding", {
+                shop: text => <Link href={`/${locale}/viswinkel-leiden`} className="underline underline-offset-4">{text}</Link>,
+                market: text => <Link href={`/${locale}/marktkraam-leiden`} className="underline underline-offset-4">{text}</Link>,
+                stall: text => <Link href={`/${locale}/viswinkel-voorschoten`} className="underline underline-offset-4">{text}</Link>,
+              })}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href={`/${locale}/bezoek-ons`} className="knop knop-navy">{locale === "nl" ? "Route en openingstijden" : locale === "de" ? "Anfahrt und Öffnungszeiten" : "Directions and opening hours"} →</Link>

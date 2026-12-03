@@ -24,9 +24,9 @@ const products = [
   { slug: "varlaks-zalm", photo: "/images/schaaps/varlaks-viskraam-voorschoten.webp" },
 ];
 const marketLabels = {
-  nl: { overview: "De viskraam van Schaap’s op de Leidse markt met klanten", herring: "Een medewerker snijdt haring aan de marktkraam", salmon: "Zalmfilets in de viskraam", friday: "Meer over onze vrijdagkraam" },
-  en: { overview: "Schaap’s fish stall at Leiden market with customers", herring: "A member of staff slicing herring at the market stall", salmon: "Salmon fillets at the fish stall", friday: "More about our Friday stall" },
-  de: { overview: "Schaap’s Fischstand auf dem Leidener Markt mit Kundschaft", herring: "Ein Mitarbeiter schneidet Hering am Marktstand", salmon: "Lachsfilets am Fischstand", friday: "Mehr über unseren Freitagsstand" },
+  nl: { overview: "De viskraam van Schaap’s op de Leidse markt met klanten", herring: "Een medewerker snijdt haring aan de marktkraam", salmon: "Zalmfilets in de viskraam", friday: "Viskraam in Voorschoten op vrijdag" },
+  en: { overview: "Schaap’s fish stall at Leiden market with customers", herring: "A member of staff slicing herring at the market stall", salmon: "Salmon fillets at the fish stall", friday: "Friday fish stall in Voorschoten" },
+  de: { overview: "Schaap’s Fischstand auf dem Leidener Markt mit Kundschaft", herring: "Ein Mitarbeiter schneidet Hering am Marktstand", salmon: "Lachsfilets am Fischstand", friday: "Fischstand in Voorschoten am Freitag" },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -102,6 +102,7 @@ export default async function Page({ params }: Props) {
           <h2 id="market-days">{copy.heading}</h2>
           {copy.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           <div className={styles.storyLinks}>
+            <Link href={`/${lang}/viswinkel-leiden`}>{ui.shop} · Herenstraat 48, Leiden</Link>
             <Link href={`/${lang}/varlaks#certificaten`}>{ui.cert}</Link>
             <Link href={`/${lang}/recepten`}>{ui.recipes}</Link>
             <Link href={`/${lang}/viskalender`}>{ui.calendar}</Link>

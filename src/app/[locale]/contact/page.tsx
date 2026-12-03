@@ -1,5 +1,5 @@
 import { ShopHours } from "@/components/shared/ShopHours";
-import Link from "next/link";
+import { LocationLinks } from "@/components/LocationLinks";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { JsonLd } from "@/components/JsonLd";
@@ -34,7 +34,6 @@ export default async function ContactPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contactPage" });
-  const visit = await getTranslations({ locale, namespace: "bezoekPage" });
   const nav = await getTranslations({ locale, namespace: "nav" });
   const g = await getTranslations({ locale, namespace: "gedeeld" });
   const p = await getTranslations({ locale, namespace: "plekken" });
@@ -136,13 +135,7 @@ export default async function ContactPage({
                 <dd className="text-[0.95rem]" style={{ color: "var(--charcoal)" }}>
                   <ShopHours locale={locale} />
                   <p>{p("zoMa")} · {p("gesloten")}</p>
-                  <Link
-                    href={`/${locale}/viswinkel-leiden`}
-                    className="inline-block mt-3 text-sm font-semibold underline underline-offset-4"
-                    style={{ color: "var(--navy)" }}
-                  >
-                    {visit("shopLink")} &rarr;
-                  </Link>
+                  <LocationLinks locale={locale} />
                 </dd>
               </div>
             </dl>
