@@ -6,7 +6,7 @@ import { Schema } from "@/components/Schema";
 import { JsonLd } from "@/components/JsonLd";
 import { Sectie, Vragen } from "@/components/ui/Sectie";
 import { PaginaSlot } from "@/components/ui/PaginaKop";
-import { paginaMetadata, kruimelSchema } from "@/lib/seo";
+import { paginaMetadata, kruimelSchema, voorschotenSchema } from "@/lib/seo";
 import { BEDRIJF, VERKOOPPUNTEN } from "@/lib/bedrijf";
 import { voorschotenPickupUrl } from "@/lib/bestel-contact";
 import { blogPosts } from "@/lib/blog";
@@ -42,21 +42,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const FAQ=FAQNL.map(q=>({v:t(q.v),a:t(q.a)}));
   const kraam = VERKOOPPUNTEN.find(p => p.id === "voorschoten")!;
   const pickupUrl = voorschotenPickupUrl(locale);
-  const localSchema = {
-    "@context": "https://schema.org", "@type": "GroceryStore",
-    "@id": `${BEDRIJF.domein}/#kraam-voorschoten`,
-    name: t("Schaap’s Vishandel — vrijdagse viskraam Voorschoten"),
-    description: t("Wekelijkse viskraam op de parkeerplaats bij Hoogvliet in Voorschoten, elke vrijdag van 08:30 tot 17:30."),
-    url: `${BEDRIJF.domein}/${locale}/viswinkel-voorschoten`,
-    telephone: BEDRIJF.telefoon.e164,
-    image: BEDRIJF.domein + kraamFoto.bestand,
-    address: { "@type": "PostalAddress", streetAddress: kraam.straat, postalCode: kraam.postcode, addressLocality: "Voorschoten", addressRegion: "Zuid-Holland", addressCountry: "NL" },
-    hasMap: BEDRIJF.maps.kraamVoorschoten,
-    parentOrganization: { "@id": `${BEDRIJF.domein}/#organisatie` },
-    openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: "08:30", closes: "17:30" }],
-  };
+  const localSchema = voorschotenSchema(locale);
   return <>
-    <JsonLd locale={locale} />
+    <JsonLd locale={locale} locations="none" />
     <Schema data={{
       "@context": "https://schema.org", "@type": "WebPage",
       "@id": `${BEDRIJF.domein}/${locale}/viswinkel-voorschoten#webpage`,

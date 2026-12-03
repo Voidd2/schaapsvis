@@ -1,13 +1,13 @@
 import { Schema } from "@/components/Schema";
 import {
   winkelSchema,
+  voorschotenSchema,
   organisatieSchema,
   websiteSchema,
 } from "@/lib/seo";
 
 /**
- * De vaste gegevens die op elke pagina horen: de winkel, de organisatie, de
- * site zelf en de bezorgdienst.
+ * Selecteer de vestigingen die op deze pagina centraal staan.
  *
  * Wat er bewust NIET in staat: een aggregateRating met de Google-beoordelingen.
  * Google staat niet toe dat je beoordelingen die op een ándere site zijn
@@ -16,11 +16,12 @@ import {
  * maatregel. De beoordelingen worden wél gewoon getoond, met bronvermelding en
  * een link naar het Google-profiel, want daar mag je klanten prima op wijzen.
  */
-export function JsonLd({ locale = "nl" }: { locale?: string }) {
+export function JsonLd({ locale = "nl", locations = "shop" }: { locale?: string; locations?: "shop" | "both" | "none" }) {
   return (
     <Schema
       data={[
-        winkelSchema(locale),
+        ...(locations === "none" ? [] : [winkelSchema(locale)]),
+        ...(locations === "both" ? [voorschotenSchema(locale)] : []),
         organisatieSchema(),
         websiteSchema(locale),
 

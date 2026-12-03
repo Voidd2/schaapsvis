@@ -52,7 +52,7 @@ export default async function BezoekOnsPage({ params }: Props) {
   const stallAlt = locale === "de" || locale === "en" ? voorschotenPhoto.vertalingen[locale].alt : voorschotenPhoto.alt;
 
   return <>
-    <JsonLd locale={locale} />
+    <JsonLd locale={locale} locations="both" />
     <Schema data={kruimelSchema(locale, breadcrumbs)} />
     <section id="locatieoverzicht" className={styles.hero} aria-labelledby="visit-title">
       <div className="section-wrap">

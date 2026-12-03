@@ -68,7 +68,7 @@ export default async function HomePage({
 
   return (
     <div className="home-page">
-      <JsonLd locale={locale} />
+      <JsonLd locale={locale} locations="both" />
 
       <section className="home-hero" style={{ backgroundColor: "var(--cream)" }}>
         <div className="site-container grid md:grid-cols-[1.02fr_0.98fr] gap-10 lg:gap-16 items-center py-8 md:py-12">

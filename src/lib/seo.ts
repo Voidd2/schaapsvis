@@ -1,7 +1,9 @@
 import { openingHours } from "@/lib/openingHours";
 import { CONTENT_DATES } from "@/lib/content-dates";
 import type { Metadata } from "next";
-import { BEDRIJF, ADRES_REGEL } from "@/lib/bedrijf";
+import { BEELD } from "./beeld";
+import { voorschotenText } from "./voorschoten-copy";
+import { BEDRIJF, ADRES_REGEL, VERKOOPPUNTEN } from "@/lib/bedrijf";
 import { BEZORGING, GEMEENTEN, kostenVoor } from "@/lib/bezorging";
 
 /**
@@ -110,12 +112,13 @@ export function winkelSchema(locale: string) {
         : locale === "en"
           ? "Family fishmonger at Herenstraat 48 in Leiden, trading since 1938. Fresh and smoked fish, seafood platters and personal advice."
           : "Viswinkel aan de Herenstraat 48 in Leiden, sinds 1938. Verse en gerookte vis, visschalen en persoonlijk advies over herkomst en bereiding.",
-    url: `${BEDRIJF.domein}/${locale}`,
+    url: `${BEDRIJF.domein}/${locale}/viswinkel-leiden`,
+    parentOrganization: { "@id": `${BEDRIJF.domein}/#organisatie` },
     telephone: BEDRIJF.telefoon.e164,
     address: ADRES,
     geo: GEO,
     hasMap: BEDRIJF.maps.profiel,
-    image: `${BEDRIJF.domein}/og-image.png`,
+    image: BEDRIJF.domein + BEELD.winkelGevel.bestand,
     logo: `${BEDRIJF.domein}/images/brand/schaapsvis-logo-192.png?v=2`,
     foundingDate: BEDRIJF.opgericht,
     founder: { "@type": "Person", name: BEDRIJF.oprichter },
@@ -125,6 +128,26 @@ export function winkelSchema(locale: string) {
     openingHoursSpecification: OPENINGSTIJDEN,
     sameAs: [BEDRIJF.socials.facebook, BEDRIJF.socials.instagram, BEDRIJF.maps.profiel],
     knowsLanguage: ["nl", "en", "de"],
+  };
+}
+
+export function voorschotenSchema(locale: string) {
+  const kraam = VERKOOPPUNTEN.find(p => p.id === "voorschoten")!;
+  const hours = openingHours.voorschoten[0];
+  const t = (text: string) => voorschotenText(text, locale);
+  return {
+    "@context": "https://schema.org", "@type": "GroceryStore",
+    "@id": `${BEDRIJF.domein}/#kraam-voorschoten`,
+    name: t("Schaap’s Vishandel — vrijdagse viskraam Voorschoten"),
+    description: t("Wekelijkse viskraam op de parkeerplaats bij Hoogvliet in Voorschoten, elke vrijdag van 08:30 tot 17:30."),
+    url: `${BEDRIJF.domein}/${locale}/viswinkel-voorschoten`,
+    telephone: BEDRIJF.telefoon.e164,
+    image: BEDRIJF.domein + BEELD.marktVoorschoten.bestand,
+    address: { "@type": "PostalAddress", streetAddress: kraam.straat, postalCode: kraam.postcode, addressLocality: "Voorschoten", addressRegion: "Zuid-Holland", addressCountry: "NL" },
+    geo: { "@type": "GeoCoordinates", latitude: 52.1225829, longitude: 4.4419771 },
+    hasMap: BEDRIJF.maps.kraamVoorschoten,
+    parentOrganization: { "@id": `${BEDRIJF.domein}/#organisatie` },
+    openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: hours.open, closes: hours.close }],
   };
 }
 

@@ -1663,3 +1663,24 @@ assert.equal(analyticsTarget("mailto:private@example.test?body=private", env.SIT
 assert.equal(analyticsTarget("tel:+31600000000", env.SITE_ORIGIN), "contact:phone");
 assert.equal(analyticsTarget("javascript:alert(1)", env.SITE_ORIGIN), "");
 console.log("Analytics aggregation, date boundaries and privacy checks passed.");
+for (const id of ["voorschoten", "winkel", "markt", "markt-woensdag"]) {
+  assert.equal(analyticsTarget("route:" + id, env.SITE_ORIGIN), "route:" + id);
+}
+assert.equal(analyticsTarget("route:unknown", env.SITE_ORIGIN), "");
+assert.equal(analyticsTarget("route:winkel?text=private", env.SITE_ORIGIN), "");
+for (const [path, target, n] of [
+  ["/en/bezoek-ons", "route:voorschoten", 3], ["/nl", "route:voorschoten", 2],
+  ["/nl/viswinkel-leiden", "external:www.google.com", 8],
+  ["/nl/viswinkel-leiden", "contact:phone", 1],
+  ["/de/viswinkel-voorschoten", "external:wa.me", 2],
+  ["/nl/viswinkel-voorschoten", "contact:whatsapp", 1],
+  ["/en/viswinkel-voorschoten", "", 7], ["/nl/viswinkel-voorschoten", "", 2],
+]) seedAnalytics.run("2026-11-03", target ? "link_click" : "page_view", path, target, n, "2026-11-03T12:00:00Z");
+seedAnalytics.run("2026-10-28", "link_click", "/nl", "route:markt", 99, "2026-10-28T12:00:00Z");
+const localReport = await buildAnalyticsReport(env, 7, new Date("2026-11-04T15:00:00Z"));
+assert.deepEqual(localReport.local.routes, { "route:voorschoten": 5 });
+assert.deepEqual(localReport.local.pages.map(row => ({ ...row })).sort((a,b) => a.page.localeCompare(b.page)), [
+  { page: "/viswinkel-leiden", views: 0, phone: 1, whatsapp: 0 },
+  { page: "/viswinkel-voorschoten", views: 9, phone: 0, whatsapp: 3 },
+]);
+console.log("Local route and contact attribution passed.");

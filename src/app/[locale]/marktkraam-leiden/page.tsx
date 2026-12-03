@@ -47,7 +47,7 @@ export default async function Page({ params }: Props) {
   const fridayPhoto = BEELD.marktVoorschoten;
 
   return <div data-market-page className={styles.page}>
-    <JsonLd locale={lang} />
+    <JsonLd locale={lang} locations="both" />
     <Schema data={[kruimelSchema(lang, [{ naam: BEDRIJF.naamKort, pad: "/" }, { naam: copy.name, pad: pagePath }])]} />
     <header className={styles.hero}>
       <div className={styles.wrap}>

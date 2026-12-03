@@ -6,8 +6,11 @@ export function publicAnalyticsPath(value) {
   return path;
 }
 
+const routes = ["route:winkel", "route:voorschoten", "route:markt-woensdag", "route:markt"];
+
 export function analyticsTarget(value, origin) {
   if (typeof value !== "string" || value.length > 500) return "";
+  if (routes.includes(value)) return value;
   try {
     const url = new URL(value, origin);
     if (url.protocol === "tel:") return "contact:phone";
@@ -25,7 +28,7 @@ export async function analyticsReport(env, days, now = new Date()) {
   const where = "FROM site_analytics_daily WHERE day >= ? AND day <= ?";
   const metrics = "COALESCE(SUM(CASE WHEN event='page_view' THEN count ELSE 0 END),0) AS views, COALESCE(SUM(CASE WHEN event='link_click' THEN count ELSE 0 END),0) AS clicks";
   // Aggregate before limiting rankings: totals must not silently stop at 2,000 rows.
-  const [summary, daily, pages, destinations, legacy, subscriptions] = await env.DB.batch([
+  const [summary, daily, pages, destinations, legacy, subscriptions, routeCounts, localPages] = await env.DB.batch([
     env.DB.prepare(`SELECT ${metrics}, COALESCE(SUM(CASE WHEN event='link_click' AND target IN ('contact:whatsapp','external:wa.me','external:api.whatsapp.com','external:web.whatsapp.com') THEN count ELSE 0 END),0) AS whatsapp, COALESCE(SUM(CASE WHEN target='contact:phone' THEN count ELSE 0 END),0) AS phone, MAX(updated_at) AS lastEventAt ${where}`).bind(since, until),
     env.DB.prepare(`SELECT day, ${metrics} ${where} GROUP BY day ORDER BY day`).bind(since, until),
     env.DB.prepare(`SELECT path, ${metrics} ${where} GROUP BY path ORDER BY views DESC, clicks DESC, path LIMIT 30`).bind(since, until),
@@ -37,12 +40,25 @@ export async function analyticsReport(env, days, now = new Date()) {
       COALESCE(SUM(status='subscribed'),0) AS active,
       COALESCE(SUM(created_at>=? AND created_at<?),0) AS newInPeriod
       FROM newsletter_subscriptions`).bind(`${since}T00:00:00.000Z`, new Date(Date.parse(`${until}T00:00:00Z`)+86400000).toISOString()),
+    // Routes count by destination site-wide. Phone and WhatsApp count by source page.
+    env.DB.prepare(`SELECT target, SUM(count) AS clicks ${where}
+      AND event='link_click' AND target IN (?,?,?,?) GROUP BY target`).bind(since, until, ...routes),
+    env.DB.prepare(`SELECT substr(path,4) AS page,
+      SUM(CASE WHEN event='page_view' THEN count ELSE 0 END) AS views,
+      SUM(CASE WHEN event='link_click' AND target='contact:phone' THEN count ELSE 0 END) AS phone,
+      SUM(CASE WHEN event='link_click' AND target IN ('contact:whatsapp','external:wa.me','external:api.whatsapp.com','external:web.whatsapp.com') THEN count ELSE 0 END) AS whatsapp
+      ${where} AND substr(path,4) IN ('/viswinkel-leiden','/viswinkel-voorschoten')
+      GROUP BY substr(path,4)`).bind(since, until),
   ]);
   const byDay = new Map((daily.results || []).map(row => [row.day, row]));
   return {
     enabled: env.ANALYTICS_ENABLED === "on", since, until, days, timezone: "UTC", generatedAt: now.toISOString(),
     summary: summary.results[0], pages: pages.results || [], destinations: destinations.results || [], rows: legacy.results || [],
     subscriptions: subscriptions.results[0],
+    local: {
+      routes: Object.fromEntries(routeCounts.results.map(row => [row.target, row.clicks])),
+      pages: localPages.results,
+    },
     daily: Array.from({ length: days }, (_, i) => {
       const day = new Date(Date.parse(`${since}T00:00:00Z`) + i * 86400000).toISOString().slice(0, 10);
       return byDay.get(day) || { day, views: 0, clicks: 0 };
