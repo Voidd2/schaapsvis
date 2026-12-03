@@ -40,6 +40,11 @@ export function SiteAnalyticsPortal({ locale }: { locale: string }) {
  const date = (value: string, withTime = false) => new Intl.DateTimeFormat(language, { dateStyle: "medium", ...(withTime ? { timeStyle: "short" as const } : {}), timeZone: "UTC" }).format(new Date(value));
  useEffect(() => {
   const controller = new AbortController();
+  const timeout = window.setTimeout(() => {
+    controller.abort();
+    setLoading(false);
+    setError(c.failed);
+  }, 20000);
   fetch(`/api/members/admin/analytics?days=${days}`, { credentials: "same-origin", cache: "no-store", signal: controller.signal })
    .then(async response => {
     if (!response.ok) throw new Error([401, 403].includes(response.status) ? "denied" : "failed");
@@ -49,8 +54,8 @@ export function SiteAnalyticsPortal({ locale }: { locale: string }) {
    })
    .then(data => { if (!controller.signal.aborted) { setReport(data); setError(""); } })
    .catch(reason => { if (!controller.signal.aborted) { setReport(null); setError(reason.message === "denied" ? c.denied : c.failed); } })
-   .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-  return () => controller.abort();
+   .finally(() => { window.clearTimeout(timeout); if (!controller.signal.aborted) setLoading(false); });
+  return () => { window.clearTimeout(timeout); controller.abort(); };
  }, [days, refresh, c.denied, c.failed]);
  function reload() { setLoading(true); setReport(null); setError(""); setRefresh(value => value + 1); }
  const targetLabel = (target: string) => target === "contact:phone" ? c.phone : target === "contact:email" ? c.email : ["contact:whatsapp", "external:wa.me", "external:api.whatsapp.com", "external:web.whatsapp.com"].includes(target) ? c.whatsapp : routeLabel(target, language) ?? target.replace(/^external:/, "");

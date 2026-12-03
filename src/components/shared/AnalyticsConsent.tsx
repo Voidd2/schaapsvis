@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { VERKOOPPUNTEN } from "@/lib/bedrijf";
+import { routeTarget } from "@/lib/route-links";
 import { usePathname } from "next/navigation";
 import { flushVisitErasures, recordVisitPage, setVisitChoice, sharedVisitVersion, visitChanged } from "@/lib/signup-visit";
 import { visitConsentVersion } from "@/lib/signup-visit-path.mjs";
@@ -103,10 +103,10 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
       const anchor = (event.target as HTMLElement | null)?.closest("a[href]");
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const target = new URL(anchor.href);
-      const point = VERKOOPPUNTEN.find(p => p.mapsUrl === target.href);
+      const route = routeTarget(target.href);
       // Drafts may contain wishes/allergies: record only the destination path.
       target.search = ""; target.hash = "";
-      send("link_click", pathname, point ? `route:${point.id}` : target.href);
+      send("link_click", pathname, route ?? target.href);
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
