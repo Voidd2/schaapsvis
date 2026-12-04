@@ -62,7 +62,8 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
       <h2 className="text-3xl mb-4">{c.heading}</h2>
       <div className="lees">{c.paragraphs.map(p => <p key={p}>{p}</p>)}</div>
       {c.shop ? <>
-        <ProductLinks locale={locale} slugs={["kabeljauwfilet", "varlaks-zalm", "creuse-oesters"]} />
+        <ProductLinks locale={locale} slugs={["scholfilet", "kabeljauwfilet", "varlaks-zalm", "creuse-oesters"]} />
+        <Link prefetch={false} className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/assortiment`}>{u.range} →</Link>
         <h2 className="text-3xl mt-8 mb-4">{c.shop.lunchHeading}</h2>
         <p className="leading-relaxed">{c.shop.lunchText}</p>
         <ProductLinks locale={locale} slugs={["broodje-haring", "kibbeling", "lekkerbek"]} />

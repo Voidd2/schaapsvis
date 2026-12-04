@@ -6,12 +6,12 @@ export const LOCAL_UI={nl:{route:"Route op Google Maps",locations:"Waar en wanne
 const LEIDEN = {
   nl: {
     meta: "Viswinkel in Leiden | Schaap’s Vishandel, Herenstraat 48",
-    description: "Bezoek Schaap’s Vishandel aan de Herenstraat 48 in Leiden voor verse kabeljauw, zalm, oesters, haring en warme kibbeling. Bekijk de openingstijden en route.",
+    description: "Verse vis kopen in Leiden? Kom naar Schaap’s aan de Herenstraat 48 voor zalm, kabeljauw, haring en versgebakken kibbeling. Bekijk de openingstijden en route.",
     name: "Viswinkel Leiden",
     title: "Viswinkel in Leiden aan de Herenstraat",
     intro: "Gerrit Schaap opende in 1938 onze viswinkel aan de Herenstraat 48. Als visboer in Leiden helpen we u daar nog steeds graag aan verse vis voor het avondeten. Trek in iets voor onderweg? We snijden de haring voor u aan de toonbank en bakken de kibbeling goudbruin.",
-    heading: "Verse vis voor thuis",
-    paragraphs: ["Aan de toonbank vindt u kabeljauwfilet, VÅRLAKS-zalm uit Noord-Noorwegen en oesters. Vertel ons wat u wilt maken en voor hoeveel personen. We snijden de zalm voor u op maat en geven graag advies over de bereiding."],
+    heading: "Verse vis kopen in Leiden",
+    paragraphs: ["Wilt u vanavond vis bakken? Haal een scholfilet door een beetje bloem en bak hem in boter voor een licht, krokant korstje. Voor een ovenschotel raden we een dikker stuk kabeljauwfilet aan.", "Aan de toonbank vindt u ook oesters en VÅRLAKS-zalm uit Noord-Noorwegen. Vertel ons met hoeveel mensen u eet. We snijden de zalm voor u op maat, in losse porties of aan één stuk voor in de oven."],
     shop: {
       lunchHeading: "Haring, kibbeling en lekkerbek",
       lunchText: "Onze haring snijden we elke dag. Neem hem los mee of op een broodje met ui en augurk. Onze kibbeling bakken we goudbruin in een luchtig beslag. Een lekkerbek is een hele filet van heek.",
@@ -32,8 +32,8 @@ const LEIDEN = {
     name: "Fish shop Leiden",
     title: "Fish shop on Herenstraat in Leiden",
     intro: "Gerrit Schaap opened his fish shop at Herenstraat 48 in 1938. At that same address today, you can pick up fresh fish, herring cut at the counter and hot kibbeling.",
-    heading: "Fresh fish to cook at home",
-    paragraphs: ["At the counter you’ll find cod fillets, VÅRLAKS salmon from northern Norway and oysters. Tell us what you’re cooking and how many people are coming to dinner. We’ll cut the salmon to the size you need and share our cooking tips."],
+    heading: "Buying fresh fish in Leiden",
+    paragraphs: ["Pan-frying fish tonight? Lightly dust a plaice fillet with flour and fry it in butter for a delicate, crisp crust. For a fish pie, we recommend a thicker cut of cod.", "We also have oysters and VÅRLAKS salmon from northern Norway. Tell us how many people you’re cooking for and we’ll cut the salmon into individual portions or leave it in one piece for the oven."],
     shop: {
       lunchHeading: "Herring, kibbeling and lekkerbek",
       lunchText: "We cut our herring every day. Take it on its own or in a roll with onion and pickles. We fry our kibbeling in a light batter until golden. A lekkerbek is a whole hake fillet.",
@@ -54,8 +54,8 @@ const LEIDEN = {
     name: "Fischgeschäft Leiden",
     title: "Fischgeschäft an der Herenstraat in Leiden",
     intro: "1938 eröffnete Gerrit Schaap sein Fischgeschäft in der Herenstraat 48. An derselben Adresse bekommen Sie heute frischen Fisch, frisch geschnittenen Hering und warmen Kibbeling.",
-    heading: "Frischer Fisch für zu Hause",
-    paragraphs: ["An unserer Theke finden Sie Kabeljaufilet, VÅRLAKS-Lachs aus Nordnorwegen und Austern. Erzählen Sie uns, was Sie kochen möchten und für wie viele Personen. Wir schneiden den Lachs passend zu und geben Ihnen Tipps für die Zubereitung."],
+    heading: "Frischen Fisch in Leiden kaufen",
+    paragraphs: ["Möchten Sie heute Fisch braten? Wenden Sie ein Schollenfilet in etwas Mehl und braten Sie es in Butter. So bekommt es eine feine, knusprige Kruste. Für einen Auflauf empfehlen wir ein dickeres Stück Kabeljaufilet.", "An unserer Theke finden Sie auch Austern und VÅRLAKS-Lachs aus Nordnorwegen. Sagen Sie uns, für wie viele Personen Sie kochen. Wir schneiden den Lachs in Portionen oder geben Ihnen ein ganzes Stück für den Ofen."],
     shop: {
       lunchHeading: "Hering, Kibbeling und Lekkerbek",
       lunchText: "Unseren Hering schneiden wir jeden Tag frisch. Sie bekommen ihn pur oder im Brötchen mit Zwiebeln und Gewürzgurke. Unseren Kibbeling backen wir in einem leichten Teig goldbraun aus. Ein Lekkerbek ist ein ganzes Seehechtfilet.",
