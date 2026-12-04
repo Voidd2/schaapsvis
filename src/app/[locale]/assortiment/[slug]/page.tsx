@@ -11,6 +11,7 @@ import { productCopy, productNote } from "@/lib/product-copy";
 import { productAvailability } from "@/lib/product-availability";
 import { productGuide } from "@/lib/product-guides";
 import { productHref } from "@/lib/product-href";
+import { fridayLunch, lunchProducts } from "@/lib/blog-friday-lunch";
 import { counterGuides } from "@/lib/blog-counter-guides";
 import { localizeBlog } from "@/lib/blog-localization";
 import { Schema } from "@/components/Schema";
@@ -86,7 +87,9 @@ export default async function ProductDetailPage({params}: Props) {
     .filter((r): r is (typeof recepten)[number] => Boolean(r))
     .map(r => localizeRecipe(r, lang));
   const recipeIdeas = [...new Map([...ownRecipes, ...suitableRecipes, ...curatedRecipes].map(r => [r.slug, r])).values()].slice(0, 4);
+  const forLunch = lunchProducts.includes(slug);
   const reading=counterGuides.filter(p=>p.gerelateerdeLinks?.some(link=>link.href==="/assortiment/"+slug)).map(p=>localizeBlog(p,lang));
+  if (forLunch) reading.push(localizeBlog(fridayLunch, lang));
   const nutritionRows = voeding ? [[c.energy, `${voeding.kcal} kcal / ${voeding.kj} kJ`], [c.fat, `${voeding.vet} g`], [c.saturated, `${voeding.verzadigd} g`], [c.carbs, `${voeding.koolhydraten} g`], [c.sugars, `${voeding.suikers} g`], [c.protein, `${voeding.eiwit} g`], [c.salt, `${voeding.zout} g`]] : [];
   // Informational catalogue: no unverified stock status or online-sale offers.
   const url = `${BEDRIJF.domein}/${lang}/assortiment/${slug}`;
@@ -123,7 +126,7 @@ export default async function ProductDetailPage({params}: Props) {
           {!availability.regular && <a href={enquiry.href} className="knop knop-navy">{enquiry.label}</a>}
           <Link href={`/${lang}/bezoek-ons`} className={availability.regular ? "knop knop-navy" : "font-semibold underline underline-offset-4"}>{c.hours} →</Link>
         </div>
-        {availability.regular && <LocationLinks locale={lang} />}
+        {availability.regular && <LocationLinks locale={lang} context={product.categorie === "verse-vis" ? "fresh" : forLunch ? "lunch" : undefined} />}
         {availability.note && <p className="mt-5 pl-5" style={{borderLeft:`2px solid ${availability.unavailable?"#be123c":"var(--navy)"}`}}>{availability.note}</p>}
         {isSalmon && <Link href={`/${lang}/varlaks#film`} className="block mt-6 pl-5" style={{borderLeft:"2px solid var(--seafoam)"}}><p className="kapitaal mb-2">{c.alternative}</p><p className="font-semibold underline">{c.salmon}</p><p className="text-sm mt-2 leading-relaxed">{c.salmonNote}</p></Link>}
         {reading.map(p=><Link key={p.slug} href={`/${lang}/blog/${p.slug}`} className="block mt-4 underline">{p.title} →</Link>)}

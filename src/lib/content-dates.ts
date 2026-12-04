@@ -1,7 +1,7 @@
 // Route content changed in this release; unknown dates are omitted rather than invented.
 export const CONTENT_DATES: Record<string, string> = {
   "/": "2026-12-04",
-  "/viswinkel-voorschoten": "2026-12-03",
+  "/viswinkel-voorschoten": "2026-12-04",
   "/viswinkel-leiden": "2026-12-04",
   "/marktkraam-leiden": "2026-12-03",
   "/bezoek-ons": "2026-12-03",
@@ -76,5 +76,5 @@ export const CONTENT_DATES: Record<string, string> = {
   "/assortiment/gebakken-ansjovis": "2026-12-01",
   "/assortiment/zeekraal": "2026-12-01",
   "/studentenkorting": "2026-12-01",
-  "/blog": "2026-12-03",
+  "/blog": "2026-12-04",
 };

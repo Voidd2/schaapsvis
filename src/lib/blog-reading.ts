@@ -7,7 +7,7 @@ const topics = [
   ["gravad-lax-koudgerookte-warmgerookte-zalm", "echt-gerookte-vis-vs-kunstmatige-rooksmaak", "zalm-bakken-pan-of-oven"],
   ["hele-schol-of-scholfilet", "vis-kiezen-voor-vissoep", "verse-vis-bewaren-en-bereiden-tips"],
   ["creuse-fine-de-claire-oester-etiket", "viskalender-welke-vis-in-welk-seizoen", "hollandse-nieuwe-waarom-juni-haring-anders-smaakt", "de-echte-hollandse-garnaal"],
-  ["kibbeling-voorschoten-vrijdag", "kibbeling-vs-lekkerbek-het-verschil", "vis-avondeten-voorschoten"],
+  ["kibbeling-voorschoten-vrijdag", "kibbeling-vs-lekkerbek-het-verschil", "vis-avondeten-voorschoten", "vrijdaglunch-voorschoten-broodje-vis"],
   ["sinds-1938-de-geschiedenis-van-schaaps-vis", "marktdag-in-leiden-achter-de-kraam"],
   ["wilde-zalm-vs-kweekzalm-waarom-wij-varlaks-kiezen", "wat-betekenen-msc-asc-en-het-eu-bio-logo", "waar-koop-je-biologische-vis-in-leiden", "is-biologische-zalm-gezonder-omega-3", "waarom-staat-makreel-op-rood"],
 ];
@@ -22,6 +22,8 @@ export function relatedBlogPosts(post: BlogPost, posts: BlogPost[]) {
 
 type ContextLink = { href: string; terms: [string[], string[], string[]] };
 const targets: Record<string, ContextLink> = {
+  haringbroodje: { href: "/assortiment/broodje-haring", terms: [["broodje haring"], ["herring roll"], ["Matjesbrötchen"]] },
+  rookzalm: { href: "/assortiment/gerookte-zalm-high-seas", terms: [["gerookte zalm"], ["smoked salmon"], ["Räucherlachs"]] },
   kibbeling: { href: "/assortiment/kibbeling", terms: [["kibbeling"], ["kibbeling"], ["Kibbeling"]] },
   lekkerbek: { href: "/assortiment/lekkerbek", terms: [["lekkerbek"], ["lekkerbek"], ["Lekkerbek"]] },
   garnalen: { href: "/assortiment/hollandse-garnalen", terms: [["Hollandse garnalen", "Hollandse garnaal"], ["Dutch brown shrimp", "brown shrimp"], ["Nordseegarnelen", "Nordseegarnele"]] },
@@ -33,20 +35,19 @@ const targets: Record<string, ContextLink> = {
   gravad: { href: "/assortiment/gravad-lax", terms: [["gravad lax"], ["gravad lax"], ["Gravad Lax"]] },
   creuse: { href: "/assortiment/creuse-oesters", terms: [["creuse"], ["creuse"], ["Creuse"]] },
   fine: { href: "/assortiment/fine-de-claire-oesters", terms: [["Fine de Claire"], ["Fine de Claire"], ["Fine de Claire"]] },
-  voorschoten: { href: "/viswinkel-voorschoten", terms: [["Voorschoten"], ["Voorschoten"], ["Voorschoten"]] },
-  winkel: { href: "/viswinkel-leiden", terms: [["Herenstraat"], ["Herenstraat"], ["Herenstraat"]] },
+  winkel: { href: "/viswinkel-leiden", terms: [["vishandel in Leiden", "winkel aan de Herenstraat 48", "Herenstraat 48", "Herenstraat"], ["fish shop in Leiden", "Herenstraat 48", "Herenstraat"], ["Fischgeschäft in Leiden", "Herenstraat 48", "Herenstraat"]] },
   markt: { href: "/marktkraam-leiden", terms: [["Botermarkt", "Aalmarkt"], ["Botermarkt", "Aalmarkt"], ["Botermarkt", "Aalmarkt"]] },
 };
 const selections: Record<string, string[]> = {
+  "vrijdaglunch-voorschoten-broodje-vis": ["haringbroodje", "rookzalm", "garnalen", "winkel"],
   "welke-vis-voor-gourmet": ["kabeljauw"],
   "gravad-lax-koudgerookte-warmgerookte-zalm": ["gravad"],
   "hele-schol-of-scholfilet": ["schol", "scholfilet"],
   "creuse-fine-de-claire-oester-etiket": ["creuse", "fine"],
   "vis-op-rooster-of-in-pakketje": ["zeebaars"],
   "vis-kiezen-voor-vissoep": ["kabeljauw"],
-  "kibbeling-voorschoten-vrijdag": ["kibbeling", "voorschoten"],
-  "vis-avondeten-voorschoten": ["voorschoten", "kabeljauw"],
-  "visschaal-borrel-voorschoten": ["voorschoten"],
+  "kibbeling-voorschoten-vrijdag": ["kibbeling"],
+  "vis-avondeten-voorschoten": ["kabeljauw"],
   "kibbeling-vs-lekkerbek-het-verschil": ["kibbeling", "lekkerbek"],
   "de-echte-hollandse-garnaal": ["garnalen"],
   "sinds-1938-de-geschiedenis-van-schaaps-vis": ["winkel"],

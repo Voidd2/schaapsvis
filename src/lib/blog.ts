@@ -1,3 +1,4 @@
+import { fridayLunch } from "./blog-friday-lunch";
 import { reviseCounterPost } from "./blog-counter-updates";
 import { counterGuides } from "./blog-counter-guides";
 import { QUALITY_BLOG } from "./quality-blog";
@@ -698,7 +699,7 @@ const blogBeelden: Record<string, { src: string; alt: string }> = {
   "verse-vis-bewaren-en-bereiden-tips": { src: "/images/producten-hd/kabeljauwfilet.webp", alt: "Verse kabeljauwfilet om gekoeld te bewaren en te bereiden" },
   "echt-gerookte-vis-vs-kunstmatige-rooksmaak": { src: "/images/recepten/gerookte-zalm-rolletjes-roomkaas.webp", alt: "Gerookte zalmrolletjes met roomkaas" },
 };
-const sourcePosts: BlogPost[] = [...counterGuides, QUALITY_BLOG, ...VOORSCHOTEN_ARTIKELEN, ...NIEUWE_ARTIKELEN, ...bestaandePosts.map(post => {
+const sourcePosts: BlogPost[] = [fridayLunch, ...counterGuides, QUALITY_BLOG, ...VOORSCHOTEN_ARTIKELEN, ...NIEUWE_ARTIKELEN, ...bestaandePosts.map(post => {
   const wijziging = BIJGEWERKTE_ARTIKELEN[post.slug];
   const beeld = blogBeelden[post.slug] ?? { src: post.fotoUrl, alt: post.fotoAlt };
   return { ...post, ...wijziging, fotoUrl: beeld.src, fotoAlt: beeld.alt, secties: (wijziging?.secties ?? post.secties).map(s => ({ ...s, alineas: s.alineas.map(a => a.replaceAll("maandag t/m zaterdag", "dinsdag t/m zaterdag")) })), ...(wijziging ? { bijgewerkt: "2026-09-28", datumLabel: "Bijgewerkt 28 september 2026" } : {}) };
