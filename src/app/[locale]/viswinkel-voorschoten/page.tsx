@@ -31,9 +31,9 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
 const FAQNL = [
   { v: "Wilt u vrijdag vis ophalen in Voorschoten?", a: "Stuur ons via WhatsApp welke vis u wilt, voor hoeveel personen en hoe laat u vrijdag bij Hoogvliet wilt langskomen. We bespreken de beschikbaarheid en de prijs met u. Uw bestelling staat vast zodra we die hebben bevestigd." },
   { v: "Waar staat jullie visboer in Voorschoten?", a: "Schaap’s Vishandel staat elke vrijdag op de parkeerplaats bij Hoogvliet aan de Veurseweg 18, 2252 AA Voorschoten. Onze viskraam is open van 08:30 tot 17:30. Het is een wekelijkse kraam, geen vaste winkel die iedere dag open is." },
-  { v: "Wat zijn de openingstijden in Voorschoten?", a: "Elke vrijdag van 08:30 tot 17:30. U kunt ’s ochtends langskomen of aan het einde van de middag nog vis meenemen voor het avondeten. Op andere dagen vindt u onze winkel aan de Herenstraat 48 in Leiden, dinsdag tot en met zaterdag." },
+  { v: "De vrijdagkraam gemist? Waar kan ik zaterdag vis halen?", a: "Op zaterdag kunt u bij ons terecht in Leiden. Onze kraam aan de Aalmarkt bij De Waag is open van 08:30 tot 17:00 en onze winkel aan de Herenstraat 48 van 09:00 tot 17:00. In Voorschoten staan we de volgende vrijdag weer bij Hoogvliet." },
   { v: "Kan ik kibbeling en haring halen bij Hoogvliet?", a: "Ja, kibbeling en haring horen bij ons vaste assortiment. Bij de kibbeling kunt u kiezen uit ravigottesaus, knoflooksaus of cocktailsaus." },
-  { v: "Kan ik iets vooraf aanvragen om vrijdag op te halen?", a: "Stuur ons een WhatsApp-bericht met uw wensen en vermeld dat u vrijdag in Voorschoten wilt ophalen. We bespreken de beschikbaarheid, hoeveelheid en prijs. Visschalen stelt u met ons samen via WhatsApp." },
+  { v: "Waar kan ik verse zalm kopen in Voorschoten?", a: "Elke vrijdag van 08:30 tot 17:30 verkopen we verse zalm bij Hoogvliet aan de Veurseweg 18 in Voorschoten. Wilt u één stuk voor in de oven of losse porties voor de pan? Geef via WhatsApp door voor hoeveel mensen u kookt, dan bespreken we de hoeveelheid en de prijs." },
   { v: "Wat kost verse vis bij jullie kraam?", a: "De prijs hangt af van de vissoort en hoeveelheid. Vraag ons bij de kraam of vooraf via WhatsApp; we noemen de prijs voordat u beslist." },
 ];
 

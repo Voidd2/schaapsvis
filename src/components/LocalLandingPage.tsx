@@ -28,7 +28,7 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
      <h2 id={c.shop ? "leidse-markten" : undefined} className="text-3xl mb-7 scroll-mt-32">{c.shop?.marketsHeading ?? u.locations}</h2>
      <div className="grid md:grid-cols-2 gap-6">
        {listedLocations.map(p => <article key={p.id} className="rounded-2xl p-7 bg-sky-50 border border-sky-100">
-         <h3 className="text-2xl mb-3">{p.naam}</h3>
+         <h3 className="text-2xl mb-3">{c.shop ? <Link className="underline underline-offset-4" href={`/${locale}/marktkraam-leiden#${p.id}`}>{p.naam}</Link> : p.naam}</h3>
          <p>{p.adres}<br />{p.postcode} {p.plaats}</p>
          {p.id === "winkel" ? <ShopHours locale={locale} /> : <p className="font-semibold my-4">{p.dagen}</p>}
          <a href={p.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${u.route}: ${p.naam}`} className="knop knop-lijn">{u.route} →</a>

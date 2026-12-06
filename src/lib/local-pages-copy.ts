@@ -22,6 +22,7 @@ const LEIDEN = {
     questions: [
       { v: "Waar is Schaap’s Vishandel in Leiden?", a: "Onze winkel is aan de Herenstraat 48, 2313 AL Leiden. Dinsdag tot en met vrijdag zijn we open van 09:00 tot 18:00 en zaterdag van 09:00 tot 17:00. Zondag en maandag zijn we gesloten." },
       { v: "Wanneer staat Schaap’s op de markt in Leiden?", a: "Woensdag bij Dille & Kamille aan de Botermarkt en zaterdag aan de Aalmarkt bij De Waag. Beide kramen zijn open van 08:30 tot 17:00." },
+      { v: "Waar kan ik na 17:00 nog verse vis halen in Leiden?", a: "Van dinsdag tot en met vrijdag is onze viswinkel aan de Herenstraat 48 open tot 18:00. Mist u op woensdag de kraam op de Botermarkt? Dan heeft u nog een uur om bij ons in de winkel langs te komen. Op zaterdag sluiten de winkel en de kraam aan de Aalmarkt om 17:00." },
       { v: "Kan ik vis vooruit bestellen?", a: "Visschalen vraagt u bij ons aan via WhatsApp. Voor andere producten stuurt u een WhatsApp-bericht; we bespreken beschikbaarheid, hoeveelheid en prijs." },
       { v: "Wanneer is de Hollandse Nieuwe er?", a: "Het nieuwe haringseizoen begint doorgaans in juni. De start wordt ieder jaar vastgesteld. Vraag ons wanneer de nieuwe haring beschikbaar is." },
     ],
@@ -44,6 +45,7 @@ const LEIDEN = {
     questions: [
       { v: "Where is Schaap’s Vishandel in Leiden?", a: "Our shop is at Herenstraat 48, 2313 AL Leiden. We open Tuesday to Friday 09:00–18:00 and Saturday 09:00–17:00. We are closed Sunday and Monday." },
       { v: "When is Schaap’s at the Leiden market?", a: "Wednesday by Dille & Kamille at Botermarkt and Saturday at Aalmarkt by De Waag. Both stalls are open 08:30–17:00." },
+      { v: "Where can I buy fresh fish in Leiden after 17:00?", a: "Our shop at Herenstraat 48 is open until 18:00 from Tuesday to Friday. If you miss the Wednesday stall on Botermarkt, you still have an hour to visit the shop. On Saturdays, both the shop and our Aalmarkt stall close at 17:00." },
       { v: "Can I order fish in advance?", a: "Please arrange seafood platters with us via WhatsApp. For other products, send a WhatsApp message; we will discuss availability, quantities and price." },
       { v: "When does Hollandse Nieuwe arrive?", a: "The new herring season usually starts in June. The opening is set each year. Ask us when the new-season herring is available." },
     ],
@@ -66,6 +68,7 @@ const LEIDEN = {
     questions: [
       { v: "Wo liegt Schaap’s Vishandel in Leiden?", a: "Unser Geschäft liegt in der Herenstraat 48, 2313 AL Leiden. Dienstag bis Freitag öffnen wir 09:00–18:00 und Samstag 09:00–17:00. Sonntag und Montag sind wir geschlossen." },
       { v: "Wann steht Schaap’s auf dem Leidener Markt?", a: "Mittwoch bei Dille & Kamille am Botermarkt und Samstag am Aalmarkt bei De Waag. Beide Stände sind 08:30–17:00 geöffnet." },
+      { v: "Wo bekomme ich in Leiden nach 17:00 Uhr noch frischen Fisch?", a: "Unser Geschäft in der Herenstraat 48 ist dienstags bis freitags bis 18:00 Uhr geöffnet. Wenn Sie mittwochs den Stand am Botermarkt verpassen, bleibt Ihnen noch eine Stunde für den Einkauf im Geschäft. Samstags schließen das Geschäft und der Stand am Aalmarkt um 17:00 Uhr." },
       { v: "Kann ich Fisch vorab bestellen?", a: "Fischplatten fragen Sie bitte per WhatsApp bei uns an. Bei anderen Produkten senden Sie eine WhatsApp-Nachricht; wir besprechen Verfügbarkeit, Menge und Preis." },
       { v: "Wann kommt die Hollandse Nieuwe?", a: "Die neue Matjessaison beginnt gewöhnlich im Juni. Der Start wird jährlich festgelegt. Fragen Sie, wann der neue Matjes erhältlich ist." },
     ],
