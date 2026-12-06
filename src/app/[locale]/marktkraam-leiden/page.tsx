@@ -13,7 +13,7 @@ import { siteLanguage } from "@/lib/language";
 import { localLocations, localPageCopy, localUI } from "@/lib/local-pages-copy";
 import { productHref } from "@/lib/product-href";
 import { localizedProduct } from "@/lib/product-localization";
-import { kruimelSchema, paginaMetadata } from "@/lib/seo";
+import { kruimelSchema, leidseMarktenSchema, paginaMetadata } from "@/lib/seo";
 import styles from "./markt.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -48,7 +48,7 @@ export default async function Page({ params }: Props) {
 
   return <div data-market-page className={styles.page}>
     <JsonLd locale={lang} locations="both" />
-    <Schema data={[kruimelSchema(lang, [{ naam: BEDRIJF.naamKort, pad: "/" }, { naam: copy.name, pad: pagePath }])]} />
+    <Schema data={[...leidseMarktenSchema(lang), kruimelSchema(lang, [{ naam: BEDRIJF.naamKort, pad: "/" }, { naam: copy.name, pad: pagePath }])]} />
     <header className={styles.hero}>
       <div className={styles.wrap}>
         <Kruimels items={[{ naam: BEDRIJF.naamKort, href: `/${lang}` }, { naam: copy.name }]} />
@@ -75,7 +75,7 @@ export default async function Page({ params }: Props) {
       <div className={styles.schedule}>
         {stalls.map(place => {
           const friday = place.id === "voorschoten";
-          return <article key={place.id} className={friday ? styles.friday : styles.leiden}>
+          return <article key={place.id} id={place.id} className={`scroll-mt-44 ${friday ? styles.friday : styles.leiden}`}>
             {friday && <StaticResponsiveImage src={fridayPhoto.bestand} alt={lang === "nl" ? fridayPhoto.alt : fridayPhoto.vertalingen[lang].alt}
               width={1600} height={900} sizes="(max-width: 900px) 100vw, (max-width: 1450px) 40vw, 550px" className={styles.fridayPhoto} loading="lazy" />}
             <div className={styles.placeBody}>

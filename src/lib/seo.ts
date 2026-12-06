@@ -1,4 +1,5 @@
 import { openingHours } from "@/lib/openingHours";
+import { localLocations } from "@/lib/local-pages-copy";
 import { CONTENT_DATES } from "@/lib/content-dates";
 import type { Metadata } from "next";
 import { BEELD } from "./beeld";
@@ -149,6 +150,33 @@ export function voorschotenSchema(locale: string) {
     parentOrganization: { "@id": `${BEDRIJF.domein}/#organisatie` },
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: hours.open, closes: hours.close }],
   };
+}
+
+// De panden bij de marktkramen zijn herkenningspunten, geen filialen.
+export function leidseMarktenSchema(locale: string) {
+  const places = localLocations(locale);
+  return (["markt-woensdag", "markt"] as const).map(id => {
+    const place = places.find(p => p.id === id)!;
+    const day = id === "markt-woensdag" ? 3 : 6;
+    const hours = openingHours.markt.filter(slot => slot.days.includes(day));
+    return {
+      "@context": "https://schema.org",
+      "@type": "Place",
+      "@id": `${BEDRIJF.domein}/#${id}`,
+      name: `${BEDRIJF.naam} — ${place.naam}`,
+      url: `${BEDRIJF.domein}/${locale}/marktkraam-leiden#${id}`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: place.adres.split(",")[0],
+        addressLocality: place.plaats, addressRegion: "Zuid-Holland", addressCountry: "NL",
+      },
+      description: place.adres,
+      openingHoursSpecification: hours.map(slot => ({
+        "@type": "OpeningHoursSpecification", dayOfWeek: [SCHEMA_DAYS[day]],
+        opens: slot.open, closes: slot.close,
+      })),
+    };
+  });
 }
 
 /** De bezorgdienst als aparte dienst, met tarief per gemeente. */
