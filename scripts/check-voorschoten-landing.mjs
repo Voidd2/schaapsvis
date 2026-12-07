@@ -13,19 +13,21 @@ check(response.status === 200, 'Landing page must return 200');
 check(!response.headers.get('x-robots-tag')?.includes('noindex'), 'Landing page must be indexable');
 check(!/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html), 'No noindex meta');
 check(html.includes(`rel="canonical" href="${canonical}"`), 'Self canonical');
-check(/<title>Visboer Voorschoten bij Hoogvliet op vrijdag/.test(html), 'Local search title');
-check(html.includes('name="description" content="Visboer Voorschoten?'), 'Local description');
+check(/<title>Visboer Voorschoten \| Elke vrijdag bij Hoogvliet/.test(html), 'Local search title');
+check(html.includes('name="description" content="Verse vis kopen in Voorschoten?'), 'Local description');
 check(html.includes(`property="og:url" content="${canonical}"`), 'Social canonical');
 check((main.match(/<h1\b/g) || []).length === 1, 'Exactly one H1');
 const hero = main.match(/<header\b[^>]*class="fresh-hero"[\s\S]*?<\/header>/)?.[0] || '';
-for (const text of ['Visboer Voorschoten', 'Hoogvliet', '08:30', '17:30', 'Veurseweg 18', '2252 AA', 'duidelijke prijzen']) {
+for (const text of ['Visboer Voorschoten', 'Hoogvliet', '08:30', '17:30', 'Veurseweg 18', '2252 AA', 'wat het kost', 'Vraag via WhatsApp']) {
   check(hero.includes(text), `Hero missing ${text}`);
 }
 check(main.includes('prijs voordat u beslist'), 'Price is made clear before purchase');
 check(!/visarend|vis en maatjes/i.test(main), 'Do not target competitor names in customer-facing copy');
 check(!/de scherpste|de beste|nummer [1é]/i.test(main), 'No unsupported comparative superlatives');
 check(!main.includes('Voorschoterweg'), 'No stale route');
-check(main.includes('Hoogvliet+Veurseweg+18+2252+AA+Voorschoten'), 'Correct Google Maps destination');
+check(hero.includes('destination_place_id=ChIJdx62NUbHxUcRw7JXRHYIsXg'), 'Google Maps points to the stall');
+check(/href="https:\/\/wa\.me\/\d+\?text=[^"]*vrijdag[^"]*Voorschoten/.test(hero), 'WhatsApp pickup question in the hero');
+check(hero.includes('Veurseweg+18%2C+2252+AA+Voorschoten'), 'Correct Google Maps destination');
 check(/visschalen.{0,80}WhatsApp/i.test(main), 'Seafood platters are arranged through WhatsApp');
 check(!/dagprijs|day price|Tagespreis/i.test(main), 'No misleading variable day-price language');
 const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m => JSON.parse(m[1]));
@@ -36,11 +38,11 @@ check(location?.address?.streetAddress === 'Veurseweg 18' && location?.address?.
 check(location?.openingHoursSpecification?.[0]?.dayOfWeek?.[0] === 'Friday', 'Friday only');
 check(location?.openingHoursSpecification?.[0]?.opens === '08:30' && location?.openingHoursSpecification?.[0]?.closes === '17:30', 'Correct stand hours, not supermarket hours');
 const faqSection = main.match(/Vragen over vis kopen in Voorschoten<\/h2>([\s\S]*?)<\/section>/)?.[1] || '';
-check((faqSection.match(/<summary\b/g) || []).length === 7, 'Seven questions in the visible FAQ');
+check((faqSection.match(/<summary\b/g) || []).length === 6, 'Six questions in the visible FAQ');
 check(!schemas.some(s => s['@type'] === 'FAQPage'), 'No obsolete FAQ rich-result markup');
 for (const [locale, h1, pricePhrase] of [
-  ['en', 'Fishmonger in Voorschoten: every Friday at Hoogvliet', 'clear pricing'],
-  ['de', 'Fischstand in Voorschoten: jeden Freitag bei Hoogvliet', 'klare Preise'],
+  ['en', 'Fishmonger in Voorschoten: every Friday at Hoogvliet', 'availability and prices'],
+  ['de', 'Fischstand in Voorschoten: jeden Freitag bei Hoogvliet', 'Auswahl und Preisen'],
 ]) {
   const localized = await fetch(origin + `/${locale}/viswinkel-voorschoten`);
   const localizedHtml = await localized.text();

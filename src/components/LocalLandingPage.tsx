@@ -25,7 +25,7 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
  const appUrl=locale==="en"?"https://www.toogoodtogo.com/en":locale==="de"?"https://www.toogoodtogo.com/de":"https://www.toogoodtogo.com/nl";
  const locatieKaarten = (
    <Sectie>
-     <h2 id={c.shop ? "leidse-markten" : undefined} className="text-3xl mb-7 scroll-mt-32">{c.shop?.marketsHeading ?? u.locations}</h2>
+     <h2 id={c.shop ? "leidse-markten" : undefined} className="text-3xl mb-7 scroll-mt-44">{c.shop?.marketsHeading ?? u.locations}</h2>
      <div className="grid md:grid-cols-2 gap-6">
        {listedLocations.map(p => <article key={p.id} className="rounded-2xl p-7 bg-sky-50 border border-sky-100">
          <h3 className="text-2xl mb-3">{c.shop ? <Link className="underline underline-offset-4" href={`/${locale}/marktkraam-leiden#${p.id}`}>{p.naam}</Link> : p.naam}</h3>
@@ -52,6 +52,7 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
   <PaginaKop kruimels={[{naam:BEDRIJF.naamKort,href:`/${locale}`},{naam:c.name}]} label={app?"Too Good To Go · Leiden":u.since} titel={c.title} intro={c.intro} zijkant={c.shop && shop ? <div className="min-w-0">
     <address className="font-semibold not-italic">{shop.adres}, {shop.postcode} {shop.plaats}</address>
     <ShopHours locale={locale} />
+    <Link className="mt-4 inline-block underline underline-offset-4" href="#leidse-markten">{c.shop.marketShortcut} ↓</Link>
   </div> : undefined} knoppen={kind==="viswinkel-leiden" && shop ? [{label:u.route,href:shop.mapsUrl,extern:true},{label:BEDRIJF.telefoon.weergave,href:`tel:${BEDRIJF.telefoon.e164}`,extern:true,soort:"lijn"}] : app?[{label:u.app,href:appUrl,extern:true},{label:u.shop,href:`/${locale}/viswinkel-leiden`,soort:"lijn"}]:[{label:u.range,href:`/${locale}/assortiment`},{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true,soort:"lijn"}]}/>
   {kind !== "viswinkel-leiden" && locatieKaarten}
   <Sectie smal={app}><div className={app ? "" : "grid items-center gap-8 lg:grid-cols-2 lg:gap-14"}>

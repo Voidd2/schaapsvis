@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { bestelContact } from "@/lib/bestel-contact";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
@@ -113,6 +114,16 @@ export default async function OnsVerhaalPage({
               </p>
               <div className="lees">
                 <h3 className="text-[1.3rem] mb-2">{t(punt.titel)}</h3>
+                {punt.tekst === "t5text" && (
+                  <p className="mb-4">
+                    {t.rich("vandaag", {
+                      shop: text => <Link className="underline underline-offset-4" href={`/${locale}/viswinkel-leiden`}>{text}</Link>,
+                      wednesday: text => <Link className="underline underline-offset-4" href={`/${locale}/marktkraam-leiden#markt-woensdag`}>{text}</Link>,
+                      friday: text => <Link className="underline underline-offset-4" href={`/${locale}/viswinkel-voorschoten`}>{text}</Link>,
+                      saturday: text => <Link className="underline underline-offset-4" href={`/${locale}/marktkraam-leiden#markt`}>{text}</Link>,
+                    })}
+                  </p>
+                )}
                 {t(punt.tekst).split("\n\n").map((alinea, index) => <p key={index} className={index ? "mt-4" : undefined} style={{ color: "var(--charcoal)" }}>{alinea}</p>)}
                 {punt.citaat && (
                   <blockquote className="citaat mt-5 text-[1.1rem]">

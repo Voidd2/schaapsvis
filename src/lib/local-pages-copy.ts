@@ -6,15 +6,16 @@ export const LOCAL_UI={nl:{route:"Route op Google Maps",locations:"Waar en wanne
 const LEIDEN = {
   nl: {
     meta: "Viswinkel in Leiden | Schaap’s Vishandel, Herenstraat 48",
-    description: "Verse vis kopen in Leiden? Kom naar Schaap’s aan de Herenstraat 48 voor zalm, kabeljauw, haring en versgebakken kibbeling. Bekijk de openingstijden en route.",
+    description: "Vis kopen in Leiden? Bij onze viswinkel aan de Herenstraat 48 kunt u terecht voor verse vis, haring en warme kibbeling. Bekijk de openingstijden en route.",
     name: "Viswinkel Leiden",
     title: "Viswinkel in Leiden aan de Herenstraat",
-    intro: "Gerrit Schaap opende in 1938 onze viswinkel aan de Herenstraat 48. Als visboer in Leiden helpen we u daar nog steeds graag aan verse vis voor het avondeten. Trek in iets voor onderweg? We snijden de haring voor u aan de toonbank en bakken de kibbeling goudbruin.",
+    intro: "Uw visboer in Leiden vindt u nog altijd aan de Herenstraat 48. In de winkel die Gerrit Schaap hier opende, snijden we de haring waar u bij staat. Kookt u vanavond zelf? Vertel ons wat u gaat maken, dan kiezen we samen de vis.",
     heading: "Verse vis kopen in Leiden",
     paragraphs: ["Wilt u vanavond vis bakken? Haal een scholfilet door een beetje bloem en bak hem in boter voor een licht, krokant korstje. Voor een ovenschotel raden we een dikker stuk kabeljauwfilet aan.", "Aan de toonbank vindt u ook oesters en VÅRLAKS-zalm uit Noord-Noorwegen. Vertel ons met hoeveel mensen u eet. We snijden de zalm voor u op maat, in losse porties of aan één stuk voor in de oven."],
     shop: {
       lunchHeading: "Haring, kibbeling en lekkerbek",
       lunchText: "Onze haring snijden we elke dag. Neem hem los mee of op een broodje met ui en augurk. Onze kibbeling bakken we goudbruin in een luchtig beslag. Een lekkerbek is een hele filet van heek.",
+      marketShortcut: "Woensdag of zaterdag naar de markt?",
       marketsHeading: "Woensdag en zaterdag op de Leidse markt",
       marketsLink: "Bekijk onze marktkraam in Leiden",
       guideLink: "Het verschil tussen kibbeling en lekkerbek",
@@ -29,15 +30,16 @@ const LEIDEN = {
   },
   en: {
     meta: "Fish shop in Leiden | Schaap’s Vishandel, Herenstraat 48",
-    description: "Visit Schaap’s Vishandel at Herenstraat 48 in Leiden for fresh cod, salmon, oysters, herring and hot kibbeling. Find our opening hours and directions.",
+    description: "Looking for fresh fish in Leiden? Visit our shop at Herenstraat 48 for fresh fillets, herring and hot kibbeling. See opening hours and directions.",
     name: "Fish shop Leiden",
     title: "Fish shop on Herenstraat in Leiden",
-    intro: "Gerrit Schaap opened his fish shop at Herenstraat 48 in 1938. At that same address today, you can pick up fresh fish, herring cut at the counter and hot kibbeling.",
+    intro: "We’ve been your fishmonger in Leiden since 1938, when Gerrit Schaap opened the shop at Herenstraat 48. We cut herring at the counter and fry kibbeling until golden. Cooking tonight? Tell us what you’re making and we’ll help you choose your fish.",
     heading: "Buying fresh fish in Leiden",
     paragraphs: ["Pan-frying fish tonight? Lightly dust a plaice fillet with flour and fry it in butter for a delicate, crisp crust. For a fish pie, we recommend a thicker cut of cod.", "We also have oysters and VÅRLAKS salmon from northern Norway. Tell us how many people you’re cooking for and we’ll cut the salmon into individual portions or leave it in one piece for the oven."],
     shop: {
       lunchHeading: "Herring, kibbeling and lekkerbek",
       lunchText: "We cut our herring every day. Take it on its own or in a roll with onion and pickles. We fry our kibbeling in a light batter until golden. A lekkerbek is a whole hake fillet.",
+      marketShortcut: "Visiting the market on Wednesday or Saturday?",
       marketsHeading: "At Leiden market on Wednesdays and Saturdays",
       marketsLink: "Find our stall at Leiden market",
       guideLink: "The difference between kibbeling and lekkerbek",
@@ -52,15 +54,16 @@ const LEIDEN = {
   },
   de: {
     meta: "Fischgeschäft in Leiden | Schaap’s Vishandel, Herenstraat 48",
-    description: "Frischer Kabeljau, Lachs, Austern, Hering und warmer Kibbeling bei Schaap’s an der Herenstraat 48 in Leiden. Hier finden Sie Öffnungszeiten und Anfahrt.",
+    description: "Frischen Fisch in Leiden kaufen? In der Herenstraat 48 gibt es frische Filets, Matjes und heißen Kibbeling. Hier finden Sie Öffnungszeiten und Anfahrt.",
     name: "Fischgeschäft Leiden",
     title: "Fischgeschäft an der Herenstraat in Leiden",
-    intro: "1938 eröffnete Gerrit Schaap sein Fischgeschäft in der Herenstraat 48. An derselben Adresse bekommen Sie heute frischen Fisch, frisch geschnittenen Hering und warmen Kibbeling.",
+    intro: "Seit 1938 sind wir Ihr Fischhändler in Leiden. In der Herenstraat 48, wo Gerrit Schaap das Geschäft eröffnete, schneiden wir Matjes an der Theke und backen Kibbeling goldbraun. Sie kochen heute selbst? Wir helfen Ihnen bei der Auswahl.",
     heading: "Frischen Fisch in Leiden kaufen",
     paragraphs: ["Möchten Sie heute Fisch braten? Wenden Sie ein Schollenfilet in etwas Mehl und braten Sie es in Butter. So bekommt es eine feine, knusprige Kruste. Für einen Auflauf empfehlen wir ein dickeres Stück Kabeljaufilet.", "An unserer Theke finden Sie auch Austern und VÅRLAKS-Lachs aus Nordnorwegen. Sagen Sie uns, für wie viele Personen Sie kochen. Wir schneiden den Lachs in Portionen oder geben Ihnen ein ganzes Stück für den Ofen."],
     shop: {
       lunchHeading: "Hering, Kibbeling und Lekkerbek",
       lunchText: "Unseren Hering schneiden wir jeden Tag frisch. Sie bekommen ihn pur oder im Brötchen mit Zwiebeln und Gewürzgurke. Unseren Kibbeling backen wir in einem leichten Teig goldbraun aus. Ein Lekkerbek ist ein ganzes Seehechtfilet.",
+      marketShortcut: "Mittwochs oder samstags zum Markt?",
       marketsHeading: "Mittwochs und samstags auf dem Leidener Markt",
       marketsLink: "Unser Fischstand auf dem Leidener Markt",
       guideLink: "Der Unterschied zwischen Kibbeling und Lekkerbek",
@@ -85,7 +88,7 @@ const TGTG={
  de:{meta:"Too Good To Go bei Schaap’s Vis Leiden | Überraschungstüten",description:"Retten Sie eine Überraschungstüte von Schaap’s Vishandel mit Too Good To Go. Angebot, Preis und Abholzeit stehen in der App. Abholung: Herenstraat 48, Leiden.",name:"Too Good To Go",title:"Too Good To Go bei Schaap’s Vishandel",intro:"Fisch, der am Tagesende übrig ist, muss nicht verloren gehen. Über Too Good To Go bieten wir regelmäßig Überraschungstüten an. Das aktuelle Angebot und den Preis finden Sie in der App.",heading:"Gemeinsam weniger verschwenden",paragraphs:["Wir möchten möglichst wenig Lebensmittel wegwerfen. Übrig gebliebene Produkte, die noch zum Verzehr geeignet sind, können in eine Überraschungstüte kommen. Der Inhalt variiert täglich; es sind nicht immer Tüten verfügbar.","Sie reservieren und bezahlen über Too Good To Go, nicht über diese Website. Holen Sie Ihre Tüte in unserem Geschäft in der Herenstraat 48 innerhalb des Zeitfensters in der App ab. Beachten Sie die Hinweise zur Lagerung und Zubereitung."],steps:[["App herunterladen","Suchen Sie Schaap’s Vis Leiden in der Too Good To Go-App."],["Prüfen und reservieren","Ist eine Tüte erhältlich? Prüfen Sie Preis und Abholzeit, reservieren und bezahlen Sie in der App."],["Tüte abholen","Kommen Sie innerhalb des vereinbarten Zeitfensters zur Herenstraat 48 in Leiden."]],questions:[{v:"Nehmen Sie an Too Good To Go teil?",a:"Ja, wir bieten regelmäßig Überraschungstüten über die App an. Die Verfügbarkeit hängt davon ab, was an diesem Tag übrig bleibt."},{v:"Was enthält eine Tüte?",a:"Der Inhalt ist eine Überraschung und variiert mit dem Angebot. Fragen Sie bei der Abholung nach Allergenen sowie Hinweisen zu Lagerung und Zubereitung."},{v:"Was kostet eine Tüte?",a:"Den aktuellen Preis und angegebenen Wert finden Sie in der Too Good To Go-App. Dort reservieren und bezahlen Sie."},{v:"Wo und wann hole ich sie ab?",a:"In unserem Geschäft in der Herenstraat 48 in Leiden, innerhalb des bei Ihrer Reservierung angegebenen Zeitfensters."}]},
 };
 export type LocalPageKind="viswinkel-leiden"|"marktkraam-leiden"|"too-good-to-go";
-interface LocalPageCopy {meta:string;description:string;name:string;title:string;intro:string;heading:string;paragraphs:string[];questions:{v:string;a:string}[];steps?:string[][];shop?:{lunchHeading:string;lunchText:string;marketsHeading:string;marketsLink:string;guideLink:string}}
+interface LocalPageCopy {meta:string;description:string;name:string;title:string;intro:string;heading:string;paragraphs:string[];questions:{v:string;a:string}[];steps?:string[][];shop?:{lunchHeading:string;lunchText:string;marketShortcut:string;marketsHeading:string;marketsLink:string;guideLink:string}}
 function replaceDayPrice<T>(value:T):T{if(typeof value==="string")return value.replace(/\bdagprijs\b/gi,"prijs").replace(/the day[’']s price/gi,"the price").replace(/Tagespreis/gi,"Preis").replace(/vraag naar de actuele prijs/gi,"we spreken de prijs vooraf met u af").replace(/ask for the price/gi,"we agree the price with you in advance").replace(/fragen Sie nach dem Preis/gi,"wir vereinbaren den Preis vorher mit Ihnen") as T;if(Array.isArray(value))return value.map(replaceDayPrice) as T;if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,replaceDayPrice(item)])) as T;return value;}
 export function localPageCopy(kind:LocalPageKind,locale:string):LocalPageCopy{const l=siteLanguage(locale);const copy=kind==="viswinkel-leiden"?LEIDEN[l]:kind==="marktkraam-leiden"?MARKETS[l]:TGTG[l];return replaceDayPrice(copy);}
 export function localUI(locale:string){return LOCAL_UI[siteLanguage(locale)];}
