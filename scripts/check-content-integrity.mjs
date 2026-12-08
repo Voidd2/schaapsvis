@@ -55,10 +55,8 @@ if (unknownProducts.length) failures.push(`Recipes reference unknown products: $
 
 const recipePhotoSource = read("src/lib/recept-fotos.ts");
 const recipePhotos = new Map([...recipePhotoSource.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((match) => [match[1], match[2]]));
-// Only newly commissioned recipes awaiting real dish photos use a text fallback.
-const recipeTextFallbacks = new Set(["haringsalade-appel-biet", "haring-komkommer-borrelhapjes", "makreel-aardappel-ovenschotel"]);
 for (const slug of recipeSlugs) {
-  if (!recipePhotos.has(slug) && !recipeTextFallbacks.has(slug)) failures.push(`Recipe is missing its photo mapping: ${slug}`);
+  if (!recipePhotos.has(slug)) failures.push(`Recipe is missing its photo mapping: ${slug}`);
 }
 for (const [slug, image] of recipePhotos) {
   if (!recipeSlugs.has(slug)) failures.push(`Recipe photo mapping has no recipe: ${slug}`);
@@ -99,7 +97,7 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log(`Content integrity passed: ${productSlugs.size} products, ${recipeSlugs.size} recipes with validated photo mappings or text fallback, ${reference.values && Object.keys(reference.values).length} Dutch UI strings with matching EN/DE keys.`);
+  console.log(`Content integrity passed: ${productSlugs.size} products, ${recipeSlugs.size} recipes with validated photo mappings, ${reference.values && Object.keys(reference.values).length} Dutch UI strings with matching EN/DE keys.`);
   console.log("Note: matching translation keys do not replace editorial review of translation quality.");
 }
 

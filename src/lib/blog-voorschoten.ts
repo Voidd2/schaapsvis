@@ -4,10 +4,10 @@ import type { BlogPost } from "./blog";
 export const VOORSCHOTEN_ARTIKELEN: BlogPost[] = [
   {
     slug: "kibbeling-voorschoten-vrijdag",
-    bijgewerkt: "2026-11-24",
+    bijgewerkt: "2026-12-08",
     title: "Kibbeling in Voorschoten: zo maakt u er een maaltijd van",
     excerpt: "Kibbeling in Voorschoten halen? Kom vrijdag bij Hoogvliet. Ontdek wat erbij past, uit welke sauzen u kunt kiezen en hoe u uw maaltijd handig plant.",
-    datum: "2026-09-28", datumLabel: "Bijgewerkt 24 november 2026", leestijd: "4 min", categorie: "Visweetjes", regio: "Voorschoten",
+    datum: "2026-09-28", datumLabel: "Bijgewerkt 8 december 2026", leestijd: "4 min", categorie: "Visweetjes", regio: "Voorschoten",
     fotoUrl: "/images/recepten/kibbeling-bakken.webp", fotoAlt: "Krokante kibbeling met citroen en saus als maaltijdinspiratie",
     seoKeywords: "kibbeling Voorschoten, gebakken vis Voorschoten, saus bij kibbeling",
     secties: [
@@ -24,8 +24,8 @@ export const VOORSCHOTEN_ARTIKELEN: BlogPost[] = [
         "Voor het avondeten: maak thuis eerst een salade of koolsalade en kook of bak de aardappelen. Haal de kibbeling daarna, dicht bij het moment waarop u gaat eten. De bijgerechten hoeven dan niet meer klaar te worden gemaakt terwijl de gebakken vis op u wacht.",
         "Voor een lichte maaltijd: combineer de vis met veel groenten en een bescheiden bijgerecht. Gebruik bijvoorbeeld de salade uit ons recept met kibbeling en ravigotesaus. De foto bij dit artikel is maaltijdinspiratie, geen vaste portie of verplichte samenstelling die u aan de kraam krijgt."
       ] },
-      { kop: "Plan het halen rond uw etenstijd", alineas: [
-        "Een krokant korstje is het prettigst wanneer u gebakken vis kort na aankoop eet. Moet u nog uitgebreid boodschappen doen, houd daar dan rekening mee in uw volgorde. Wilt u liever op uw eigen tijd koken? Een verse filet voor in de pan of oven kan beter bij uw planning passen dan kant-en-klare gebakken vis.",
+      { kop: "Meteen eten of meenemen voor later?", alineas: [
+        "Eet u de kibbeling meteen? Neem hem dan versgebakken mee. Eet u pas later, vraag ons dan om koude kibbeling. Warme stukjes gaan in de zak aan elkaar plakken en het korstje wordt zacht.",
         "Onze vrijdaguren lopen tot 17:30. Dat maakt de kraam ook een optie voor wie pas later in de middag tijd heeft. Voor andere dagen vindt u onze winkel in Leiden en de overige verkooppunten bij de locaties."
       ] }
     ],
@@ -46,7 +46,7 @@ export const VOORSCHOTEN_ARTIKELEN: BlogPost[] = [
     slug: "vis-avondeten-voorschoten",
     title: "Vis voor het avondeten in Voorschoten: drie ideeën",
     excerpt: "Vrijdag vis halen in Voorschoten voor het avondeten? Kies een ovenpakketje, zalm of kabeljauw. Onze kraam bij Hoogvliet is open van 08:30 tot 17:30.",
-    datum: "2026-09-28", datumLabel: "28 september 2026", leestijd: "4 min", categorie: "Visweetjes", regio: "Voorschoten",
+    datum: "2026-09-28", bijgewerkt: "2026-12-08", datumLabel: "Bijgewerkt 8 december 2026", leestijd: "4 min", categorie: "Visweetjes", regio: "Voorschoten",
     fotoUrl: "/images/recepten/vispakketje-oven-groenten.webp", fotoAlt: "Bereid vispakketje met groenten voor een avondmaaltijd",
     seoKeywords: "verse vis Voorschoten, vis avondeten Voorschoten, zalm Voorschoten",
     secties: [
@@ -68,7 +68,7 @@ export const VOORSCHOTEN_ARTIKELEN: BlogPost[] = [
       ] },
       { kop: "Neem verse vis gekoeld mee naar huis", alineas: [
         "Rond uw boodschappen zo af dat verse vis niet lang ongekoeld onderweg is. Het Voedingscentrum adviseert een koeltas voor het vervoer en om de vis thuis snel gekoeld op te bergen. Onverpakte verse vis van de visboer eet u volgens dat advies bij voorkeur op de dag van aankoop; bij verpakte vis volgt u de te-gebruiken-tot-datum.",
-        "Bespreek bij aankoop wanneer u wilt koken en volg de bewaarinformatie bij uw product. Visschalen stelt u met ons samen via WhatsApp."
+        "Wilt u de vis vrijdag bij Hoogvliet ophalen? Vertel ons of u een ovenpakketje, zalm aan één stuk of losse porties voor de pan wilt maken. Dan snijden we de vis passend voor uw gerecht."
       ] }
     ],
     vragen: [
@@ -89,7 +89,7 @@ export const VOORSCHOTEN_ARTIKELEN: BlogPost[] = [
     slug: "visschaal-borrel-voorschoten",
     title: "Een visschaal voor uw borrel in Voorschoten kiezen",
     excerpt: "Een borrel of verjaardag in Voorschoten? Kies een visschaal op basis van uw gasten, budget en voorkeuren. Lees wat u vooraf met ons kunt afstemmen.",
-    datum: "2026-09-28", bijgewerkt: "2026-11-03", datumLabel: "Bijgewerkt 3 november 2026", leestijd: "4 min", categorie: "Visweetjes", regio: "Voorschoten",
+    datum: "2026-09-28", bijgewerkt: "2026-12-08", datumLabel: "Bijgewerkt 8 december 2026", leestijd: "4 min", categorie: "Visweetjes", regio: "Voorschoten",
     fotoUrl: "/images/editorial/familieschaal-voorbeeld.webp", fotoAlt: "Visschaal met gerookte vis, garnalen en salades",
     seoKeywords: "visschaal Voorschoten, borrelplank vis Voorschoten, visschotel verjaardag",
     secties: [
@@ -110,7 +110,7 @@ export const VOORSCHOTEN_ARTIKELEN: BlogPost[] = [
         "Heeft u een budget voor de hele borrel? Vertel ons dat bedrag, het aantal gasten en uw favoriete producten. Dat geeft meer houvast dan alleen vragen om een grote schaal. Visschalen stelt u met ons samen via WhatsApp. Voor losse vis of andere verzoeken bespreken we de mogelijkheden via WhatsApp."
       ] },
       { kop: "Ophalen voor uw borrel in Voorschoten", alineas: [
-        "Wilt u een visschaal voor een borrel, verjaardag of andere gelegenheid? Neem via WhatsApp contact op om uw voorkeuren en de samenstelling te bespreken. We denken met u mee en stemmen ook eventuele extra’s en de prijs af.",
+        "Stuur ons via WhatsApp bijvoorbeeld dit bericht. “We geven vrijdag een borrel voor acht personen en serveren ook andere hapjes. Welke visschaal raadt u aan en kunnen we die rond 16.00 uur bij Hoogvliet in Voorschoten ophalen?” We bevestigen samen de inhoud, de prijs en het afhaaltijdstip.",
         "Vertel ons voor welke gelegenheid de schaal is en hoeveel mensen ervan eten. Heeft u dieetwensen, geef die dan meteen door; we bespreken met u hoe we daar rekening mee kunnen houden."
       ] }
     ],

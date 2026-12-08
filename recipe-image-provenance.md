@@ -37,3 +37,11 @@ Prompt: Photorealistic editorial food photograph for a Dutch fishmonger's recipe
 Bestand: public/images/recepten/teriyaki-zalm-rijst.webp
 
 Prompt: Photorealistic editorial food photograph for a Dutch fishmonger's recipe website. Cooked teriyaki salmon fillet with sticky brown glaze, white rice and green broccoli on a white ceramic plate. Pale blue linen on a white table, natural window daylight, realistic food texture and modest home cooking portions, elegant but approachable food styling. Landscape composition, entire finished dish clearly visible, slight overhead angle. No people, no text, no logo, no watermark. One photograph, not a collage.
+
+## 8 december 2026
+
+Drie nieuwe receptbeelden gemaakt met OpenAI ImageGen en als WebP opgeslagen. Interne bronbestanden per gerecht:
+
+- haringsalade-appel-biet.webp — exec-1079bad9-b0c1-4ca0-8350-9a0152da6024.png
+- haring-komkommer-borrelhapjes.webp — exec-ae116968-d1fb-440c-b122-e3e6fa13cc5b.png
+- makreel-aardappel-ovenschotel.webp — exec-15f423df-4991-4993-8530-0acd6144d503.png

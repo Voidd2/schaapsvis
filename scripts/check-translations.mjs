@@ -12,7 +12,7 @@ for(const l of locales){
  for(const p of products.products)try{const t=translatedProducts.localizeProduct(p,l),stock=load('product-availability').productAvailability(p,l);check(t.bevat.length===p.bevat.length,`Allergens ${l}/${p.slug}`);for(const n of [products.getSeizoen(p.slug),products.getViswijzer(p.slug)])if(n)load('product-copy').productNote(n,l);const path = `/${l}/assortiment/${p.slug}`;
   const target = load('product-href').productHref(l, p.slug);
   if (target !== path) redirects.push({path, target, status:308});
-  else pages.push({path, title:t.naam, texts:[t.desc,t.ingredienten,...t.bevat,stock.label,stock.note], schema:'WebPage'});}catch(e){errors.push(e.message);}
+  else pages.push({path, title:t.naam, texts:[t.desc,t.ingredienten,...t.bevat,stock.label,stock.note], schema:'ItemPage'});}catch(e){errors.push(e.message);}
  for(const r of recipes)try{const t=translatedRecipes.localizeRecipe(r,l);check(!t.hoofdproduct||products.products.some(p=>p.slug===t.hoofdproduct),`Missing recipe product ${r.slug}`);pages.push({path:`/${l}/recepten/${r.slug}`,title:t.title,texts:[t.subtitle,t.verhaal,...t.vanSchaap,...t.vanSupermarkt,...t.bereidingswijze],schema:t.fotoUrl?'Recipe':'WebPage'});}catch(e){errors.push(e.message);}
  for(const b of blogs)try{const t=translatedBlogs.localizeBlog(b,l);for(const slug of b.gerelateerdeRecepten??[])check(recipes.some(r=>r.slug===slug),`Missing blog recipe ${b.slug}: ${slug}`);pages.push({path:`/${l}/blog/${b.slug}`,title:t.title,texts:[t.excerpt,...t.secties.flatMap(s=>[s.kop,...s.alineas]),...(t.vragen??[]).flatMap(q=>[q.v,q.a])].filter(Boolean),schema:'Article'});}catch(e){errors.push(e.message);}
  const months=load('calendar-localization').localizedCalendar(l);check(months.length===12,`Calendar ${l}`);pages.push({path:`/${l}/viskalender`,texts:months.flatMap(m=>[m.naam,m.tekst,m.hoogtepunt,...m.vis.map(v=>v.naam)])});
@@ -93,7 +93,8 @@ if(origin&&!errors.length){
    try{
     const res=await fetch(origin+p.path),html=await res.text();
     const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??'';
-    const visible=decode(main.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' '));
+    // Inline links preserve adjacent punctuation, e.g. <a>kabeljauw</a>.
+    const visible=decode(main.replace(/<script\b[\s\S]*?<\/script>/g,'').replace(/<\/?(?:a|em|strong|b|i)\b[^>]*>/gi,'').replace(/<[^>]+>/g,' '));
     check(res.status===200,p.path+' HTTP '+res.status);
     check(html.includes('rel="canonical" href="https://schaapsvishandel.nl'+p.path+'"'),p.path+' self-canonical');
     if(p.title)check(visible.includes(decode(p.title)),p.path+' title not rendered');
@@ -108,6 +109,16 @@ if(origin&&!errors.length){
      const schema=schemas.find(s=>s['@type']===p.schema);
      check(!!schema,p.path+' schema '+p.schema);
      if(schema?.inLanguage)check(schema.inLanguage.startsWith(p.path.split('/')[1]),p.path+' schema language');
+     if(schema&&p.schema==='ItemPage'){
+      const item=schema.mainEntity;
+      check(schema.inLanguage===p.path.split('/')[1] && item?.name===p.title && item?.description===p.texts[0],p.path+' catalogue subject');
+      check(item?.url==='https://schaapsvishandel.nl'+p.path && item.url===schema.url,p.path+' catalogue canonical');
+      check(!item?.offers && !item?.aggregateRating,p.path+' no unsupported commercial data');
+      check(schema.relatedLink?.length>0 && schema.relatedLink.every(href=>{
+       const u=new URL(href);
+       return u.origin==='https://schaapsvishandel.nl' && main.includes('href="'+u.pathname+u.hash+'"');
+      }),p.path+' visible related links');
+     }
      if(schema&&p.schema==='Recipe'){
       const raw=recipes.find(r=>r.slug===p.path.split('/').pop());
       const localized=translatedRecipes.localizeRecipe(raw,p.path.split('/')[1]);
@@ -136,5 +147,5 @@ if(origin&&!errors.length){
  check(missing.status === 404, 'Unknown page should return 404');
  await missing.text();
 }
-console.log(JSON.stringify({products:products.products.length,recipes:recipes.length,blogs:blogs.length,locales,dataPages:pages.length,rendered,recipesAwaitingPhotos:recipes.filter(r=>!r.fotoUrl).map(r=>r.slug),uiKeys:Object.keys(flat.nl).length,failures:errors.length,details:errors.slice(0,40)},null,2));
+console.log(JSON.stringify({products:products.products.length,recipes:recipes.length,blogs:blogs.length,locales,dataPages:pages.length,rendered,recipesAwaitingPhotos:recipes.filter(r=>!r.fotoUrl).map(r=>r.slug),uiKeys:Object.keys(flat.nl).length,failures:errors.length,details:errors.slice(0,80)},null,2));
 if(errors.length)process.exitCode=1;

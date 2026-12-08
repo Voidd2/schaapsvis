@@ -6,6 +6,12 @@ const copy = {
   de: { label: "Unsere Standorte", leiden: "Fischgeschäft Leiden · Herenstraat 48", voorschoten: "Fischstand bei Hoogvliet in Voorschoten · freitags" },
 };
 
+const visit = {
+  nl: { leiden: "Naar onze visboer in Leiden · Herenstraat 48", voorschoten: "Elke vrijdag in Voorschoten · Veurseweg 18 bij Hoogvliet" },
+  en: { leiden: "Visit our Leiden fish shop · Herenstraat 48", voorschoten: "Every Friday in Voorschoten · Veurseweg 18 by Hoogvliet" },
+  de: { leiden: "Unser Fischgeschäft in Leiden · Herenstraat 48", voorschoten: "Jeden Freitag in Voorschoten · Veurseweg 18 bei Hoogvliet" },
+};
+
 const fresh = {
   nl: { leiden: "Verse vis kopen in Leiden · Herenstraat 48", voorschoten: "Vrijdag verse vis halen in Voorschoten · bij Hoogvliet" },
   en: { leiden: "Buy fresh fish in Leiden · Herenstraat 48", voorschoten: "Fresh fish in Voorschoten on Fridays · by Hoogvliet" },
@@ -19,9 +25,9 @@ const lunch = {
 };
 
 /** Direct location links without implying that every product is always in stock. */
-export function LocationLinks({ locale, context }: { locale: string; context?: "fresh" | "lunch" }) {
+export function LocationLinks({ locale, context }: { locale: string; context?: "fresh" | "lunch" | "visit" }) {
   const lang = locale === "en" || locale === "de" ? locale : "nl";
-  const c = context === "fresh" ? fresh[lang] : context === "lunch" ? lunch[lang] : copy[lang];
+  const c = context ? { fresh, lunch, visit }[context][lang] : copy[lang];
   return <nav aria-label={copy[lang].label} className="mt-6 flex min-w-0 flex-col items-start gap-3 text-base">
     <Link href={`/${lang}/viswinkel-leiden`} className="max-w-full font-semibold underline underline-offset-4">{c.leiden} →</Link>
     <Link href={`/${lang}/viswinkel-voorschoten`} className="max-w-full font-semibold underline underline-offset-4">{c.voorschoten} →</Link>

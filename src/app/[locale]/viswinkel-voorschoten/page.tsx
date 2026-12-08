@@ -17,6 +17,24 @@ import { BEELD, vrijdagKraamFoto } from "@/lib/beeld";
 
 const kraamFoto = BEELD.marktVoorschoten;
 
+// Only cache static catalogue copy, never the request, page or visitor data.
+const localPosts = blogPosts.filter(post => post.regio === "Voorschoten");
+function buildCards(locale: string) {
+  return localPosts.map(post => {
+    const { slug, fotoUrl, fotoAlt, title, excerpt } = localizeBlog(post, locale);
+    return { slug, fotoUrl, fotoAlt, title, excerpt };
+  });
+}
+const cards = new Map<string, ReturnType<typeof buildCards>>();
+function fridayCards(locale: string) {
+  const language = locale === "en" || locale === "de" ? locale : "nl";
+  const cached = cards.get(language);
+  if (cached) return cached;
+  const items = buildCards(language);
+  cards.set(language, items);
+  return items;
+}
+
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}): Promise<Metadata> {
   const {locale}=await params;
   const t=(text:string)=>voorschotenText(text,locale);
@@ -76,7 +94,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </div>
       <figure>
         <StaticResponsiveImage src={kraamFoto.bestand} alt={fotoTaal.alt} width={1600} height={900}
-          sizes="(max-width: 800px) 100vw, 50vw" loading="eager" fetchPriority="high" />
+          preloadAvif sizes="(max-width: 800px) 94vw, (max-width: 1720px) 46vw, 800px" loading="eager" fetchPriority="high" />
         <figcaption>{fotoTaal.bijschrift}</figcaption>
       </figure>
     </div></header>
@@ -120,7 +138,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </figure>
       </div>
     </Sectie>
-    <Sectie grond="papier"><p className="kapitaal mb-3">{t("Voor uw vrijdag in Voorschoten")}</p><h2 className="text-3xl mb-6">{t("Van vis uitzoeken naar iets lekkers op tafel")}</h2><p className="max-w-3xl mb-7 leading-relaxed">{t("Praktische tips voor een snelle maaltijd, vis uit de oven of een borrel met gasten. Zo kunt u gericht boodschappen doen en uw wensen met ons bespreken.")}</p><div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">{blogPosts.filter(p => p.regio === "Voorschoten").map(p=>localizeBlog(p,locale)).map(post => <article key={post.slug} className="recipe-card"><Image src={post.fotoUrl} alt={post.fotoAlt} width={1200} height={800} sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="w-full aspect-[3/2] object-cover" /><div className="recipe-card-body"><h3 className="text-xl mb-3"><Link className="hover:underline" href={`/${locale}/blog/${post.slug}`}>{post.title}</Link></h3><p className="leading-relaxed mb-4">{post.excerpt}</p><Link className="underline font-semibold" href={`/${locale}/blog/${post.slug}`}>{t("Lees de tips →")}</Link></div></article>)}</div></Sectie>
+    <Sectie grond="papier"><p className="kapitaal mb-3">{t("Voor uw vrijdag in Voorschoten")}</p><h2 className="text-3xl mb-6">{t("Van vis uitzoeken naar iets lekkers op tafel")}</h2><p className="max-w-3xl mb-7 leading-relaxed">{t("Praktische tips voor een snelle maaltijd, vis uit de oven of een borrel met gasten. Zo kunt u gericht boodschappen doen en uw wensen met ons bespreken.")}</p><div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">{fridayCards(locale).map(post => <article key={post.slug} className="recipe-card"><Image src={post.fotoUrl} alt={post.fotoAlt} width={1200} height={800} sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="w-full aspect-[3/2] object-cover" /><div className="recipe-card-body"><h3 className="text-xl mb-3"><Link className="hover:underline" href={`/${locale}/blog/${post.slug}`}>{post.title}</Link></h3><p className="leading-relaxed mb-4">{post.excerpt}</p><Link className="underline font-semibold" href={`/${locale}/blog/${post.slug}`}>{t("Lees de tips →")}</Link></div></article>)}</div></Sectie>
     <Sectie grond="papier" smal><h2 id="veelgestelde-vragen" className="text-3xl mb-6 scroll-mt-32 md:scroll-mt-48">{t("Vragen over vis kopen in Voorschoten")}</h2><Vragen vragen={FAQ} /></Sectie>
     <PaginaSlot titel={t("Vrijdag nog vis halen voor het avondeten?")} tekst={t("Kom langs bij Hoogvliet tussen 08:30 en 17:30. Zoekt u iets speciaals? Stuur ons een WhatsApp-bericht, dan kijken we wat mogelijk is. Visschalen vraagt u bij ons aan via WhatsApp.")} knoppen={[{ label: t("Vraag via WhatsApp"), href: pickupUrl, extern: true }, { label: t("Route naar de viskraam"), href: kraam.mapsUrl, extern: true, soort: "lijn" }]} />
   </>;

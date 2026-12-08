@@ -29,9 +29,9 @@ export const QUALITY_RECIPES: Recept[] = [
       "Verdeel over vier bordjes en serveer direct; houd tot het serveren gekoeld."
     ],
     "verhaal": "Fris voorgerecht voor vier, zonder koken.",
-    "fotoLabel": "Haringsalade met appel en biet",
+    "fotoLabel": "Stukjes haring, appel en rode biet met yoghurtdressing en dille",
     "veiligheid": "Gebruik schoongemaakte haring die geschikt is om direct te eten. Bewaar op 4°C en volg de houdbaarheid bij aankoop. Niet geschikt voor zwangeren of mensen met verminderde weerstand.",
-    "bijgewerkt": "2026-11-03"
+    "bijgewerkt": "2026-12-08"
   },
   {
     "slug": "haring-komkommer-borrelhapjes",
@@ -62,9 +62,9 @@ export const QUALITY_RECIPES: Recept[] = [
       "Werk af met augurk en ui. Serveer meteen in kleine porties; laat de rest gekoeld staan."
     ],
     "verhaal": "Twaalf frisse hapjes voor een kleine borrel.",
-    "fotoLabel": "Haring-komkommerhapjes",
+    "fotoLabel": "Plakjes komkommer met haring, mosterdcrème, augurk en rode ui",
     "veiligheid": "Gebruik schoongemaakte haring die geschikt is om direct te eten. Bewaar op 4°C en volg de houdbaarheid bij aankoop. Niet geschikt voor zwangeren of mensen met verminderde weerstand.",
-    "bijgewerkt": "2026-11-03"
+    "bijgewerkt": "2026-12-08"
   },
   {
     "slug": "makreel-aardappel-ovenschotel",
@@ -96,8 +96,8 @@ export const QUALITY_RECIPES: Recept[] = [
       "Bak circa 25 minuten tot de aardappelen gaar zijn en ook het midden door en door heet is; verleng zo nodig. Serveer direct."
     ],
     "verhaal": "Een warme maaltijd met reeds gegaarde makreel; vraag naar de beschikbaarheid.",
-    "fotoLabel": "Ovenschotel met makreel en prei",
+    "fotoLabel": "Goudbruine aardappelschotel met stukjes makreel en prei",
     "veiligheid": "Gebruik al gegaarde makreel. Houd de vis tot gebruik bij 4°C en verhit het gerecht door en door.",
-    "bijgewerkt": "2026-11-03"
+    "bijgewerkt": "2026-12-08"
   }
 ];

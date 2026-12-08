@@ -99,7 +99,21 @@ export default async function ProductDetailPage({params}: Props) {
     "@type": "ItemPage",
     inLanguage: lang,
     dateModified: CONTENT_DATES[`/assortiment/${slug}`],
-    about: { "@type": "Thing", name: product.naam },
+    "@id": url + "#page",
+    mainEntity: {
+      "@type": "Thing", "@id": url + "#item", name: product.naam,
+      description: product.desc, url,
+      image: photo ? BEDRIJF.domein + photo.src : undefined,
+    },
+    keywords: [product.naam, category],
+    publisher: { "@type": "Organization", "@id": BEDRIJF.domein + "/#organisatie", name: BEDRIJF.naam, url: BEDRIJF.domein },
+    isPartOf: { "@type": "CollectionPage", url: BEDRIJF.domein + "/" + lang + "/assortiment", name: c.range },
+    relatedLink: [
+      ...relatedProducts.map(item => BEDRIJF.domein + productHref(lang, item.slug)),
+      ...recipeIdeas.map(item => BEDRIJF.domein + "/" + lang + "/recepten/" + item.slug),
+      ...(availability.regular ? ["viswinkel-leiden", "viswinkel-voorschoten"] : ["bezoek-ons"])
+        .map(path => BEDRIJF.domein + "/" + lang + "/" + path),
+    ],
     name: product.naam,
     description: product.desc,
     image: photo ? BEDRIJF.domein + photo.src : undefined,

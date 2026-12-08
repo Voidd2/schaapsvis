@@ -57,8 +57,8 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
   {kind !== "viswinkel-leiden" && locatieKaarten}
   <Sectie smal={app}><div className={app ? "" : "grid items-center gap-8 lg:grid-cols-2 lg:gap-14"}>
     {!app && <div id="toonbank" className="scroll-mt-28"><StaticResponsiveImage src={toonbank.bestand}
-        alt={toonbankAlt} width={1200} height={650} sizes="(max-width: 1023px) 100vw, 50vw"
-        className="block w-full h-auto rounded-md" loading="lazy" /></div>}
+        alt={toonbankAlt} width={1200} height={650} sizes="(max-width: 1023px) 94vw, (max-width: 1720px) 46vw, 800px"
+        className="block w-full h-auto rounded-md" loading={c.shop ? "eager" : "lazy"} fetchPriority={c.shop ? "high" : "auto"} /></div>}
     <div>
       <h2 className="text-3xl mb-4">{c.heading}</h2>
       <div className="lees">{c.paragraphs.map(p => <p key={p}>{p}</p>)}</div>

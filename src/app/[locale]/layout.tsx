@@ -78,8 +78,7 @@ export default async function LocaleLayout({
   // Besloten preview: alleen zichtbaar voor wie is ingelogd terwijl de
   // onderhoudsmodus (wachtwoordslot) nog aanstaat. Zo verwar je je eigen
   // weergave nooit met wat het publiek ziet (die krijgt de "binnenkort"-pagina).
-  const cookieStore = await cookies();
-  const isPreview = siteOpSlot() && heeftGeldigeSiteToegang(cookieStore.get(ACCESS_COOKIE)?.value);
+  const isPreview = siteOpSlot() && heeftGeldigeSiteToegang((await cookies()).get(ACCESS_COOKIE)?.value);
 
   return (
     <html lang={locale} className={FONT_KLASSEN}>

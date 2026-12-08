@@ -1,5 +1,8 @@
 /** Bestandsnamen kunnen later vervangen worden door eigen gerechtfoto's. */
 export const RECEPT_FOTOS: Record<string, string> = {
+  "haringsalade-appel-biet": "/images/recepten/haringsalade-appel-biet.webp",
+  "haring-komkommer-borrelhapjes": "/images/recepten/haring-komkommer-borrelhapjes.webp",
+  "makreel-aardappel-ovenschotel": "/images/recepten/makreel-aardappel-ovenschotel.webp",
   "garnalensalade": "/images/recepten/garnalensalade.webp",
   "zalm-citroen-dille": "/images/recepten/zalm-citroen-dille.webp",
   "pasta-gerookte-zalm-roomsaus": "/images/recepten/pasta-gerookte-zalm-roomsaus.webp",

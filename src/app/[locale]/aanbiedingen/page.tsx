@@ -1,3 +1,4 @@
+import { LocationLinks } from "@/components/LocationLinks";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DiscountSignup } from "@/components/shared/DiscountSignup";
@@ -29,6 +30,7 @@ export default async function AanbiedingenPage({ params }: Props) {
         <h1 id="discount-heading">{t.title}</h1>
         <p className="discount-intro">{t.intro}</p>
         <DiscountSignup locale={locale}/>
+        <LocationLinks locale={locale} context="visit" />
       </div>
       <StaticResponsiveImage src={photo} alt={t.photo} width={1600} height={1066} sizes="(max-width:760px) 100vw, 960px" />
     </div>

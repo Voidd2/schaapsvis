@@ -22,7 +22,7 @@ export const QUALITY_RECIPE_TRANSLATIONS: Record<string,{en:RecipeTranslation;de
         "Cut the chilled herring into pieces and gently fold through the beetroot, apple and dressing.",
         "Divide between four plates and serve immediately; keep chilled until serving."
       ],
-      "photo": "Herring salad with apple and beetroot",
+      "photo": "Herring, apple and beetroot with yoghurt dressing and dill",
       "safety": "Use cleaned herring sold ready to eat. Keep at 4°C and follow the storage advice at purchase. Not suitable during pregnancy or for people with weakened immunity."
     },
     "de": {
@@ -46,7 +46,7 @@ export const QUALITY_RECIPE_TRANSLATIONS: Record<string,{en:RecipeTranslation;de
         "Kalten Hering in Stücke schneiden und vorsichtig mit Bete, Apfel und Dressing mischen.",
         "Auf vier Teller verteilen und sofort servieren; bis dahin gekühlt halten."
       ],
-      "photo": "Heringssalat mit Apfel und Roter Bete",
+      "photo": "Matjes, Apfel und Rote Bete mit Joghurtdressing und Dill",
       "safety": "Verwenden Sie verzehrfertigen, geputzten Hering. Bei 4°C lagern und die Haltbarkeit beim Kauf beachten. Nicht für Schwangere oder Menschen mit geschwächtem Immunsystem geeignet."
     }
   },
@@ -72,7 +72,7 @@ export const QUALITY_RECIPE_TRANSLATIONS: Record<string,{en:RecipeTranslation;de
         "Cut each herring into four pieces. Top each cucumber slice with a little cream and one herring piece.",
         "Finish with gherkin and onion. Serve small batches immediately; keep the rest refrigerated."
       ],
-      "photo": "Herring and cucumber bites",
+      "photo": "Cucumber rounds with herring, mustard cream, gherkin and red onion",
       "safety": "Use cleaned herring sold ready to eat. Keep at 4°C and follow the storage advice at purchase. Not suitable during pregnancy or for people with weakened immunity."
     },
     "de": {
@@ -96,7 +96,7 @@ export const QUALITY_RECIPE_TRANSLATIONS: Record<string,{en:RecipeTranslation;de
         "Jeden Hering in vier Stücke schneiden. Jede Gurkenscheibe mit etwas Creme und einem Heringsstück belegen.",
         "Mit Gewürzgurke und Zwiebel garnieren. Sofort in kleinen Portionen servieren; den Rest gekühlt halten."
       ],
-      "photo": "Herings-Gurken-Häppchen",
+      "photo": "Gurkenscheiben mit Matjes, Senfcreme, Gewürzgurke und roter Zwiebel",
       "safety": "Verwenden Sie verzehrfertigen, geputzten Hering. Bei 4°C lagern und die Haltbarkeit beim Kauf beachten. Nicht für Schwangere oder Menschen mit geschwächtem Immunsystem geeignet."
     }
   },
@@ -124,7 +124,7 @@ export const QUALITY_RECIPE_TRANSLATIONS: Record<string,{en:RecipeTranslation;de
         "Layer potatoes, leek and mackerel in a baking dish. Pour over the cream and sprinkle with cheese.",
         "Bake for about 25 minutes until the potatoes are tender and the centre is piping hot; extend if necessary. Serve immediately."
       ],
-      "photo": "Mackerel and leek potato bake",
+      "photo": "Golden potato bake with flaked mackerel and leeks",
       "safety": "Use already cooked mackerel. Keep the fish at 4°C until use and heat the dish thoroughly."
     },
     "de": {
@@ -150,7 +150,7 @@ export const QUALITY_RECIPE_TRANSLATIONS: Record<string,{en:RecipeTranslation;de
         "Kartoffeln, Lauch und Makrele in eine Auflaufform schichten. Sahne darübergeben und mit Käse bestreuen.",
         "Etwa 25 Minuten backen, bis die Kartoffeln gar sind und auch die Mitte durchgehend heiß ist; bei Bedarf länger backen. Sofort servieren."
       ],
-      "photo": "Kartoffelauflauf mit Makrele und Lauch",
+      "photo": "Goldbrauner Kartoffelauflauf mit Makrelenstücken und Lauch",
       "safety": "Bereits gegarte Makrele verwenden. Fisch bis zur Verwendung bei 4°C lagern und das Gericht vollständig erhitzen."
     }
   }
