@@ -9,7 +9,7 @@ import { christmasCopy } from "./copy";
 import styles from "./page.module.css";
 
 const pad = "/kerstbestellingen";
-const image = "/images/kerst/zwarte-visschaal.webp";
+const image = "/images/kerst/visschaal-schaaps-leiden.webp";
 const dishes = [
   { key: "oysters", photo: "/images/kerst/oesters.webp", width: 780, height: 780, recipe: null },
   { key: "caviar", photo: "/images/kerst/kaviaar.webp", width: 350, height: 350, recipe: null },
