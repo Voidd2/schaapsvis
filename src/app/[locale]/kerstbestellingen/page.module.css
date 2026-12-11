@@ -6,7 +6,7 @@
 .hero h1 { font-size: clamp(3rem, 5.9vw, 5.6rem); line-height: 1.03; letter-spacing: -.045em; margin: .85rem 0 1.2rem; text-wrap: balance; color: #143f39; }
 .intro, .body p { line-height: 1.65; }
 .intro { font-size: 1.19rem; max-width: 35em; }
-.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .6rem; }
+.photo { width: 100%; height: auto; border-radius: .6rem; }
 .page .chat { display: inline-flex; align-items: center; gap: .65rem; background: #14503e; color: white; font-weight: 700; padding: .8rem 1.15rem; border-radius: .4rem; margin-top: 1.25rem; text-decoration: none; line-height: 1.35; }
 .chat svg { flex: none; }
 .page .chat:hover { background: #0c382c; }
@@ -16,8 +16,9 @@
 .grid > div { border-top: 1px solid #bbcec5; padding-top: 1.2rem; }
 .feature { display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; }
 .feature .grid { flex: 1; gap: 2rem; }
-.scallops { width: min(22%, 16rem); height: auto; }
-.recipes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.scallops { width: min(22%, 16rem); height: auto; border-radius: .6rem; }
+.recipes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+@media (max-width: 1050px) { .recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dish { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .6rem; margin-bottom: 1rem; }
 .body h3 { font-size: 1.45rem; line-height: 1.25; margin-bottom: .65rem; }
 .body a { display: inline-block; font-weight: 650; color: #175541; text-decoration: underline; text-underline-offset: .2em; margin-top: .65rem; }
@@ -27,7 +28,6 @@
 @media (max-width: 760px) {
   .heroGrid, .body { width: calc(100% - 2.5rem); }
   .heroGrid, .grid, .details { grid-template-columns: 1fr; gap: 1.5rem; }
-  .photo { aspect-ratio: 16 / 10; }
   .feature { flex-direction: column; align-items: start; gap: .75rem; }
   .scallops { width: min(80%, 16rem); align-self: center; }
   .recipes { grid-template-columns: 1fr; }

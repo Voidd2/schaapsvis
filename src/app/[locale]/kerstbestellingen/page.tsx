@@ -9,12 +9,13 @@ import { christmasCopy } from "./copy";
 import styles from "./page.module.css";
 
 const pad = "/kerstbestellingen";
-const image = "/images/editorial/feestschaal-voorbeeld.webp";
-const recipes = [
-  { slug: "oesters-sjalottenazijn", photo: "oesters-sjalottenazijn" },
-  { slug: "tonijnsteak-grillen-sesam", photo: "tonijnsteak-grillen-sesam" },
-  { slug: "gebakken-kabeljauw-botersaus", photo: "gebakken-kabeljauw-botersaus-v2" },
-];
+const image = "/images/kerst/zwarte-visschaal.webp";
+const dishes = [
+  { key: "oysters", photo: "/images/kerst/oesters.webp", width: 780, height: 780, recipe: null },
+  { key: "caviar", photo: "/images/kerst/kaviaar.webp", width: 350, height: 350, recipe: null },
+  { key: "tuna", photo: "/images/recepten/tonijnsteak-grillen-sesam.webp", width: 1400, height: 1050, recipe: "tonijnsteak-grillen-sesam" },
+  { key: "cod", photo: "/images/recepten/gebakken-kabeljauw-botersaus-v2.webp", width: 1400, height: 1050, recipe: "gebakken-kabeljauw-botersaus" },
+] as const;
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
@@ -50,17 +51,19 @@ export default async function ChristmasOrders({ params }: Props) {
             <div><h3>{c.platter}</h3><p>{c.platterText}</p><Link href={`/${locale}/blog/bijgerechten-bij-een-koude-visschaal`}>{c.platterLink} →</Link></div>
             <div><h3>{c.scallops}</h3><p>{c.scallopsText}</p><Link href={`/${locale}/assortiment/coquilles`}>{c.scallopsLink} →</Link></div>
           </div>
-          <StaticResponsiveImage src="/images/producten-hd/coquilles.webp" alt={c.scallopAlt} width={612} height={408} sizes="(max-width: 760px) 85vw, 260px" className={styles.scallops} />
+          <StaticResponsiveImage src="/images/kerst/coquilles.webp" alt={c.scallopAlt} width={650} height={650} sizes="(max-width: 760px) 80vw, 260px" className={styles.scallops} />
         </div>
       </section>
       <section>
         <h2>{c.ideas}</h2>
         <div className={styles.recipes}>
-          {recipes.map(({slug, photo}, index) => {
-            const [heading, text, alt, label] = c.cards[index];
-            return <div key={slug}>
-              <StaticResponsiveImage src={`/images/recepten/${photo}.webp`} alt={alt} width={1400} height={1050} sizes="(max-width: 760px) 90vw, (max-width: 1280px) 32vw, 410px" className={styles.dish} />
-              <h3>{heading}</h3><p>{text}</p><Link href={`/${locale}/recepten/${slug}`}>{label} →</Link>
+          {dishes.map(({key, photo, width, height, recipe}) => {
+            const [heading, text, alt, label] = c.cards[key];
+            return <div key={key}>
+              <StaticResponsiveImage src={photo} alt={alt} width={width} height={height} sizes="(max-width: 760px) 90vw, (max-width: 1050px) 45vw, 310px" className={styles.dish} />
+              <h3>{heading}</h3><p>{text}</p>
+              {recipe ? <Link href={`/${locale}/recepten/${recipe}`}>{label} →</Link>
+                : <a href={whatsappLink(`${c.message}\n${heading}`)}>{label} →</a>}
             </div>;
           })}
         </div>

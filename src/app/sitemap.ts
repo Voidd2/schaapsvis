@@ -35,7 +35,7 @@ const basis = BEDRIJF.domein;
 const locatieBeelden: Record<string, string[]> = {
   "": [BEELD.winkelGevel.bestand, BEELD.kraamToonbank.bestand],
   "/bezoek-ons": [BEELD.winkelGevel.bestand, BEELD.hoogvlietVoorschoten.bestand],
-  "/kerstbestellingen": ["/images/editorial/feestschaal-voorbeeld.webp", "/images/producten-hd/coquilles.webp"],
+  "/kerstbestellingen": ["/images/kerst/zwarte-visschaal.webp", "/images/kerst/coquilles.webp", "/images/kerst/oesters.webp", "/images/kerst/kaviaar.webp"],
   "/viswinkel-leiden": [BEELD.winkelToonbank.bestand],
   "/marktkraam-leiden": [BEELD.historieNu.bestand, BEELD.haringkraam.bestand, BEELD.marktVoorschoten.bestand],
   "/viswinkel-voorschoten": [
