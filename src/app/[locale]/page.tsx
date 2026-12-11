@@ -15,7 +15,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Sectie, Kop } from "@/components/ui/Sectie";
 import { PaginaSlot } from "@/components/ui/PaginaKop";
 import { Beeld } from "@/components/ui/Beeld";
-import { BEELD, heeftBeeld, homepageHeroBeeld } from "@/lib/beeld";
+import { heeftBeeld, homepageHeroBeeld } from "@/lib/beeld";
 
 import { paginaMetadata } from "@/lib/seo";
 import { BEDRIJF, whatsappLink } from "@/lib/bedrijf";
@@ -60,8 +60,6 @@ export default async function HomePage({
   const nav = await getTranslations({ locale, namespace: "nav" });
 
   const heroBeeld = homepageHeroBeeld(locale);
-  const toonbank = BEELD.kraamToonbank;
-  const toonbankAlt = locale === "en" || locale === "de" ? toonbank.vertalingen[locale].alt : toonbank.alt;
   const locations = localLocations(locale);
   const markets = (["markt-woensdag", "voorschoten", "markt"] as const)
     .flatMap(id => locations.filter(location => location.id === id));
@@ -90,7 +88,6 @@ export default async function HomePage({
             </p>
             <div className="flex flex-wrap gap-3">
               <Link prefetch={false} href={`/${locale}/bezoek-ons`} className="knop knop-navy">{locale === "nl" ? "Route en openingstijden" : locale === "de" ? "Anfahrt und Öffnungszeiten" : "Directions and opening hours"} →</Link>
-              <Link className="knop knop-lijn" href={`/${locale}/kerstbestellingen`}>{locale === "nl" ? "Heb jij je kerstbestelling al doorgegeven?" : locale === "de" ? "Haben Sie schon für Weihnachten bestellt?" : "Have you placed your Christmas order yet?"} →</Link>
               <Link prefetch={false} href={`/${locale}/assortiment`} className="knop knop-lijn">{h("knopVandaag")}</Link>
             </div>
 
@@ -108,14 +105,15 @@ export default async function HomePage({
       <Sectie grond="wit">
         <header id="aan-de-toonbank" className="home-counter-banner">
           <div className="home-counter-intro">
-            <p className="kapitaal kapitaal-licht">{h("assortimentLabel")}</p>
-            <h2>{locale === "nl" ? "Geliefd aan onze toonbank" : locale === "de" ? "Beliebt an unserer Fischtheke" : "Fish counter favourites"}</h2>
-            <Link href={`/${locale}/assortiment`} className="home-counter-link">
-              {h("assortimentLink")} <span aria-hidden="true">→</span>
+            <p className="kapitaal kapitaal-licht">{h("kerstAfhalen")}</p>
+            <h2>{h("kerstKop")}</h2>
+            <p className="home-christmas-description">{h("kerstTekst")}</p>
+            <Link href={`/${locale}/kerstbestellingen`} className="home-counter-link">
+              {h("kerstLink")} <span aria-hidden="true">→</span>
             </Link>
           </div>
           <div className="home-counter-photo">
-            <Image src={toonbank.bestand} alt={toonbankAlt} width={870} height={580}
+            <Image src="/images/kerst/visschaal-schaaps-leiden.webp" alt={h("kerstFoto")} width={1200} height={800}
               sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 63vw, 1050px" loading="lazy" fetchPriority="low" />
           </div>
         </header>

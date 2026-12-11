@@ -862,6 +862,7 @@ summary::-webkit-details-marker {
   text-align: center;
   text-decoration: none;
 }
+.home-christmas-description { max-width: 40ch; line-height: 1.55; margin: .85rem 0 1rem; }
 .home-counter-link:hover { background: var(--sand); }
 .home-counter-link:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 @media (max-width: 480px) {
