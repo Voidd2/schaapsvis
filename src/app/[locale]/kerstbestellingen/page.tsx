@@ -32,7 +32,9 @@ export default async function ChristmasOrders({ params }: Props) {
           <p className={styles.intro}>{c.intro}</p>
           {chat}
         </div>
-        <StaticResponsiveImage src={image} alt={c.image} width={1200} height={800} sizes="(max-width: 760px) 100vw, (max-width: 1280px) 52vw, 630px" loading="eager" fetchPriority="high" className={styles.photo} />
+        <div>
+          <StaticResponsiveImage src={image} alt={c.image} width={1200} height={800} sizes="(max-width: 760px) 100vw, (max-width: 1280px) 52vw, 640px" loading="eager" fetchPriority="high" className={styles.photo} />
+        </div>
       </div>
     </header>
     <div className={styles.body}>
