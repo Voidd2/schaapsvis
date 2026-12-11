@@ -1,5 +1,6 @@
 // Route content changed in this release; unknown dates are omitted rather than invented.
 export const CONTENT_DATES: Record<string, string> = {
+  "/kerstbestellingen": "2026-12-11",
   "/": "2026-12-04",
   "/ons-verhaal": "2026-12-08T00:29:00+01:00",
   "/viswinkel-voorschoten": "2026-12-08",

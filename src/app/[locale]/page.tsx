@@ -90,6 +90,7 @@ export default async function HomePage({
             </p>
             <div className="flex flex-wrap gap-3">
               <Link prefetch={false} href={`/${locale}/bezoek-ons`} className="knop knop-navy">{locale === "nl" ? "Route en openingstijden" : locale === "de" ? "Anfahrt und Öffnungszeiten" : "Directions and opening hours"} →</Link>
+              <Link className="knop knop-lijn" href={`/${locale}/kerstbestellingen`}>{locale === "nl" ? "Vis bestellen voor kerst" : locale === "de" ? "Fisch zu Weihnachten bestellen" : "Order fish for Christmas"} →</Link>
               <Link prefetch={false} href={`/${locale}/assortiment`} className="knop knop-lijn">{h("knopVandaag")}</Link>
             </div>
 

@@ -126,6 +126,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <p className="kapitaal mb-3">{t("Persoonlijk advies")}</p>
             <h2 className="text-2xl mb-3">{t("Zoekt u iets speciaals?")}</h2>
             <p className="leading-relaxed">{t("Stuur ons uw wensen via WhatsApp en vermeld dat u vrijdag in Voorschoten wilt ophalen. We bespreken wat mogelijk is, de hoeveelheid en de prijs. Visschalen vraagt u bij ons aan via WhatsApp.")}</p>
+            <div><Link className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/kerstbestellingen`}>{locale === "nl" ? "Vis bestellen voor kerst" : locale === "de" ? "Fisch zu Weihnachten bestellen" : "Order fish for Christmas"} →</Link></div>
             <a className="inline-block mt-4 underline font-semibold" href={pickupUrl}>{t("Vraag via WhatsApp →")}</a>
           </div>
         </div>

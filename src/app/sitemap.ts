@@ -35,6 +35,7 @@ const basis = BEDRIJF.domein;
 const locatieBeelden: Record<string, string[]> = {
   "": [BEELD.winkelGevel.bestand, BEELD.kraamToonbank.bestand],
   "/bezoek-ons": [BEELD.winkelGevel.bestand, BEELD.hoogvlietVoorschoten.bestand],
+  "/kerstbestellingen": ["/images/recepten/zalm-citroen-dille.webp"],
   "/viswinkel-leiden": [BEELD.winkelToonbank.bestand],
   "/marktkraam-leiden": [BEELD.historieNu.bestand, BEELD.haringkraam.bestand, BEELD.marktVoorschoten.bestand],
   "/viswinkel-voorschoten": [
@@ -53,6 +54,7 @@ const MEERTALIG: {
 }[] = [
   { pad: "", gewijzigd: new Date("2026-11-24"), prioriteit: 1.0, frequentie: "weekly" as const },
 
+  { pad: "/kerstbestellingen", prioriteit: 0.8, frequentie: "weekly" },
   { pad: "/visschalen", prioriteit: 0.95, frequentie: "weekly" as const },
   { pad: "/feestdagen", prioriteit: 0.95, frequentie: "weekly" as const, gewijzigd: new Date("2026-10-30") },
   { pad: "/feestdagen/verse-vis", prioriteit: 0.8, frequentie: "weekly" as const },
