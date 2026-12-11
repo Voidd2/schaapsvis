@@ -9,7 +9,12 @@ import { christmasCopy } from "./copy";
 import styles from "./page.module.css";
 
 const pad = "/kerstbestellingen";
-const image = "/images/recepten/zalm-citroen-dille.webp";
+const image = "/images/editorial/feestschaal-voorbeeld.webp";
+const recipes = [
+  { slug: "oesters-sjalottenazijn", photo: "oesters-sjalottenazijn" },
+  { slug: "tonijnsteak-grillen-sesam", photo: "tonijnsteak-grillen-sesam" },
+  { slug: "gebakken-kabeljauw-botersaus", photo: "gebakken-kabeljauw-botersaus-v2" },
+];
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
@@ -27,7 +32,7 @@ export default async function ChristmasOrders({ params }: Props) {
     <header className={styles.hero}>
       <div className={styles.heroGrid}>
         <div>
-          <p className={styles.places}>Leiden &amp; Voorschoten</p>
+          <p className={styles.places}>{c.shop}</p>
           <h1>{c.heading}</h1>
           <p className={styles.intro}>{c.intro}</p>
           {chat}
@@ -40,15 +45,30 @@ export default async function ChristmasOrders({ params }: Props) {
     <div className={styles.body}>
       <section>
         <h2>{c.menu}</h2>
-        <div className={styles.grid}>
-          <div><h3>{c.starter}</h3><p>{c.starterText}</p><Link href={`/${locale}/assortiment/hollandse-garnalen`}>{c.starterLink} →</Link></div>
-          <div><h3>{c.main}</h3><p>{c.mainText}</p><Link href={`/${locale}/varlaks`}>{c.mainLink} →</Link></div>
+        <div className={styles.feature}>
+          <div className={styles.grid}>
+            <div><h3>{c.platter}</h3><p>{c.platterText}</p><Link href={`/${locale}/blog/bijgerechten-bij-een-koude-visschaal`}>{c.platterLink} →</Link></div>
+            <div><h3>{c.scallops}</h3><p>{c.scallopsText}</p><Link href={`/${locale}/assortiment/coquilles`}>{c.scallopsLink} →</Link></div>
+          </div>
+          <StaticResponsiveImage src="/images/producten-hd/coquilles.webp" alt={c.scallopAlt} width={612} height={408} sizes="(max-width: 760px) 85vw, 260px" className={styles.scallops} />
+        </div>
+      </section>
+      <section>
+        <h2>{c.ideas}</h2>
+        <div className={styles.recipes}>
+          {recipes.map(({slug, photo}, index) => {
+            const [heading, text, alt, label] = c.cards[index];
+            return <div key={slug}>
+              <StaticResponsiveImage src={`/images/recepten/${photo}.webp`} alt={alt} width={1400} height={1050} sizes="(max-width: 760px) 90vw, (max-width: 1280px) 32vw, 410px" className={styles.dish} />
+              <h3>{heading}</h3><p>{text}</p><Link href={`/${locale}/recepten/${slug}`}>{label} →</Link>
+            </div>;
+          })}
         </div>
         <p className={styles.special}>{c.special}</p>
       </section>
       <div className={styles.details}>
         <section><h2>{c.price}</h2><p>{c.priceText}</p>{chat}</section>
-        <section><h2>{c.pickup}</h2><p>{c.pickupText}</p><Link href={`/${locale}/viswinkel-leiden`}>{c.shop} →</Link><br /><Link href={`/${locale}/viswinkel-voorschoten`}>{c.stall} →</Link></section>
+        <section><h2>{c.pickup}</h2><p>{c.pickupText}</p><Link href={`/${locale}/viswinkel-leiden`}>{c.shop} →</Link></section>
       </div>
     </div>
   </article>;
