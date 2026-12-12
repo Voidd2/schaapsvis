@@ -4,6 +4,7 @@ import { publicLink } from "@/lib/seasonal-availability";
 import { discountSignupCopy } from "@/lib/discount-signup";
 
 import Link from "next/link";
+import { ArrowRight, TreePine } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
@@ -96,6 +97,14 @@ export function Header() {
   };
 
   const logo = BEELD.logoBadge.bestand;
+  const christmasPath = p("/kerstbestellingen");
+  const christmasLink = (
+    <Link href={christmasPath} className="nav-christmas" aria-current={isActief(christmasPath) ? "page" : undefined}>
+      <TreePine size={20} aria-hidden="true" />
+      {t("kerstbestellingen")}
+      <ArrowRight size={18} aria-hidden="true" />
+    </Link>
+  );
 
   return (
     <div ref={headerRoot} className="site-header sticky top-0 z-50" onClick={event => {
@@ -161,6 +170,7 @@ export function Header() {
           </a>
 
           <nav aria-label={locale === "de" ? "Hauptnavigation" : locale === "en" ? "Main navigation" : "Hoofdnavigatie"} className="hidden min-[1280px]:flex items-center justify-end gap-x-2 text-[0.86rem]">
+            {christmasLink}
             {primaryLinks.filter(publicLink).map(({ href, label }) => {
               const children = childrenFor(href);
               return <div key={href} className="nav-theme">
@@ -248,11 +258,13 @@ export function Header() {
           </div>
         </div>
 
+        <div className="min-[1280px]:hidden">{christmasLink}</div>
+
         {/* ── Uitgeklapt menu ───────────────────────────────────────────── */}
         {open && (
           <div
             id="mobile-navigation"
-            className="min-[1280px]:hidden max-h-[calc(100dvh-6.4rem)] overflow-y-auto overscroll-contain"
+            className="min-[1280px]:hidden max-h-[calc(100dvh-9.5rem)] overflow-y-auto overscroll-contain"
             style={{ backgroundColor: "var(--cream)", borderTop: "1px solid var(--linen)" }}
           >
             <nav aria-label={locale === "de" ? "Hauptnavigation" : locale === "en" ? "Main navigation" : "Hoofdnavigatie"} className="site-container py-2">
