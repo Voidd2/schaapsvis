@@ -37,6 +37,7 @@ const sources = [...new Set([
  '/images/schaaps/schaaps-viskraam.webp',
  '/images/schaaps/haringkraam-aan-het-water.webp',
  '/images/schaaps/toonbank-marktkraam.webp',
+ '/images/schaaps/vitrine-marktkraam-verse-vis.webp',
  '/images/editorial/varlaks-zalm-rauw-ai.webp',
  '/images/editorial/kibbeling-schaapstray.png',
  '/images/editorial/feestschaal-voorbeeld.webp',

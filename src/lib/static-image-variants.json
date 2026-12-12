@@ -476,6 +476,32 @@
       }
     ]
   },
+  "/images/schaaps/vitrine-marktkraam-verse-vis.webp": {
+    "sha256": "563b676ca2b083064f0f976e91d70221adcdaa0ff8dbfa1eff46aab9f2ce8492",
+    "originalBytes": 3676800,
+    "variants": [
+      {
+        "src": "/images/responsive/vitrine-marktkraam-verse-vis-563b676ca2b0-320.webp",
+        "width": 320,
+        "bytes": 19734
+      },
+      {
+        "src": "/images/responsive/vitrine-marktkraam-verse-vis-563b676ca2b0-640.webp",
+        "width": 640,
+        "bytes": 58246
+      },
+      {
+        "src": "/images/responsive/vitrine-marktkraam-verse-vis-563b676ca2b0-960.webp",
+        "width": 960,
+        "bytes": 108346
+      },
+      {
+        "src": "/images/responsive/vitrine-marktkraam-verse-vis-563b676ca2b0-1280.webp",
+        "width": 1280,
+        "bytes": 158386
+      }
+    ]
+  },
   "/images/editorial/varlaks-zalm-rauw-ai.webp": {
     "sha256": "541621dcf5fca6363b5a80b2cf4e798665d4503f9fa293d103bc1068251aad3f",
     "originalBytes": 174212,

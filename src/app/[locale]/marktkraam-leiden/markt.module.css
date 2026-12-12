@@ -79,7 +79,7 @@
 .friday .placeBody { padding: 18px clamp(18px, 2vw, 28px); }
 .story { background: var(--sand); }
 .storyGrid { display: grid; grid-template-columns: 1.03fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
-.storyPhoto { aspect-ratio: 3/2; height: auto; border-radius: 14px; object-position: 55% center; }
+.storyPhoto { height: auto; border-radius: 14px; }
 .story p { margin-top: 12px; max-width: 58ch; line-height: 1.65; }
 .storyLinks { margin-top: 14px; }
 .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 34px); }
@@ -104,7 +104,6 @@
   .actions { margin-top: 17px; }
   .friday { grid-column: auto; grid-row: auto; margin-top: 20px; }
   .fridayPhoto { height: auto; aspect-ratio: 2.25; }
-  .storyPhoto { aspect-ratio: 1.8; }
   .storyGrid { gap: 22px; }
 }
 @media (max-width: 640px) {

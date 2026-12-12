@@ -37,7 +37,7 @@ const locatieBeelden: Record<string, string[]> = {
   "/bezoek-ons": [BEELD.winkelGevel.bestand, BEELD.hoogvlietVoorschoten.bestand],
   "/kerstbestellingen": ["/images/kerst/visschaal-schaaps-leiden.webp", "/images/kerst/coquilles.webp", "/images/kerst/oesters.webp", "/images/kerst/kaviaar.webp"],
   "/viswinkel-leiden": [BEELD.winkelToonbank.bestand],
-  "/marktkraam-leiden": [BEELD.historieNu.bestand, BEELD.haringkraam.bestand, BEELD.marktVoorschoten.bestand],
+  "/marktkraam-leiden": [BEELD.historieNu.bestand, BEELD.vitrineMarktkraam.bestand, BEELD.marktVoorschoten.bestand],
   "/viswinkel-voorschoten": [
     BEELD.marktVoorschoten.bestand,
     vrijdagKraamFoto.bestand,
@@ -74,7 +74,7 @@ const MEERTALIG: {
   { pad: "/viswinkel-leiden", gewijzigd: new Date("2026-11-24"), prioriteit: 0.8, frequentie: "monthly" as const },
   { pad: "/studentenkorting", gewijzigd: new Date("2026-11-24"), prioriteit: 0.6, frequentie: "monthly" as const },
   { pad: "/aanbiedingen", prioriteit: 0.6, frequentie: "monthly" as const },
-  { pad: "/marktkraam-leiden", gewijzigd: new Date("2026-11-24"), prioriteit: 0.7, frequentie: "monthly" as const },
+  { pad: "/marktkraam-leiden", gewijzigd: new Date("2026-12-12"), prioriteit: 0.7, frequentie: "monthly" as const },
   { pad: "/too-good-to-go", gewijzigd: new Date("2026-11-24"), prioriteit: 0.5, frequentie: "monthly" as const },
 ];
 

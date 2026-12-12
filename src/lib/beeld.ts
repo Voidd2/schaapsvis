@@ -104,6 +104,18 @@ export const BEELD = {
     verhouding: "liggend",
     terugval: "Onze toonbank",
   },
+  vitrineMarktkraam: {
+    waar: "Marktkramen, bij Drie kramen, drie dagen",
+    wat: "Verse vis op ijs in de vitrine van de marktkraam.",
+    bestand: "/images/schaaps/vitrine-marktkraam-verse-vis.webp",
+    alt: "Rode poon, witvisfilets en VÅRLAKS-zalm op ijs in de vitrine van onze marktkraam",
+    vertalingen: {
+      en: { alt: "Red gurnard, white fish fillets and VÅRLAKS salmon on ice at our market stall" },
+      de: { alt: "Roter Knurrhahn, Weißfischfilets und VÅRLAKS-Lachs auf Eis an unserem Marktstand" },
+    },
+    verhouding: "liggend",
+    terugval: "De vitrine van onze marktkraam",
+  },
   kraamToonbank: {
     waar: "Banner op de homepage",
     wat: "De toonbank met haring, oesters en salades in de viskraam in Voorschoten.",

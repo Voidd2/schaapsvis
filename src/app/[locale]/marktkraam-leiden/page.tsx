@@ -24,9 +24,9 @@ const products = [
   { slug: "varlaks-zalm", photo: "/images/schaaps/varlaks-viskraam-voorschoten.webp" },
 ];
 const marketLabels = {
-  nl: { overview: "De viskraam van Schaap’s op de Leidse markt met klanten", herring: "Een medewerker snijdt haring aan de marktkraam", salmon: "Zalmfilets in de viskraam", friday: "Viskraam in Voorschoten op vrijdag" },
-  en: { overview: "Schaap’s fish stall at Leiden market with customers", herring: "A member of staff slicing herring at the market stall", salmon: "Salmon fillets at the fish stall", friday: "Friday fish stall in Voorschoten" },
-  de: { overview: "Schaap’s Fischstand auf dem Leidener Markt mit Kundschaft", herring: "Ein Mitarbeiter schneidet Hering am Marktstand", salmon: "Lachsfilets am Fischstand", friday: "Fischstand in Voorschoten am Freitag" },
+  nl: { overview: "De viskraam van Schaap’s op de Leidse markt met klanten", salmon: "Zalmfilets in de viskraam", friday: "Viskraam in Voorschoten op vrijdag" },
+  en: { overview: "Schaap’s fish stall at Leiden market with customers", salmon: "Salmon fillets at the fish stall", friday: "Friday fish stall in Voorschoten" },
+  de: { overview: "Schaap’s Fischstand auf dem Leidener Markt mit Kundschaft", salmon: "Lachsfilets am Fischstand", friday: "Fischstand in Voorschoten am Freitag" },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -45,6 +45,7 @@ export default async function Page({ params }: Props) {
   const locations = localLocations(lang);
   const stalls = ["markt-woensdag", "markt", "voorschoten"].flatMap(id => locations.filter(place => place.id === id));
   const fridayPhoto = BEELD.marktVoorschoten;
+  const counter = BEELD.vitrineMarktkraam;
 
   return <div data-market-page className={styles.page}>
     <JsonLd locale={lang} locations="both" />
@@ -95,7 +96,7 @@ export default async function Page({ params }: Props) {
     <section id="marktkraam-verhaal" className={styles.story} aria-labelledby="market-days">
       <div className={`${styles.wrap} ${styles.storyGrid}`}>
         <div className={styles.storyMedia}>
-          <StaticResponsiveImage src={BEELD.haringkraam.bestand} alt={labels.herring} width={1600} height={900}
+          <StaticResponsiveImage src={counter.bestand} alt={lang === "nl" ? counter.alt : counter.vertalingen[lang].alt} width={2880} height={2160}
           sizes="(max-width: 900px) 100vw, (max-width: 1450px) 48vw, 660px" className={styles.storyPhoto} loading="lazy" />
         </div>
         <div>
