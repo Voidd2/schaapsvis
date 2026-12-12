@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { routeTarget } from "@/lib/route-links";
 import { usePathname } from "next/navigation";
 import { flushVisitErasures, recordVisitPage, setVisitChoice, sharedVisitVersion, visitChanged } from "@/lib/signup-visit";
@@ -148,7 +149,12 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
     </button>;
   }
 
-  return <aside aria-label={copy.title} aria-busy={busy} data-customizing={custom || undefined} className="cookie-choice-banner fixed inset-x-3 bottom-3 z-[80] mx-auto flex max-h-[85dvh] max-w-3xl flex-col gap-3 rounded-2xl border border-sky-200 bg-white p-5 text-slate-900 shadow-xl">
+  // On the campaign page the initial choice sits below the hero. Reopened
+  // settings stay next to the visitor, including when opened from the footer.
+  const slot = !choice && pathname === `/${locale}/varlaks` && typeof document !== "undefined"
+    ? document.getElementById("varlaks-consent") : null;
+  const banner = <aside aria-label={copy.title} aria-busy={busy} data-customizing={custom || undefined}
+    className={`cookie-choice-banner mx-auto flex max-w-3xl flex-col gap-3 border-sky-200 bg-white p-5 text-slate-900 ${slot ? "border-b" : "fixed inset-x-3 bottom-3 z-[80] max-h-[85dvh] rounded-2xl border shadow-xl"}`}>
     <div className="min-h-0 overflow-y-auto">
       <h2 className="font-display text-xl font-bold text-slate-900">{copy.title}</h2>
       <div className="mt-1 space-y-1 text-sm">
@@ -182,5 +188,6 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
       </a>
     </div>
   </aside>;
+  return slot ? createPortal(banner, slot) : banner;
 }
 

@@ -1,0 +1,142 @@
+"use client";
+
+import { MapPin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { analyticsConsentEvent, analyticsConsentKey } from "@/lib/journey-shared.mjs";
+import s from "./campaign.module.css";
+
+function consent() {
+  try { return localStorage.getItem(analyticsConsentKey) === "accepted"; }
+  catch { return false; }
+}
+
+function trackCampaign(root: HTMLElement, seen: Set<string>) {
+  const path = location.pathname;
+  const tags = new URLSearchParams(location.search);
+  const paid = ["facebook","fb"].includes(tags.get("utm_source")?.toLowerCase() ?? "") &&
+    ["paid_social","paid-social","cpc","paid"].includes(tags.get("utm_medium")?.toLowerCase() ?? "");
+  const audience = paid ? "facebook" : "other";
+  function count(metric: string, once = true) {
+    if ((once && seen.has(metric)) || !consent()) return;
+    if (once) seen.add(metric);
+    void fetch("/api/members/analytics", {
+      method:"POST", headers:{"Content-Type":"application/json"}, credentials:"same-origin", keepalive:true,
+      body:JSON.stringify({consent:true,event:"varlaks",path,audience,metric}),
+    }).catch(()=>undefined);
+  }
+
+  function scroll() {
+    if (!consent()) return;
+    const rect = root.getBoundingClientRect();
+    const depth = (window.innerHeight - rect.top + 1) / rect.height;
+    for (const n of [25,50,75,100]) if (depth >= n/100) count("scroll-"+n);
+  }
+  function click(event: MouseEvent) {
+    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    if (!link || !consent()) return;
+    if (link.protocol === "tel:") count("phone",false);
+    else if (link.hostname === "wa.me") count("whatsapp",false);
+    else if (link.dataset.varlaks) count(link.dataset.varlaks,false);
+    else if (link.hash === "#locaties" || link.pathname.endsWith("/bezoek-ons")) count("locations",false);
+  }
+
+  // Subscribe to the actual embedded player. Count played ranges, not seek positions.
+  const origin = "https://player.vimeo.com";
+  const frame = () => root.querySelector<HTMLIFrameElement>("#film iframe")?.contentWindow;
+  let duration = 0, lastSample = -1, baseline = 0, resetBaseline = false;
+  function message(event: MessageEvent) {
+    if (event.origin !== origin || event.source !== frame() || !consent()) return;
+    let data = event.data;
+    if (typeof data === "string") {
+      try { data = JSON.parse(data); } catch { return; }
+    }
+    const player = frame();
+    if (!player || !data) return;
+    if (data.event === "ready" || data.method === "ping") {
+      for (const value of ["playing","timeupdate","ended"]) player.postMessage({method:"addEventListener",value},origin);
+      if (resetBaseline) player.postMessage({method:"getPlayed"},origin);
+    }
+    if (data.event === "playing") count("video-start");
+    if (data.event === "timeupdate" || data.event === "ended") {
+      if (data.data?.duration > 0) duration = data.data.duration;
+      const second = Math.floor(data.data?.seconds);
+      if (data.event === "timeupdate" && second === lastSample) return;
+      lastSample = second;
+      player.postMessage({method:"getPlayed"},origin);
+    }
+    if (data.method === "getPlayed" && Array.isArray(data.value)) {
+      let seconds = 0;
+      for (const range of data.value) if (Array.isArray(range)) seconds += range[1] - range[0];
+      if (resetBaseline) {
+        baseline = seconds;
+        resetBaseline = false;
+        return;
+      }
+      if (!duration) return;
+      seconds -= baseline;
+      if (seconds > 0) count("video-start");
+      for (const n of [25,50,75,95]) if (seconds >= duration*n/100) count("video-"+n);
+    }
+  }
+  let active = false;
+  function sync() {
+    if (!consent()) { active = false; return; }
+    if (active) return;
+    active = true;
+    count("view");
+    resetBaseline = Boolean(frame());
+    frame()?.postMessage({method:"ping"},origin);
+    scroll();
+  }
+  window.addEventListener("message",message);
+  window.addEventListener("scroll",scroll,{passive:true});
+  window.addEventListener(analyticsConsentEvent,sync);
+  window.addEventListener("storage",sync);
+  document.addEventListener("click",click,true);
+  sync();
+  return ()=>{
+    window.removeEventListener("message",message);
+    window.removeEventListener("scroll",scroll);
+    window.removeEventListener(analyticsConsentEvent,sync);
+    window.removeEventListener("storage",sync);
+    document.removeEventListener("click",click,true);
+  };
+}
+
+export function CampaignControls({label}: {label:string}) {
+  const [visible,setVisible] = useState(false);
+  const seen = useRef(new Set<string>());
+  useEffect(()=>{
+    const root = document.getElementById("varlaks")!;
+    const start = document.getElementById("ontdek")!;
+    const locations = document.getElementById("locaties")!;
+    const documents = document.querySelector<HTMLDetailsElement>("#certificaten")!;
+    function update(){
+      setVisible(start.getBoundingClientRect().top < 170 && locations.getBoundingClientRect().top > innerHeight);
+    }
+    function openSources(){
+      if (location.hash === "#certificaten") {
+        documents.open = true;
+        documents.scrollIntoView({block:"start"});
+      }
+    }
+    // A repeat click on an unchanged hash does not fire hashchange.
+    const proofLink = root.querySelector('a[href="#certificaten"]');
+    function expand(){ documents.open = true; }
+    proofLink?.addEventListener("click",expand);
+    openSources();
+    update();
+    window.addEventListener("hashchange",openSources);
+    window.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",update);
+    const stop = trackCampaign(root,seen.current);
+    return ()=>{
+      stop();
+      proofLink?.removeEventListener("click",expand);
+      window.removeEventListener("hashchange",openSources);
+      window.removeEventListener("scroll",update);
+      window.removeEventListener("resize",update);
+    };
+  },[]);
+  return visible ? <a href="#locaties" className={s.sticky}><MapPin size={18} aria-hidden />{label}</a> : null;
+}

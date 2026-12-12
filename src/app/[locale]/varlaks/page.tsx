@@ -1,121 +1,153 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
+import { ArrowDown, ArrowRight, MapPin, Waves, ShieldCheck, Fish, Utensils, MessageCircle, Phone } from "lucide-react";
 import { paginaMetadata, kruimelSchema } from "@/lib/seo";
 import { BEDRIJF } from "@/lib/bedrijf";
-import { productGuide } from "@/lib/product-guides";
+import { BEELD } from "@/lib/beeld";
 import { VarlaksFilm } from "@/components/shared/VarlaksFilm";
 import { StaticResponsiveImage } from "@/components/StaticResponsiveImage";
-import { BEELD } from "@/lib/beeld";
-import { DiscountOfferPopup } from "@/components/shared/DiscountOfferPopup";
 import { VarlaksLocations } from "@/components/shared/VarlaksLocations";
 import { BedieningSlot } from "@/components/catalog/BedieningSlot";
 import { Schema } from "@/components/Schema";
 import { campaign } from "./campaign";
 import { SupplierCertificates } from "./SupplierCertificates";
 import { questionsCopy, sources } from "./questions";
-import styles from "./campaign.module.css";
+import { CampaignControls } from "./CampaignControls";
+import s from "./campaign.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
 const language = (locale: string) => locale === "en" || locale === "de" ? locale : "nl";
 const base = "/images/varlaks/";
-
-function Photo({ name, alt, hero = false }: { name: "zalmfilet" | "noord-noorwegen" | "zalm-aan-tafel"; alt: string; hero?: boolean }) {
-  const widths = hero ? [640, 1200, 1760] : [640, 1280];
-  const wide = name === "zalm-aan-tafel";
-  // Serve the supplied print photos in screen-sized WebP variants directly from the Worker.
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={base + name + "-640.webp"} alt={alt} width={640} height={hero ? 446 : 428}
-    srcSet={widths.map(w => base + name + "-" + w + ".webp " + w + "w").join(", ")}
-    sizes={wide ? "(max-width: 740px) 100vw, 60vw" : "(max-width: 740px) 100vw, 52vw"}
-    fetchPriority={hero ? "high" : "auto"} loading={hero ? "eager" : "lazy"} decoding="async" />;
-}
+const icons = [Waves, ShieldCheck, Fish, Utensils];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = language((await params).locale);
   const c = campaign[lang];
-  return paginaMetadata({ locale: lang, pad: "/varlaks", title: c.title + " | Schaap’s Vishandel", description: c.intro, image: base + "zalmfilet-1200.webp" });
+  return paginaMetadata({ locale: lang, pad: "/varlaks", title: c.title + " | Schaap’s Vishandel", description: c.description, image: base + "zalmfilet-1200.webp" });
 }
 
 export default async function VarlaksPage({ params }: Props) {
   const lang = language((await params).locale);
   const c = campaign[lang], q = questionsCopy[lang];
-  const storefront = BEELD.winkelGevel;
-  const shopCopy = lang === "nl" ? storefront : storefront.vertalingen[lang];
-  const stall = BEELD.marktVoorschoten;
-  const stallCopy = lang === "nl" ? stall : stall.vertalingen[lang];
-  const locationPhotoSizes = "(max-width: 740px) 90vw, min(45vw, 800px)";
-  return <div className={styles.page}>
+  const prefix = "/" + lang;
+  const whatsapp = "https://wa.me/"+BEDRIJF.whatsapp+"?text="+encodeURIComponent(c.message);
+  return <div className={s.page} id="varlaks">
     <Schema data={kruimelSchema(lang, [{ naam: BEDRIJF.naamKort, pad: "/" }, { naam: "VÅRLAKS", pad: "/varlaks" }])} />
     <Schema data={{ "@context":"https://schema.org", "@type":"WebPage", name:c.title,
-      inLanguage:lang, description:c.intro,
-      image:BEDRIJF.domein + base + "zalmfilet-1200.webp", url:`${BEDRIJF.domein}/${lang}/varlaks` }} />
-    <header className={styles.hero}>
-      <div className={styles.heroCopy}>
-        <p className={styles.eyebrow}>{c.since}</p>
-        <h1>{c.heading} <em>{c.place}</em></h1>
-        <p className={styles.lead}>{c.intro}</p>
-        <div className={styles.actions}>
-          <a className={styles.primary} href="#locaties">{c.locations}</a>
-          <a className={styles.videoAction} href="#film"><span aria-hidden="true">▶</span>{c.video}</a>
+      inLanguage:lang, description:c.description, image:BEDRIJF.domein + base + "zalmfilet-1200.webp",
+      url:BEDRIJF.domein + prefix + "/varlaks", about: { "@type":"Thing", name:c.label } }} />
+    <header className={s.hero}>
+      <Image className={s.cover} src={base+"kweker-met-zalm.webp"} width={960} height={641} alt={c.heroAlt} loading="eager" fetchPriority="high" unoptimized />
+      <div className={s.wrap}>
+        <div className={s.copy}>
+          <p className={s.kicker}>{c.label}</p>
+          <h1>{c.heading} <em>{c.accent}</em></h1>
+          <p className={s.lead}>{c.intro}</p>
+          <p className={s.local}><MapPin size={19} aria-hidden />{c.local}</p>
+          <div className={s.actions}>
+            <a className={s.primary} href="#ontdek">{c.discover}<ArrowDown size={18} aria-hidden /></a>
+            <a className={s.outline} href="#locaties">{c.buy}</a>
+          </div>
         </div>
       </div>
-      <div className={styles.heroPhoto}>
-        <Photo name="zalmfilet" alt={c.fileAlt} hero />
-        <a className={styles.filmLink} href="#film"><span aria-hidden="true">▷</span>{c.film}</a>
-      </div>
     </header>
-
-    <section className={styles.origin} aria-labelledby="varlaks-origin">
-      <div className={styles.landscape}><Photo name="noord-noorwegen" alt={c.fjordAlt}/></div>
-      <div className={styles.originCopy}>
-        <p className={styles.eyebrow}>{c.why}</p><h2 id="varlaks-origin">{c.originTitle}</h2>
-        <p>{c.story}</p>
-        <ul>{c.proof.map(reason => <li key={reason}>{reason}</li>)}</ul>
-        <p>{c.originClosing}</p>
-        <a className={styles.inlineLink} href="https://varlaks.no/#why-choose-varlaks" target="_blank" rel="noopener noreferrer">{c.source} ↗</a>
+    <div id="varlaks-consent" className={s.consent} />
+    <section id="ontdek" className={s.facts}>
+      <div className={s.wrap}>
+        <h2>{c.factsTitle}</h2>
+        <ul>{c.facts.map(([title,text],i)=>{
+          const Icon = icons[i];
+          return <li key={title}><Icon size={32} strokeWidth={1.5} aria-hidden /><div><h3>{title}</h3><p>{text}</p></div></li>;
+        })}</ul>
       </div>
     </section>
-
-    <SupplierCertificates locale={lang}/>
-
-    <section id="film" className={styles.filmSection} aria-labelledby="varlaks-film-heading">
-      <div className={styles.filmIntro}><p className={styles.eyebrow}>VÅRLAKS · Film</p><h2 id="varlaks-film-heading">{c.filmTitle}</h2><p>{c.filmText}</p></div>
-      <div className={styles.player}><BedieningSlot fallback={<a className={styles.primary} href="https://vimeo.com/932791452">{c.vimeo} ↗</a>}>
-        <VarlaksFilm locale={lang} poster={base + "kweker-met-zalm.webp"}>
-          <DiscountOfferPopup locale={lang} experiment="varlaks" />
-        </VarlaksFilm>
-      </BedieningSlot></div>
+    <section id="film" className={s.film} aria-labelledby="varlaks-film-heading">
+      <div className={s.wrap}>
+        <div className={s.filmTitle}>
+          <p className={s.kicker}>{c.filmLabel}</p>
+          <h2 id="varlaks-film-heading">{c.filmTitle}</h2>
+        </div>
+        <div className={s.player}>
+          <BedieningSlot fallback={<a href="https://vimeo.com/932791452">{c.vimeo} ↗</a>}>
+            <VarlaksFilm locale={lang} poster={base+"noord-noorwegen-1280.webp"} />
+          </BedieningSlot>
+        </div>
+        <div className={s.prose}>
+          <p>{c.story}</p><p>{c.journey}</p>
+          <a className={s.textLink} href="https://varlaks.no/#why-choose-varlaks" target="_blank" rel="noopener noreferrer">{c.source} ↗</a>
+        </div>
+      </div>
     </section>
-
-    <div className={styles.locationPhotos}>
-        <figure>
-          <StaticResponsiveImage src={storefront.bestand} alt={shopCopy.alt} className={styles.storefront}
-            width={1320} height={984} sizes={locationPhotoSizes} />
-          <figcaption>{shopCopy.bijschrift}</figcaption>
-        </figure>
-        <figure>
-          <StaticResponsiveImage src={stall.bestand} alt={stallCopy.alt}
-            width={1600} height={900} sizes={locationPhotoSizes} />
-          <figcaption>{stallCopy.bijschrift}</figcaption>
-        </figure>
-    </div>
-
+    <section className={s.quality}>
+      <div className={s.wrap}>
+        <div className={s.sequence}>
+          <Image src={base+"from-egg-to-plate-2.jpg.webp"} alt={c.farmAlt} width={600} height={600} loading="lazy" unoptimized />
+          <StaticResponsiveImage src={base+"zalmfilet-1200.webp"} width={1200} height={836} alt={c.fileAlt} sizes="(max-width:740px) 57vw, 710px" loading="lazy" />
+        </div>
+        <div className={s.columns}>
+          <div className={s.prose}>
+            <p className={s.kicker}>{c.quality}</p><h2>{c.organic}</h2>
+            <p>{c.bio}</p><p>{c.distinction}</p>
+            <a href="#certificaten" className={s.textLink}>{c.proofs} ↓</a>
+          </div>
+          <div className={s.prose}><h2>{c.price}</h2><p>{c.value}</p><p>{c.service}</p>
+            <a href={whatsapp} className={s.textLink} target="_blank" rel="noopener noreferrer">{c.chat} ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section className={s.taste} aria-labelledby="varlaks-cooking">
+      <div className={s.wrap}>
+        <div className={s.dinner}>
+          <Image src={base+"zalm-aan-tafel-1280.webp"} alt={c.dishAlt} width={1280} height={853} loading="lazy" unoptimized />
+          <div><p className={s.kicker}>{c.kitchen}</p><h2 id="varlaks-cooking">{c.taste}</h2><p>{c.flavour}</p></div>
+        </div>
+        <div className={s.split}>
+          <div className={s.recipePhotos}>
+            <StaticResponsiveImage src="/images/recepten/zalm-citroen-dille.webp" width={1400} height={933} alt={c.recipeTitle} sizes="(max-width:900px) 90vw, 560px" loading="lazy" />
+            <Image src={base+"from-egg-to-plate-4.jpg.webp"} width={600} height={600} alt={c.cookedAlt} loading="lazy" unoptimized />
+          </div>
+          <div className={s.prose}>
+            <p className={s.kicker}>{c.serves}</p><h3>{c.recipeTitle}</h3>
+            <ol>{c.steps.map(step=><li key={step}>{step}</li>)}</ol>
+            <Link className={s.textLink} href={prefix+"/recepten/zalm-citroen-dille"}>{c.recipe} →</Link>
+            <p className={s.storage}>{c.storage}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section className={s.wrap+" "+s.split+" "+s.history}>
+      <StaticResponsiveImage src={BEELD.historie2000.bestand} alt={c.personAlt} width={1600} height={1329} sizes="(max-width:760px) 92vw, 560px" loading="lazy" />
+      <div className={s.prose}>
+        <p className={s.kicker}>{c.since}</p><h2>{c.choice}</h2>
+        <p>{c.personal}</p><p>{c.advice}</p>
+        <Link className={s.textLink} href={prefix+"/ons-verhaal"}>{c.history} →</Link>
+      </div>
+    </section>
     <VarlaksLocations locale={lang}/>
-    <section className={styles.serving} aria-labelledby="varlaks-cooking">
-      <Photo name="zalm-aan-tafel" alt={c.dishAlt}/>
-      <div><p className={styles.eyebrow}>{c.serving}</p><h2 id="varlaks-cooking">{c.dish}</h2><p>{c.cooking}</p><p>{productGuide("varlaks-zalm", lang).text}</p>
-        <Link className={styles.inlineLink} href={"/" + lang + "/recepten/zalm-citroen-dille"}>{c.recipe} →</Link></div>
-    </section>
-    <section className={styles.faq} aria-labelledby="varlaks-questions">
-      <h2 id="varlaks-questions">{q.questions}</h2>
-      <div>
-        <details><summary>{q.certification.q}</summary><p>{q.certification.a}</p></details>
-        <Link className={styles.recipeShortcut} href={`/${lang}/recepten?vis=zalm#lijst`}>
-          <span>{q.preparationQuestion}</span>
-          <span>{q.salmonRecipes} <span aria-hidden="true">→</span></span>
-        </Link>
-        <details><summary>{q.sources}</summary><ul>{sources.map(([url,key]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{q[key]} ↗</a></li>)}</ul></details>
+    <section className={s.contact} id="contact-zalm">
+      <div className={s.wrap}>
+        <div><h2>{c.contact}</h2><p>{c.contactText}</p></div>
+        <div className={s.actions}>
+          <a href={whatsapp} className={s.primary} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden />{c.chat}</a>
+          <a href={"tel:"+BEDRIJF.telefoon.e164} className={s.outline}><Phone size={17} aria-hidden />{c.call} · {BEDRIJF.telefoon.weergave}</a>
+        </div>
       </div>
     </section>
+    <section className={s.faq} aria-labelledby="varlaks-questions">
+      <h2 id="varlaks-questions">{q.questions}</h2>
+      {c.questions.map(([title,text],i)=><details key={title}><summary>{title}</summary><p>{text}</p>
+        {i === 6 && <a className={s.textLink} href={whatsapp} target="_blank" rel="noopener noreferrer">{c.chat} ↗</a>}
+        {i === 7 && <a className={s.textLink} href="#locaties">{c.locations} ↑</a>}
+      </details>)}
+      <Link className={s.textLink} href={prefix+"/recepten?vis=zalm#lijst"}>{q.salmonRecipes}<ArrowRight size={18} aria-hidden /></Link>
+    </section>
+    <details className={s.documents} id="certificaten">
+      <summary>{c.documents}</summary>
+      <SupplierCertificates locale={lang}/>
+      <div className={s.sources}><h3>{q.sources}</h3><ul>{sources.map(([url,key])=><li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{q[key]} ↗</a></li>)}</ul></div>
+    </details>
+    <CampaignControls label={c.locations}/>
   </div>;
 }

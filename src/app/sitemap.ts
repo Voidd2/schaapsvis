@@ -42,7 +42,7 @@ const locatieBeelden: Record<string, string[]> = {
     BEELD.marktVoorschoten.bestand,
     vrijdagKraamFoto.bestand,
   ],
-  "/varlaks": ["/images/varlaks/zalmfilet-1200.webp", BEELD.marktVoorschoten.bestand],
+  "/varlaks": ["/images/varlaks/kweker-met-zalm.webp", "/images/varlaks/zalmfilet-1200.webp", "/images/varlaks/zalm-aan-tafel-1280.webp", BEELD.marktVoorschoten.bestand],
 };
 
 /** Pagina's die in nl, en én de bestaan. */
@@ -64,7 +64,7 @@ const MEERTALIG: {
   { pad: "/gourmetschotel", prioriteit: 0.8, frequentie: "monthly" as const },
   { pad: "/barbecue-gourmet", prioriteit: 0.8, frequentie: "monthly" as const, gewijzigd: new Date("2026-10-21") },
   { pad: "/bezoek-ons", gewijzigd: new Date("2026-11-23"), prioriteit: 0.85, frequentie: "monthly" as const },
-  { pad: "/varlaks", gewijzigd: new Date("2026-11-23"), prioriteit: 0.8, frequentie: "monthly" as const },
+  { pad: "/varlaks", gewijzigd: new Date("2026-12-12"), prioriteit: 0.8, frequentie: "monthly" as const },
   { pad: "/ons-verhaal", prioriteit: 0.7, frequentie: "yearly" as const },
   { pad: "/contact", gewijzigd: new Date("2026-11-24"), prioriteit: 0.6, frequentie: "yearly" as const },
   { pad: "/recepten", prioriteit: 0.6, frequentie: "monthly" as const },

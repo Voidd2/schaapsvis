@@ -1,20 +1,23 @@
+import { Navigation } from "lucide-react";
+import { StaticResponsiveImage } from "@/components/StaticResponsiveImage";
+import { BEELD } from "@/lib/beeld";
+import s from "@/app/[locale]/varlaks/campaign.module.css";
 import Link from "next/link";
 import { BEDRIJF, VERKOOPPUNTEN, type VerkooppuntId } from "@/lib/bedrijf";
+import { directionsLink } from "@/lib/route-links";
 import { openingRows } from "@/lib/openingHours";
 
 const copy = {
   nl: {
     eyebrow: "Schaap’s Vishandel · Leiden sinds 1938",
-    title: "Zalm halen in Voorschoten en Leiden",
-    intro: "U vindt ons in de winkel aan de Herenstraat. Op woensdag staan we op de Botermarkt in Leiden, op vrijdag op het parkeerterrein bij Hoogvliet in Voorschoten en op zaterdag bij de Waag in Leiden.",
-    shop: "Viswinkel Herenstraat", wednesday: "Woensdag · Botermarkt", saturday: "Zaterdag · bij de Waag",
+    title: "Waar koopt u onze zalm in Leiden en Voorschoten?",
+    shop: "Viswinkel Leiden", wednesday: "Woensdagmarkt Leiden", saturday: "Zaterdagmarkt Leiden",
     route: "Plan uw route", routeTo: "Plan uw route naar", near: "bij", closed: "Zondag en maandag gesloten",
-    friday: "Vrijdag · Voorschoten", parking: "Parkeerplaats", all: "Alle locatiegegevens",
+    friday: "Vrijdagkraam Voorschoten", parking: "Parkeerplaats", all: "Alle locatiegegevens",
   },
   en: {
     eyebrow: "Schaap’s Vishandel · In Leiden since 1938",
     title: "Where to buy our salmon in Voorschoten and Leiden",
-    intro: "Visit our Herenstraat shop or find our stall at Botermarkt in Leiden on Wednesdays, in the Hoogvliet car park in Voorschoten on Fridays and by De Waag in Leiden on Saturdays.",
     shop: "Herenstraat fish shop", wednesday: "Wednesday · Botermarkt", saturday: "Saturday · by De Waag",
     route: "Get directions", routeTo: "Get directions to", near: "by", closed: "Closed on Sunday and Monday",
     friday: "Friday · Voorschoten", parking: "Car park", all: "All location details",
@@ -22,7 +25,6 @@ const copy = {
   de: {
     eyebrow: "Schaap’s Vishandel · In Leiden seit 1938",
     title: "Unser Lachs in Voorschoten und Leiden",
-    intro: "Besuchen Sie unseren Laden in der Herenstraat. Mittwochs finden Sie uns am Botermarkt in Leiden, freitags auf dem Parkplatz bei Hoogvliet in Voorschoten und samstags bei der Waag in Leiden.",
     shop: "Fischgeschäft Herenstraat", wednesday: "Mittwoch · Botermarkt", saturday: "Samstag · bei De Waag",
     route: "Route planen", routeTo: "Route planen nach", near: "bei", closed: "Sonntags und montags geschlossen",
     friday: "Freitag · Voorschoten", parking: "Parkplatz", all: "Alle Standortinformationen",
@@ -37,24 +39,37 @@ export function VarlaksLocations({ locale }: { locale: keyof typeof copy }) {
     { id: "voorschoten", title: c.friday, hours: openingRows("voorschoten", locale) },
     { id: "markt", title: c.saturday, hours: openingRows("markt", locale).filter(row => row.day === 6) },
   ];
-  return <section id="locaties" className="varlaks-locations" aria-labelledby="varlaks-locations-title">
-    <div className="section-wrap">
-      <p className="kapitaal">{c.eyebrow}</p>
+  const photos = {
+    winkel: BEELD.winkelGevel, "markt-woensdag": BEELD.historieNu,
+    voorschoten: BEELD.marktVoorschoten, markt: BEELD.haringkraam,
+  };
+  return <section id="locaties" className={s.locations} aria-labelledby="varlaks-locations-title">
+    <div className={s.wrap}>
+      <p className={s.kicker}>{c.eyebrow}</p>
       <h2 id="varlaks-locations-title">{c.title}</h2>
-      <p className="varlaks-locations-intro">{c.intro}</p>
-      <div className="varlaks-location-grid">{places.map(place => {
+      <div className={s.places}>{places.map(place => {
         const point = VERKOOPPUNTEN.find(item => item.id === place.id)!;
         const detail = place.id === "winkel" ? "viswinkel-leiden"
           : place.id === "voorschoten" ? "viswinkel-voorschoten" : "marktkraam-leiden";
-        return <article key={place.id} className="varlaks-location-card">
-          <h3><Link className="underline underline-offset-4" href={`/${locale}/${detail}`}>{place.title}</Link></h3>
+        const hours = place.hours.reduce<typeof place.hours>((rows,row,i) => {
+          const last = rows.at(-1);
+          if (last && last.time === row.time && place.hours[i-1].day === row.day-1) {
+            last.label = last.label.split("–")[0]+"–"+row.label;
+          } else rows.push({...row});
+          return rows;
+        }, []);
+        return <article key={place.id} className={s.place}>
+          <StaticResponsiveImage src={photos[place.id].bestand} alt="" width={place.id==="winkel"?1320:1600} height={place.id==="winkel"?984:900}
+            sizes="(max-width:580px) 90vw, (max-width:1120px) 45vw, 260px" loading="lazy" />
+          <div>
+          <h3><Link data-varlaks={"location-"+place.id} href={`/${locale}/${detail}`}>{place.title}</Link></h3>
           <p>{point.adres.replace(", bij ", `, ${c.near} `).replace("Parkeerplaats", c.parking)}<br />{place.id === "winkel" ? `${BEDRIJF.adres.postcode} ` : ""}{point.plaats}</p>
-          <ul>{place.hours.map(row => <li key={row.label}><span>{row.label}</span><strong>{row.time}</strong></li>)}</ul>
-          {place.id === "winkel" && <p className="varlaks-location-closed">{c.closed}</p>}
-          <a className="knop knop-navy" href={point.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${c.routeTo} ${place.title}`}>{c.route} ↗</a>
+          <ul>{hours.map(row => <li key={row.label}><span>{row.label}</span><strong>{row.time}</strong></li>)}</ul>
+          <a className={s.route} data-varlaks={"route-"+place.id} href={directionsLink(point.mapsUrl)} target="_blank" rel="noopener noreferrer" aria-label={`${c.routeTo} ${place.title}`}><Navigation size={16} aria-hidden />{c.route} ↗</a>
+          </div>
         </article>;
       })}</div>
-      <div className="varlaks-location-notes"><Link href={`/${locale}/bezoek-ons`}>{c.all} →</Link></div>
+      <div><Link className={s.textLink} href={`/${locale}/bezoek-ons`}>{c.all} →</Link></div>
     </div>
   </section>;
 }

@@ -8,6 +8,33 @@ export function publicAnalyticsPath(value) {
 
 const routes = ["route:winkel", "route:voorschoten", "route:markt-woensdag", "route:markt"];
 
+// The Worker and D1 migrations deploy independently. Both may create this table first.
+export const campaignSchema = `CREATE TABLE IF NOT EXISTS varlaks_daily (
+  day TEXT NOT NULL,
+  audience TEXT NOT NULL CHECK (audience IN ('facebook','other')),
+  metric TEXT NOT NULL,
+  count INTEGER NOT NULL CHECK (count > 0),
+  PRIMARY KEY (day, audience, metric)
+)`;
+const campaignReady = new WeakSet();
+export async function ensureCampaignTable(db) {
+  if (campaignReady.has(db)) return;
+  await db.prepare(campaignSchema).run();
+  campaignReady.add(db);
+}
+
+const campaignMetrics = new Set([
+  "view", "scroll-25", "scroll-50", "scroll-75", "scroll-100",
+  "video-start", "video-25", "video-50", "video-75", "video-95",
+  "phone", "whatsapp", "locations",
+  ...routes.flatMap(route => ["route-" + route.slice(6), "location-" + route.slice(6)]),
+]);
+
+export function validCampaignMetric(path, body) {
+  return /^\/(nl|en|de)\/varlaks$/.test(path) && ["facebook","other"].includes(body.audience) &&
+    campaignMetrics.has(body.metric);
+}
+
 export function analyticsTarget(value, origin) {
   if (typeof value !== "string" || value.length > 500) return "";
   if (routes.includes(value)) return value;
@@ -23,12 +50,13 @@ export function analyticsTarget(value, origin) {
 }
 
 export async function analyticsReport(env, days, now = new Date()) {
+  await ensureCampaignTable(env.DB);
   const until = now.toISOString().slice(0, 10);
   const since = new Date(now.getTime() - (days - 1) * 86400000).toISOString().slice(0, 10);
   const where = "FROM site_analytics_daily WHERE day >= ? AND day <= ?";
   const metrics = "COALESCE(SUM(CASE WHEN event='page_view' THEN count ELSE 0 END),0) AS views, COALESCE(SUM(CASE WHEN event='link_click' THEN count ELSE 0 END),0) AS clicks";
   // Aggregate before limiting rankings: totals must not silently stop at 2,000 rows.
-  const [summary, daily, pages, destinations, legacy, subscriptions, routeCounts, localPages] = await env.DB.batch([
+  const [summary, daily, pages, destinations, legacy, subscriptions, routeCounts, localPages, campaign] = await env.DB.batch([
     env.DB.prepare(`SELECT ${metrics}, COALESCE(SUM(CASE WHEN event='link_click' AND target IN ('contact:whatsapp','external:wa.me','external:api.whatsapp.com','external:web.whatsapp.com') THEN count ELSE 0 END),0) AS whatsapp, COALESCE(SUM(CASE WHEN target='contact:phone' THEN count ELSE 0 END),0) AS phone, MAX(updated_at) AS lastEventAt ${where}`).bind(since, until),
     env.DB.prepare(`SELECT day, ${metrics} ${where} GROUP BY day ORDER BY day`).bind(since, until),
     env.DB.prepare(`SELECT path, ${metrics} ${where} GROUP BY path ORDER BY views DESC, clicks DESC, path LIMIT 30`).bind(since, until),
@@ -49,12 +77,15 @@ export async function analyticsReport(env, days, now = new Date()) {
       SUM(CASE WHEN event='link_click' AND target IN ('contact:whatsapp','external:wa.me','external:api.whatsapp.com','external:web.whatsapp.com') THEN count ELSE 0 END) AS whatsapp
       ${where} AND substr(path,4) IN ('/viswinkel-leiden','/viswinkel-voorschoten')
       GROUP BY substr(path,4)`).bind(since, until),
+    env.DB.prepare(`SELECT audience, metric, SUM(count) AS count FROM varlaks_daily
+      WHERE day >= ? AND day <= ? GROUP BY audience, metric`).bind(since, until),
   ]);
   const byDay = new Map((daily.results || []).map(row => [row.day, row]));
   return {
     enabled: env.ANALYTICS_ENABLED === "on", since, until, days, timezone: "UTC", generatedAt: now.toISOString(),
     summary: summary.results[0], pages: pages.results || [], destinations: destinations.results || [], rows: legacy.results || [],
     subscriptions: subscriptions.results[0],
+    varlaks: campaign.results,
     local: {
       routes: Object.fromEntries(routeCounts.results.map(row => [row.target, row.clicks])),
       pages: localPages.results,

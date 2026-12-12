@@ -84,7 +84,7 @@ export function SupplierCertificates({ locale }: { locale: keyof typeof copy }) 
     { key: "gap", label: "GLOBALG.A.P. Chain of Custody", title: t.gapTitle, text: t.gap, image: "from-egg-to-plate-3.jpg.webp", alt: t.gapAlt, width: 600, height: 600 },
     { key: "ifs", label: "IFS Food", title: t.ifsTitle, text: t.ifs, image: "kwaliteitscontrole.webp", alt: t.ifsAlt, width: 1920, height: 1310 },
   ];
-  return <section className={styles.certificates} id="certificaten" aria-labelledby="varlaks-certificates-heading">
+  return <section className={styles.certificates} aria-labelledby="varlaks-certificates-heading">
     <header className={styles.intro}>
       <p className={styles.eyebrow}>{t.eyebrow}</p>
       <h2 id="varlaks-certificates-heading">{t.title}</h2>
@@ -99,15 +99,14 @@ export function SupplierCertificates({ locale }: { locale: keyof typeof copy }) 
           <p className={styles.label}>{card.label}</p>
           <h3 id={`certificate-${card.key}`}>{card.title}</h3>
           <p>{card.text}</p>
-          <details>
-            <summary>{t.documents}</summary>
+          <div className={styles.links}>
             {card.key === "asc" ? <>
               {ascDocuments.map(doc => <a key={doc.code} href={doc.href}>{doc.holder} · {doc.code} (PDF)</a>)}
               <a href="https://asc-aqua.org/find-a-supplier/">{t.register}</a>
             </> : card.key === "gap" ?
               <a href="https://norwegianseafood.com/wp-content/uploads/2026/08/Norwegian-Seafood-Europe-B.V.-GLOBALG.A.P.-26-27-2.pdf">{t.gapLink}</a> :
-              <a href="https://norwegianseafood.com/wp-content/uploads/2025/12/SGS_IFS-Food-V8_NL17819942732_EN.pdf">{t.ifsLink}</a>}
-          </details>
+              <a href="https://norwegianseafood.com/wp-content/uploads/2026/11/SGS_IFS-Food-V8_NL17819942732_EN.pdf">{t.ifsLink}</a>}
+          </div>
         </div>
       </article>)}
     </div>

@@ -5,12 +5,14 @@ import { PopupExperimentReport, type PopupRow } from "./PopupExperimentReport";
 import { analyticsCopy } from "./analytics-copy";
 import { VisitorJourneyReport, type JourneyReportData } from "./VisitorJourneyReport";
 
+import { VarlaksReport, type CampaignCount } from "./VarlaksReport";
 import { LocalActions, routeLabel, type LocalData } from "./LocalActions";
 import { SubscriptionSummary, type SubscriptionCounts } from "./SubscriptionSummary";
 
 type Day = { day: string; views: number; clicks: number };
 type Report = {
  local?: LocalData;
+ varlaks?: CampaignCount[];
  subscriptions?: SubscriptionCounts;
  journeys?: JourneyReportData;
  popup?: PopupRow[];
@@ -70,6 +72,7 @@ export function SiteAnalyticsPortal({ locale }: { locale: string }) {
    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm"><strong className={`rounded-full px-4 py-2 ${report.enabled ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>{report.enabled ? c.active : c.inactive}</strong><span>{date(report.since)} – {date(report.until)} · UTC</span></div>
    {report.subscriptions && <SubscriptionSummary counts={report.subscriptions} locale={language}/>}
    {report.local && <LocalActions data={report.local} language={language} />}
+   {report.varlaks && <VarlaksReport rows={report.varlaks} language={language}/>}
    {report.journeys && <VisitorJourneyReport report={report.journeys} locale={language}/>}
    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[
     { key:"views", title:c.views, icon:BarChart3 }, { key:"clicks", title:c.clicks, icon:MousePointer2 }, { key:"whatsapp", title:c.whatsapp, icon:MessageCircle }, { key:"phone", title:c.phone, icon:Phone },

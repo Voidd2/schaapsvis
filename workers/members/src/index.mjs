@@ -1,6 +1,6 @@
 import { actionEmail, verificationCodeEmail, campaignEmail, accountEmailText, studentDecisionEmail } from "./email-templates.mjs";
 import { validPopupMeasurement, popupExposure, countNewPopupSubscription, popupReport } from "./popup-experiment.mjs";
-import { publicAnalyticsPath, analyticsTarget, analyticsReport } from "./analytics.mjs";
+import { publicAnalyticsPath, analyticsTarget, analyticsReport, validCampaignMetric, ensureCampaignTable } from "./analytics.mjs";
 import { storeJourney, forgetJourney, journeyReport } from "./journeys.mjs";
 import { validJourneyId, journeySnapshot, journeySources } from "../../../src/lib/journey-shared.mjs";
 import { signupVisitPath, maxVisitPages, legacyVisitConsentVersion, visitConsentVersion, visitMinutes } from "../../../src/lib/signup-visit-path.mjs";
@@ -567,9 +567,10 @@ async function requireAdmin(request, env) {
 async function collectAnalytics(request, env) {
   if (env.ANALYTICS_ENABLED !== "on" || !sameOrigin(request, env)) return json({ error: "analytics_unavailable" }, 503);
   const body = await readJson(request);
-  if (body?.consent !== true || !["page_view", "link_click"].includes(body?.event)) return json({ error: "invalid_event" }, 400);
+  if (body?.consent !== true || !["page_view", "link_click", "varlaks"].includes(body?.event)) return json({ error: "invalid_event" }, 400);
   const path = publicAnalyticsPath(body.path);
   if (!path) return json({ error: "invalid_path" }, 400);
+  if (body.event === "varlaks" && !validCampaignMetric(path, body)) return json({error:"invalid_metric"},400);
   const target = body.event === "link_click" ? analyticsTarget(body.target, env.SITE_ORIGIN) : "";
   if (body.event === "link_click" && !target) return json({ error: "invalid_target" }, 400);
   if (!env.AUTH_PEPPER) return json({ error: "analytics_unavailable" }, 503);
@@ -578,6 +579,13 @@ async function collectAnalytics(request, env) {
   const key = await hmac(env.AUTH_PEPPER, `analytics:ip:${ip}`);
   if (!await rateLimit(env.DB, key, 240, 15 * 60 * 1000)) return json({ error: "rate_limited" }, 429);
   const date = new Date().toISOString().slice(0, 10);
+  if (body.event === "varlaks") {
+    await ensureCampaignTable(env.DB);
+    await env.DB.prepare(`INSERT INTO varlaks_daily (day, audience, metric, count) VALUES (?, ?, ?, 1)
+      ON CONFLICT(day, audience, metric) DO UPDATE SET count=count+1`)
+      .bind(date, body.audience, body.metric).run();
+    return json({ok:true},202);
+  }
   await env.DB.prepare(`INSERT INTO site_analytics_daily (day, event, path, target, count, updated_at)
     VALUES (?, ?, ?, ?, 1, ?)
     ON CONFLICT(day, event, path, target) DO UPDATE SET count=count+1, updated_at=excluded.updated_at`)
@@ -2744,6 +2752,7 @@ async function cleanupAnalytics(env) {
   const cutoff = new Date(Date.now() - 395 * 86_400_000).toISOString().slice(0, 10);
   try {
     await env.DB.prepare(`DELETE FROM site_analytics_daily WHERE day < ?`).bind(cutoff).run();
+    await env.DB.prepare(`DELETE FROM varlaks_daily WHERE day < ?`).bind(cutoff).run();
     await env.DB.prepare("DELETE FROM varlaks_popup_v1 WHERE day < ?").bind(new Date(Date.now() - 90 * 86400000).toISOString().slice(0,10)).run();
     await env.DB.prepare("DELETE FROM sitewide_popup_v1 WHERE day < ?").bind(new Date(Date.now() - 90 * 86400000).toISOString().slice(0,10)).run();
     await env.DB.prepare(`DELETE FROM auth_rate_limits WHERE updated_at < ?`).bind(new Date(Date.now() - 30 * 86_400_000).toISOString()).run();

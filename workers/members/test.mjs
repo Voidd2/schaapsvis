@@ -7,7 +7,7 @@ import { DatabaseSync } from "node:sqlite";
 import { unzipSync } from "fflate";
 import { reviewMailSchema } from "./src/student-review-store.mjs";
 import memberWorker, { studentMarketDay } from "./src/index.mjs";
-import { analyticsReport as buildAnalyticsReport, publicAnalyticsPath, analyticsTarget } from "./src/analytics.mjs";
+import { analyticsReport as buildAnalyticsReport, publicAnalyticsPath, analyticsTarget, campaignSchema } from "./src/analytics.mjs";
 import { clientDeviceInfo } from "./src/device-info.mjs";
 import { actionEmail, verificationCodeEmail, accountEmailText, studentDecisionEmail } from "./src/email-templates.mjs";
 
@@ -183,6 +183,8 @@ sqlite.exec(await readFile(new URL("../../migrations/0019_signup_visits.sql", im
 sqlite.exec(await readFile(new URL("../../migrations/0021_newsletter_draft_region.sql", import.meta.url), "utf8"));
 sqlite.exec(await readFile(new URL("../../migrations/0022_visitor_journeys.sql", import.meta.url), "utf8"));
 sqlite.exec(await readFile(new URL("../../migrations/0024_signup_visit_origin.sql", import.meta.url), "utf8"));
+const campaignMigration = await readFile(new URL("../../migrations/0026_varlaks_daily.sql", import.meta.url), "utf8");
+assert.equal(campaignMigration.replace(/^--[^\n]*\n/, "").trim().replace(/\r\n/g,"\n"), campaignSchema + ";");
 const reviewMailMigration = await readFile(new URL("../../migrations/0025_student_decision_mail.sql", import.meta.url), "utf8");
 assert.equal(reviewMailMigration.replace(/^--[^\n]*\n/, "").trim().replace(/\r\n/g,"\n"), reviewMailSchema.join(";\n") + ";");
 // Start on the previous production schema. Worker bootstrap and the release migration may run in either order.
@@ -331,6 +333,17 @@ assert.equal((await call("/api/members/analytics", { method: "POST", body: { con
 assert.equal((await call("/api/members/analytics", { method: "POST", body: { consent: true, event: "page_view", path: "/nl/assortiment" } })).status, 202, "analytics accepts a consented public page view");
 assert.equal((await call("/api/members/analytics", { method: "POST", body: { consent: true, event: "link_click", path: "/nl/varlaks", target: "https://schaapsvishandel.nl/nl/assortiment/varlaks-zalm?email=private@example.test" } })).status, 202, "analytics stores a sanitized link target");
 assert.equal(sqlite.prepare("SELECT count FROM site_analytics_daily WHERE event='link_click'").get().count, 1);
+const campaignHit = overrides => call("/api/members/analytics", {method:"POST",body:{
+  consent:true, event:"varlaks", path:"/nl/varlaks", audience:"facebook", metric:"video-25", ...overrides
+}});
+for (const bad of [{consent:false},{audience:"unknown"},{path:"/nl/contact"},{metric:"video-150"},{metric:"route-winkel?name=private"}]) {
+  assert.equal((await campaignHit(bad)).status,400);
+}
+assert.equal((await campaignHit({})).status,202);
+sqlite.exec(campaignMigration);
+assert.equal((await campaignHit({path:"/en/varlaks"})).status,202);
+assert.equal((await campaignHit({path:"/de/varlaks",metric:"route-markt-woensdag"})).status,202);
+assert.equal(sqlite.prepare("SELECT count FROM varlaks_daily WHERE metric='video-25'").get().count,2);
 assert.equal(sqlite.prepare("SELECT target FROM site_analytics_daily WHERE event='link_click'").get().target, "/nl/assortiment/varlaks-zalm", "analytics drops query strings that may contain private data");
 env.SMTP_HOST = "mail.schaapsvishandel.nl";
 env.SMTP_USERNAME = "schaapsv@schaapsvishandel.nl";
@@ -508,6 +521,7 @@ assert.equal((await call("/api/members/admin/analytics?days=7", { cookie: sessio
 const analyticsReport = await call("/api/members/admin/analytics?days=7", { cookie: sessionCookie });
 assert.equal(analyticsReport.status, 200, "allowlisted admin can view aggregate analytics");
 const reportBody = await analyticsReport.json();
+assert.equal(reportBody.varlaks.find(row=>row.metric==="video-25" && row.audience==="facebook")?.count,2);
 assert.equal(reportBody.enabled, true);
 assert.equal(reportBody.summary.views, 1);
 assert.equal(reportBody.summary.clicks, 1);
