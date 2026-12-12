@@ -4,8 +4,6 @@ export const questionsCopy = {
   nl: {
     questions: "Veelgestelde vragen over onze zalm",
     certification: varlaksCertification.nl,
-    preparationQuestion: "Hoe kan ik de zalm bereiden?",
-    salmonRecipes: "Bekijk alle zalmrecepten",
     sources: "Meer lezen over VÅRLAKS",
     source1: "VÅRLAKS: herkomst en werkwijze",
     source2: "Over VÅRLAKS en de samenwerking met PLUS",
@@ -16,8 +14,6 @@ export const questionsCopy = {
   en: {
     questions: "Questions about our salmon",
     certification: varlaksCertification.en,
-    preparationQuestion: "How can I cook the salmon?",
-    salmonRecipes: "View all salmon recipes",
     sources: "Read more about VÅRLAKS",
     source1: "VÅRLAKS: origin and approach",
     source2: "VÅRLAKS and its partnership with PLUS",
@@ -28,8 +24,6 @@ export const questionsCopy = {
   de: {
     questions: "Häufige Fragen zu unserem Lachs",
     certification: varlaksCertification.de,
-    preparationQuestion: "Wie kann ich den Lachs zubereiten?",
-    salmonRecipes: "Alle Lachsrezepte ansehen",
     sources: "Mehr über VÅRLAKS lesen",
     source1: "VÅRLAKS: Herkunft und Arbeitsweise",
     source2: "VÅRLAKS und die Zusammenarbeit mit PLUS",

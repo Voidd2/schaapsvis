@@ -22,7 +22,7 @@ const selectedImageHashes = new Map();
 const varlaksImages = [
   '/images/varlaks/from-egg-to-plate-2.jpg.webp',
   '/images/varlaks/from-egg-to-plate-3.jpg.webp',
-  '/images/varlaks/from-egg-to-plate-4.jpg.webp',
+  '/images/varlaks/zalm-aan-tafel-1280.webp',
 ];
 for (const p of products) {
   const photo = productPhoto(p);

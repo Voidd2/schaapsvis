@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowDown, ArrowRight, MapPin, Waves, ShieldCheck, Fish, Utensils, MessageCircle, Phone } from "lucide-react";
+import { ArrowDown, MapPin, Waves, ShieldCheck, Fish, Utensils, MessageCircle, Phone } from "lucide-react";
 import { paginaMetadata, kruimelSchema } from "@/lib/seo";
 import { BEDRIJF } from "@/lib/bedrijf";
 import { BEELD } from "@/lib/beeld";
@@ -103,21 +103,9 @@ export default async function VarlaksPage({ params }: Props) {
           <Image src={base+"zalm-aan-tafel-1280.webp"} alt={c.dishAlt} width={1280} height={853} loading="lazy" unoptimized />
           <div><p className={s.kicker}>{c.kitchen}</p><h2 id="varlaks-cooking">{c.taste}</h2><p>{c.flavour}</p></div>
         </div>
-        <div className={s.split}>
-          <div className={s.recipePhotos}>
-            <StaticResponsiveImage src="/images/recepten/zalm-citroen-dille.webp" width={1400} height={933} alt={c.recipeTitle} sizes="(max-width:900px) 90vw, 560px" loading="lazy" />
-            <Image src={base+"from-egg-to-plate-4.jpg.webp"} width={600} height={600} alt={c.cookedAlt} loading="lazy" unoptimized />
-          </div>
-          <div className={s.prose}>
-            <p className={s.kicker}>{c.serves}</p><h3>{c.recipeTitle}</h3>
-            <ol>{c.steps.map(step=><li key={step}>{step}</li>)}</ol>
-            <Link className={s.textLink} href={prefix+"/recepten/zalm-citroen-dille"}>{c.recipe} →</Link>
-            <p className={s.storage}>{c.storage}</p>
-          </div>
-        </div>
       </div>
     </section>
-    <section className={s.wrap+" "+s.split+" "+s.history}>
+    <section className={s.wrap+" "+s.history}>
       <figure>
         <StaticResponsiveImage src={BEELD.historie2000.bestand} alt={c.personAlt} width={1600} height={1329} sizes="(max-width:900px) 88vw, 570px" loading="lazy" />
         <figcaption><strong>{c.archive}</strong></figcaption>
@@ -144,7 +132,6 @@ export default async function VarlaksPage({ params }: Props) {
         {i === 6 && <a className={s.textLink} href={whatsapp} target="_blank" rel="noopener noreferrer">{c.chat} ↗</a>}
         {i === 7 && <a className={s.textLink} href="#locaties">{c.locations} ↑</a>}
       </details>)}
-      <Link className={s.textLink} href={prefix+"/recepten?vis=zalm#lijst"}>{q.salmonRecipes}<ArrowRight size={18} aria-hidden /></Link>
     </section>
     <details className={s.documents} id="certificaten">
       <summary>{c.documents}</summary>
