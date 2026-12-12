@@ -87,11 +87,11 @@ export default async function VarlaksPage({ params }: Props) {
         </div>
         <div className={s.columns}>
           <div className={s.prose}>
-            <p className={s.kicker}>{c.quality}</p><h2>{c.organic}</h2>
-            <p>{c.bio}</p><p>{c.distinction}</p>
+            <p className={s.kicker}>{c.quality}</p><h2>{c.welfareTitle}</h2>
+            <p>{c.farming}</p><p>{c.care}</p>
             <a href="#certificaten" className={s.textLink}>{c.proofs} ↓</a>
           </div>
-          <div className={s.prose}><h2>{c.price}</h2><p>{c.value}</p><p>{c.service}</p>
+          <div className={s.prose}><h2>{c.cutTitle}</h2><p>{c.cut}</p><p>{c.service}</p>
             <a href={whatsapp} className={s.textLink} target="_blank" rel="noopener noreferrer">{c.chat} ↗</a>
           </div>
         </div>
