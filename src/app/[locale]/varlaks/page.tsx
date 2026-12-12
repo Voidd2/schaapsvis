@@ -14,6 +14,7 @@ import { campaign } from "./campaign";
 import { SupplierCertificates } from "./SupplierCertificates";
 import { questionsCopy, sources } from "./questions";
 import { CampaignControls } from "./CampaignControls";
+import { ArchiveSlideshow } from "./ArchiveSlideshow";
 import s from "./campaign.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -97,19 +98,27 @@ export default async function VarlaksPage({ params }: Props) {
         </div>
       </div>
     </section>
-    <section className={s.taste} aria-labelledby="varlaks-cooking">
+    <div className={s.technology} id="onder-water">
       <div className={s.wrap}>
-        <div className={s.dinner}>
-          <Image src={base+"zalm-aan-tafel-1280.webp"} alt={c.dishAlt} width={1280} height={853} loading="lazy" unoptimized />
-          <div><p className={s.kicker}>{c.kitchen}</p><h2 id="varlaks-cooking">{c.taste}</h2><p>{c.flavour}</p></div>
-        </div>
+        {([[c.laser, "laser-zeeluis"], [c.camera, "onderwatercameras"]] as const).map(([item, file]) => (
+          <section className={s.feature} key={file} aria-labelledby={file}>
+            <Image src={base+file+".webp"} alt={item.alt} width={1200} height={800} loading="lazy" unoptimized />
+            <div className={s.prose}>
+              <p className={s.kicker}>{item.label}</p>
+              <h2 id={file}>{item.title}</h2>
+              <p>{item.intro}</p>
+              <p>{item.body}</p>
+              <p className={s.credit}>{c.credit}: <a href="https://varlaks.no/#videos" target="_blank" rel="noopener noreferrer">Varlaks.no ↗</a></p>
+            </div>
+          </section>
+        ))}
       </div>
-    </section>
+    </div>
     <section className={s.wrap+" "+s.history}>
-      <figure>
+      <ArchiveSlideshow label={c.archive} controls={c.controls}>
         <StaticResponsiveImage src={BEELD.historie2000.bestand} alt={c.personAlt} width={1600} height={1329} sizes="(max-width:900px) 88vw, 570px" loading="lazy" />
-        <figcaption><strong>{c.archive}</strong></figcaption>
-      </figure>
+        <Image src={BEELD.nelInDeWinkel.bestand} alt={c.familyAlt} width={602} height={473} loading="lazy" unoptimized />
+      </ArchiveSlideshow>
       <div className={s.prose}>
         <p className={s.kicker}>{c.since}</p><h2>{c.choice}</h2>
         <p>{c.personal}</p><p>{c.vision}</p>

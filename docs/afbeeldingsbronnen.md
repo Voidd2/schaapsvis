@@ -6,7 +6,9 @@ Bronnen van externe foto's die lokaal in `public/images/` zijn opgeslagen. De si
 
 De eigenaar heeft op 17 oktober 2026 bevestigd dat afbeeldingen van VÅRLAKS voor de site gebruikt mogen worden.
 
-Op de VÅRLAKS-landingspagina komen de filet (`zalmfilet`, poster 6), de kweker (`kweker-met-zalm`, poster 2) en het gerecht (`zalm-aan-tafel`, poster 3) uit het aangeleverde bestand *Varlaks 32x50 7 posters*. Het fjordlandschap (`noord-noorwegen`) komt uit de Nederlandse flyer, pagina 1. De vier foto's staan lokaal als WebP in `public/images/varlaks/`, met de ingesloten drukprofielen omgerekend naar sRGB.
+De filet (`zalmfilet`, poster 6), de kweker (`kweker-met-zalm`, poster 2) en het eerder gebruikte gerecht (`zalm-aan-tafel`, poster 3) komen uit het aangeleverde bestand *Varlaks 32x50 7 posters*. Het fjordlandschap (`noord-noorwegen`) komt uit de Nederlandse flyer, pagina 1. De vier foto's staan lokaal als WebP in `public/images/varlaks/`, met de ingesloten drukprofielen omgerekend naar sRGB.
+
+De twee beelden bij de uitleg over laserbehandeling en onderwatercamera’s zijn op 12 december 2026 aangeleverd door de eigenaar en verliesvrij opgeslagen als `laser-zeeluis.webp` en `onderwatercameras.webp`. De bron bij beide beelden is [Varlaks.no](https://varlaks.no/#videos). De diavoorstelling gebruikt de eigen winkelfoto’s van Aldert en van Aldert met Nel.
 
 | Bestand | Originele bron | Gebruik |
 | --- | --- | --- |
