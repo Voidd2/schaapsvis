@@ -108,9 +108,9 @@ export default async function HomePage({
             <p className="kapitaal kapitaal-licht">{h("kerstAfhalen")}</p>
             <h2>{h("kerstKop")}</h2>
             <p className="home-christmas-description">{h("kerstTekst")}</p>
-            <Link href={`/${locale}/kerstbestellingen`} className="home-counter-link">
+            <a href={`/${locale}/kerstbestellingen`} className="home-counter-link">
               {h("kerstLink")} <span aria-hidden="true">→</span>
-            </Link>
+            </a>
           </div>
           <div className="home-counter-photo">
             <Image src="/images/kerst/visschaal-schaaps-leiden.webp" alt={h("kerstFoto")} width={1200} height={800}

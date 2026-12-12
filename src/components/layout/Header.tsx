@@ -98,12 +98,15 @@ export function Header() {
 
   const logo = BEELD.logoBadge.bestand;
   const christmasPath = p("/kerstbestellingen");
+  // The client router can reuse the previous page's scroll offset. Start a fresh
+  // document for Christmas orders, or jump to the top when already there.
+  const onChristmasPage = isActief(christmasPath);
   const christmasLink = (
-    <Link href={christmasPath} className="nav-christmas" aria-current={isActief(christmasPath) ? "page" : undefined}>
+    <a href={onChristmasPage ? "#top" : christmasPath} className="nav-christmas" aria-current={onChristmasPage ? "page" : undefined}>
       <TreePine size={20} aria-hidden="true" />
       {t("kerstbestellingen")}
       <ArrowRight size={18} aria-hidden="true" />
-    </Link>
+    </a>
   );
 
   return (
