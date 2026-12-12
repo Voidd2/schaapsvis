@@ -34,6 +34,10 @@ const copy = {
   },
 };
 
+export function isVarlaksSignup(source?: string | null) {
+  return source === "varlaks-popup" || /^footer:\/(nl|en|de)\/varlaks\/?$/.test(source || "");
+}
+
 export function signupSourceLabel(source: string | null | undefined, locale: string, accountOnly = false) {
   const t = copy[locale === "de" || locale === "en" ? locale : "nl"];
   if (!source && accountOnly) return t.accountOnly;

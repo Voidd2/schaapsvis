@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { SignupFacebookFollow } from "./SignupFacebookFollow";
 import { signupVisitComplete, visitAtSignup } from "@/lib/signup-visit";
 import { recordJourneyStep } from "@/lib/visitor-journey.mjs";
+import { usePathname } from "next/navigation";
 
 const copy = {
   nl: {
@@ -40,6 +41,7 @@ const copy = {
 } as const;
 
 export function NewsletterSignup({ compact = false, locale = "nl" }: { compact?: boolean; locale?: string }) {
+  const varlaks = /^\/(nl|en|de)\/varlaks\/?$/.test(usePathname() || "");
   const language = locale in copy ? locale as keyof typeof copy : "nl";
   const t = copy[language];
   const headingColor = compact ? "text-white" : "text-slate-900";
@@ -61,7 +63,9 @@ export function NewsletterSignup({ compact = false, locale = "nl" }: { compact?:
       const visit = await visitAtSignup();
       const response = await fetch("/api/members/newsletter/subscribe", {
         method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
-        body: JSON.stringify({ email, form: "footer", consent: true, consentVersion: "footer-email-signup-v2", locale: language, visit }),
+        body: JSON.stringify({ email, form: "footer", consentVersion: "footer-email-signup-v2", consent: true, locale: language, visit,
+          ...(varlaks && { signupPage: "varlaks" }),
+        }),
       });
       if (!response.ok) throw new Error("newsletter-unavailable");
       const result = await response.json() as { ok?: boolean };

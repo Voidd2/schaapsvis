@@ -107,7 +107,7 @@ export default async function LocaleLayout({
           <Chrome header={<Header />} footer={<Footer />}>
             {isPreview && <OwnerMediaGuide />}
             {children}
-            {!isPreview && <DiscountOfferPopup locale={locale} experiment="sitewide" />}
+            {!isPreview && <DiscountOfferPopup locale={locale} />}
           </Chrome>
         </NextIntlClientProvider>
       </body>

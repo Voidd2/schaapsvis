@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, useEffect, useState } from "react";
 import { SignupVisitDetails } from "./SignupVisitDetails";
-import { signupRegionLabel, signupSourceLabel, trafficSourceLabel } from "@/lib/signup-source";
+import { isVarlaksSignup, signupRegionLabel, signupSourceLabel, trafficSourceLabel } from "@/lib/signup-source";
 import styles from "./EmailDirectory.module.css";
 
 const copy = {
@@ -98,6 +98,8 @@ export function EmailDirectory({ locale }: { locale: string }) {
   const t = copy[locale === "de" || locale === "en" ? locale : "nl"];
   const [entries, setEntries] = useState<Entry[]>([]);
   const [opened,setOpened] = useState<string|null>(null);
+  const [varlaksOnly,setVarlaksOnly] = useState(false);
+  const visibleEntries = varlaksOnly ? entries.filter(row=>isVarlaksSignup(row.source)) : entries;
   const [removing,setRemoving] = useState<string|null>(null);
   const [notice,setNotice] = useState("");
   const [after, setAfter] = useState("");
@@ -114,7 +116,7 @@ export function EmailDirectory({ locale }: { locale: string }) {
           credentials: "same-origin",
           cache: "no-store",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ after }),
+          body: JSON.stringify({ after, campaign: varlaksOnly ? "varlaks" : undefined }),
           signal: controller.signal,
         });
         if (response.status === 401 || response.status === 403) {
@@ -135,7 +137,7 @@ export function EmailDirectory({ locale }: { locale: string }) {
     }
     void read();
     return () => controller.abort();
-  }, [after, attempt]);
+  }, [after, attempt, varlaksOnly]);
 
   async function removeEntry(row: Entry) {
     const confirmation = [row.email, t.confirmRemoval, row.has_account ? t.accountKept : ""].filter(Boolean).join("\n\n");
@@ -167,14 +169,21 @@ export function EmailDirectory({ locale }: { locale: string }) {
     <section className="section-wrap py-10">
       <h1 className="text-3xl">{t.title}</h1>
       <p className="my-4">{t.intro}</p>
+      {(entries.length > 0 || varlaksOnly) && <label className="mb-4 flex min-h-11 items-center gap-2">
+        <input type="checkbox" disabled={Boolean(removing)} checked={varlaksOnly} onChange={e=>{
+          setOpened(null); setEntries([]); setAfter(""); setNext(null); setStatus("loading"); setVarlaksOnly(e.target.checked);
+        }} />
+        {locale === "en" ? "Only VÅRLAKS" : locale === "de" ? "Nur VÅRLAKS" : "Alleen VÅRLAKS"}
+      </label>}
       <p role="status">{notice}</p>
-      {entries.length > 0 && (
+      {visibleEntries.length > 0 && (
         <table className={`w-full text-left ${styles.directory}`}>
           <thead><tr><th scope="col">{t.address}</th><th scope="col">{t.traffic}</th><th scope="col">{t.city}</th><th scope="col">{t.offers}</th></tr></thead>
           <tbody>
-            {entries.map(row => (
+            {visibleEntries.map(row => (
               <Fragment key={row.email}><tr className={`border-t ${styles.entry}`}>
                 <td className="break-words py-3 pr-3"><button type="button" className="min-h-11 break-all text-left text-sky-800 underline underline-offset-4" aria-expanded={opened===row.email} onClick={()=>setOpened(opened===row.email ? null : row.email)}>{row.email}</button>
+                  {isVarlaksSignup(row.source) && <span className="ml-2 inline-block rounded bg-emerald-100 px-2 py-1 text-xs font-bold text-emerald-900">VÅRLAKS</span>}
                   <small className="block">{t.source} · {signupSourceLabel(row.source, locale, Boolean(row.has_account) && row.marketing === "not-subscribed")}</small>
                 </td>
                 <td data-label={t.traffic} className="py-3 pr-3">{trafficSourceLabel(row.traffic_source, locale)}</td>
@@ -195,7 +204,7 @@ export function EmailDirectory({ locale }: { locale: string }) {
         </table>
       )}
       <p role="status">
-        {status === "ready" ? (entries.length ? "" : t.empty) : t[status]}
+        {status === "ready" ? (visibleEntries.length ? "" : t.empty) : t[status]}
       </p>
       {status === "error" && (
         <button className="knop knop-lijn" onClick={() => { setStatus("loading"); setAttempt(n => n + 1); }}>{t.retry}</button>

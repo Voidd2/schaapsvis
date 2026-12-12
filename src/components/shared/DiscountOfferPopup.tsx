@@ -10,7 +10,7 @@ import styles from "./DiscountOfferPopup.module.css";
 
 const shownInSession = new Set<PopupExperiment>();
 const popupCooldownMs = 7 * 24 * 60 * 60 * 1000;
-const excludedPath = /\/(?:account|beheer|studentenkorting|kortingsbon|bestellen|nieuwsbrief|varlaks|privacyverklaring)(?:\/|$)/;
+const excludedPath = /\/(?:account|beheer|studentenkorting|kortingsbon|bestellen|nieuwsbrief|privacyverklaring)(?:\/|$)/;
 
 function alreadyShown(experiment: PopupExperiment) {
   if (shownInSession.has(experiment)) return true;
@@ -21,13 +21,19 @@ function alreadyShown(experiment: PopupExperiment) {
   } catch { return false; }
 }
 
-function randomVariant(): PopupVariant {
-  const value = crypto.getRandomValues(new Uint8Array(1))[0] % 3;
+function randomVariant(experiment: PopupExperiment): PopupVariant {
+  const value = crypto.getRandomValues(new Uint8Array(1))[0] % (experiment === "sitewide" ? 3 : 2);
   return value === 0 ? "a" : value === 1 ? "b" : "c";
 }
 
-export function DiscountOfferPopup({ locale, experiment, enabled = true }: { locale: string; experiment: PopupExperiment; enabled?: boolean }) {
+export function DiscountOfferPopup({ locale }: { locale: string }) {
   const pathname = usePathname() || `/${locale}`;
+  if (excludedPath.test(pathname)) return null;
+  const experiment = /^\/(nl|en|de)\/varlaks\/?$/.test(pathname) ? "varlaks" : "sitewide";
+  return <OfferDialog key={pathname} locale={locale} experiment={experiment} />;
+}
+
+function OfferDialog({ locale, experiment }: { locale: string; experiment: PopupExperiment }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [variant, setVariant] = useState<PopupVariant>("a");
@@ -42,20 +48,22 @@ export function DiscountOfferPopup({ locale, experiment, enabled = true }: { loc
 
   useEffect(() => {
     const element = dialog.current;
-    if (!element || !enabled || excludedPath.test(pathname) || alreadyShown(experiment)) return;
+    if (!element || alreadyShown(experiment)) return;
     let timer = 0;
 
     function schedule() {
       window.clearTimeout(timer);
-      if (document.hidden || excludedPath.test(pathname) || alreadyShown(experiment)) return;
+      if (document.hidden || alreadyShown(experiment)) return;
       timer = window.setTimeout(() => {
-        if (!element?.isConnected || document.hidden || excludedPath.test(pathname) || alreadyShown(experiment)) return;
+        if (!element?.isConnected || document.hidden || alreadyShown(experiment)) return;
+        const film = document.querySelector("#film iframe")?.getBoundingClientRect();
         if (document.fullscreenElement || document.querySelector('dialog[open], .cookie-choice-banner[data-customizing], .cookie-choice-banner[aria-busy="true"]') ||
+            (film && film.bottom > 0 && film.top < innerHeight) ||
             document.activeElement?.matches("input, textarea, select, #film button")) {
           schedule();
           return;
         }
-        setVariant(randomVariant());
+        setVariant(randomVariant(experiment));
         measurement.current = null;
         setOpen(true);
         shownInSession.add(experiment);
@@ -69,7 +77,7 @@ export function DiscountOfferPopup({ locale, experiment, enabled = true }: { loc
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", schedule);
     };
-  }, [enabled, experiment, pathname]);
+  }, [experiment]);
 
   useEffect(() => {
     const element = dialog.current;
@@ -98,11 +106,10 @@ export function DiscountOfferPopup({ locale, experiment, enabled = true }: { loc
     };
   }, [open, variant, experiment]);
 
-  if (excludedPath.test(pathname)) return null;
   return <dialog ref={dialog} className={styles.offerDialog} aria-label={headline} onClose={() => setOpen(false)}>
     <div className={styles.offerImageFrame}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {open && <img className={styles.offerImage} src="/images/newsletter-signup-popup.webp" alt={copy.popupImageAlt} width={852} height={480} />}
+      {open && <img className={styles.offerImage} src={experiment === "varlaks" ? "/images/varlaks/zalmfilet-1200.webp" : "/images/newsletter-signup-popup.webp"} alt={experiment === "varlaks" ? "VÅRLAKS" : copy.popupImageAlt} width={852} height={480} />}
       <button type="button" className={styles.offerClose} aria-label={copy.closeOffer} onClick={() => setOpen(false)}>
         <X size={22} aria-hidden="true" />
       </button>
@@ -111,6 +118,7 @@ export function DiscountOfferPopup({ locale, experiment, enabled = true }: { loc
       <DiscountSignup locale={locale} offer={{
         experiment,
         headline,
+        intro: experiment === "varlaks" ? copy.offerIntro : undefined,
         getMeasurement,
       }} />
     </div>

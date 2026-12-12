@@ -1167,6 +1167,25 @@ assert.equal((await expiredPassCheck.json()).valid, false, "the expired former p
   sqlite.prepare("DELETE FROM newsletter_subscriptions WHERE email=?").run(email);
 }
 
+// The campaign footer works even without a referrer or permission for analytics.
+{
+  const email = "campaign-footer@example.test";
+  const before = sentEmails.length;
+  const submit = (form) => call("/api/members/newsletter/subscribe", {method:"POST",
+    headers:{"CF-Connecting-IP":"203.0.113.201"},
+    body:{email,locale:"nl",consent:true,signupPage:"varlaks",form,
+      consentVersion:form==="footer"?"footer-email-signup-v2":"varlaks-news-and-offers-v4"}});
+  assert.equal((await submit("footer")).status,202);
+  const row=()=>sqlite.prepare("SELECT source, status, confirmed_at FROM newsletter_subscriptions WHERE email=?").get(email);
+  assert.equal(row().source,"footer:/nl/varlaks");
+  assert.equal(row().status,"subscribed");
+  assert.ok(row().confirmed_at);
+  assert.equal((await submit("varlaks")).status,202);
+  assert.equal(row().source,"footer:/nl/varlaks");
+  assert.equal(sentEmails.length,before);
+  sqlite.prepare("DELETE FROM newsletter_subscriptions WHERE email=?").run(email);
+}
+
 // The first footer submit is a complete subscription. Optional preferences must
 // never determine retention, send mail or undo an unsubscribe.
 {
@@ -1331,6 +1350,8 @@ assert.equal(sqlite.prepare("SELECT region_tag FROM newsletter_subscriptions WHE
   for (let i=0;i<105;i++) sqlite.prepare("INSERT INTO newsletter_subscriptions(email,status,consent_text_version,consented_at,source,created_at,updated_at) VALUES (?,'unsubscribed','test',?,'test',?,?)")
     .run(`directory-${i}@example.test`,"2026-10-01","2026-10-01","2026-10-01");
   sqlite.prepare("UPDATE newsletter_subscriptions SET consented_at='2030-01-01T10:00:00.000Z' WHERE email='directory-99@example.test'").run();
+  sqlite.prepare("UPDATE newsletter_subscriptions SET source='varlaks-popup' WHERE email='directory-97@example.test'").run();
+  sqlite.prepare("UPDATE newsletter_subscriptions SET source='footer:/nl/varlaks' WHERE email='directory-98@example.test'").run();
   const addresses=[];
   let after="";
   do {
@@ -1339,6 +1360,10 @@ assert.equal(sqlite.prepare("SELECT region_tag FROM newsletter_subscriptions WHE
     const page=await resp.json();addresses.push(...page.emails);after=page.next;
   } while(after);
   assert.ok(addresses.length>100);
+  const campaign = await (await call(directory,{method:"POST",cookie:sessionCookie,body:{campaign:"varlaks"}})).json();
+  assert.ok(campaign.emails.some(row=>row.source==="varlaks-popup"));
+  assert.ok(campaign.emails.some(row=>row.source==="footer:/nl/varlaks"));
+  assert.ok(campaign.emails.every(row=>row.source.includes("varlaks")));
   assert.equal(addresses[0].email,"directory-99@example.test","newest signup wins over alphabetical ordering");
   assert.equal(new Set(addresses.map(row=>row.email)).size,addresses.length,"date pagination does not duplicate entries");
   assert.ok(addresses.every((row,i)=>!i || addresses[i-1].signup_at>=row.signup_at),"newest signups first across pages");

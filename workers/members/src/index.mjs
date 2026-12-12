@@ -670,7 +670,8 @@ async function adminEmailAddresses(request, env) {
     LEFT JOIN newsletter_subscriptions n ON n.email=a.email
     LEFT JOIN signup_visits v ON v.email=n.email AND v.expires_at>?
     ) SELECT * FROM entries
-    WHERE ?='' OR signup_at < ? OR (signup_at = ? AND email > ?)
+    WHERE (?='' OR signup_at < ? OR (signup_at = ? AND email > ?))
+    ${body?.campaign === "varlaks" ? "AND source IN ('varlaks-popup','footer:/nl/varlaks','footer:/en/varlaks','footer:/de/varlaks')" : ""}
     ORDER BY signup_at DESC, email ASC LIMIT 101`).bind(nowIso(),after,cursor?.[0] ?? "",cursor?.[0] ?? "",cursor?.[1] ?? "").all();
   const emails = (rows.results || []).slice(0,100);
   return json({emails, next:rows.results?.length > 100 ? JSON.stringify([emails.at(-1).signup_at,emails.at(-1).email]) : null});
@@ -2349,7 +2350,9 @@ async function subscribeNewsletter(request, env) {
   const at = nowIso();
   const user = await sessionUser(request, env);
   const version = newsletterLanding ? body.consentVersion : popupOffer ? offerVersion : discountsForm ? discountVersion : directFooter ? "footer-email-signup-v2" : NEWSLETTER_CONSENT_VERSION;
-  const source = newsletterLanding ? "newsletter-landing" : popupOffer ? `${body.form}-popup` : discountsForm ? "discount-form" :
+  // Identify the specific footer independently of optional visit data and Referer.
+  const source = directFooter && body.signupPage === "varlaks" ? `footer:/${locale}/varlaks` :
+    newsletterLanding ? "newsletter-landing" : popupOffer ? `${body.form}-popup` : discountsForm ? "discount-form" :
     body.form === "footer" ? footerSignupSource(request) : user ? "account" : "newsletter-form";
   const userId = user?.email === email ? user.id : null;
   const statements = [

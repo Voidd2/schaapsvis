@@ -11,7 +11,7 @@ export function PopupExperimentReport({ rows, locale, experiment }: { rows: Popu
   const c = copy[locale];
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
   return <section className="mt-6 rounded-2xl border border-sky-100 bg-white p-5 sm:p-7">
-    <h2 className="text-2xl">{experiment === "locations" ? c.locationsTitle : c.title}</h2>
+    <h2 className="text-2xl">{experiment === "varlaks" && "VÅRLAKS · "}{experiment === "locations" ? c.locationsTitle : c.title}</h2>
     <p className="mt-2 max-w-4xl text-sm">{c.note}</p>
     <div className={`mt-5 grid gap-4 ${experiment === "sitewide" ? "md:grid-cols-3" : "md:grid-cols-2"}`}>{rows.map(row => <article key={row.variant} className="rounded-lg bg-sky-50 p-4">
       <h3 className="text-lg">{row.variant.toUpperCase()} · {popupHeadline(experiment, locale, row.variant)}</h3>
