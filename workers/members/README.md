@@ -4,6 +4,8 @@ Deze Worker is de serverkant voor algemene accounts, e-mailbevestiging, wachtwoo
 
 ## Account hervatten en ander opleidingsniveau
 
+- Wie bij registratie het optionele vakje voor kortingsbonnen aanvinkt, staat direct ingeschreven met het privé-adres. Dit geldt voor beide bewijsroutes. De controles voor inloggen, het schooladres en de studentenpas blijven apart.
+
 - Een herhaalde registratie met een bestaand privé- of schooladres geeft HTTP 409 `account_exists`. Het oorspronkelijke account en wachtwoord blijven intact; er wordt geen extra mail verstuurd. De site verwijst naar inloggen en wachtwoordherstel.
 - Een geldig wachtwoord voor een nog onbevestigd account geeft `email_unverified` met de opgeslagen bewijsroute. De site opent daarmee de juiste verificatievelden. Pas na verificatie ontstaat een ingelogde sessie. Nieuwe codes worden op verzoek verstuurd.
 - Wachtwoordherstel werkt ook voor actieve, onbevestigde accounts. Het bevestigt de e-mailadressen niet en omzeilt de studentencontrole niet.

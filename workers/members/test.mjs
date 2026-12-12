@@ -432,7 +432,12 @@ assert.equal(consentedRegistration.status, 202);
 assert.equal(sqlite.prepare("SELECT consent_text_version FROM newsletter_subscriptions WHERE email='consented@example.test'").get().consent_text_version, "student-weekly-v1");
 const consentedRegistrationResponse = await consentedRegistration.json();
 assert.equal(sentEmails.length, consentedMailOffset + 2, "student opt-in sends only the two necessary verification codes");
-assert.equal(sqlite.prepare("SELECT status FROM newsletter_subscriptions WHERE email='consented@example.test'").get().status, "pending", "student opt-in activates only after the personal email is verified");
+const immediateSignup = sqlite.prepare("SELECT status,confirmed_at,consented_at,source FROM newsletter_subscriptions WHERE email='consented@example.test'").get();
+assert.equal(immediateSignup.status, "subscribed");
+assert.equal(immediateSignup.source,"account-registration");
+assert.ok(immediateSignup.confirmed_at && immediateSignup.confirmed_at===immediateSignup.consented_at);
+assert.equal(sqlite.prepare("SELECT email_verified_at FROM users WHERE email='consented@example.test'").get().email_verified_at,null);
+assert.equal(sqlite.prepare("SELECT count(*) AS n FROM newsletter_subscriptions WHERE email='consented@university.example.test'").get().n,0);
 simulateMarketingMailFailure = true;
 const failedMarketingMailOffset = sentEmails.length;
 const marketingFailureRegistration = await call("/api/members/register", {
@@ -444,7 +449,7 @@ assert.equal(marketingFailureRegistration.status, 202, "a failed optional market
 assert.deepEqual(await marketingFailureRegistration.json(), consentedRegistrationResponse, "marketing delivery failures cannot reveal whether an account was created");
 assert.equal(sentEmails.length, failedMarketingMailOffset + 2, "both account verification codes are still delivered");
 assert.ok(sqlite.prepare("SELECT id FROM users WHERE email='marketing-retry@example.test'").get(), "student account survives optional marketing mail failure");
-assert.equal(sqlite.prepare("SELECT status FROM newsletter_subscriptions WHERE email='marketing-retry@example.test'").get().status, "pending", "marketing consent waits for address verification without sending another email");
+assert.equal(sqlite.prepare("SELECT status FROM newsletter_subscriptions WHERE email='marketing-retry@example.test'").get().status, "subscribed", "marketing consent is active without an extra email");
 const duplicateRegistration = await call("/api/members/register", {
   method: "POST", headers: { "CF-Connecting-IP": "198.51.100.60" },
   body: { email: "consented@example.test", schoolEmail: "different@university.example.test", name: "Consented Student", password: "correct horse battery", locale: "en", marketingConsent: true },
@@ -1299,6 +1304,7 @@ assert.equal(sqlite.prepare("SELECT region_tag FROM newsletter_subscriptions WHE
   const email = "document-route@example.test", headers = {"CF-Connecting-IP":"198.51.100.71"};
   const before = sentEmails.length;
   assert.equal((await call("/api/members/register",{method:"POST",headers,body:{email,proofMethod:"document",firstName:"Alex",lastName:"Test",password:"sample-password-long",marketingConsent:true}})).status,202);
+  assert.equal(sqlite.prepare("SELECT status FROM newsletter_subscriptions WHERE email=? AND confirmed_at=consented_at").get(email).status,"subscribed");
   assert.equal(sentEmails.length,before+1);
   assert.equal(sentEmails.at(-1).to,email);
   assert.equal((await call("/api/members/verify/resend",{method:"POST",headers,body:{email}})).status,202);
@@ -1472,7 +1478,9 @@ const draft = await call("/api/members/admin/newsletter-campaigns", {
 assert.equal(draft.status, 201);
 const campaignId = (await draft.json()).id;
 const queued = await call(`/api/members/admin/newsletter-campaigns/${campaignId}/send`, { method: "POST", cookie: sessionCookie });
-assert.equal((await queued.json()).recipientCount, 2, "single-opt-in subscribers are immediately eligible for a general campaign");
+assert.equal((await queued.json()).recipientCount, 4, "general campaign includes both opt-in registrations before account verification");
+assert.deepEqual(sqlite.prepare("SELECT email FROM newsletter_deliveries WHERE campaign_id=? ORDER BY email").all(campaignId).map(row=>row.email),
+  ["consented@example.test","deals@example.test","marketing-retry@example.test","staged-deals@example.test"]);
 let job;
 await memberWorker.scheduled({}, env, { waitUntil(promise) { job = promise; } });
 await job;
@@ -1521,8 +1529,9 @@ simulateDailyQuota = true;
 await memberWorker.scheduled({}, env, { waitUntil(promise) { job = promise; } });
 await job;
 assert.equal(sqlite.prepare("SELECT status FROM newsletter_campaigns WHERE id=?").get(quotaCampaignId).status, "queued", "daily quota keeps delivery queued");
-assert.equal(sqlite.prepare("SELECT attempts FROM newsletter_deliveries WHERE campaign_id=?").get(quotaCampaignId).attempts, 0, "daily quota does not consume retry attempts");
-assert.equal(sqlite.prepare("SELECT last_error FROM newsletter_deliveries WHERE campaign_id=?").get(quotaCampaignId).last_error, "E_DAILY_LIMIT_EXCEEDED");
+assert.equal(sqlite.prepare("SELECT count(*) AS n FROM newsletter_deliveries WHERE campaign_id=? AND status='suppressed' AND email IN ('consented@example.test','marketing-retry@example.test')").get(quotaCampaignId).n,2,"weekly limit also applies before account verification");
+assert.equal(sqlite.prepare("SELECT attempts FROM newsletter_deliveries WHERE campaign_id=? AND email='quota@example.test'").get(quotaCampaignId).attempts, 0, "daily quota does not consume retry attempts");
+assert.equal(sqlite.prepare("SELECT last_error FROM newsletter_deliveries WHERE campaign_id=? AND email='quota@example.test'").get(quotaCampaignId).last_error, "E_DAILY_LIMIT_EXCEEDED");
 simulateDailyQuota = false;
 sqlite.prepare("UPDATE newsletter_deliveries SET next_attempt_at=? WHERE campaign_id=?").run(new Date().toISOString(), quotaCampaignId);
 await memberWorker.scheduled({}, env, { waitUntil(promise) { job = promise; } });

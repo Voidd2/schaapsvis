@@ -1084,11 +1084,12 @@ async function register(request, env) {
       env.DB.prepare(`INSERT INTO consent_events (id, user_id, consent_type, granted, text_version, source, recorded_at)
         SELECT ?, id, 'marketing_email', 1, ?, 'account-registration', ? FROM users WHERE id=?`)
         .bind(crypto.randomUUID(), version, created, userId),
-      env.DB.prepare(`INSERT INTO newsletter_subscriptions (email, user_id, status, consent_text_version, consented_at, source, created_at, updated_at)
-        SELECT email, id, 'pending', ?, ?, 'account-registration', ?, ? FROM users WHERE id=?
-        ON CONFLICT(email) DO UPDATE SET user_id=excluded.user_id, status='pending', consent_text_version=excluded.consent_text_version,
-          consented_at=excluded.consented_at, confirmed_at=NULL, unsubscribed_at=NULL, source=excluded.source, updated_at=excluded.updated_at
-        WHERE newsletter_subscriptions.status!='subscribed'`).bind(version, created, created, created, userId),
+      // Single opt-in for the personal address. Account verification remains separate.
+      env.DB.prepare(`INSERT INTO newsletter_subscriptions (email, user_id, status, consent_text_version, consented_at, confirmed_at, source, created_at, updated_at)
+        SELECT email, id, 'subscribed', ?, ?, ?, 'account-registration', ?, ? FROM users WHERE id=?
+        ON CONFLICT(email) DO UPDATE SET user_id=excluded.user_id, status='subscribed', consent_text_version=excluded.consent_text_version,
+          consented_at=excluded.consented_at, confirmed_at=excluded.confirmed_at, unsubscribed_at=NULL, source=excluded.source, updated_at=excluded.updated_at
+        WHERE newsletter_subscriptions.status!='subscribed'`).bind(version, created, created, created, created, userId),
     );
   }
   let inserted;
