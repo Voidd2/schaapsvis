@@ -118,10 +118,13 @@ export default async function VarlaksPage({ params }: Props) {
       </div>
     </section>
     <section className={s.wrap+" "+s.split+" "+s.history}>
-      <StaticResponsiveImage src={BEELD.historie2000.bestand} alt={c.personAlt} width={1600} height={1329} sizes="(max-width:760px) 92vw, 560px" loading="lazy" />
+      <figure>
+        <StaticResponsiveImage src={BEELD.historie2000.bestand} alt={c.personAlt} width={1600} height={1329} sizes="(max-width:900px) 88vw, 570px" loading="lazy" />
+        <figcaption><strong>{c.archive}</strong>{c.caption}</figcaption>
+      </figure>
       <div className={s.prose}>
         <p className={s.kicker}>{c.since}</p><h2>{c.choice}</h2>
-        <p>{c.personal}</p><p>{c.advice}</p>
+        <p>{c.personal}</p><p>{c.vision}</p>
         <Link className={s.textLink} href={prefix+"/ons-verhaal"}>{c.history} →</Link>
       </div>
     </section>

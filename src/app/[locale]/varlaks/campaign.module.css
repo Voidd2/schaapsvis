@@ -72,7 +72,9 @@
 .split li::marker { color:var(--green); font-weight:700; }
 .split .storage { border-top:1px solid #c5d7d4; padding-top:1rem; margin-top:1.3rem; }
 .history { padding-bottom:var(--space); grid-template-columns:1fr 46%; }
-.history img { grid-column:2; grid-row:1; }
+.history figure { grid-column:2; grid-row:1; margin:0; }
+.history figcaption { margin-top:.85rem; padding-left:.9rem; border-left:3px solid var(--mint); font-size:.96rem; line-height:1.45; }
+.history figcaption strong { display:block; color:var(--green); font-weight:700; }
 .locations { padding-block:var(--space); background:#edf5f3; }
 .locations h2 { margin-bottom:2rem; }
 .places { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem,3vw,3rem); }
@@ -118,7 +120,7 @@
 @media(max-width:900px) {
   .page [id] { scroll-margin-top:9.5rem; }
   .film .wrap,.columns,.split { grid-template-columns:1fr; gap:1.5rem; }
-  .player,.history img { grid-column:auto; grid-row:auto; }
+  .player,.history figure { grid-column:auto; grid-row:auto; }
   .film .prose { margin:0; }
   .columns > :last-child { padding-top:0; }
   .split img { max-height:460px; object-fit:cover; }
