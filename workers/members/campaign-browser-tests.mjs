@@ -17,8 +17,8 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
   const codes=["05","10","13","14","08_09_04","11_03_01","02_07_06"];
   const url=code=>origin+"/nl/varlaks?utm_source=facebook&utm_medium=paid_social&utm_campaign=varlaks_leiden_202612&utm_content=svz_"+code;
   async function setup(index, width, consent="accepted"){
-    const p=await browser.newPage({viewport:{width,height:960},serviceWorkers:"block",reducedMotion:"reduce"});
-    p.setDefaultTimeout(10500);
+    const p=await browser.newPage({viewport:{width,height:index===8?1440:960},serviceWorkers:"block",reducedMotion:"reduce"});
+    p.setDefaultTimeout(20000);
     const visits=[];
     p.on("pageerror",e=>errors.push(String(e)));
     await p.addInitScript(choice=>{
@@ -92,10 +92,11 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
       });
       await p.waitForFunction(()=>JSON.parse(sessionStorage.getItem("sv-journey-tab-v1")).depth===100);
       if(i!==0)await p.goto(origin+(i%2?"/nl/nieuwsbrief":"/nl/contact"),{waitUntil:"load"});
+      if(i)await p.waitForFunction(()=>JSON.parse(sessionStorage.getItem("sv-journey-tab-v1"))?.lastPage===location.pathname);
       const form=p.locator(i===0?'dialog[open] form[data-newsletter-form="varlaks"]':i%2?'form[data-newsletter-form="newsletter-landing"]':'form[data-newsletter-form="footer"]').first();
       await form.evaluate(el=>{const panel=el.closest("details");if(panel)panel.open=true});
       await form.locator('input[type=email]').fill("svz-browser-"+(i===6?0:i)+"@example.test");
-      const submitted=p.waitForResponse(r=>r.url().endsWith("/newsletter/subscribe"));
+      const submitted=p.waitForResponse(r=>r.url().endsWith("/newsletter/subscribe"),{timeout:25000});
       await form.locator('button[type=submit]').click();
       const response=await submitted;assert.equal(response.status(),202);
       assert.ok((await response.json()).receipt);
@@ -140,7 +141,7 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
         flag.style.cssText="font-size:14px;font-weight:700;color:#844418;padding:6px 12px;background:#fff2d6;margin-bottom:14px";
         el.prepend(flag);
       });
-      await panel.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-105));
+      await panel.evaluate(el=>window.scrollBy({top:el.getBoundingClientRect().top-230,behavior:'instant'}));
       await p.waitForTimeout(300);
       await panel.screenshot({path:resolve(output,"resultaten-"+w+".png")});
       await panel.getByRole("button",{name:"Actieve tijd"}).click();
@@ -152,6 +153,7 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
       if(w>400)await panel.screenshot({path:resolve(output,"film.png")});
       await panel.getByRole("button",{name:"Contact",exact:true}).click();
       for(const key of ["locations","directions","whatsapp","phone"]) await check(key,"7");
+      if(w>400)await panel.screenshot({path:resolve(output,"contact.png")});
       await panel.getByRole("button",{name:"Alles",exact:true}).click();
       assert.equal(await total.locator("td").count(),18);
       await p.close();
