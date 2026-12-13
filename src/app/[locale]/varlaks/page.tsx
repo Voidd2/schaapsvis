@@ -100,7 +100,7 @@ export default async function VarlaksPage({ params }: Props) {
     </section>
     <div className={s.technology} id="onder-water">
       <div className={s.wrap}>
-        {([[c.laser, "laser-zeeluis"], [c.camera, "onderwatercameras"]] as const).map(([item, file]) => (
+        {([[c.underwater, "zalm-onder-water"], [c.camera, "onderwatercameras"]] as const).map(([item, file]) => (
           <section className={s.feature} key={file} aria-labelledby={file}>
             <Image src={base+file+".webp"} alt={item.alt} width={1200} height={800} loading="lazy" unoptimized />
             <div className={s.prose}>

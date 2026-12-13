@@ -8,7 +8,8 @@ async function sourceModule(path) {
   const text = await fs.readFile(path, 'utf8');
   const code = ts.transpileModule(text, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
   const exports = {};
-  new Function('exports', 'require', code)(exports, require);
+  const localRequire = createRequire(new URL('../' + path, import.meta.url));
+  new Function('exports', 'require', code)(exports, id => id.startsWith('.') ? localRequire(id + '.ts') : require(id));
   return exports;
 }
 const { products } = await sourceModule('src/lib/assortiment-data.ts');
@@ -22,7 +23,7 @@ const selectedImageHashes = new Map();
 const varlaksImages = [
   '/images/varlaks/from-egg-to-plate-2.jpg.webp',
   '/images/varlaks/from-egg-to-plate-3.jpg.webp',
-  '/images/varlaks/laser-zeeluis.webp',
+  '/images/varlaks/zalm-onder-water.webp',
   '/images/varlaks/onderwatercameras.webp',
 ];
 for (const p of products) {

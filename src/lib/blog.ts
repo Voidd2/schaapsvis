@@ -199,9 +199,9 @@ const bestaandePosts: BlogPost[] = [
         ],
       },
       {
-        kop: "Het probleem met gewone kweekzalm",
+        kop: "Waar letten we op bij kweekzalm?",
         alineas: [
-          "Industriële zalmkwekerijen proppen soms tienduizenden vissen in een kooi. Weinig ruimte betekent stress, ziektes en zeeluis — en dus antibiotica en chemische behandelingen. De roze kleur? Die komt bij goedkope kweekzalm vaak van synthetisch astaxanthine, een kleurstof uit de fabriek. Wilde zalm krijgt zijn kleur van nature, door het eten van kreeftachtigen.",
+          "Bij kweekzalm kijken we onder meer naar de ruimte die de vissen hebben om te zwemmen en hoe de kwekers hun welzijn volgen. Ook het voer speelt een rol. Zalm krijgt zijn roze kleur van astaxanthine, een kleurstof die wilde zalm onder andere uit kreeftachtigen haalt.",
         ],
       },
       {
@@ -215,7 +215,7 @@ const bestaandePosts: BlogPost[] = [
         kop: "Waarom Varlaks anders is",
         alineas: [
           "Onze Varlaks zalm groeit op in het Skjerstadfjord in Noord-Noorwegen, bij een familiebedrijf. Lage dichtheid, ijskoud helder water, geen antibiotica, geen GMO. De kleur komt van Panaferd-AX — natuurlijk astaxanthine, hetzelfde stofje dat wilde zalm uit zijn voedsel haalt, niet de synthetische variant.",
-          "Zeeluis wordt er niet met chemicaliën bestreden maar met een laser: camera's spotten de luis en een laserpuls schakelt hem uit, zonder de vis te raken. Het klinkt als science fiction, het is gewoon Noorse nuchterheid.",
+          "Met onderwatercamera’s volgen de kwekers hoe de zalmen zwemmen en eten. Verandert hun gedrag, dan kunnen de kwekers snel nagaan wat er aan de hand is.",
           "Het resultaat proeft u: steviger van structuur, puurder van smaak. Kom langs en vergelijk zelf.",
         ],
       },

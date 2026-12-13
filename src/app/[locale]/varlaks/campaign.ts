@@ -28,18 +28,18 @@ export const campaign = {
     cut: "Bij onze toonbank in Leiden en Voorschoten kiest u zelf uw stuk zalm. We snijden de filet voor u op het gewenste gewicht.",
     service: "Wilt u een heel stuk of liever losse porties? Geef uw voorkeur door, dan leggen we de zalm voor u klaar.",
     credit: "Bron",
-    laser: {
-      label: "Laserprecisie",
-      title: "Zeeluis verwijderen zonder chemicaliën",
-      intro: "Zeeluizen zijn kleine parasieten die de huid van een zalm kunnen beschadigen.",
-      body: "Zodra de onderwatercamera een zeeluis herkent, verwijdert een gerichte laserpuls de parasiet. De zalm kan rustig doorzwemmen. Voor deze behandeling zijn geen chemicaliën nodig.",
-      alt: "Een onderwaterlaser richt een lichtstraal op een zeeluis op de huid van een zalm."
+    underwater: {
+      label: "Onder water",
+      title: "Oog voor het welzijn van de zalm",
+      intro: "Met onderwatercamera’s volgen de kwekers dag en nacht hoe de zalmen zwemmen en eten.",
+      body: "Zo kunnen ze de vissen van dichtbij bekijken terwijl die rustig in de fjord doorzwemmen.",
+      alt: "Een zalm zwemt langs een onderwatercamera met een groene lichtstraal."
     },
     camera: {
-      label: "AI onder water",
-      title: "Hoe gaat het met de zalm?",
-      intro: "Onderwatercamera’s volgen dag en nacht hoe de zalmen zwemmen, eten en groeien.",
-      body: "Kunstmatige intelligentie helpt de kwekers duizenden signalen te vergelijken. Eet de zalm ineens minder of zwemt hij anders? Dan kunnen ze snel nagaan of er zeeluis of ziekte in het spel is en ingrijpen voordat het probleem zich verspreidt.",
+      label: "In de controlekamer",
+      title: "Hoe AI de kwekers helpt",
+      intro: "Eten de zalmen minder dan anders? Of zwemmen ze ineens op een andere manier?",
+      body: "Kunstmatige intelligentie helpt de kwekers zulke veranderingen vroeg te herkennen. Ze kunnen dan meteen de beelden bekijken en zo nodig ingrijpen.",
       alt: "Een kweker bekijkt op meerdere schermen de beelden van de onderwatercamera’s."
     },
     familyAlt: "Aldert Haasnoot met zijn moeder Nel achter de toonbank",
@@ -97,18 +97,18 @@ export const campaign = {
     cut: "Choose your piece of salmon at our counters in Leiden and Voorschoten. We’ll cut the fillet to your preferred weight.",
     service: "Would you like one large piece or individual portions? Let us know and we’ll set it aside for you.",
     credit: "Source",
-    laser: {
-      label: "Laser precision",
-      title: "Removing sea lice without chemicals",
-      intro: "Sea lice are tiny parasites that can damage a salmon’s skin.",
-      body: "When an underwater camera spots a louse, a precise laser pulse removes it. The salmon can keep swimming calmly, and the treatment needs no chemicals.",
-      alt: "An underwater laser targets a sea louse on a salmon’s skin."
+    underwater: {
+      label: "Under water",
+      title: "Keeping an eye on the salmon’s wellbeing",
+      intro: "Underwater cameras show the farmers how the salmon swim and feed around the clock.",
+      body: "The farmers can get a close look at the fish as they swim undisturbed in the fjord.",
+      alt: "A salmon swims past an underwater camera with a green beam of light."
     },
     camera: {
-      label: "AI under water",
-      title: "Smarter care for every fish",
-      intro: "Underwater cameras track how the salmon swim, feed and grow around the clock.",
-      body: "Artificial intelligence helps farmers pick up subtle changes across thousands of signals. They can spot signs of disease or sea lice early and act before a problem spreads.",
+      label: "In the control room",
+      title: "How AI helps the farmers",
+      intro: "Are the salmon eating less than usual? Has the way they swim changed?",
+      body: "Artificial intelligence helps farmers spot these changes early. They can then review the footage straight away and step in if needed.",
       alt: "A farmer checks underwater camera feeds on several screens."
     },
     familyAlt: "Aldert Haasnoot and his mother Nel behind the fish counter",
@@ -166,18 +166,18 @@ export const campaign = {
     cut: "An unseren Fischtheken in Leiden und Voorschoten wählen Sie Ihr Stück Lachs aus. Wir schneiden das Filet nach Ihrem Wunschgewicht zu.",
     service: "Möchten Sie ein großes Stück oder einzelne Portionen? Sagen Sie uns Bescheid, dann legen wir den Lachs für Sie zurück.",
     credit: "Quelle",
-    laser: {
-      label: "Lasertechnik",
-      title: "Lachsläuse ohne Chemikalien entfernen",
-      intro: "Lachsläuse sind kleine Parasiten, die die Haut der Lachse schädigen können.",
-      body: "Sobald die Unterwasserkamera eine Laus erkennt, entfernt ein gezielter Laserimpuls den Parasiten. Der Lachs kann ruhig weiterschwimmen. Für diese Behandlung sind keine Chemikalien nötig.",
-      alt: "Ein Unterwasserlaser erfasst eine Lachslaus auf der Haut eines Lachses."
+    underwater: {
+      label: "Unter Wasser",
+      title: "Das Wohl der Lachse im Blick",
+      intro: "Mit Unterwasserkameras beobachten die Züchter rund um die Uhr, wie die Lachse schwimmen und fressen.",
+      body: "So können sie die Fische aus der Nähe sehen, während diese ungestört im Fjord weiterschwimmen.",
+      alt: "Ein Lachs schwimmt an einer Unterwasserkamera mit einem grünen Lichtstrahl vorbei."
     },
     camera: {
-      label: "KI unter Wasser",
-      title: "Wie geht es den Lachsen?",
-      intro: "Unterwasserkameras beobachten rund um die Uhr, wie die Lachse schwimmen, fressen und wachsen.",
-      body: "Künstliche Intelligenz wertet Tausende von Signalen aus. So erkennen die Züchter frühzeitig Anzeichen von Krankheiten oder Lachsläusen und können eingreifen, bevor sich das Problem ausbreitet.",
+      label: "Im Kontrollraum",
+      title: "Wie KI den Züchtern hilft",
+      intro: "Fressen die Lachse weniger als sonst? Schwimmen sie plötzlich anders?",
+      body: "Künstliche Intelligenz hilft den Züchtern, solche Veränderungen früh zu erkennen. Sie können sich die Aufnahmen dann sofort ansehen und bei Bedarf eingreifen.",
       alt: "Ein Züchter prüft die Bilder der Unterwasserkameras auf mehreren Bildschirmen."
     },
     familyAlt: "Aldert Haasnoot mit seiner Mutter Nel hinter der Fischtheke",

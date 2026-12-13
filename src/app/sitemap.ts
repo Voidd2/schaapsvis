@@ -42,7 +42,7 @@ const locatieBeelden: Record<string, string[]> = {
     BEELD.marktVoorschoten.bestand,
     vrijdagKraamFoto.bestand,
   ],
-  "/varlaks": ["/images/varlaks/kweker-met-zalm.webp", "/images/varlaks/zalmfilet-1200.webp", "/images/varlaks/laser-zeeluis.webp", "/images/varlaks/onderwatercameras.webp", BEELD.marktVoorschoten.bestand],
+  "/varlaks": ["/images/varlaks/kweker-met-zalm.webp", "/images/varlaks/zalmfilet-1200.webp", "/images/varlaks/zalm-onder-water.webp", "/images/varlaks/onderwatercameras.webp", BEELD.marktVoorschoten.bestand],
 };
 
 /** Pagina's die in nl, en én de bestaan. */
