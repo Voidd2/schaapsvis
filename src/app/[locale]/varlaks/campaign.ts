@@ -31,14 +31,14 @@ export const campaign = {
     underwater: {
       label: "Onder water",
       title: "Oog voor het welzijn van de zalm",
-      intro: "Met onderwatercamera’s volgen de kwekers dag en nacht hoe de zalmen zwemmen en eten.",
-      body: "Zo kunnen ze de vissen van dichtbij bekijken terwijl die rustig in de fjord doorzwemmen.",
+      intro: "Met behulp van onderwatercamera’s houden de kwekers dag en nacht het welzijn van de zalm in de gaten.",
+      body: "Zo kunnen ze van dichtbij volgen hoe de zalm zwemt, eet en groeit in het koude, heldere water van de Noorse fjorden.",
       alt: "Een zalm zwemt langs een onderwatercamera met een groene lichtstraal."
     },
     camera: {
       label: "In de controlekamer",
       title: "Hoe AI de kwekers helpt",
-      intro: "Eten de zalmen minder dan anders? Of zwemmen ze ineens op een andere manier?",
+      intro: "Eet de zalm minder dan normaal? Of zwemt hij ineens anders?",
       body: "Kunstmatige intelligentie helpt de kwekers zulke veranderingen vroeg te herkennen. Ze kunnen dan meteen de beelden bekijken en zo nodig ingrijpen.",
       alt: "Een kweker bekijkt op meerdere schermen de beelden van de onderwatercamera’s."
     },
@@ -100,8 +100,8 @@ export const campaign = {
     underwater: {
       label: "Under water",
       title: "Keeping an eye on the salmon’s wellbeing",
-      intro: "Underwater cameras show the farmers how the salmon swim and feed around the clock.",
-      body: "The farmers can get a close look at the fish as they swim undisturbed in the fjord.",
+      intro: "Underwater cameras help the farmers keep an eye on the salmon’s wellbeing day and night.",
+      body: "They can see up close how the salmon swim, feed and grow in the cold, clear waters of Norway’s fjords.",
       alt: "A salmon swims past an underwater camera with a green beam of light."
     },
     camera: {
@@ -169,8 +169,8 @@ export const campaign = {
     underwater: {
       label: "Unter Wasser",
       title: "Das Wohl der Lachse im Blick",
-      intro: "Mit Unterwasserkameras beobachten die Züchter rund um die Uhr, wie die Lachse schwimmen und fressen.",
-      body: "So können sie die Fische aus der Nähe sehen, während diese ungestört im Fjord weiterschwimmen.",
+      intro: "Mit Unterwasserkameras behalten die Züchter das Wohl der Lachse rund um die Uhr im Blick.",
+      body: "So können sie aus der Nähe beobachten, wie die Lachse im kalten, klaren Wasser der norwegischen Fjorde schwimmen, fressen und wachsen.",
       alt: "Ein Lachs schwimmt an einer Unterwasserkamera mit einem grünen Lichtstrahl vorbei."
     },
     camera: {

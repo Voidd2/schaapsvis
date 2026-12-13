@@ -215,7 +215,7 @@ const bestaandePosts: BlogPost[] = [
         kop: "Waarom Varlaks anders is",
         alineas: [
           "Onze Varlaks zalm groeit op in het Skjerstadfjord in Noord-Noorwegen, bij een familiebedrijf. Lage dichtheid, ijskoud helder water, geen antibiotica, geen GMO. De kleur komt van Panaferd-AX — natuurlijk astaxanthine, hetzelfde stofje dat wilde zalm uit zijn voedsel haalt, niet de synthetische variant.",
-          "Met onderwatercamera’s volgen de kwekers hoe de zalmen zwemmen en eten. Verandert hun gedrag, dan kunnen de kwekers snel nagaan wat er aan de hand is.",
+          "Met onderwatercamera’s volgen de kwekers hoe de zalm zwemt en eet. Verandert zijn gedrag, dan kunnen de kwekers snel nagaan wat er aan de hand is.",
           "Het resultaat proeft u: steviger van structuur, puurder van smaak. Kom langs en vergelijk zelf.",
         ],
       },
