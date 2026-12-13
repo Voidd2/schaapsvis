@@ -2,7 +2,8 @@ import { actionEmail, verificationCodeEmail, campaignEmail, accountEmailText, st
 import { validPopupMeasurement, popupExposure, countNewPopupSubscription, popupReport } from "./popup-experiment.mjs";
 import { publicAnalyticsPath, analyticsTarget, analyticsReport, validCampaignMetric, ensureCampaignTable } from "./analytics.mjs";
 import { storeJourney, forgetJourney, journeyReport } from "./journeys.mjs";
-import { validJourneyId, journeySnapshot, journeySources } from "../../../src/lib/journey-shared.mjs";
+import { ensureEngagement, issueReceipt } from "./campaign-engagement.mjs";
+import { journeyVersion, validJourneyId, journeySnapshot, journeySources } from "../../../src/lib/journey-shared.mjs";
 import { signupVisitPath, maxVisitPages, legacyVisitConsentVersion, visitConsentVersion, visitMinutes } from "../../../src/lib/signup-visit-path.mjs";
 import { clientDeviceInfo } from "./device-info.mjs";
 import { Pass, SigningMaterial } from "passmint";
@@ -635,7 +636,7 @@ async function collectJourney(request, env, forget = false) {
   if (!await rateLimit(env.DB, await hmac(env.AUTH_PEPPER, `journey:ip:${ip}`), 600, 15*60*1000)) return json({ error: "rate_limited" }, 429);
   const hash = await hmac(env.AUTH_PEPPER, `journey:${body.id}`);
   if (forget) await forgetJourney(env, hash);
-  else await storeJourney(env, hash, body);
+  else await storeJourney(env, hash, body, new Date(), validJourneyId(body.receipt) ? await digest(body.receipt) : null);
   return json({ ok: true }, 202);
 }
 
@@ -2384,6 +2385,18 @@ async function subscribeNewsletter(request, env) {
   if (draftToken) statements.push(env.DB.prepare(`DELETE FROM newsletter_signup_drafts WHERE token_hash=?`).bind(await digest(draftToken)));
   statements.push(env.DB.prepare(`SELECT 1 AS saved, consented_at FROM newsletter_subscriptions WHERE email=?
     AND status='subscribed' AND confirmed_at IS NOT NULL AND unsubscribed_at IS NULL`).bind(email));
+  // Give identical responses to new and existing contacts. The analytics
+  // request redeems the anonymous receipt separately, only with consent.
+  let receipt;
+  if (body.campaign?.consent === true && body.campaign.version === journeyVersion &&
+      env.ANALYTICS_ENABLED === "on" && (directFooter || discountsForm || newsletterLanding || popupOffer) &&
+      (!env.ANALYTICS_EXCLUDED_IP_HASH || await digest(ip)!==env.ANALYTICS_EXCLUDED_IP_HASH)) {
+    try {
+      await ensureEngagement(env.DB);
+      receipt=crypto.randomUUID();
+      metrics.push(issueReceipt(env.DB,await digest(receipt),email,at));
+    } catch { receipt=undefined; }
+  }
   let preferencesToken;
   try {
     let results;
@@ -2391,8 +2404,9 @@ async function subscribeNewsletter(request, env) {
       results = await env.DB.batch([...metrics, ...(visitStatement ? [visitStatement] : []), ...statements]);
     } catch (error) {
       // A missing analytics table must never prevent a signup during a rollout.
-    if (!(metrics.length && (String(error).includes("varlaks_popup_v1") || String(error).includes("sitewide_popup_v1"))) &&
+      if (!(receipt && String(error).includes("campaign_receipts")) && !(metrics.length && (String(error).includes("varlaks_popup_v1") || String(error).includes("sitewide_popup_v1"))) &&
           !(visitStatement && String(error).includes("no such table: signup_visits"))) throw error;
+      receipt=undefined;
       results = await env.DB.batch(statements);
     }
     if (!results.at(-1)?.results?.[0]?.saved) return json({ error: "newsletter_unavailable" }, 503);
@@ -2404,7 +2418,7 @@ async function subscribeNewsletter(request, env) {
   } catch {
     return json({ error: "newsletter_unavailable" }, 503);
   }
-  return json({ ok: true, message: copy.alreadySubscribed, ...(preferencesToken ? {preferencesToken} : {}) }, 202);
+  return json({ ok: true, message: copy.alreadySubscribed, ...(receipt ? {receipt} : {}), ...(preferencesToken ? {preferencesToken} : {}) }, 202);
 }
 
 async function updateNewsletterPreferences(request, env) {
@@ -2911,6 +2925,7 @@ const memberWorker = {
     // Newsletter delivery remains inert until the owner deliberately enables it.
     const tasks = [cleanupReviewedStudentProofs(env), cleanupOrphanStudentProofs(env), cleanupNewsletterDrafts(env)];
     if (env.DB) tasks.push(env.DB.prepare("DELETE FROM signup_visits WHERE expires_at<=?").bind(nowIso()).run());
+    if (env.DB) tasks.push(ensureEngagement(env.DB).then(()=>env.DB.prepare("DELETE FROM campaign_receipts WHERE expires_at<=?").bind(nowIso()).run()));
     if (env.DB) tasks.push(env.DB.prepare("DELETE FROM visitor_journeys WHERE expires_at<=?").bind(nowIso()).run());
     const scheduledAt = new Date(_controller?.scheduledTime || Date.now());
     if (scheduledAt.getUTCHours() === 2 && scheduledAt.getUTCMinutes() === 0) tasks.push(cleanupAnalytics(env), cleanupSecurityRecords(env));

@@ -6,7 +6,7 @@ import { recordPopupStage, type PopupExperiment, type PopupMeasurement } from "@
 import { discountConsentVersion, discountSignupCopy, newsletterLandingConsentVersion, popupConsentVersions } from "@/lib/discount-signup";
 import { SignupFacebookFollow } from "./SignupFacebookFollow";
 import { signupVisitComplete, visitAtSignup } from "@/lib/signup-visit";
-import { recordJourneyStep } from "@/lib/visitor-journey.mjs";
+import { campaignSignup, recordJourneyStep } from "@/lib/visitor-journey.mjs";
 
 type Offer = { experiment: PopupExperiment; headline: string; intro?: string; getMeasurement: () => PopupMeasurement | null };
 export function DiscountSignup({ locale, offer, newsletterLanding = false }: { locale: string; offer?: Offer; newsletterLanding?: boolean }) {
@@ -23,10 +23,11 @@ export function DiscountSignup({ locale, offer, newsletterLanding = false }: { l
     setState("sending");
     try {
       const visit = await visitAtSignup();
+      const campaign = campaignSignup();
       const response = await fetch("/api/members/newsletter/subscribe", {
         method: "POST", credentials: "same-origin", headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
-          email: form.get("email"), locale, form: formName, visit,
+          email: form.get("email"), locale, form: formName, visit, campaign,
           ...(offer
             ? { consentVersion: popupConsentVersions[offer.experiment], measurement: offer.getMeasurement() }
             : { consentVersion: newsletterLanding ? newsletterLandingConsentVersion : discountConsentVersion }),
@@ -34,9 +35,10 @@ export function DiscountSignup({ locale, offer, newsletterLanding = false }: { l
         }),
       });
       if (response.status === 429) { recordJourneyStep("signupError"); setState("limited"); return; }
-      if (!response.ok || (await response.json()).ok !== true) throw new Error("signup");
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error("signup");
       signupVisitComplete(visit);
-      recordJourneyStep("subscribed");
+      recordJourneyStep("subscribed", result.receipt);
       try { localStorage.setItem("sv-discounts-subscribed", "1"); } catch { /* Storage is optional. */ }
       setState("success");
     } catch { recordJourneyStep("signupError"); setState("error"); }

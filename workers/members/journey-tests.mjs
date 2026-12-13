@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { journeySnapshot, journeySource, journeyPath, journeyVersion } from "../../src/lib/journey-shared.mjs";
+import { journeySnapshot, visitCategory, journeySource, journeyPath, journeyVersion } from "../../src/lib/journey-shared.mjs";
 import { storeJourney, forgetJourney, journeyReport } from "./src/journeys.mjs";
 
 export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) {
@@ -73,5 +73,75 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
   assert.equal(fixed.landings[0].visits,3);
   assert.equal(fixed.recent.length,3);assert.equal(fixed.since,"2026-10-12");
   sqlite.exec("DELETE FROM visitor_journeys");
+  const origin="https://schaapsvishandel.nl";
+  const tagged="/nl/varlaks?utm_source=facebook&utm_medium=paid_social&utm_campaign=varlaks_leiden_202612&utm_content=";
+  for (const [index,code] of ["05","10","13","14","08_09_04","11_03_01","02_07_06"].entries()) {
+    const href=tagged+"svz_"+code+"&fbclid=private";
+    const source=visitCategory(href,"",origin);
+    assert.equal(source,"fb_svz26_"+code.replaceAll("_","-"));
+    assert.equal(journeySource(href,"",origin),"facebook");
+    assert.equal(journeySnapshot({...base,source,consent:false}),null);
+    assert.equal(journeySnapshot({...base,source,pages:["/nl"]}),null);
+    await storeJourney(env,"ad-"+code,{...base,source,visibleMs:(index+1)*10000},old);
+  }
+  for(const href of [tagged+"private",tagged.replace("paid_social","social")+"svz_10",tagged.replace("202612","202701")+"svz_10",tagged.replace("varlaks?","contact?")+"svz_10"]) {
+    assert.equal(visitCategory(href,"",origin),"facebook");
+  }
+  const adReport=await journeyReport(env,30,now);
+  assert.equal(adReport.sources.length,1);
+  assert.equal(adReport.campaign.daily.length,7);
+  assert.equal(adReport.summary.averageMs,40000);
+  assert.equal(adReport.sources[0].source,"facebook");
+  assert.ok(!JSON.stringify(adReport).includes("private"));
+  sqlite.exec("DELETE FROM visitor_journeys");
+  // Exercise actual newsletter and visit endpoints with independent visits per creative.
+  const dayRows=async()=> (await (await call("/api/members/admin/analytics?days=30",{cookie:sessionCookie})).json()).journeys.campaign.daily;
+  const signup=async (email,i,consent=true)=>{
+    const response=await call("/api/members/newsletter/subscribe",{method:"POST",
+      headers:{"CF-Connecting-IP":"192.0.2."+(60+i)},body:{email,form:"footer",locale:"nl",consent:true,
+      consentVersion:"footer-email-signup-v2",campaign:{consent,version:journeyVersion}}});
+    assert.equal(response.status,202);
+    return (await response.json()).receipt;
+  };
+  const ids=[];
+  const codes=["05","10","13","14","08_09_04","11_03_01","02_07_06"];
+  const times=[9999,10000,10001,30000,30001,60000,60001];
+  for (const [i,code] of codes.entries()) {
+    const source=visitCategory(tagged+"svz_"+code,"",origin);
+    const id=crypto.randomUUID();ids.push(id);
+    const start={...base,id,source,signupStarted:true,subscribed:true,new_signups:99};
+    assert.equal((await post(start)).status,202);
+    const final={...start,seq:3,pages:["/nl/varlaks","/nl/nieuwsbrief"],lastPage:"/nl/nieuwsbrief",views:2,
+      activeMs:times[i],visibleMs:90000,depth:[0,25,50,75,100,100,25][i],played:i>1,finished:i>4,locations:i,directions:2,phone:1,whatsapp:3};
+    const email="svz-qa-"+i+"@example.test";
+    const receipt=await signup(email,i);
+    assert.ok(receipt);
+    await post({...final,receipt});await post({...final,receipt});await post({...start,seq:2});
+    const duplicate=await signup(email.toUpperCase(),i);
+    assert.ok(duplicate,"do not reveal subscription status");
+    await post({...final,seq:4,receipt:duplicate});
+    const row=(await dayRows()).find(r=>r.ad===source);
+    assert.equal(row.visits,1);assert.equal(row.signups,1);assert.equal(row.converted,1);
+    assert.equal(row.activeMs,times[i]);assert.equal(row.starts,1);
+    for(const n of [10,30,60]) assert.equal(row["t"+n],+(times[i]>n*1000));
+    for(const n of [25,50,75,100]) assert.equal(row["d"+n],+(final.depth>=n));
+    for(const field of ["locations","directions","phone","whatsapp","played","finished"]) assert.equal(row[field],+final[field]);
+  }
+  assert.equal((await dayRows()).length,7);
+  const known="svz-qa-0@example.test";
+  sqlite.prepare("UPDATE newsletter_subscriptions SET status='unsubscribed' WHERE email=?").run(known);
+  const other={...base,id:ids[1],source:"fb_svz26_10",seq:5};
+  await post({...other,receipt:await signup(known,0)});
+  assert.equal((await dayRows()).find(r=>r.ad===other.source).signups,1,"reactivation is not acquisition");
+  await post({...other,seq:6,source:"fb_svz26_05",phone:998});
+  assert.equal((await dayRows()).find(r=>r.ad===other.source).phone,1,"cannot overwrite first source");
+  assert.equal(await signup("svz-qa-7@example.test",7,false),undefined);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM campaign_receipts").get().n,0);
+  assert.equal((await forget(ids[0])).status,202);
+  await post({...other,id:ids[0],source:"fb_svz26_05",seq:11});
+  assert.equal((await dayRows()).length,6);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM campaign_engagement").get().n,6);
+  sqlite.exec("DELETE FROM visitor_journeys;DELETE FROM newsletter_subscriptions WHERE email LIKE 'svz-qa-%@example.test'");
+  console.log("All seven ads: strict time thresholds, scroll, video, clicks, replays, duplicates, reactivation and erasure passed.");
   console.log("Visitor journeys: consent, source sanitisation, deduplication, exclusion, reports and erasure passed.");
 }

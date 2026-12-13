@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { BarChart3, MousePointer2, MessageCircle, Phone, Search, Cloud, ExternalLink, RefreshCw } from "lucide-react";
 import { PopupExperimentReport, type PopupRow } from "./PopupExperimentReport";
 import { analyticsCopy } from "./analytics-copy";
+import { CampaignComparison, type CampaignData } from "./CampaignComparison";
 import { VisitorJourneyReport, type JourneyReportData } from "./VisitorJourneyReport";
 
 import { VarlaksReport, type CampaignCount } from "./VarlaksReport";
@@ -14,7 +15,7 @@ type Report = {
  local?: LocalData;
  varlaks?: CampaignCount[];
  subscriptions?: SubscriptionCounts;
- journeys?: JourneyReportData;
+ journeys?: JourneyReportData & {campaign?:CampaignData};
  popup?: PopupRow[];
  locationsPopup?: PopupRow[];
  sitewidePopup?: PopupRow[];
@@ -70,6 +71,7 @@ export function SiteAnalyticsPortal({ locale }: { locale: string }) {
   </div>
   {loading ? <p role="status" className={panel}>{c.loading}</p> : error ? <div role="alert" className={`${panel} bg-amber-50`}><p>{error}</p><button onClick={reload} type="button" className="knop knop-lijn mt-4">{c.refresh}</button></div> : report && <>
    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm"><strong className={`rounded-full px-4 py-2 ${report.enabled ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>{report.enabled ? c.active : c.inactive}</strong><span>{date(report.since)} – {date(report.until)} · UTC</span></div>
+   {report.journeys?.campaign && <CampaignComparison data={report.journeys.campaign} language={language}/>}
    {report.subscriptions && <SubscriptionSummary counts={report.subscriptions} locale={language}/>}
    {report.local && <LocalActions data={report.local} language={language} />}
    {report.varlaks && <VarlaksReport rows={report.varlaks} language={language}/>}

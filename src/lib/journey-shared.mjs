@@ -9,6 +9,43 @@ export const journeyMaxMs = 4 * 60 * 60 * 1000;
 export const journeyMaxPages = 50;
 export const journeyPath = signupVisitPath;
 
+// Only fixed categories can enter the consented visit report. Never forward query values.
+export const varlaksCampaign = "varlaks_leiden_202612";
+const variants = new Map([
+  ["svz_05", "fb_svz26_05"], ["svz_10", "fb_svz26_10"],
+  ["svz_13", "fb_svz26_13"], ["svz_14", "fb_svz26_14"],
+  ["svz_08_09_04", "fb_svz26_08-09-04"], ["svz_11_03_01", "fb_svz26_11-03-01"],
+  ["svz_02_07_06", "fb_svz26_02-07-06"],
+]);
+export const varlaksAds = [...variants.values()];
+export const varlaksVariants = Object.fromEntries(variants);
+export const adCounters = ["locations","directions","whatsapp","phone"];
+
+function engagement(body) {
+  const count = key => Number.isSafeInteger(body[key]) && body[key]>0 && body[key]<=10000 ? body[key] : 0;
+  return {
+    activeMs: Number.isSafeInteger(body.activeMs) ? Math.min(body.visibleMs,Math.max(0,body.activeMs)) : 0,
+    depth: [25,50,75,100].includes(body.depth) ? body.depth : 0,
+    played: body.played===true || body.finished===true,
+    finished: body.finished===true,
+    signupStarted: body.signupStarted===true || body.emailEntered===true,
+    ...Object.fromEntries(adCounters.map(k=>[k,count(k)])),
+  };
+}
+
+export function visitCategory(href, referrer, origin) {
+  const source = journeySource(href, referrer, origin);
+  if (source !== "facebook") return source;
+  let url;
+  try { url = new URL(href, origin); } catch { return source; }
+  const tags = url.searchParams;
+  if (url.origin !== origin || journeyPath(url.pathname) !== "/nl/varlaks" ||
+      tags.get("utm_source") !== "facebook" || tags.get("utm_medium") !== "paid_social" ||
+      tags.get("utm_campaign") !== varlaksCampaign ||
+      ["utm_campaign","utm_source","utm_medium","utm_content"].some(key => tags.getAll(key).length !== 1)) return source;
+  return variants.get(tags.get("utm_content")) ?? source;
+}
+
 export function journeySource(href, referrer, origin) {
   try {
     const tag = new URL(href, origin).searchParams.get("utm_source")?.toLowerCase();
@@ -32,7 +69,7 @@ export function validJourneyId(value) {
 
 export function journeySnapshot(body) {
   if (body?.consent !== true || body.version !== journeyVersion || !validJourneyId(body.id) ||
-      !journeySources.includes(body.source) || !Number.isSafeInteger(body.seq) || body.seq < 1 || body.seq > 10000 ||
+      !(journeySources.includes(body.source) || (varlaksAds.includes(body.source) && body.pages?.[0] === "/nl/varlaks")) || !Number.isSafeInteger(body.seq) || body.seq < 1 || body.seq > 10000 ||
       !Number.isSafeInteger(body.visibleMs) || body.visibleMs < 0 || body.visibleMs > journeyMaxMs ||
       !Array.isArray(body.pages) || !body.pages.length || body.pages.length > journeyMaxPages ||
       body.pages.some(path => !journeyPath(path) || journeyPath(path) !== path) ||
@@ -40,6 +77,7 @@ export function journeySnapshot(body) {
       !Number.isSafeInteger(body.views) || body.views < body.pages.length || body.views > 10000 ||
       !Number.isSafeInteger(body.clicks) || body.clicks < 0 || body.clicks > 10000) return null;
   return {
+    ...(varlaksAds.includes(body.source) ? engagement(body) : {}),
     id: body.id, seq: body.seq, source: body.source, pages: body.pages, lastPage: body.lastPage,
     views: body.views, clicks: body.clicks, visibleMs: body.visibleMs,
     emailEntered: body.emailEntered === true, draftSaved: body.draftSaved === true,

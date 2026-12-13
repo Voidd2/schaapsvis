@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { SignupFacebookFollow } from "./SignupFacebookFollow";
 import { signupVisitComplete, visitAtSignup } from "@/lib/signup-visit";
-import { recordJourneyStep } from "@/lib/visitor-journey.mjs";
+import { campaignSignup, recordJourneyStep } from "@/lib/visitor-journey.mjs";
 import { usePathname } from "next/navigation";
 
 const copy = {
@@ -61,17 +61,18 @@ export function NewsletterSignup({ compact = false, locale = "nl" }: { compact?:
     const email = String(new FormData(event.currentTarget).get("email") || "").trim().toLowerCase();
     try {
       const visit = await visitAtSignup();
+      const campaign = campaignSignup();
       const response = await fetch("/api/members/newsletter/subscribe", {
         method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
-        body: JSON.stringify({ email, form: "footer", consentVersion: "footer-email-signup-v2", consent: true, locale: language, visit,
+        body: JSON.stringify({ email, campaign, form: "footer", consentVersion: "footer-email-signup-v2", consent: true, locale: language, visit,
           ...(varlaks && { signupPage: "varlaks" }),
         }),
       });
       if (!response.ok) throw new Error("newsletter-unavailable");
-      const result = await response.json() as { ok?: boolean };
+      const result = await response.json() as { ok?: boolean; receipt?: string };
       if (result.ok !== true) throw new Error("newsletter-unavailable");
       signupVisitComplete(visit);
-      recordJourneyStep("subscribed");
+      recordJourneyStep("subscribed", result.receipt);
       try { localStorage.setItem("sv-discounts-subscribed", "1"); } catch { /* Storage is optional. */ }
       setSuccess(true);
     } catch {

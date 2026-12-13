@@ -1,6 +1,7 @@
-import { analyticsConsentKey, journeyVersion, journeyIdleMs, journeyMaxMs, journeyMaxPages, journeyPath, journeySource, journeySnapshot, validJourneyId } from "./journey-shared.mjs";
+import { varlaksAds, analyticsConsentKey, journeyVersion, journeyIdleMs, journeyMaxMs, journeyMaxPages, journeyPath, visitCategory, journeySnapshot, validJourneyId } from "./journey-shared.mjs";
 
 const key = "sv-journey-tab-v1", eraseKey = "sv-journey-erase-v1";
+let activeUntil = 0;
 let session = null, currentPath = "", clockAt = 0, visible = false;
 export function allowsJourney() {
   try { return localStorage.getItem(analyticsConsentKey) === "accepted"; } catch { return false; }
@@ -8,7 +9,14 @@ export function allowsJourney() {
 function persist() { try { if (session) sessionStorage.setItem(key,JSON.stringify(session)); } catch { /* Optional. */ } }
 function elapsed() {
   const now=Date.now();
-  if (session && visible && clockAt && allowsJourney()) session.visibleMs=Math.min(journeyMaxMs,session.visibleMs+Math.max(0,Math.min(30000,now-clockAt)));
+  if (session && visible && clockAt && allowsJourney()) {
+    const delta = Math.max(0, Math.min(30000,now-clockAt));
+    session.visibleMs = Math.min(journeyMaxMs, session.visibleMs+delta);
+    if (varlaksAds.includes(session.source)) {
+      const active = Math.max(0, Math.min(delta,activeUntil-clockAt));
+      session.activeMs = Math.min(session.visibleMs,(session.activeMs || 0)+active);
+    }
+  }
   clockAt=now;
 }
 function getSession() {
@@ -19,9 +27,10 @@ function getSession() {
     if (saved && journeySnapshot({...saved,consent:true,version:journeyVersion})) session=saved;
   } catch { /* Start a fresh visit when browser storage is unavailable. */ }
   if (!session || now-session.last>journeyIdleMs || now-session.started>journeyMaxMs) {
-    session={id:crypto.randomUUID(),seq:0,source:journeySource(location.href,document.referrer,location.origin),pages:[],lastPage:currentPath,
+    session={id:crypto.randomUUID(),seq:0,source:visitCategory(location.href,document.referrer,location.origin),pages:[],lastPage:currentPath,
       views:0,clicks:0,visibleMs:0,emailEntered:false,draftSaved:false,regionSelected:false,subscribed:false,signupError:false,contact:false,started:now,last:now};
     clockAt=now;
+    activeUntil=now+30000;
   }
   if (session.lastPage!==currentPath || !session.pages.length) {
     if (session.pages.length<journeyMaxPages) session.pages.push(currentPath);
@@ -39,19 +48,63 @@ function send(beacon=false) {
   s.seq++;persist();
   const data=journeySnapshot({...s,consent:true,version:journeyVersion});
   if (!data) return;
-  const body=JSON.stringify({...data,consent:true,version:journeyVersion});
+  const receipt=s.receipt;
+  const body=JSON.stringify({...data,consent:true,version:journeyVersion,receipt});
   try { if (beacon && navigator.sendBeacon?.("/api/members/analytics/visits",new Blob([body],{type:"application/json"}))) return; } catch { /* Fall back to fetch. */ }
   void fetch("/api/members/analytics/visits",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true,credentials:"same-origin"})
-    .then(async response=>{if(response.ok && (await response.json()).excluded && session?.id===s.id){s.excluded=true;persist();}}).catch(()=>{});
+    .then(async response=>{
+      if(!response.ok) return;
+      const result=await response.json();
+      if(session?.id!==s.id) return;
+      if(result.excluded) s.excluded=true;
+      if(receipt && s.receipt===receipt) delete s.receipt;
+      if(receipt || result.excluded) persist();
+    }).catch(()=>{});
 }
 
-export function recordJourneyStep(step) {
-  if (!["emailEntered","draftSaved","regionSelected","subscribed","signupError"].includes(step)) return;
+// A successful form submission is not proof of a new subscriber. Only the
+// Worker can redeem a one-time receipt. Never send the visit ID with an address.
+export function campaignSignup() {
+  try {
+    if (!allowsJourney() || !journeyPath(location.pathname)) return undefined;
+    const s=getSession();
+    if (!s || s.excluded || !varlaksAds.includes(s.source)) return undefined;
+    recordJourneyStep("signupStarted");
+    return { consent:true, version:journeyVersion };
+  } catch { return undefined; }
+}
+
+function activity() {
+  if (!visible || !allowsJourney()) return;
+  elapsed();
+  activeUntil=Date.now()+30000;
+}
+
+export function recordFilmOrScroll(metric) {
+  try {
+    if(!allowsJourney() || !/^\/(nl|en|de)\/varlaks\/?$/.test(location.pathname)) return;
+    currentPath=location.pathname;
+    const s=getSession();
+    if(!s || s.excluded || !varlaksAds.includes(s.source)) return;
+    if(metric==="watching"){activity();return;}
+    if(metric==="video-start" && !s.played) s.played=true;
+    else if(metric==="video-finish" && !s.finished) s.played=s.finished=true;
+    else if(/^scroll-(25|50|75|100)$/.test(metric) && Number(metric.slice(7))>(s.depth||0)) s.depth=Number(metric.slice(7));
+    else return;
+    send();
+  } catch { /* Optional measurement. */ }
+}
+
+/** @param {string} step @param {string} [receipt] */
+export function recordJourneyStep(step,receipt) {
+  if (!["signupStarted","emailEntered","draftSaved","regionSelected","subscribed","signupError"].includes(step)) return;
   try {
     if (!allowsJourney() || !journeyPath(location.pathname)) return;
     currentPath=location.pathname;
     const s=getSession();
-    if (!s || s[step]) return;
+    if (!s) return;
+    if(step==="subscribed" && validJourneyId(receipt) && varlaksAds.includes(s.source)) s.receipt=receipt;
+    else if(s[step]) return;
     s[step]=true;
     if (["draftSaved","subscribed"].includes(step)) s.emailEntered=true;
     send();
@@ -84,7 +137,7 @@ export function revokeJourney() {
     }
     sessionStorage.removeItem(key);
   } catch { /* Optional browser storage. */ }
-  session=null;visible=false;clockAt=0;
+  session=null;visible=false;clockAt=0;activeUntil=0;
   void flushJourneyErasures();
 }
 
@@ -92,23 +145,36 @@ export function observeJourney(path) {
   currentPath=path;
   void flushJourneyErasures();
   if (!allowsJourney() || !journeyPath(path)) return ()=>{};
-  visible=document.visibilityState==="visible";clockAt=Date.now();
+  visible=document.visibilityState==="visible";clockAt=Date.now();activeUntil=clockAt+30000;
   send();
-  const visibility=()=>{elapsed();visible=document.visibilityState==="visible";send(!visible);};
+  const visibility=()=>{elapsed();visible=document.visibilityState==="visible";if(visible)activity();send(!visible);};
   const hide=()=>{elapsed();visible=false;send(true);};
-  const show=()=>{visible=document.visibilityState==="visible";clockAt=Date.now();send();};
+  const show=()=>{visible=document.visibilityState==="visible";clockAt=Date.now();activity();send();};
   const input=event=>{
     const field=event.target;
-    if(field instanceof HTMLInputElement && field.name==="email" && field.type==="email" && field.value && field.validity.valid && field.closest("form[data-newsletter-form]")) recordJourneyStep("emailEntered");
+    if(field instanceof HTMLInputElement && field.name==="email" && field.type==="email" && field.value && field.closest("form[data-newsletter-form]")) {
+      recordJourneyStep(field.validity.valid ? "emailEntered" : "signupStarted");
+    }
   };
   const click=event=>{
     const anchor=event.target instanceof Element ? event.target.closest("a[href]") : null;
     if(!anchor) return;
     const s=getSession();if(!s)return;
     s.clicks++;
+    if (varlaksAds.includes(s.source)) {
+      const tag=anchor.dataset.varlaks||"";
+      let metric;
+      if(anchor.protocol==="tel:") metric="phone";
+      else if(["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(anchor.hostname)) metric="whatsapp";
+      else if(tag.startsWith("route-") || /^(www\.)?google\.(com|nl)$/.test(anchor.hostname) && anchor.pathname.startsWith("/maps/") || ["maps.apple.com","maps.app.goo.gl","maps.google.com"].includes(anchor.hostname)) metric="directions";
+      else if(tag.startsWith("location-") || (anchor.origin===location.origin && (anchor.hash==="#locaties" || /^\/(nl|en|de)\/(bezoek-ons|viswinkel-leiden|viswinkel-voorschoten|marktkraam-leiden)\/?$/.test(anchor.pathname)))) metric="locations";
+      if(metric) s[metric]=(s[metric]||0)+1;
+    }
     if(/^(tel:|mailto:|https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)(\/|$))/.test(anchor.href))s.contact=true;
     send();
   };
+  const signals=["pointerdown","pointermove","keydown","scroll","touchstart"];
+  for(const name of signals) window.addEventListener(name,activity,{capture:true,passive:true});
   const timer=setInterval(()=>{if(document.visibilityState==="visible")send();},15000);
   document.addEventListener("visibilitychange",visibility);
   document.addEventListener("input",input,true);
@@ -116,6 +182,7 @@ export function observeJourney(path) {
   window.addEventListener("pagehide",hide);
   window.addEventListener("pageshow",show);
   return ()=>{
+    for(const name of signals) window.removeEventListener(name,activity,true);
     clearInterval(timer);send(true);visible=false;clockAt=0;
     document.removeEventListener("visibilitychange",visibility);
     document.removeEventListener("input",input,true);

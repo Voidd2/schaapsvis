@@ -3,6 +3,7 @@
 import { MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { analyticsConsentEvent, analyticsConsentKey } from "@/lib/journey-shared.mjs";
+import { recordFilmOrScroll } from "@/lib/visitor-journey.mjs";
 import s from "./campaign.module.css";
 
 function consent() {
@@ -19,6 +20,7 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
   function count(metric: string, once = true) {
     if ((once && seen.has(metric)) || !consent()) return;
     if (once) seen.add(metric);
+    if(metric.startsWith("scroll-") || metric==="video-start") recordFilmOrScroll(metric);
     void fetch("/api/members/analytics", {
       method:"POST", headers:{"Content-Type":"application/json"}, credentials:"same-origin", keepalive:true,
       body:JSON.stringify({consent:true,event:"varlaks",path,audience,metric}),
@@ -43,7 +45,7 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
   // Subscribe to the actual embedded player. Count played ranges, not seek positions.
   const origin = "https://player.vimeo.com";
   const frame = () => root.querySelector<HTMLIFrameElement>("#film iframe")?.contentWindow;
-  let duration = 0, lastSample = -1, baseline = 0, resetBaseline = false;
+  let ended = false, duration = 0, lastSample = -1, baseline = 0, resetBaseline = false;
   function message(event: MessageEvent) {
     if (event.origin !== origin || event.source !== frame() || !consent()) return;
     let data = event.data;
@@ -62,6 +64,8 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
       const second = Math.floor(data.data?.seconds);
       if (data.event === "timeupdate" && second === lastSample) return;
       lastSample = second;
+      ended = data.event === "ended";
+      recordFilmOrScroll("watching");
       player.postMessage({method:"getPlayed"},origin);
     }
     if (data.method === "getPlayed" && Array.isArray(data.value)) {
@@ -75,12 +79,13 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
       if (!duration) return;
       seconds -= baseline;
       if (seconds > 0) count("video-start");
+      if (ended && seconds >= duration*0.95) recordFilmOrScroll("video-finish");
       for (const n of [25,50,75,95]) if (seconds >= duration*n/100) count("video-"+n);
     }
   }
   let active = false;
   function sync() {
-    if (!consent()) { active = false; return; }
+    if (!consent()) { active = false; seen.clear(); ended=false; return; }
     if (active) return;
     active = true;
     count("view");

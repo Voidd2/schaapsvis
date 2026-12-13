@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { checkStudentRecovery } from "./student-recovery-tests.mjs";
+import { engagementSchema } from "./src/campaign-engagement.mjs";
 import { checkJourneys } from "./journey-tests.mjs";
 import { generateKeyPairSync } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -183,6 +184,9 @@ sqlite.exec(await readFile(new URL("../../migrations/0019_signup_visits.sql", im
 sqlite.exec(await readFile(new URL("../../migrations/0021_newsletter_draft_region.sql", import.meta.url), "utf8"));
 sqlite.exec(await readFile(new URL("../../migrations/0022_visitor_journeys.sql", import.meta.url), "utf8"));
 sqlite.exec(await readFile(new URL("../../migrations/0024_signup_visit_origin.sql", import.meta.url), "utf8"));
+const engagementMigration = await readFile(new URL("../../migrations/0027_campaign_engagement.sql", import.meta.url), "utf8");
+assert.equal(engagementMigration.trim().replaceAll("\r\n","\n"),engagementSchema.trim());
+sqlite.exec(engagementMigration);
 const campaignMigration = await readFile(new URL("../../migrations/0026_varlaks_daily.sql", import.meta.url), "utf8");
 assert.equal(campaignMigration.replace(/^--[^\n]*\n/, "").trim().replace(/\r\n/g,"\n"), campaignSchema + ";");
 const reviewMailMigration = await readFile(new URL("../../migrations/0025_student_decision_mail.sql", import.meta.url), "utf8");
@@ -533,6 +537,10 @@ assert.equal(reportBody.summary.clicks, 1);
 assert.equal(reportBody.daily.length, 7);
 assert.equal(reportBody.pages.length, 2);
 await checkJourneys({call,sqlite,env,sessionCookie,testDigest});
+if(process.env.CAMPAIGN_BROWSER_ORIGIN) {
+  const {checkCampaignBrowser}=await import("./campaign-browser-tests.mjs");
+  await checkCampaignBrowser({call,sqlite,sessionCookie});
+}
 assert.equal((await call("/api/members/admin/analytics")).status, 403, "anonymous reports remain inaccessible");
 assert.equal((await call("/api/members/admin/customers")).status, 403, "customer listing rejects anonymous requests");
 assert.equal((await call("/api/members/admin/customers", { cookie: sessionCookie, headers: { "CF-Connecting-IP": "198.51.100.5" } })).status, 403, "customer listing requires the server-side IP allowlist");
