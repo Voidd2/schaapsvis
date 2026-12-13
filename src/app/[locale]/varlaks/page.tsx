@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowDown, MapPin, Waves, ShieldCheck, Fish, Utensils, MessageCircle, Phone } from "lucide-react";
+import { ArrowDown, MapPin, Waves, ShieldCheck, Fish, Leaf, MessageCircle, Phone } from "lucide-react";
 import { paginaMetadata, kruimelSchema } from "@/lib/seo";
 import { BEDRIJF } from "@/lib/bedrijf";
 import { BEELD } from "@/lib/beeld";
@@ -20,7 +20,7 @@ import s from "./campaign.module.css";
 type Props = { params: Promise<{ locale: string }> };
 const language = (locale: string) => locale === "en" || locale === "de" ? locale : "nl";
 const base = "/images/varlaks/";
-const icons = [Waves, ShieldCheck, Fish, Utensils];
+const icons = [Waves, ShieldCheck, Fish, Leaf];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = language((await params).locale);

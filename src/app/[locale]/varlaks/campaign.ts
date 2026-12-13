@@ -12,8 +12,8 @@ export const campaign = {
     facts: [
       ["Een bekende herkomst", "Per partij legt de leverancier vast waar in Noord-Noorwegen de zalm is gekweekt."],
       ["Verantwoorde kweek", "Het ASC-keurmerk staat voor controles op onder meer waterkwaliteit en de gezondheid van de vis."],
-      ["Stevig en vol van smaak", "De filet blijft mooi heel als u hem in de pan omdraait. Een beetje citroen is al genoeg."],
-      ["Op maat gesneden", "Twee even dikke moten voor de pan of één stuk voor de oven? We snijden het voor u af."],
+      ["Zonder antibiotica", "De kwekers van VÅRLAKS gebruiken geen antibiotica of groeihormonen. De zalm groeit in zijn eigen tempo."],
+      ["Natuurlijke kleur", "De zalm krijgt zijn roze kleur van een natuurlijk pigment in het voer. Het voer bevat geen kunstmatige kleurstoffen."],
     ],
     filmLabel: "De kwekers van VÅRLAKS", filmTitle: "Van Noord-Noorwegen naar onze toonbank",
     story: "VÅRLAKS betekent ‘onze zalm’. De film neemt u mee naar de families die boven de poolcirkel voor de zalm zorgen, van het eerste eitje tot de vis groot genoeg is om de kwekerij te verlaten.",
@@ -59,7 +59,7 @@ export const campaign = {
     chat: "Vraag het via WhatsApp", call: "Bel de winkel", documents: "Certificaten en bronnen",
     questions: [
       ["Waar komt jullie zalm vandaan?", "Uit de fjorden van Noord-Noorwegen, boven de poolcirkel. De kweeklocatie is per partij bekend."],
-      ["Wat maakt VÅRLAKS bijzonder?", "Elke filet is terug te volgen tot de kwekerij. We kiezen deze zalm ook voor de stevige structuur en volle smaak."],
+      ["Wat maakt VÅRLAKS bijzonder?", "Elke filet is terug te volgen tot de kwekerij. De kwekers gebruiken geen groeihormonen of antibiotica en het voer bevat geen kunstmatige kleurstoffen."],
       ["Wat betekent de naam VÅRLAKS?", "VÅRLAKS is Noors voor ‘onze zalm’. De naam verwijst naar de families die de zalm in Noord-Noorwegen kweken."],
       ["Wat betekent ASC-gecertificeerd?", "ASC staat voor Aquaculture Stewardship Council. Onafhankelijke controleurs toetsen onder andere de waterkwaliteit, de gezondheid van de vissen en de arbeidsomstandigheden op de kwekerij."],
       ["Hoe houden de kwekers de gezondheid van de zalm in de gaten?", "Met onderwatercamera’s zien de kwekers hoe de zalm zwemt en eet. Verandert het gedrag van de vissen, dan kunnen ze al vroeg kijken wat er aan de hand is."],
@@ -81,8 +81,8 @@ export const campaign = {
     facts: [
       ["Traceable origin", "For each batch, the supplier records where in northern Norway the salmon was raised."],
       ["Responsible farming", "ASC certification involves checks on water quality and fish health."],
-      ["Firm and full of flavour", "The fillet holds together when turned in the pan. A squeeze of lemon is all it needs."],
-      ["Cut to order", "Two equally thick portions for the pan or a whole piece for the oven? We cut it for you."],
+      ["No antibiotics", "VÅRLAKS farmers use no antibiotics or growth hormones. The salmon grow at their own pace."],
+      ["Natural colour", "The salmon get their pink colour from a natural pigment in their feed. The feed contains no artificial colourings."],
     ],
     filmLabel: "The farmers behind VÅRLAKS", filmTitle: "From northern Norway to our fish counter",
     story: "VÅRLAKS means ‘our salmon’. Meet the families above the Arctic Circle who look after the salmon from the egg stage until the fish are ready to leave the farm.",
@@ -128,7 +128,7 @@ export const campaign = {
     chat: "Ask on WhatsApp", call: "Call the shop", documents: "Certificates and sources",
     questions: [
       ["Where does your salmon come from?", "From the fjords of northern Norway, above the Arctic Circle. Each batch can be traced to the site where the salmon was raised."],
-      ["What makes VÅRLAKS special?", "Each fillet can be traced back to the farm. We also choose this salmon for its firm texture and rich flavour."],
+      ["What makes VÅRLAKS special?", "Each fillet can be traced back to the farm. The farmers use no growth hormones or antibiotics, and the feed contains no artificial colourings."],
       ["What does VÅRLAKS mean?", "VÅRLAKS means ‘our salmon’ in Norwegian. The name refers to the families who raise the salmon in northern Norway."],
       ["What does ASC certified mean?", "ASC stands for Aquaculture Stewardship Council. Independent auditors assess water quality, fish health and working conditions on the farm."],
       ["How do the farmers check on the salmon’s health?", "Underwater cameras show how the salmon swim and feed. If the fish change their behaviour, the farmers can investigate early."],
@@ -150,8 +150,8 @@ export const campaign = {
     facts: [
       ["Bekannte Herkunft", "Der Lieferant hält für jede Charge fest, wo in Nordnorwegen der Lachs aufgewachsen ist."],
       ["Verantwortungsvolle Zucht", "Beim ASC-Siegel werden unter anderem die Wasserqualität und die Fischgesundheit geprüft."],
-      ["Fest und aromatisch", "Das Filet bleibt beim Wenden in der Pfanne ganz. Etwas Zitrone genügt."],
-      ["Nach Wunsch portioniert", "Zwei gleich dicke Stücke für die Pfanne oder ein großes für den Ofen? Wir schneiden es für Sie zu."],
+      ["Ohne Antibiotika", "Die Züchter von VÅRLAKS verwenden weder Antibiotika noch Wachstumshormone. Die Lachse wachsen in ihrem eigenen Tempo."],
+      ["Natürliche Farbe", "Ein natürliches Pigment im Futter verleiht dem Lachs seine rosa Farbe. Das Futter enthält keine künstlichen Farbstoffe."],
     ],
     filmLabel: "Die Züchter von VÅRLAKS", filmTitle: "Von Nordnorwegen an unsere Fischtheke",
     story: "VÅRLAKS bedeutet „unser Lachs“. Der Film zeigt die Familien nördlich des Polarkreises, die den Lachs vom Ei an begleiten, bis er die Zucht verlässt.",
@@ -197,7 +197,7 @@ export const campaign = {
     chat: "Per WhatsApp fragen", call: "Im Laden anrufen", documents: "Zertifikate und Quellen",
     questions: [
       ["Woher kommt Ihr Lachs?", "Aus den Fjorden Nordnorwegens, nördlich des Polarkreises. Der Zuchtstandort ist für jede Charge bekannt."],
-      ["Was macht VÅRLAKS besonders?", "Jedes Filet lässt sich bis zum Zuchtbetrieb zurückverfolgen. Wir schätzen auch das feste Fleisch und den vollen Geschmack."],
+      ["Was macht VÅRLAKS besonders?", "Jedes Filet lässt sich bis zum Zuchtbetrieb zurückverfolgen. Die Züchter verwenden weder Wachstumshormone noch Antibiotika. Das Futter enthält keine künstlichen Farbstoffe."],
       ["Was bedeutet VÅRLAKS?", "VÅRLAKS bedeutet auf Norwegisch „unser Lachs“. Der Name steht für die Familien, die den Lachs in Nordnorwegen aufziehen."],
       ["Was bedeutet ASC-zertifiziert?", "ASC steht für Aquaculture Stewardship Council. Unabhängige Prüfer kontrollieren unter anderem Wasserqualität, Fischgesundheit und Arbeitsbedingungen."],
       ["Wie achten die Züchter auf die Gesundheit der Lachse?", "Über Unterwasserkameras sehen die Züchter, wie die Lachse schwimmen und fressen. Verändert sich das Verhalten der Fische, können sie frühzeitig nach der Ursache suchen."],
