@@ -112,7 +112,15 @@ document.visibilityState="visible";listeners.get("visibilitychange")();
 now += 62000;tick();assert.deepEqual(events(),["Active10s","Active30s"]);
 listeners.get("keydown")();now+=21000;tick();
 assert.deepEqual(events(),["Active10s","Active30s","Active60s"]);
+// A new route can begin at the old page's bottom before the browser scrolls up.
+for (const y of [3500, 3400, 1510, 0]) {
+  window.scrollY=y;listeners.get("scroll")();
+}
+assert.deepEqual(events().slice(3),[]);
+listeners.get("keydown")({type:"keydown",key:"PageDown"});
 for (const scrollY of [0,500,1510,2500,3500,3500]) {
+  if (scrollY === 1510) listeners.get("touchmove")({type:"touchmove"});
+  if (scrollY === 2500) listeners.get("wheel")({type:"wheel"});
   window.scrollY=scrollY;listeners.get("scroll")();
 }
 assert.deepEqual(events().slice(3),["Scroll25","Scroll50","Scroll75","Scroll100"]);

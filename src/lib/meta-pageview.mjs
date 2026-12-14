@@ -100,19 +100,30 @@ export function observeMeta(pathname) {
     }
     last = now;
   }
-  function activity() {
+  let previousY = window.scrollY, scrollUntil = -1;
+  function activity(event) {
     if (!visible || !allowed(pathname)) return;
     tick();
     until = last + 30000;
+    // Ignore restored positions and automatic scrolling during route changes.
+    if (event?.type === "wheel" || event?.type === "touchmove" ||
+        (event?.type === "keydown" && ["PageDown", "End", "ArrowDown", " "].includes(event.key)) ||
+        (event?.type === "pointerdown" && event.clientX >= document.documentElement.clientWidth)) {
+      scrollUntil = last + 2000;
+    }
   }
   function visibility() {
+    scrollUntil = -1;
     visible = document.visibilityState === "visible";
     last = performance.now();
     until = last + 30000;
   }
   function scroll() {
-    if (window.scrollY <= 0 || !visible || !allowed(pathname)) return;
+    const down = window.scrollY > previousY;
+    previousY = window.scrollY;
+    if (!down || previousY <= 0 || performance.now() > scrollUntil || !visible || !allowed(pathname)) return;
     activity();
+    scrollUntil = last + 2000;
     const length = document.documentElement.scrollHeight;
     if (length <= window.innerHeight) return;
     const percent = 100 * (window.scrollY + window.innerHeight + 1) / length;
@@ -165,7 +176,7 @@ export function observeMeta(pathname) {
     player()?.postMessage({method:"ping"},vimeo);
   }
   const timer = setInterval(tick, 1000);
-  const signals = ["pointerdown", "keydown", "touchstart", "wheel"];
+  const signals = ["pointerdown", "keydown", "touchstart", "touchmove", "wheel"];
   for (const name of signals) window.addEventListener(name, activity, {passive:true,capture:true});
   window.addEventListener("scroll", scroll, {passive:true});
   document.addEventListener("visibilitychange", visibility);
