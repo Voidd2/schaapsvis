@@ -18,20 +18,19 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
  const u = localUI(locale);
  const app = kind === "too-good-to-go";
  const locations = localLocations(locale);
- const listedLocations = c.shop
-   ? ["markt-woensdag", "markt"].flatMap(id => locations.filter(p => p.id === id))
-   : locations.filter(p => p.id === "winkel");
+ const locationIds = app ? ["winkel", "markt-woensdag", "markt"] : ["markt-woensdag", "markt"];
+ const listedLocations = locationIds.flatMap(id => locations.filter(p => p.id === id));
  const shop = locations.find(p=>p.id==="winkel");
  const appUrl=locale==="en"?"https://www.toogoodtogo.com/en":locale==="de"?"https://www.toogoodtogo.com/de":"https://www.toogoodtogo.com/nl";
  const locatieKaarten = (
    <Sectie>
-     <h2 id={c.shop ? "leidse-markten" : undefined} className="text-3xl mb-7 scroll-mt-44">{c.shop?.marketsHeading ?? u.locations}</h2>
-     <div className="grid md:grid-cols-2 gap-6">
-       {listedLocations.map(p => <article key={p.id} className="rounded-2xl p-7 bg-sky-50 border border-sky-100">
+     <h2 id={app ? "afhalen" : "leidse-markten"} className="text-3xl mb-7 scroll-mt-44">{c.shop?.marketsHeading ?? u.locations}</h2>
+     <div className={app ? "grid lg:grid-cols-3 gap-6" : "grid md:grid-cols-2 gap-6"}>
+       {listedLocations.map(p => <article key={p.id} className={`rounded-2xl p-7 bg-sky-50 border border-sky-100${app ? " flex flex-col items-start" : ""}`}>
          <h3 className="text-2xl mb-3">{c.shop ? <Link className="underline underline-offset-4" href={`/${locale}/marktkraam-leiden#${p.id}`}>{p.naam}</Link> : p.naam}</h3>
-         <p>{p.adres}<br />{p.postcode} {p.plaats}</p>
-         {p.id === "winkel" ? <ShopHours locale={locale} /> : <p className="font-semibold my-4">{p.dagen}</p>}
-         <a href={p.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${u.route}: ${p.naam}`} className="knop knop-lijn">{u.route} →</a>
+         <p className={app ? "mb-5" : undefined}>{p.adres}<br />{p.postcode} {p.plaats}</p>
+         {!app && <p className="font-semibold my-4">{p.dagen}</p>}
+         <a href={p.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${u.route}: ${p.naam}`} className={app ? "knop knop-lijn mt-auto" : "knop knop-lijn"}>{u.route} →</a>
        </article>)}
      </div>
      {c.shop && <Link className="inline-block mt-6 underline font-semibold" href={`/${locale}/marktkraam-leiden`}>{c.shop.marketsLink} →</Link>}
@@ -53,7 +52,7 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
     <address className="font-semibold not-italic">{shop.adres}, {shop.postcode} {shop.plaats}</address>
     <ShopHours locale={locale} />
     <Link className="mt-4 inline-block underline underline-offset-4" href="#leidse-markten">{c.shop.marketShortcut} ↓</Link>
-  </div> : undefined} knoppen={kind==="viswinkel-leiden" && shop ? [{label:u.route,href:shop.mapsUrl,extern:true},{label:BEDRIJF.telefoon.weergave,href:`tel:${BEDRIJF.telefoon.e164}`,extern:true,soort:"lijn"}] : app?[{label:u.app,href:appUrl,extern:true},{label:u.shop,href:`/${locale}/viswinkel-leiden`,soort:"lijn"}]:[{label:u.range,href:`/${locale}/assortiment`},{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true,soort:"lijn"}]}/>
+  </div> : undefined} knoppen={kind==="viswinkel-leiden" && shop ? [{label:u.route,href:shop.mapsUrl,extern:true},{label:BEDRIJF.telefoon.weergave,href:`tel:${BEDRIJF.telefoon.e164}`,extern:true,soort:"lijn"}] : app?[{label:u.app,href:appUrl,extern:true},{label:u.locations,href:"#afhalen",soort:"lijn"}]:[{label:u.range,href:`/${locale}/assortiment`},{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true,soort:"lijn"}]}/>
   {kind !== "viswinkel-leiden" && locatieKaarten}
   <Sectie smal={app}><div className={app ? "" : "grid items-center gap-8 lg:grid-cols-2 lg:gap-14"}>
     {!app && <div id="toonbank" className="scroll-mt-28"><StaticResponsiveImage src={toonbank.bestand}
@@ -85,6 +84,6 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
       {kind === "viswinkel-leiden" && <Beeld naam="oestersInDeWinkel" verhouding="liggend" klasse="[&_img]:origin-right [&_img]:scale-150" streep="var(--navy)" />}
     </div>
   </Sectie>
-  <PaginaSlot titel={app?u.shop:u.budget} tekst={u.policy} knoppen={[{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true},{label:u.platter,href:`/${locale}/visschalen`,soort:"lijn"}]}/>
+  <PaginaSlot titel={app?u.questions:u.budget} tekst={app?undefined:u.policy} knoppen={[{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true},{label:u.platter,href:`/${locale}/visschalen`,soort:"lijn"}]}/>
  </>;
 }
