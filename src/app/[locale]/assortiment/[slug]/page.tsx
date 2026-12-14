@@ -141,6 +141,11 @@ export default async function ProductDetailPage({params}: Props) {
           <Link href={`/${lang}/bezoek-ons`} className={availability.regular ? "knop knop-navy" : "font-semibold underline underline-offset-4"}>{c.hours} →</Link>
         </div>
         {availability.regular && <LocationLinks locale={lang} context={product.categorie === "verse-vis" ? "fresh" : forLunch ? "lunch" : undefined} />}
+        {["coquilles", "creuse-oesters"].includes(slug) && !availability.unavailable && (
+          <Link className="mt-5 inline-block font-semibold underline underline-offset-4" href={`/${lang}/kerstbestellingen`}>
+            {lang === "nl" ? "Bestel voor kerst en haal af in Leiden" : lang === "de" ? "Zu Weihnachten bestellen und in Leiden abholen" : "Order for Christmas and collect in Leiden"} →
+          </Link>
+        )}
         {availability.note && <p className="mt-5 pl-5" style={{borderLeft:`2px solid ${availability.unavailable?"#be123c":"var(--navy)"}`}}>{availability.note}</p>}
         {isSalmon && <Link href={`/${lang}/varlaks#film`} className="block mt-6 pl-5" style={{borderLeft:"2px solid var(--seafoam)"}}><p className="kapitaal mb-2">{c.alternative}</p><p className="font-semibold underline">{c.salmon}</p><p className="text-sm mt-2 leading-relaxed">{c.salmonNote}</p></Link>}
         {reading.map(p=><Link key={p.slug} href={`/${lang}/blog/${p.slug}`} className="block mt-4 underline">{p.title} →</Link>)}

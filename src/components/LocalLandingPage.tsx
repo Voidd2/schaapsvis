@@ -65,7 +65,7 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
       {c.shop ? <>
         <ProductLinks locale={locale} slugs={["scholfilet", "kabeljauwfilet", "varlaks-zalm", "creuse-oesters"]} />
         <Link prefetch={false} className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/assortiment`}>{u.range} →</Link>
-        <div><a className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/kerstbestellingen`}>{locale === "nl" ? "Vis bestellen voor kerst" : locale === "de" ? "Fisch zu Weihnachten bestellen" : "Order fish for Christmas"} →</a></div>
+        <div><a className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/kerstbestellingen`}>{locale === "nl" ? "Een visschaal of coquilles bestellen voor kerst" : locale === "de" ? "Fischplatte oder Jakobsmuscheln zu Weihnachten bestellen" : "Order a seafood platter or scallops for Christmas"} →</a></div>
         <h2 className="text-3xl mt-8 mb-4">{c.shop.lunchHeading}</h2>
         <p className="leading-relaxed">{c.shop.lunchText}</p>
         <ProductLinks locale={locale} slugs={["broodje-haring", "kibbeling", "lekkerbek"]} />

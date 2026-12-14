@@ -80,11 +80,11 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div>
         <p className="kapitaal">{t("Schaap’s Vishandel · sinds 1938")}</p>
         <h1>{t("Visboer Voorschoten: elke vrijdag bij Hoogvliet")}</h1>
-        <p className="fresh-intro">{t("Kom voor een broodje haring of versgebakken kibbeling naar onze blauw-witte viskraam in Voorschoten. Liever zelf koken? We snijden uw zalm graag in porties.")}</p>
+        <p className="fresh-intro">{t("Vrijdag boodschappen doen bij Hoogvliet? Op de parkeerplaats aan de Veurseweg vindt u onze blauw-witte viskraam. Haal er een broodje haring of warme kibbeling en neem verse zalm of kabeljauw mee voor thuis.")}</p>
         <div className="mt-6 rounded-xl border border-sky-200 bg-white p-5">
           <p className="font-semibold text-lg">{t("Elke vrijdag · 08:30–17:30")}</p>
           <p className="mt-1">{t("Parkeerplaats Hoogvliet · Veurseweg 18")}<br />{t("2252 AA Voorschoten")}</p>
-          <p className="mt-3 text-sm">{t("Wilt u vrijdag vis afhalen? Vraag ons vooraf wat er is en wat het kost.")}</p>
+          <p className="mt-3 text-sm">{t("Vis bestellen voor vrijdag? App ons welke vis u wilt en hoe laat u langskomt. We geven u vooraf de prijs.")}</p>
         </div>
         <div className="flex flex-wrap gap-3 mt-6">
           <a className="knop knop-rood" href={kraam.mapsUrl} target="_blank" rel="noopener noreferrer">{t("Route naar de viskraam")}</a>
@@ -101,7 +101,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <Sectie grond="papier"><div className="grid md:grid-cols-[1.2fr_0.8fr] gap-10 items-start">
       <div>
         <p className="kapitaal mb-3">{t("Vis voor uw vrijdagavond")}</p>
-        <h2 className="text-3xl mb-5">{t("Welke vis neemt u mee uit Voorschoten?")}</h2>
+        <h2 className="text-3xl mb-5">{t("Verse en gebakken vis in Voorschoten")}</h2>
         <div className="lees">
           <p>{t("Wilt u vanavond vis uit de oven maken? Vraag bij onze blauw-witte kraam om een stuk zalm of kabeljauwfilet. Vertel ons met hoeveel mensen u eet en wat u erbij serveert. Dan helpen we u de porties te kiezen.")}</p>
           <p>{t("Eet u de kibbeling meteen? Dan bakken we die graag vers voor u. Voor later raden we aan om de kibbeling koud mee te nemen. Zo blijven de stukjes in de zak minder aan elkaar plakken.")}</p>
@@ -112,7 +112,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           </p>
         </div>
       </div>
-      <aside className="rounded-2xl p-7" style={{ background: "var(--lichtblauw)" }}><h2 className="text-xl mb-4">{t("Waar en wanneer?")}</h2><dl className="space-y-4"><div><dt className="kapitaal">{t("Locatie")}</dt><dd>{kraam.adres}<br />{kraam.postcode} {kraam.plaats}</dd></div><div><dt className="kapitaal">{t("Open")}</dt><dd>{t("Elke vrijdag 08:30–17:30")}</dd></div><div><dt className="kapitaal">{t("Een vraag?")}</dt><dd><a className="underline" href={`tel:${BEDRIJF.telefoon.e164}`}>{BEDRIJF.telefoon.weergave}</a></dd></div></dl><a className="knop knop-lijn mt-6" href={kraam.mapsUrl} target="_blank" rel="noopener noreferrer">{t("Bekijk de route →")}</a></aside>
+      <aside className="rounded-2xl p-7" style={{ background: "var(--lichtblauw)" }}>
+        <h2 className="text-2xl mb-3">{t("Vis bestellen voor kerst vanuit Voorschoten?")}</h2>
+        <p className="leading-relaxed">{t("App ons uw wensen voor een visschaal, coquilles of oesters. Uw kerstbestelling haalt u op afspraak af in onze winkel aan de Herenstraat 48 in Leiden.")}</p>
+        <Link className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/kerstbestellingen`}>{t("Bekijk de kerstbestellingen")} →</Link>
+        <p className="mt-4">{t("Een vraag?")} <a className="underline" href={`tel:${BEDRIJF.telefoon.e164}`}>{BEDRIJF.telefoon.weergave}</a></p>
+      </aside>
     </div></Sectie>
     <Sectie grond="zand">
       <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
@@ -126,7 +131,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             <p className="kapitaal mb-3">{t("Persoonlijk advies")}</p>
             <h2 className="text-2xl mb-3">{t("Zoekt u iets speciaals?")}</h2>
             <p className="leading-relaxed">{t("Stuur ons uw wensen via WhatsApp en vermeld dat u vrijdag in Voorschoten wilt ophalen. We bespreken wat mogelijk is, de hoeveelheid en de prijs. Visschalen vraagt u bij ons aan via WhatsApp.")}</p>
-            <div><a className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/kerstbestellingen`}>{locale === "nl" ? "Kerstbestelling afhalen in de viswinkel in Leiden" : locale === "de" ? "Weihnachtsbestellung im Fischgeschäft in Leiden abholen" : "Collect your Christmas order at our Leiden fish shop"} →</a></div>
             <a className="inline-block mt-4 underline font-semibold" href={pickupUrl}>{t("Vraag via WhatsApp →")}</a>
           </div>
         </div>

@@ -48,8 +48,17 @@ export default async function ChristmasOrders({ params }: Props) {
         <h2>{c.menu}</h2>
         <div className={styles.feature}>
           <div className={styles.grid}>
-            <div><h3>{c.platter}</h3><p>{c.platterText}</p><Link href={`/${locale}/blog/bijgerechten-bij-een-koude-visschaal`}>{c.platterLink} →</Link></div>
-            <div><h3>{c.scallops}</h3><p>{c.scallopsText}</p><Link href={`/${locale}/assortiment/coquilles`}>{c.scallopsLink} →</Link></div>
+            {[
+              { heading: c.platter, text: c.platterText, action: c.platterAction, message: c.platterMessage, path: "blog/bijgerechten-bij-een-koude-visschaal", label: c.platterLink },
+              { heading: c.scallops, text: c.scallopsText, action: c.scallopsAction, message: c.scallopsMessage, path: "assortiment/coquilles", label: c.scallopsLink },
+            ].map(({ heading, text, action, message, path, label }) => (
+              <div key={path}>
+                <h3>{heading}</h3>
+                <p>{text}</p>
+                <div><a className={styles.chat} href={whatsappLink(message)}><MessageCircle size={18} aria-hidden="true" />{action}</a></div>
+                <Link href={`/${locale}/${path}`}>{label} →</Link>
+              </div>
+            ))}
           </div>
           <StaticResponsiveImage src="/images/kerst/coquilles.webp" alt={c.scallopAlt} width={650} height={650} sizes="(max-width: 760px) 80vw, 260px" className={styles.scallops} />
         </div>

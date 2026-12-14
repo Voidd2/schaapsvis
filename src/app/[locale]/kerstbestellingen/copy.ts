@@ -1,25 +1,25 @@
 export const christmasCopy = {
   "nl": {
     "name": "Kerstbestellingen",
-    "title": "Vis bestellen voor kerst in Leiden | Schaap’s Vishandel",
-    "description": "Bestel coquilles, een visschaal, oesters of kaviaar voor kerst. Ook vanuit Voorschoten haalt u af in onze viswinkel in Leiden. Vraag advies en prijzen via WhatsApp.",
+    "title": "Visschotel bestellen voor kerst in Leiden | Schaap’s Vishandel",
+    "description": "Bestel een visschaal, coquilles of oesters voor kerst via WhatsApp. We adviseren over porties en prijs. Afhalen in Leiden, ook als u uit Voorschoten komt.",
     "heading": "Heeft u uw kerstbestelling al doorgegeven?",
     "intro": "Voor uw kerstdiner kunnen we bijna alles regelen. Denk aan een visschaal om te delen, oesters voor bij de borrel of een mooi stuk vis voor de oven. Geef uw wensen op tijd door via WhatsApp, samen met de afhaaldatum en het aantal personen. Wij denken graag mee en laten u weten wat het kost.",
     "action": "Bespreek uw kerstbestelling via WhatsApp",
     "image": "Visschaal van Schaap’s met gerookte vis, zalmrolletjes, gevulde eieren en Nederlandse vlaggetjes",
-    "menu": "Een visschaal delen of coquilles als voorgerecht?",
+    "menu": "Wat komt er bij u op de kersttafel?",
     "special": "Heeft u al een recept of zoekt u een andere vissoort? Stuur het gerust mee. We kijken graag wat we voor u kunnen meenemen.",
     "pickup": "Afhalen bij de viswinkel in Leiden",
-    "pickupText": "U haalt uw kerstbestelling af aan de Herenstraat 48, 2313 AL Leiden. Kent u ons als de visboer bij Hoogvliet in Voorschoten? Ook voor u ligt de kerstbestelling klaar in de Leidse winkel. De afhaaldatum en het tijdstip spreken we via WhatsApp met u af.",
+    "pickupText": "Komt u uit Voorschoten of woont u in Leiden? Alle kerstbestellingen haalt u af in onze viswinkel aan de Herenstraat 48, 2313 AL Leiden. We spreken de afhaaldatum en het tijdstip met u af via WhatsApp.",
     "shop": "Viswinkel Leiden · Herenstraat 48",
     "price": "Wat kost uw kerstbestelling?",
     "priceText": "Bij sommige vissoorten kan de prijs rond kerst wisselen. App ons de gewenste datum, het aantal personen en wat u wilt serveren. U krijgt van ons de actuele prijs voordat u beslist.",
     "message": "Hallo Schaap’s Vishandel, ik wil graag vis voor kerst afhalen in de winkel aan de Herenstraat 48 in Leiden.\nGewenste afhaaldatum:\nAantal personen:\nVoorgerecht, hoofdgerecht of borrel:\nMijn wensen (bijvoorbeeld coquilles of een visschaal):\nWat raden jullie aan en wat is de actuele prijs?",
-    "platter": "Een visschaal voor de kersttafel",
-    "platterText": "Komt de schaal op tafel bij de borrel, of serveert u hem als voorgerecht? Geef uw voorkeur door in uw WhatsApp-bericht. Wij helpen u graag verder met de samenstelling en de hoeveelheid.",
+    "platter": "Een visschaal voor kerst bestellen",
+    "platterText": "Wilt u een koude visschotel bij de borrel of als voorgerecht? Geef door voor hoeveel mensen de schaal is en welke vis u graag lust. Wij adviseren u over de samenstelling en geven vooraf de prijs door.",
     "platterLink": "Bijgerechten voor een koude visschaal",
-    "scallops": "Coquilles uit de pan",
-    "scallopsText": "Bak de coquilles kort in een hete pan voor een goudbruin korstje. Met een lepel bloemkoolpuree eronder en wat boter uit de pan erbij heeft u een warm kerstgerecht. Vertel ons hoeveel gangen u serveert, dan helpen we bepalen hoeveel coquilles u nodig heeft.",
+    "scallops": "Coquilles kopen in Leiden",
+    "scallopsText": "Hoeveel coquilles heeft u nodig voor uw kerstdiner? Vertel ons met hoeveel mensen u eet en of de coquilles het voorgerecht zijn of een van de hapjes bij de borrel. Dan adviseren we u over het aantal per persoon.",
     "scallopsLink": "Bekijk onze coquilles",
     "ideas": "Meer vis voor het kerstdiner",
     "cards": {
@@ -48,7 +48,11 @@ export const christmasCopy = {
         "Bekijk het kabeljauwrecept"
       ]
     },
-    "scallopAlt": "Coquilles voor de zwarte verpakking met het opschrift Premium Quality Scallops"
+    "scallopAlt": "Coquilles voor de zwarte verpakking met het opschrift Premium Quality Scallops",
+    "platterAction": "Visschaal aanvragen",
+    "scallopsAction": "Coquilles aanvragen",
+    "platterMessage": "Hallo Schaap’s, ik wil graag een visschaal voor kerst afhalen in de winkel in Leiden.\nAfhaaldatum:\nAantal personen:\nBorrel of voorgerecht:\nMijn voorkeuren:\nWat raadt u aan en wat kost het?",
+    "scallopsMessage": "Hallo Schaap’s, ik wil graag coquilles voor kerst afhalen in de winkel in Leiden.\nAfhaaldatum:\nAantal personen:\nBorrel of voorgerecht:\nMijn voorkeuren:\nWat raadt u aan en wat kost het?"
   },
   "en": {
     "name": "Christmas orders",
@@ -99,7 +103,11 @@ export const christmasCopy = {
         "See the cod recipe"
       ]
     },
-    "scallopAlt": "Shelled scallops in front of their black Premium Quality Scallops tub"
+    "scallopAlt": "Shelled scallops in front of their black Premium Quality Scallops tub",
+    "platterAction": "Ask about a platter",
+    "scallopsAction": "Ask about scallops",
+    "platterMessage": "Hello, I’d like to collect a Christmas seafood platter at your Leiden shop.\nCollection date:\nNumber of people:\nDrinks or starter:\nPreferences:\nWhat do you recommend and how much will it cost?",
+    "scallopsMessage": "Hello, I’d like to collect scallops for Christmas at your Leiden shop.\nCollection date:\nNumber of people:\nDrinks or starter:\nPreferences:\nWhat do you recommend and how much will it cost?"
   },
   "de": {
     "name": "Weihnachtsbestellungen",
@@ -150,6 +158,10 @@ export const christmasCopy = {
         "Zum Kabeljaurezept"
       ]
     },
-    "scallopAlt": "Ausgelöste Jakobsmuscheln vor ihrer schwarzen Verpackung mit der Aufschrift Premium Quality Scallops"
+    "scallopAlt": "Ausgelöste Jakobsmuscheln vor ihrer schwarzen Verpackung mit der Aufschrift Premium Quality Scallops",
+    "platterAction": "Fischplatte anfragen",
+    "scallopsAction": "Jakobsmuscheln anfragen",
+    "platterMessage": "Hallo, ich möchte eine Fischplatte zu Weihnachten im Geschäft in Leiden abholen.\nAbholdatum:\nPersonenzahl:\nZum Aperitif oder als Vorspeise:\nMeine Wünsche:\nWas empfehlen Sie und wie viel kostet es?",
+    "scallopsMessage": "Hallo, ich möchte Jakobsmuscheln zu Weihnachten im Geschäft in Leiden abholen.\nAbholdatum:\nPersonenzahl:\nZum Aperitif oder als Vorspeise:\nMeine Wünsche:\nWas empfehlen Sie und wie viel kostet es?"
   }
 };

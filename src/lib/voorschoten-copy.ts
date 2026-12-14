@@ -1,5 +1,8 @@
 import { siteLanguage } from "./language";
 const TEXT:Record<string,readonly[string,string]>={
+ "Bekijk de kerstbestellingen":["See Christmas orders","Zum Weihnachtsangebot"],
+ "App ons uw wensen voor een visschaal, coquilles of oesters. Uw kerstbestelling haalt u op afspraak af in onze winkel aan de Herenstraat 48 in Leiden.":["Message us about a seafood platter, scallops or oysters. Collect your Christmas order at the agreed time at our Leiden shop, Herenstraat 48.","Schreiben Sie uns Ihre Wünsche für eine Fischplatte, Jakobsmuscheln oder Austern. Ihre Weihnachtsbestellung holen Sie zum vereinbarten Zeitpunkt in unserem Geschäft in der Herenstraat 48 in Leiden ab."],
+ "Vis bestellen voor kerst vanuit Voorschoten?":["Ordering Christmas fish from Voorschoten?","Weihnachtsbestellung aus Voorschoten?"],
  "Wilt u vanavond vis uit de oven maken? Vraag bij onze blauw-witte kraam om een stuk zalm of kabeljauwfilet. Vertel ons met hoeveel mensen u eet en wat u erbij serveert. Dan helpen we u de porties te kiezen.":["Planning to bake fish tonight? Ask for salmon or cod fillet at our blue and white stall. Tell us how many people you’re cooking for and what you’re serving with the fish. We’ll help you choose the right portion size.", "Möchten Sie heute Abend Fisch im Ofen zubereiten? Fragen Sie an unserem blau-weißen Stand nach Lachs oder Kabeljaufilet. Sagen Sie uns, für wie viele Personen Sie kochen und welche Beilagen Sie planen. Wir helfen Ihnen bei der Portionsgröße."],
  "Eet u de kibbeling meteen? Dan bakken we die graag vers voor u. Voor later raden we aan om de kibbeling koud mee te nemen. Zo blijven de stukjes in de zak minder aan elkaar plakken.":["Eating your kibbeling straight away? We’ll fry it fresh for you. If you’re saving it for later, ask for it cold so the pieces are less likely to stick together in the bag.", "Möchten Sie den Kibbeling gleich essen? Dann frittieren wir ihn frisch für Sie. Für später empfehlen wir, ihn kalt mitzunehmen. So kleben die Stücke in der Tüte weniger aneinander."],
  "Wilt u vrijdag vis ophalen in Voorschoten?":["Can I arrange a Friday pickup in Voorschoten?", "Kann ich freitags Fisch in Voorschoten abholen?"],
@@ -8,14 +11,14 @@ const TEXT:Record<string,readonly[string,string]>={
  "VÅRLAKS-zalm":["VÅRLAKS salmon","VÅRLAKS-Lachs"],
  "Schaap’s Vishandel · sinds 1938":["Schaap’s Vishandel · since 1938","Schaap’s Vishandel · seit 1938"],
  "Visboer Voorschoten: elke vrijdag bij Hoogvliet":["Fishmonger in Voorschoten: every Friday at Hoogvliet","Fischstand in Voorschoten: jeden Freitag bei Hoogvliet"],
- "Kom voor een broodje haring of versgebakken kibbeling naar onze blauw-witte viskraam in Voorschoten. Liever zelf koken? We snijden uw zalm graag in porties.":["Stop by our blue and white fish stall in Voorschoten for a herring roll or freshly fried kibbeling. Cooking at home? We can cut your salmon into portions.", "An unserem blau-weißen Fischstand in Voorschoten gibt es Matjesbrötchen und frisch gebackenen Kibbeling. Sie kochen selbst? Wir schneiden Ihnen den Lachs gern in Portionen."],
+ "Vrijdag boodschappen doen bij Hoogvliet? Op de parkeerplaats aan de Veurseweg vindt u onze blauw-witte viskraam. Haal er een broodje haring of warme kibbeling en neem verse zalm of kabeljauw mee voor thuis.":["Shopping at Hoogvliet on Friday? Look for our blue and white stall in the car park on Veurseweg. Stop for a herring roll or hot kibbeling and pick up fresh salmon or cod for dinner.","Freitags bei Hoogvliet einkaufen? Unser blau-weißer Fischstand steht auf dem Parkplatz am Veurseweg. Holen Sie sich ein Matjesbrötchen oder heißen Kibbeling und nehmen Sie frischen Lachs oder Kabeljau mit nach Hause."],
  "Elke vrijdag · 08:30–17:30":["Every Friday · 08:30–17:30","Jeden Freitag · 08:30–17:30"],
  "Parkeerplaats Hoogvliet · Veurseweg 18":["Hoogvliet car park · Veurseweg 18","Parkplatz bei Hoogvliet · Veurseweg 18"],
- "Wilt u vrijdag vis afhalen? Vraag ons vooraf wat er is en wat het kost.":["Picking up fish on Friday? Ask us about availability and prices before you visit.", "Sie möchten am Freitag Fisch abholen? Fragen Sie uns vorab nach Auswahl und Preisen."],
+ "Vis bestellen voor vrijdag? App ons welke vis u wilt en hoe laat u langskomt. We geven u vooraf de prijs.":["Ordering fish for Friday? Message us with your choice of fish and collection time. We’ll confirm the price in advance.","Fisch für Freitag bestellen? Schreiben Sie uns, welchen Fisch Sie wünschen und wann Sie ihn abholen möchten. Wir nennen Ihnen vorab den Preis."],
  "Route naar de viskraam":["Directions to the fish stall","Route zum Fischstand"],
  "Bekijk ons visassortiment":["Explore our fish range","Unser Fischsortiment ansehen"],
  "Vis voor uw vrijdagavond":["Fish for your Friday evening","Fisch für Ihren Freitagabend"],
- "Welke vis neemt u mee uit Voorschoten?":["Which fish will you take home from Voorschoten?","Welchen Fisch nehmen Sie aus Voorschoten mit?"],
+ "Verse en gebakken vis in Voorschoten":["Fresh and fried fish in Voorschoten","Frischer Fisch und Backfisch in Voorschoten"],
 
  "In Leiden vindt u onze":["In Leiden, visit our","In Leiden finden Sie unser"],
  "viswinkel aan de Herenstraat 48":["fish shop at Herenstraat 48","Fischgeschäft in der Herenstraat 48"],
