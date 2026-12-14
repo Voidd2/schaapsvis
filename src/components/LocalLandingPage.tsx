@@ -1,6 +1,5 @@
 import { ShopArchive } from "./ShopArchive";
 import { ProductLinks } from "./ProductLinks";
-import { StaticResponsiveImage } from "./StaticResponsiveImage";
 import { BEELD } from "@/lib/beeld";
 import { Beeld } from "@/components/ui/Beeld";
 import { ShopHours } from "@/components/shared/ShopHours";
@@ -38,7 +37,6 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
    </Sectie>
  );
  const toonbank = BEELD.winkelToonbank;
- const toonbankAlt = locale === "de" || locale === "en" ? toonbank.vertalingen[locale].alt : toonbank.alt;
  return <><JsonLd locale={locale}/>
   {c.shop && <Schema data={{
     "@context": "https://schema.org", "@type": "WebPage",
@@ -56,9 +54,7 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
   </div> : undefined} knoppen={kind==="viswinkel-leiden" && shop ? [{label:u.route,href:shop.mapsUrl,extern:true},{label:BEDRIJF.telefoon.weergave,href:`tel:${BEDRIJF.telefoon.e164}`,extern:true,soort:"lijn"}] : app?[{label:u.app,href:appUrl,extern:true},{label:u.locations,href:"#afhalen",soort:"lijn"}]:[{label:u.range,href:`/${locale}/assortiment`},{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true,soort:"lijn"}]}/>
   {kind !== "viswinkel-leiden" && locatieKaarten}
   <Sectie smal={app}><div className={app ? "" : "grid items-center gap-8 lg:grid-cols-2 lg:gap-14"}>
-    {!app && <div id="toonbank" className="scroll-mt-28"><StaticResponsiveImage src={toonbank.bestand}
-        alt={toonbankAlt} width={1200} height={650} sizes="(max-width: 1023px) 94vw, (max-width: 1720px) 46vw, 800px"
-        className="block w-full h-auto rounded-md" loading={c.shop ? "eager" : "lazy"} fetchPriority={c.shop ? "high" : "auto"} /></div>}
+    {kind === "viswinkel-leiden" && <div id="toonbank" className="min-w-0 scroll-mt-44"><ShopArchive locale={locale} /></div>}
     <div>
       <h2 className="text-3xl mb-4">{c.heading}</h2>
       <div className="lees">{c.paragraphs.map(p => <p key={p}>{p}</p>)}</div>
@@ -76,7 +72,6 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
       </div>}
     </div>
   </div></Sectie>
-  {kind === "viswinkel-leiden" && <ShopArchive locale={locale} />}
   {kind === "viswinkel-leiden" && locatieKaarten}
   {app&&c.steps&&<Sectie grond="zand"><h2 className="text-3xl mb-7">{u.steps}</h2><ol className="grid md:grid-cols-3 gap-8">{c.steps.map(([title,text],i)=><li key={title} className="border-t-2 border-sky-700 pt-5"><p className="kapitaal mb-3">{u.step} {i+1}</p><h3 className="text-xl mb-3">{title}</h3><p>{text}</p></li>)}</ol></Sectie>}
 

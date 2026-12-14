@@ -1,34 +1,71 @@
-.card {
-  width: 100%;
-  text-align: left;
-  cursor: zoom-in;
-  color: var(--navy-dark);
-  font-weight: 600;
-}
 .frame {
   position: relative;
-  display: block;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
+  aspect-ratio: 8 / 5;
   border-radius: 12px;
-  background: var(--linen);
+  background: #062d40;
 }
-.frame img { width: 100%; height: 100%; object-fit: cover; }
-.expand, .tools button {
+.zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.zoom, .viewer figure { touch-action: pan-y pinch-zoom; }
+.zoom img, .strip img { width: 100%; height: 100%; object-fit: cover; }
+.zoom img { object-position: center top; }
+.zoom .portrait { object-fit: contain; }
+.prev, .next, .expand, .tools button {
   display: grid;
   place-items: center;
   border-radius: 50%;
   color: white;
 }
-.expand {
+.prev, .next, .expand {
   position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  background: rgb(6 45 64 / 82%);
+  width: 44px;
+  height: 44px;
+  background: rgb(6 45 64 / 80%);
+  border: 1px solid #ffffff60;
+  cursor: pointer;
 }
-.card:hover .expand, .tools button:hover { background: var(--navy); }
+.prev, .next { top: calc(50% - 22px); }
+.prev { left: 10px; }
+.next { right: 10px; }
+.expand { top: 10px; right: 10px; width: 36px; height: 36px; cursor: zoom-in; }
+.frame button:hover .expand, .prev:hover, .next:hover, .tools button:hover { background: var(--navy); }
+.frame button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 12px 0;
+  color: var(--navy-dark);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(5px, 1.5vw, 12px);
+  padding: 3px;
+}
+.strip button {
+  aspect-ratio: 4 / 3;
+  min-height: 40px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.strip button[aria-pressed="true"] { outline: 3px solid var(--navy); outline-offset: 1px; }
+.strip button:hover { filter: brightness(1.12); }
+.strip button:focus-visible { outline: 3px solid #08795e; outline-offset: 1px; }
+@media (max-width: 520px) {
+  .caption { font-size: 15px; }
+  .strip button { aspect-ratio: 1; }
+}
 .viewer {
   margin: auto;
   padding: 0;
