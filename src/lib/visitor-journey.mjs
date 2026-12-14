@@ -1,4 +1,7 @@
-import { varlaksAds, analyticsConsentKey, journeyVersion, journeyIdleMs, journeyMaxMs, journeyMaxPages, journeyPath, visitCategory, journeySnapshot, validJourneyId } from "./journey-shared.mjs";
+import {
+  varlaksAds, analyticsConsentKey, journeyVersion, journeyIdleMs, journeyMaxMs, journeyMaxPages,
+  journeyPath, visitCategory, journeySnapshot, validJourneyId, isVarlaks, pageSections,
+} from "./journey-shared.mjs";
 
 const key = "sv-journey-tab-v1", eraseKey = "sv-journey-erase-v1";
 let activeUntil = 0;
@@ -12,8 +15,12 @@ function elapsed() {
   if (session && visible && clockAt && allowsJourney()) {
     const delta = Math.max(0, Math.min(30000,now-clockAt));
     session.visibleMs = Math.min(journeyMaxMs, session.visibleMs+delta);
+    const active = Math.max(0, Math.min(delta,activeUntil-clockAt));
+    if (isVarlaks(currentPath) && session.varlaks) {
+      session.varlaks.visibleMs += delta;
+      session.varlaks.activeMs += active;
+    }
     if (varlaksAds.includes(session.source)) {
-      const active = Math.max(0, Math.min(delta,activeUntil-clockAt));
       session.activeMs = Math.min(session.visibleMs,(session.activeMs || 0)+active);
     }
   }
@@ -37,6 +44,9 @@ function getSession() {
     session.views++;
     session.lastPage=currentPath;
   }
+  if (isVarlaks(currentPath) && !session.varlaks) {
+    session.varlaks = { visibleMs:0, activeMs:0, depth:0, sections:[], narrow: window.innerWidth < 768 };
+  }
   session.last=now;
   return session;
 }
@@ -49,7 +59,7 @@ function send(beacon=false) {
   const data=journeySnapshot({...s,consent:true,version:journeyVersion});
   if (!data) return;
   const receipt=s.receipt;
-  const body=JSON.stringify({...data,consent:true,version:journeyVersion,receipt});
+  const body=JSON.stringify({...data,consent:true,version:journeyVersion,receipt,pageReceipt:receipt && s.pageReceipt});
   try { if (beacon && navigator.sendBeacon?.("/api/members/analytics/visits",new Blob([body],{type:"application/json"}))) return; } catch { /* Fall back to fetch. */ }
   void fetch("/api/members/analytics/visits",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true,credentials:"same-origin"})
     .then(async response=>{
@@ -68,7 +78,7 @@ export function campaignSignup() {
   try {
     if (!allowsJourney() || !journeyPath(location.pathname)) return undefined;
     const s=getSession();
-    if (!s || s.excluded || !varlaksAds.includes(s.source)) return undefined;
+    if (!s || s.excluded || !(isVarlaks(location.pathname) || varlaksAds.includes(s.source))) return undefined;
     recordJourneyStep("signupStarted");
     return { consent:true, version:journeyVersion };
   } catch { return undefined; }
@@ -82,11 +92,21 @@ function activity() {
 
 export function recordFilmOrScroll(metric) {
   try {
-    if(!allowsJourney() || !/^\/(nl|en|de)\/varlaks\/?$/.test(location.pathname)) return;
-    currentPath=location.pathname;
+    if(!allowsJourney() || !isVarlaks(location.pathname)) return;
+    if(currentPath!==location.pathname) { elapsed(); currentPath=location.pathname; }
     const s=getSession();
-    if(!s || s.excluded || !varlaksAds.includes(s.source)) return;
+    if(!s || s.excluded) return;
     if(metric==="watching"){activity();return;}
+    const p=s.varlaks;
+    if (pageSections.includes(metric)) {
+      if (!p.sections.includes(metric)) {
+        p.sections.push(metric);
+        persist(); // Flushed by the next heartbeat, page change or hide.
+      }
+      return;
+    }
+    if (metric==="video-start") p.played=true;
+    if (/^scroll-(25|50|75|100)$/.test(metric)) p.depth=Math.max(p.depth,Number(metric.slice(7)));
     if(metric==="video-start" && !s.played) s.played=true;
     else if(metric==="video-finish" && !s.finished) s.played=s.finished=true;
     else if(/^scroll-(25|50|75|100)$/.test(metric) && Number(metric.slice(7))>(s.depth||0)) s.depth=Number(metric.slice(7));
@@ -103,8 +123,13 @@ export function recordJourneyStep(step,receipt) {
     currentPath=location.pathname;
     const s=getSession();
     if (!s) return;
-    if(step==="subscribed" && validJourneyId(receipt) && varlaksAds.includes(s.source)) s.receipt=receipt;
-    else if(s[step]) return;
+    const onPage=isVarlaks(currentPath);
+    const firstInput=onPage && !s.varlaks.signupStarted && ["signupStarted","emailEntered","subscribed"].includes(step);
+    if (firstInput) s.varlaks.signupStarted=true;
+    if(step==="subscribed" && validJourneyId(receipt) && (onPage || varlaksAds.includes(s.source))) {
+      s.receipt=receipt;
+      s.pageReceipt=onPage;
+    } else if(s[step] && !firstInput) return;
     s[step]=true;
     if (["draftSaved","subscribed"].includes(step)) s.emailEntered=true;
     send();
@@ -161,6 +186,7 @@ export function observeJourney(path) {
     if(!anchor) return;
     const s=getSession();if(!s)return;
     s.clicks++;
+    if(isVarlaks(currentPath) && ["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(anchor.hostname)) s.varlaks.whatsapp=true;
     if (varlaksAds.includes(s.source)) {
       const tag=anchor.dataset.varlaks||"";
       let metric;

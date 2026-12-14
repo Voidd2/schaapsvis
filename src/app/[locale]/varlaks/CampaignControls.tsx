@@ -28,8 +28,9 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
   }
 
   function scroll() {
-    if (!consent()) return;
+    if (!consent() || document.visibilityState !== "visible") return;
     const rect = root.getBoundingClientRect();
+    if (!rect.height) return;
     const depth = (window.innerHeight - rect.top + 1) / rect.height;
     for (const n of [25,50,75,100]) if (depth >= n/100) count("scroll-"+n);
   }
@@ -83,16 +84,37 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
       for (const n of [25,50,75,95]) if (seconds >= duration*n/100) count("video-"+n);
     }
   }
+  // Jump links can skip entire blocks. Measure the actual heading or button.
+  const targets = new Map<Element,string>();
+  for (const [name,selector] of Object.entries({
+    facts:"#ontdek h2", film:"#varlaks-film-heading", quality:"[data-quality] h2",
+    technology:"#onder-water h2", locations:"#varlaks-locations-title",
+    order:'#contact-zalm a[href^="https://wa.me/"]', faq:"#varlaks-questions", certificates:"#certificaten summary",
+  })) {
+    const element = root.querySelector(selector);
+    if (element) targets.set(element,name);
+  }
+  const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(entries=>{
+    if (!consent() || document.visibilityState !== "visible") return;
+    for (const entry of entries) if(entry.intersectionRatio>=0.5) recordFilmOrScroll(targets.get(entry.target)!);
+  },{threshold:0.5});
+  const observeSections = () => {
+    observer?.disconnect();
+    if (!consent() || document.visibilityState !== "visible") return;
+    for (const target of targets.keys()) observer?.observe(target);
+    scroll();
+  };
   let active = false;
   function sync() {
-    if (!consent()) { active = false; seen.clear(); ended=false; return; }
+    if (!consent()) { active = false; observer?.disconnect(); seen.clear(); ended=false; return; }
     if (active) return;
     active = true;
     count("view");
     resetBaseline = Boolean(frame());
     frame()?.postMessage({method:"ping"},origin);
-    scroll();
+    observeSections();
   }
+  document.addEventListener("visibilitychange",observeSections);
   window.addEventListener("message",message);
   window.addEventListener("scroll",scroll,{passive:true});
   window.addEventListener(analyticsConsentEvent,sync);
@@ -100,6 +122,8 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
   document.addEventListener("click",click,true);
   sync();
   return ()=>{
+    observer?.disconnect();
+    document.removeEventListener("visibilitychange",observeSections);
     window.removeEventListener("message",message);
     window.removeEventListener("scroll",scroll);
     window.removeEventListener(analyticsConsentEvent,sync);

@@ -56,7 +56,7 @@ export async function analyticsReport(env, days, now = new Date()) {
   const where = "FROM site_analytics_daily WHERE day >= ? AND day <= ?";
   const metrics = "COALESCE(SUM(CASE WHEN event='page_view' THEN count ELSE 0 END),0) AS views, COALESCE(SUM(CASE WHEN event='link_click' THEN count ELSE 0 END),0) AS clicks";
   // Aggregate before limiting rankings: totals must not silently stop at 2,000 rows.
-  const [summary, daily, pages, destinations, legacy, subscriptions, routeCounts, localPages, campaign] = await env.DB.batch([
+  const [summary, daily, pages, destinations, legacy, subscriptions, routeCounts, localPages, campaign, varlaksSaved] = await env.DB.batch([
     env.DB.prepare(`SELECT ${metrics}, COALESCE(SUM(CASE WHEN event='link_click' AND target IN ('contact:whatsapp','external:wa.me','external:api.whatsapp.com','external:web.whatsapp.com') THEN count ELSE 0 END),0) AS whatsapp, COALESCE(SUM(CASE WHEN target='contact:phone' THEN count ELSE 0 END),0) AS phone, MAX(updated_at) AS lastEventAt ${where}`).bind(since, until),
     env.DB.prepare(`SELECT day, ${metrics} ${where} GROUP BY day ORDER BY day`).bind(since, until),
     env.DB.prepare(`SELECT path, ${metrics} ${where} GROUP BY path ORDER BY views DESC, clicks DESC, path LIMIT 30`).bind(since, until),
@@ -79,6 +79,11 @@ export async function analyticsReport(env, days, now = new Date()) {
       GROUP BY substr(path,4)`).bind(since, until),
     env.DB.prepare(`SELECT audience, metric, SUM(count) AS count FROM varlaks_daily
       WHERE day >= ? AND day <= ? GROUP BY audience, metric`).bind(since, until),
+    // A reactivation updates the source and consent timestamp, not created_at.
+    env.DB.prepare(`SELECT COUNT(*) AS total, COUNT(CASE WHEN source='varlaks-popup' THEN 1 END) AS popup
+      FROM newsletter_subscriptions WHERE source IN ('varlaks-popup','footer:/nl/varlaks','footer:/en/varlaks','footer:/de/varlaks')
+      AND created_at=consented_at AND created_at>=? AND created_at<?`)
+      .bind(since, new Date(Date.parse(until)+86400000).toISOString()),
   ]);
   const byDay = new Map((daily.results || []).map(row => [row.day, row]));
   return {
@@ -86,6 +91,7 @@ export async function analyticsReport(env, days, now = new Date()) {
     summary: summary.results[0], pages: pages.results || [], destinations: destinations.results || [], rows: legacy.results || [],
     subscriptions: subscriptions.results[0],
     varlaks: campaign.results,
+    varlaksSaved: varlaksSaved.results[0],
     local: {
       routes: Object.fromEntries(routeCounts.results.map(row => [row.target, row.clicks])),
       pages: localPages.results,

@@ -1,4 +1,5 @@
 import { engagementStatements, ensureEngagement, campaignReport } from "./campaign-engagement.mjs";
+import { pageReport, pageStatements } from "./varlaks-page.mjs";
 import { journeySnapshot, journeyIdleMs, varlaksAds } from "../../../src/lib/journey-shared.mjs";
 
 export async function storeJourney(env, hash, body, now = new Date(), receiptHash = null) {
@@ -18,9 +19,12 @@ export async function storeJourney(env, hash, body, now = new Date(), receiptHas
     WHERE visitor_journeys.revoked=0 AND excluded.seq>visitor_journeys.seq AND visitor_journeys.expires_at>excluded.last_seen_at`)
     .bind(hash,at,at,expires,s.seq,s.source,s.pages[0],s.lastPage,JSON.stringify(s.pages),s.views,s.clicks,s.visibleMs,
       +s.emailEntered,+s.draftSaved,+s.regionSelected,+s.subscribed,+s.signupError,+s.contact);
-  if (varlaksAds.includes(s.source)) {
+  if (varlaksAds.includes(s.source) || s.varlaks) {
     await ensureEngagement(env.DB);
-    await env.DB.batch([visit,...engagementStatements(env.DB,hash,s,at,receiptHash)]);
+    const batch = [visit, ...engagementStatements(env.DB,hash,s,at,receiptHash),
+      ...pageStatements(env.DB,hash,s,at,body.pageReceipt===true ? receiptHash : null)];
+    if (receiptHash) batch.push(env.DB.prepare("DELETE FROM campaign_receipts WHERE receipt_hash=?").bind(receiptHash));
+    await env.DB.batch(batch);
   } else await visit.run();
   return true;
 }
@@ -32,7 +36,8 @@ export async function forgetJourney(env, hash, now = new Date()) {
     VALUES (?,?,?,?,1) ON CONFLICT(session_hash) DO UPDATE SET revoked=1,source='',landing='',last_page='',pages='[]',
     views=0,clicks=0,visible_ms=0,email_entered=0,draft_saved=0,region_selected=0,subscribed=0,signup_error=0,contact=0`)
     .bind(hash,now.toISOString(),now.toISOString(),new Date(+now+30*86400000).toISOString()),
-    env.DB.prepare("DELETE FROM campaign_engagement WHERE session_hash=?").bind(hash)]);
+    env.DB.prepare("DELETE FROM campaign_engagement WHERE session_hash=?").bind(hash),
+    env.DB.prepare("DELETE FROM varlaks_page_visits WHERE session_hash=?").bind(hash)]);
 }
 
 export async function journeyReport(env, days, now = new Date()) {
@@ -53,6 +58,8 @@ export async function journeyReport(env, days, now = new Date()) {
     env.DB.prepare(`SELECT started_at,last_seen_at,${channel} AS source,landing,last_page,pages,views,clicks,visible_ms,email_entered,draft_saved,region_selected,subscribed,signup_error,contact,
       last_seen_at<? AS ended ${where} ORDER BY started_at DESC,session_hash LIMIT 100`).bind(endedBefore,since,now.toISOString()),
   ]);
-  return {since,retentionDays:30,campaign:await campaignReport(env.DB,since,now.toISOString()),summary:summary.results[0],sources:sources.results,landings:landings.results,
+  const campaign = await campaignReport(env.DB,since,now.toISOString());
+  const varlaksPage = await pageReport(env.DB,since,now.toISOString());
+  return {since,retentionDays:30,campaign,varlaksPage,summary:summary.results[0],sources:sources.results,landings:landings.results,
     recent:recent.results.map(row=>({...row,pages:JSON.parse(row.pages)}))};
 }

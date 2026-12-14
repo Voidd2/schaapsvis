@@ -128,6 +128,49 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
     for(const field of ["locations","directions","phone","whatsapp","played","finished"]) assert.equal(row[field],+final[field]);
   }
   assert.equal((await dayRows()).length,7);
+  const pageStats=async()=> (await (await call("/api/members/admin/analytics?days=30",{cookie:sessionCookie})).json());
+  const pageRows=async()=> (await pageStats()).journeys.varlaksPage;
+  assert.deepEqual(await pageRows(),[],"legacy visits do not dilute the new metrics");
+  const pageId=crypto.randomUUID();
+  const visit={...base,id:pageId,source:"google",pages:["/nl","/en/varlaks"],views:2,lastPage:"/en/varlaks",
+    visibleMs:65000,varlaks:{narrow:true,visibleMs:42100,activeMs:32000,depth:75,sections:["film","order","order","private"],
+      signupStarted:true,whatsapp:true,played:true,new_signups:44}};
+  await post({...visit,consent:false});
+  assert.deepEqual(await pageRows(),[]);
+  await post(visit);
+  const newAddress="svz-qa-page@example.test";
+  const receipt=await signup(newAddress,8);
+  assert.ok(receipt);
+  await post({...visit,seq:3,pageReceipt:true,receipt});
+  await post({...visit,seq:4,pageReceipt:true,receipt});
+  await post({...visit,seq:2,varlaks:{depth:25,sections:["facts"]}});
+  await post({...visit,seq:5,lastPage:"/nl/contact",pages:[...visit.pages,"/nl/contact"],views:3,visibleMs:99000,varlaks:{depth:100}});
+  const [g]=await pageRows();
+  assert.equal(g.channel,"google");
+  assert.deepEqual([g.visits,g.activeMs,g.visibleMs,g.t30,g.t60,g.d75,g.d100],[1,32000,42100,1,0,1,0]);
+  assert.deepEqual([g.facts,g.film,g.order,g.faq,g.whatsapp,g.narrow,g.played],[1,1,1,0,1,1,1]);
+  assert.deepEqual([g.starts,g.signups,g.converted],[1,1,1]);
+  assert.equal((await dayRows()).length,7);
+  assert.ok(!JSON.stringify(g).includes("private"));
+  const both={...visit,source:"fb_svz26_05",id:crypto.randomUUID(),pages:["/nl/varlaks"],lastPage:"/nl/varlaks",pageReceipt:true};
+  await post({...both,receipt:await signup(newAddress,8)});
+  assert.equal((await pageRows()).find(r=>r.channel==="ads").signups,0);
+  const bothReceipt=await signup("svz-qa-both@example.test",9);
+  await post({...both,seq:2,receipt:bothReceipt});
+  await post({...both,seq:3,receipt:bothReceipt});
+  assert.equal((await pageRows()).find(r=>r.channel==="ads").signups,1);
+  assert.equal((await dayRows()).find(r=>r.ad===both.source).signups,2);
+  await forget(both.id);await forget(pageId);await post({...visit,seq:50});
+  assert.deepEqual(await pageRows(),[]);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM varlaks_page_visits").get().n,0);
+  const beforeSaved=(await pageStats()).varlaksSaved;
+  for (const address of ["svz-qa-footer","svz-qa-footer"]) {
+    const res=await call("/api/members/newsletter/subscribe",{method:"POST",headers:{"CF-Connecting-IP":"192.0.2.78"},
+      body:{email:address+"@example.test",form:"footer",signupPage:"varlaks",locale:"de",consent:true,consentVersion:"footer-email-signup-v2"}});
+    assert.equal(res.status,202);
+  }
+  assert.deepEqual((await pageStats()).varlaksSaved,{total:beforeSaved.total+1,popup:beforeSaved.popup});
+  console.log("Varlaks page visits, sections, consent, conversions and erasure passed.");
   const known="svz-qa-0@example.test";
   sqlite.prepare("UPDATE newsletter_subscriptions SET status='unsubscribed' WHERE email=?").run(known);
   const other={...base,id:ids[1],source:"fb_svz26_10",seq:5};

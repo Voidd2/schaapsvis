@@ -80,7 +80,7 @@ export default async function VarlaksPage({ params }: Props) {
         </div>
       </div>
     </section>
-    <section className={s.quality}>
+    <section className={s.quality} data-quality="">
       <div className={s.wrap}>
         <div className={s.sequence}>
           <Image src={base+"from-egg-to-plate-2.jpg.webp"} alt={c.farmAlt} width={600} height={600} loading="lazy" unoptimized />

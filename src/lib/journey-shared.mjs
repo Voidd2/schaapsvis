@@ -20,6 +20,24 @@ const variants = new Map([
 export const varlaksAds = [...variants.values()];
 export const varlaksVariants = Object.fromEntries(variants);
 export const adCounters = ["locations","directions","whatsapp","phone"];
+export const isVarlaks = path => /^\/(nl|en|de)\/varlaks\/?$/.test(path);
+export const pageSections = ["facts", "film", "quality", "technology", "locations", "order", "faq", "certificates"];
+
+function pageSnapshot(body) {
+  const p = body.varlaks;
+  if (!isVarlaks(body.lastPage) || !p || typeof p !== "object" || Array.isArray(p)) return {};
+  const visibleMs = Number.isSafeInteger(p.visibleMs) ? Math.min(body.visibleMs, Math.max(0, p.visibleMs)) : 0;
+  return {varlaks: {
+    visibleMs,
+    activeMs: Number.isSafeInteger(p.activeMs) ? Math.min(visibleMs, Math.max(0, p.activeMs)) : 0,
+    depth: [25,50,75,100].includes(p.depth) ? p.depth : 0,
+    sections: pageSections.filter(k => Array.isArray(p.sections) && p.sections.includes(k)),
+    signupStarted: p.signupStarted === true,
+    whatsapp: p.whatsapp === true,
+    played: p.played === true,
+    narrow: p.narrow === true,
+  }};
+}
 
 function engagement(body) {
   const count = key => Number.isSafeInteger(body[key]) && body[key]>0 && body[key]<=10000 ? body[key] : 0;
@@ -78,6 +96,7 @@ export function journeySnapshot(body) {
       !Number.isSafeInteger(body.clicks) || body.clicks < 0 || body.clicks > 10000) return null;
   return {
     ...(varlaksAds.includes(body.source) ? engagement(body) : {}),
+    ...pageSnapshot(body),
     id: body.id, seq: body.seq, source: body.source, pages: body.pages, lastPage: body.lastPage,
     views: body.views, clicks: body.clicks, visibleMs: body.visibleMs,
     emailEntered: body.emailEntered === true, draftSaved: body.draftSaved === true,

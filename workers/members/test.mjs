@@ -189,6 +189,9 @@ sqlite.exec(await readFile(new URL("../../migrations/0024_signup_visit_origin.sq
 const engagementMigration = await readFile(new URL("../../migrations/0027_campaign_engagement.sql", import.meta.url), "utf8");
 assert.equal(engagementMigration.trim().replaceAll("\r\n","\n"),engagementSchema.trim());
 sqlite.exec(engagementMigration);
+const {pageSchema} = await import("./src/varlaks-page.mjs");
+const pageMigration = await readFile(new URL("../../migrations/0029_varlaks_page_visits.sql",import.meta.url),"utf8");
+assert.equal(pageMigration.trim().replaceAll("\r\n","\n"),pageSchema.trim());
 const campaignMigration = await readFile(new URL("../../migrations/0026_varlaks_daily.sql", import.meta.url), "utf8");
 assert.equal(campaignMigration.replace(/^--[^\n]*\n/, "").trim().replace(/\r\n/g,"\n"), campaignSchema + ";");
 const reviewMailMigration = await readFile(new URL("../../migrations/0025_student_decision_mail.sql", import.meta.url), "utf8");

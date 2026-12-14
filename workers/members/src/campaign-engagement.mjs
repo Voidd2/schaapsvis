@@ -1,4 +1,5 @@
 import { landingReport } from "./landings.mjs";
+import { pageSchema } from "./varlaks-page.mjs";
 import { varlaksAds, varlaksCampaign } from "../../../src/lib/journey-shared.mjs";
 
 // Also support Worker deployments ahead of migrations (see 0027).
@@ -22,7 +23,7 @@ CREATE TABLE IF NOT EXISTS campaign_receipts (
 const ready = new WeakSet();
 export async function ensureEngagement(db) {
   if (ready.has(db)) return;
-  await db.batch(engagementSchema.split(";").filter(s=>s.trim()).map(s=>db.prepare(s)));
+  await db.batch([...engagementSchema.split(";").filter(s=>s.trim()).map(s=>db.prepare(s)), db.prepare(pageSchema)]);
   ready.add(db);
 }
 
@@ -54,8 +55,7 @@ export function engagementStatements(db, hash, s, at, receiptHash) {
     db.prepare(`UPDATE campaign_engagement SET new_signups=new_signups+1,signup_started=1
       WHERE session_hash=? AND EXISTS (SELECT 1 FROM campaign_receipts WHERE receipt_hash=? AND expires_at>?)
       AND EXISTS (SELECT 1 FROM visitor_journeys WHERE session_hash=? AND source=? AND revoked=0 AND expires_at>?)`)
-      .bind(hash,receiptHash,at,hash,s.source,at),
-    db.prepare("DELETE FROM campaign_receipts WHERE receipt_hash=?").bind(receiptHash)
+      .bind(hash,receiptHash,at,hash,s.source,at)
   );
   return statements;
 }

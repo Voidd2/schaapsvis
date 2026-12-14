@@ -7,6 +7,7 @@ import { CampaignComparison, type CampaignData } from "./CampaignComparison";
 import { VisitorJourneyReport, type JourneyReportData } from "./VisitorJourneyReport";
 
 import { VarlaksReport, type CampaignCount } from "./VarlaksReport";
+import { VarlaksPageReport, type PageRow } from "./VarlaksPageReport";
 import { LocalActions, routeLabel, type LocalData } from "./LocalActions";
 import { SubscriptionSummary, type SubscriptionCounts } from "./SubscriptionSummary";
 
@@ -15,7 +16,8 @@ type Report = {
  local?: LocalData;
  varlaks?: CampaignCount[];
  subscriptions?: SubscriptionCounts;
- journeys?: JourneyReportData & {campaign?:CampaignData};
+ varlaksSaved?: {total:number;popup:number};
+ journeys?: JourneyReportData & {campaign?:CampaignData;varlaksPage?:PageRow[]};
  popup?: PopupRow[];
  locationsPopup?: PopupRow[];
  sitewidePopup?: PopupRow[];
@@ -39,6 +41,11 @@ export function SiteAnalyticsPortal({ locale }: { locale: string }) {
  const [loading, setLoading] = useState(true);
  const [days, setDays] = useState(30);
  const [refresh, setRefresh] = useState(0);
+ useEffect(() => {
+  if (report && ["#varlaks-pagina","#facebook-varlaks"].includes(location.hash)) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+ }, [report]);
  const number = new Intl.NumberFormat(language);
  const date = (value: string, withTime = false) => new Intl.DateTimeFormat(language, { dateStyle: "medium", ...(withTime ? { timeStyle: "short" as const } : {}), timeZone: "UTC" }).format(new Date(value));
  useEffect(() => {
@@ -72,6 +79,7 @@ export function SiteAnalyticsPortal({ locale }: { locale: string }) {
   {loading ? <p role="status" className={panel}>{c.loading}</p> : error ? <div role="alert" className={`${panel} bg-amber-50`}><p>{error}</p><button onClick={reload} type="button" className="knop knop-lijn mt-4">{c.refresh}</button></div> : report && <>
    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm"><strong className={`rounded-full px-4 py-2 ${report.enabled ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>{report.enabled ? c.active : c.inactive}</strong><span>{date(report.since)} – {date(report.until)} · UTC</span></div>
    {report.journeys?.campaign && <CampaignComparison data={report.journeys.campaign} language={language}/>}
+   {report.journeys?.varlaksPage && <VarlaksPageReport rows={report.journeys.varlaksPage} saved={report.varlaksSaved} language={language} days={days}/>}
    {report.subscriptions && <SubscriptionSummary counts={report.subscriptions} locale={language}/>}
    {report.local && <LocalActions data={report.local} language={language} />}
    {report.varlaks && <VarlaksReport rows={report.varlaks} language={language}/>}
