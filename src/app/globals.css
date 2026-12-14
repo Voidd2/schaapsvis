@@ -1338,13 +1338,14 @@ body:has(#mobile-navigation) .catalog-cart-trigger { visibility: hidden; }
   .seafood-card:has(> .platter-card-heading) > .seafood-card-body { order:2; padding-top:0; }
 }
 .platter-intro + .seafood-catalog #visschalen {margin-top:.75rem}
+.cookie-choice-banner .knop { min-height:46px; padding:8px 6px; line-height:1.25; text-align:center; }
 @media(max-width:640px){
  .platter-intro .platter-intro-text {font-size:1rem;line-height:1.45}
  .platter-intro + .seafood-catalog #visschalen .catalog-heading {margin-bottom:0}
  .platter-intro + .seafood-catalog #visschalen .catalog-heading p {margin:0}
  .cookie-choice-banner {padding:12px;gap:8px}
  .cookie-choice-banner p {font-size:.94rem;line-height:1.4}
- .cookie-choice-banner .knop {min-height:44px;padding-block:8px}
+ .cookie-choice-banner .knop {font-size:.9rem}
  html:has(.cookie-choice-banner) {scroll-padding-bottom:min(40vh,15rem)}
 }
 

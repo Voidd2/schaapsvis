@@ -18,37 +18,40 @@ const CONSENT_EVENT = analyticsConsentEvent;
 const cookieCopy = {
   nl: {
     title: "Cookies bij Schaap’s", settings: "Cookie-instellingen",
-    yes: "Alles accepteren", no: "Weigeren", choices: "Keuze aanpassen", save: "Keuze opslaan",
+    yes: "Alles accepteren", no: "Weigeren", choices: "Voorkeuren", save: "Keuze opslaan",
+    back: "Terug", close: "Sluiten",
     general: "Bezoekstatistieken en nieuwsbriefstappen",
-    message: "Mogen we meten hoe u onze website gebruikt en uw bezoek koppelen aan uw nieuwsbriefinschrijving?",
+    message: "Mogen we cookies gebruiken voor statistieken en uw activiteit delen met Meta voor persoonlijke Facebookadvertenties? Als u zich inschrijft voor de nieuwsbrief, koppelen we uw bezoek aan uw e-mailadres.",
     withdraw: "U kunt uw toestemming altijd intrekken via Cookie-instellingen.",
     personal: "Mijn bezoek delen als ik me inschrijf",
     marketing: "Facebookadvertenties van Schaap’s via Meta",
-    marketingInfo: "Mogen we voor Facebookadvertenties aan Meta doorgeven welke rubrieken u bekijkt, hoe lang u actief bent, hoe ver u scrolt, of u de video bekijkt, op een contact- of locatielink klikt of zich inschrijft voor e-mail? Meta krijgt uw IP-adres en browsergegevens en kan cookies gebruiken. Uw e-mailadres delen we niet.",
+    marketingInfo: "Mogen we uw activiteit via cookies delen met Meta voor persoonlijke Facebookadvertenties?",
     allowMarketing: "Ja, voor advertenties",
     error: "Uw keuze kon niet worden bevestigd. Controleer uw verbinding en probeer het opnieuw.",
   },
   en: {
     title: "Cookies at Schaap’s", settings: "Cookie settings",
-    yes: "Accept all", no: "Reject", choices: "Choose settings", save: "Save choices",
+    yes: "Accept all", no: "Reject", choices: "Preferences", save: "Save choices",
+    back: "Back", close: "Close",
     general: "Visit statistics and newsletter steps",
-    message: "May we measure how you use our website and link your visit to your newsletter signup?",
+    message: "With your permission, we use cookies to measure site use and share your activity with Meta for personalised Facebook ads. If you subscribe to our newsletter, we link your visit to your email address.",
     withdraw: "You can withdraw your consent at any time in Cookie settings.",
     personal: "Share my visit when I sign up",
     marketing: "Schaap’s Facebook ads via Meta",
-    marketingInfo: "For Facebook ads, may we tell Meta which sections you view, active time, scrolling, video views, contact and location clicks and newsletter signups? Meta receives your IP address and browser data and may use cookies. We never send your email address.",
+    marketingInfo: "May we use cookies to share your activity with Meta for personalised Facebook ads?",
     allowMarketing: "Yes, for advertising",
     error: "Your choice could not be confirmed. Check your connection and try again.",
   },
   de: {
     title: "Cookies bei Schaap’s", settings: "Cookie-Einstellungen",
-    yes: "Alle akzeptieren", no: "Ablehnen", choices: "Auswahl anpassen", save: "Auswahl speichern",
+    yes: "Alle akzeptieren", no: "Ablehnen", choices: "Einstellungen", save: "Auswahl speichern",
+    back: "Zurück", close: "Schließen",
     general: "Besuchsstatistiken und Newsletter-Schritte",
-    message: "Dürfen wir messen, wie Sie unsere Website nutzen, und Ihren Besuch mit Ihrer Newsletter-Anmeldung verknüpfen?",
+    message: "Mit Ihrer Zustimmung messen wir mit Cookies die Nutzung der Website und teilen Ihre Aktivitäten mit Meta für personalisierte Facebook-Werbung. Bei einer Newsletter-Anmeldung verknüpfen wir Ihren Besuch mit Ihrer E-Mail-Adresse.",
     withdraw: "Sie können Ihre Einwilligung jederzeit unter „Cookie-Einstellungen“ widerrufen.",
     personal: "Meinen Besuch bei der Anmeldung teilen",
     marketing: "Facebook-Werbung von Schaap’s über Meta",
-    marketingInfo: "Dürfen wir für Facebook-Werbung besuchte Bereiche, aktive Zeit, Scrolltiefe, Videoaufrufe, Kontakt- und Standortklicks sowie Newsletter-Anmeldungen an Meta melden? Meta erhält IP-Adresse und Browserdaten und kann Cookies nutzen. Ihre E-Mail-Adresse geben wir nicht weiter.",
+    marketingInfo: "Dürfen wir Ihre Aktivitäten über Cookies für personalisierte Facebook-Werbung mit Meta teilen?",
     allowMarketing: "Ja, für Werbung",
     error: "Ihre Auswahl konnte nicht bestätigt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   },
@@ -170,19 +173,19 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
     finally { setBusy(false); }
   }
 
-  function reopenSettings() {
+  function reopenSettings(showOptions = false) {
     setMarketing(marketingChoice === "accepted");
     setPersonal(sharedVisitVersion() === visitConsentVersion);
     setGeneral(choice === "accepted");
     setFailed(false);
-    setCustom(true);
+    setCustom(showOptions);
     setEditing(true);
   }
 
   // An old analytics grant never grants marketing. Respect previous refusals.
   const marketingOnly = choice === "accepted" && !marketingChoice && !!metaSection(pathname) && !editing && !busy;
   if ((choice || pathname === policyPath) && !editing && !busy && !marketingOnly) {
-    return <button type="button" onClick={reopenSettings} className="cookie-settings-trigger fixed bottom-3 left-3 z-[79] rounded-full border border-sky-200 bg-white px-4 py-2 text-sm font-semibold text-sky-900 shadow-lg hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 sm:bottom-5 sm:left-5">
+    return <button type="button" onClick={() => reopenSettings()} className="cookie-settings-trigger fixed bottom-3 left-3 z-[79] rounded-full border border-sky-200 bg-white px-4 py-2 text-sm font-semibold text-sky-900 shadow-lg hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 sm:bottom-5 sm:left-5">
       {copy.settings}
     </button>;
   }
@@ -191,15 +194,23 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
   // settings stay next to the visitor, including when opened from the footer.
   const slot = !choice && pathname === `/${locale}/varlaks` && typeof document !== "undefined"
     ? document.getElementById("varlaks-consent") : null;
-  const banner = <aside aria-label={copy.title} aria-busy={busy} data-customizing={custom || undefined}
-    className={`cookie-choice-banner mx-auto flex max-w-3xl flex-col gap-3 border-sky-200 bg-white p-5 text-slate-900 ${slot ? "border-b" : "fixed inset-x-3 bottom-3 z-[80] max-h-[85dvh] rounded-2xl border shadow-xl"}`}>
-    <div className="min-h-0 overflow-y-auto">
-      <h2 className="font-display text-xl font-bold text-slate-900">{copy.title}</h2>
-      <div className="mt-1 space-y-1 text-sm">
-        {!marketingOnly && <p>{copy.message}</p>}
-        <p>{copy.marketingInfo}</p>
-        <p>{copy.withdraw}</p>
+  const banner = <aside aria-label={copy.title} aria-busy={busy} data-customizing={editing || undefined}
+    className={`cookie-choice-banner mx-auto flex max-w-xl flex-col gap-3 border-sky-200 bg-white p-5 text-slate-900 ${slot ? "border-b" : "fixed inset-x-3 bottom-3 z-[80] max-h-[85dvh] rounded-2xl border shadow-xl"}`}>
+    <div className="min-h-0 overflow-y-auto text-left">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-xl font-bold text-slate-900">{copy.title}</h2>
+        {editing && choice && !busy && (
+          <button type="button" aria-label={copy.close} className="inline-flex size-9 items-center justify-center rounded-full text-2xl hover:bg-sky-50"
+            onClick={() => { setEditing(false); setCustom(false); setFailed(false); }}>×</button>
+        )}
       </div>
+      <p className="mt-1 text-sm leading-relaxed">
+        {marketingOnly ? copy.marketingInfo : copy.message}{" "}
+        <a className="font-semibold text-sky-800 underline underline-offset-2" href={`${policyPath}#cookiebeleid`}
+          onClick={() => { setEditing(false); setCustom(false); }}>
+          {cookiePolicyLabel[language]}
+        </a>
+      </p>
       {custom && (
         <div className="mt-1">
           <label className="flex min-h-11 items-center gap-2 font-semibold">
@@ -215,20 +226,20 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
             <input type="checkbox" checked={marketing} onChange={e => setMarketing(e.target.checked)} />
             {copy.marketing}
           </label>
+          <p className="mt-1 text-sm">{copy.withdraw}</p>
         </div>
       )}
       {failed && <p role="alert">{copy.error}</p>}
     </div>
-    <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1">
-      <div className="grid w-full grid-cols-2 gap-2 sm:w-auto">
+    <div className="flex shrink-0 flex-col items-center gap-x-4 sm:flex-row">
+      <div className="grid w-full grid-cols-2 gap-2">
         <button type="button" disabled={busy} className="knop knop-lijn" onClick={() => marketingOnly ? chooseMarketing(false) : choose("declined", false, false)}>{copy.no}</button>
         <button type="button" disabled={busy} className="knop knop-lijn" onClick={() => marketingOnly ? chooseMarketing(true) : custom ? choose(general ? "accepted" : "declined", personal, marketing) : choose("accepted", true, true)}>{marketingOnly ? copy.allowMarketing : custom ? copy.save : copy.yes}</button>
       </div>
-      {!custom && <button type="button" disabled={busy} className="min-h-8 text-sm underline" onClick={reopenSettings}>{copy.choices}</button>}
-      <a className="inline-flex min-h-8 items-center text-sm underline" href={`${policyPath}#cookiebeleid`}
-        onClick={() => { setEditing(false); setCustom(false); }}>
-        {cookiePolicyLabel[language]}
-      </a>
+      <button type="button" disabled={busy} className="min-h-10 text-sm font-semibold text-sky-800 underline underline-offset-2"
+        onClick={() => custom ? setCustom(false) : reopenSettings(true)}>
+        {custom ? copy.back : copy.choices}
+      </button>
     </div>
   </aside>;
   return slot ? createPortal(banner, slot) : banner;
