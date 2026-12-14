@@ -21,7 +21,7 @@ const cookieCopy = {
     yes: "Alles accepteren", no: "Weigeren", choices: "Voorkeuren", save: "Keuze opslaan",
     back: "Terug", close: "Sluiten",
     general: "Bezoekstatistieken en nieuwsbriefstappen",
-    message: "Mogen we cookies gebruiken voor statistieken en uw activiteit delen met Meta voor persoonlijke Facebookadvertenties? Als u zich inschrijft voor de nieuwsbrief, koppelen we uw bezoek aan uw e-mailadres.",
+    message: "Mogen we uw bezoek meten met cookies en uw activiteit delen met Meta voor persoonlijke Facebookadvertenties? Bij aanmelding voor de nieuwsbrief koppelen we uw bezoek aan uw e-mailadres.",
     withdraw: "U kunt uw toestemming altijd intrekken via Cookie-instellingen.",
     personal: "Mijn bezoek delen als ik me inschrijf",
     marketing: "Facebookadvertenties van Schaap’s via Meta",
@@ -206,7 +206,7 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
       </div>
       <p className="mt-1 text-sm leading-relaxed">
         {marketingOnly ? copy.marketingInfo : copy.message}{" "}
-        <a className="font-semibold text-sky-800 underline underline-offset-2" href={`${policyPath}#cookiebeleid`}
+        <a className="whitespace-nowrap font-semibold text-sky-800 underline underline-offset-2" href={`${policyPath}#cookiebeleid`}
           onClick={() => { setEditing(false); setCustom(false); }}>
           {cookiePolicyLabel[language]}
         </a>

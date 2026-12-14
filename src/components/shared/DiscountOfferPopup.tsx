@@ -57,7 +57,7 @@ function OfferDialog({ locale, experiment }: { locale: string; experiment: Popup
       timer = window.setTimeout(() => {
         if (!element?.isConnected || document.hidden || alreadyShown(experiment)) return;
         const film = document.querySelector("#film iframe")?.getBoundingClientRect();
-        if (document.fullscreenElement || document.querySelector('dialog[open], .cookie-choice-banner[data-customizing], .cookie-choice-banner[aria-busy="true"]') ||
+        if (document.fullscreenElement || document.querySelector('dialog[open], .cookie-choice-banner:focus-within, .cookie-choice-banner:hover, .cookie-choice-banner[data-customizing], .cookie-choice-banner[aria-busy="true"]') ||
             (film && film.bottom > 0 && film.top < innerHeight) ||
             document.activeElement?.matches("input, textarea, select, #film button")) {
           schedule();
