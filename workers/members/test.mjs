@@ -1740,3 +1740,55 @@ assert.deepEqual(localReport.local.pages.map(row => ({ ...row })).sort((a,b) => 
   { page: "/viswinkel-voorschoten", views: 9, phone: 0, whatsapp: 3 },
 ]);
 console.log("Local route and contact attribution passed.");
+
+// Exercise the real signup path with an isolated fake Conversions API.
+{
+  const originalFetch = globalThis.fetch;
+  const sent = [], tasks = [];
+  const site = "https://schaapsvishandel.nl";
+  const config = {...env, SITE_ORIGIN: site, MEMBERS_ENABLED:"on", META_CAPI_TOKEN:"mock-only"};
+  const meta = {consent:true,version:"meta-events-v2",section:"/nl/varlaks"};
+  const submit = async (email,measurement=meta,consent=true) => {
+    const req = new Request(site+"/api/members/newsletter/subscribe", {
+      method:"POST", headers:{"Content-Type":"application/json","Origin":site,"CF-Connecting-IP":"192.0.2.180","User-Agent":"test browser"},
+      body:JSON.stringify({email,locale:"nl",consent,form:"newsletter-landing",
+        consentVersion:"newsletter-landing-news-and-offers-v1",meta:measurement}),
+    });
+    const res = await memberWorker.fetch(req,config,{waitUntil:task=>tasks.push(task)});
+    await Promise.all(tasks);
+    return [res.status,await res.json()];
+  };
+  try {
+    globalThis.fetch = async (url,options)=>{
+      sent.push({url,options});
+      return Response.json({events_received:1});
+    };
+    const first = await submit("fresh-meta@example.test");
+    assert.equal(first[0],202);
+    assert.deepEqual(await submit("Fresh-Meta@example.test"),first);
+    sqlite.prepare("UPDATE newsletter_subscriptions SET status='unsubscribed' WHERE email=?").run("fresh-meta@example.test");
+    await submit("fresh-meta@example.test");
+    await submit("without-consent@example.test",{...meta,consent:false});
+    await submit("old-consent@example.test",{...meta,version:"sv-meta-pageview-v1"});
+    await submit("private@example.test",{...meta,section:"/nl/account"});
+    await submit("query@example.test",{...meta,section:"/nl/varlaks?name=test"});
+    await submit("invalid",meta,false);
+    const existing = sqlite.prepare("SELECT email FROM users LIMIT 1").get();
+    assert.ok(existing);
+    await submit(existing.email);
+    assert.equal(sent.length,1);
+    const {url,options} = sent[0];
+    assert.equal(url,"https://graph.facebook.com/v27.0/2420413225428551/events");
+    const [event] = JSON.parse(options.body).data;
+    assert.equal(event.event_name,"Lead");
+    assert.equal(event.event_source_url,site+"/nl/varlaks");
+    assert.deepEqual(event.user_data,{client_ip_address:"192.0.2.180",client_user_agent:"test browser"});
+    assert.doesNotMatch(options.body,/@|mock-only|email|fresh-meta/);
+    const ids=[];
+    globalThis.fetch = async (_,options)=>{ids.push(JSON.parse(options.body).data[0].event_id); throw Error("offline")};
+    assert.equal((await submit("outage@example.test"))[0],202);
+    assert.equal(ids.length,2);
+    assert.equal(ids[0],ids[1]);
+    console.log("Meta Lead: new only, reactivation, duplicates, existing accounts, consent, outage and payload passed.");
+  } finally { globalThis.fetch = originalFetch; }
+}

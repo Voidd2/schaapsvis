@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { SignupFacebookFollow } from "./SignupFacebookFollow";
 import { signupVisitComplete, visitAtSignup } from "@/lib/signup-visit";
+import { metaSignup } from "@/lib/meta-pageview.mjs";
 import { campaignSignup, recordJourneyStep } from "@/lib/visitor-journey.mjs";
 import { usePathname } from "next/navigation";
 
@@ -62,9 +63,10 @@ export function NewsletterSignup({ compact = false, locale = "nl" }: { compact?:
     try {
       const visit = await visitAtSignup();
       const campaign = campaignSignup();
+      const meta = metaSignup();
       const response = await fetch("/api/members/newsletter/subscribe", {
         method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
-        body: JSON.stringify({ email, campaign, form: "footer", consentVersion: "footer-email-signup-v2", consent: true, locale: language, visit,
+        body: JSON.stringify({ email, campaign, meta, form: "footer", consentVersion: "footer-email-signup-v2", consent: true, locale: language, visit,
           ...(varlaks && { signupPage: "varlaks" }),
         }),
       });

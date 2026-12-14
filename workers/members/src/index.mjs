@@ -2,6 +2,7 @@ import { actionEmail, verificationCodeEmail, campaignEmail, accountEmailText, st
 import { validPopupMeasurement, popupExposure, countNewPopupSubscription, popupReport } from "./popup-experiment.mjs";
 import { publicAnalyticsPath, analyticsTarget, analyticsReport, validCampaignMetric, ensureCampaignTable } from "./analytics.mjs";
 import { storeJourney, forgetJourney, journeyReport } from "./journeys.mjs";
+import { leadSection, checkNewAddress, sendLead } from "./meta-lead.mjs";
 import { ensureEngagement, issueReceipt } from "./campaign-engagement.mjs";
 import { journeyVersion, validJourneyId, journeySnapshot, journeySources } from "../../../src/lib/journey-shared.mjs";
 import { signupVisitPath, maxVisitPages, legacyVisitConsentVersion, visitConsentVersion, visitMinutes } from "../../../src/lib/signup-visit-path.mjs";
@@ -2312,7 +2313,7 @@ function footerSignupSource(request) {
   return "footer";
 }
 
-async function subscribeNewsletter(request, env) {
+async function subscribeNewsletter(request, env, context) {
   if (!sameOrigin(request, env)) return json({ error: "origin" }, 403);
   if (!env.DB || !env.AUTH_PEPPER || !env.SITE_ORIGIN) return json({ error: "newsletter_unavailable" }, 503);
   const body = await readJson(request);
@@ -2397,11 +2398,18 @@ async function subscribeNewsletter(request, env) {
       metrics.push(issueReceipt(env.DB,await digest(receipt),email,at));
     } catch { receipt=undefined; }
   }
+  const metaSection = (directFooter || discountsForm || newsletterLanding || popupOffer)
+    ? leadSection(request, env, body.meta) : "";
+  let lead = false;
   let preferencesToken;
   try {
     let results;
     try {
-      results = await env.DB.batch([...metrics, ...(visitStatement ? [visitStatement] : []), ...statements]);
+      results = await env.DB.batch([
+        ...(metaSection ? [checkNewAddress(env.DB,email)] : []),
+        ...metrics, ...(visitStatement ? [visitStatement] : []), ...statements
+      ]);
+      lead = !!metaSection && results[0]?.results?.[0]?.eligible === 1;
     } catch (error) {
       // A missing analytics table must never prevent a signup during a rollout.
       if (!(receipt && String(error).includes("campaign_receipts")) && !(metrics.length && (String(error).includes("varlaks_popup_v1") || String(error).includes("sitewide_popup_v1"))) &&
@@ -2417,6 +2425,11 @@ async function subscribeNewsletter(request, env) {
     }
   } catch {
     return json({ error: "newsletter_unavailable" }, 503);
+  }
+  // A committed subscription is required. Existing contacts and retries get the
+  // same public response, even when Meta is unavailable.
+  if (lead && context?.waitUntil) {
+    context.waitUntil(sendLead(request,env.META_CAPI_TOKEN,metaSection));
   }
   return json({ ok: true, message: copy.alreadySubscribed, ...(receipt ? {receipt} : {}), ...(preferencesToken ? {preferencesToken} : {}) }, 202);
 }
@@ -2831,7 +2844,7 @@ function routeAppleWalletWebService(pathname) {
 }
 
 const memberWorker = {
-  async fetch(request, env) {
+  async fetch(request, env, context) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/$/, "") || "/";
     const method = request.method.toUpperCase();
@@ -2909,7 +2922,7 @@ const memberWorker = {
     if (path === "/api/members/newsletter/start" && method === "POST") return startNewsletterSignup(request, env);
     if (path === "/api/members/newsletter/draft" && method === "PATCH") return updateNewsletterDraft(request, env);
     if (path === "/api/members/newsletter/preferences" && method === "PATCH") return updateNewsletterPreferences(request, env);
-    if (path === "/api/members/newsletter/subscribe" && method === "POST") return subscribeNewsletter(request, env);
+    if (path === "/api/members/newsletter/subscribe" && method === "POST") return subscribeNewsletter(request, env, context);
     if (path === "/api/members/newsletter/confirm" && method === "GET") return newsletterConfirmPage(request, env);
     if (path === "/api/members/newsletter/confirm" && method === "POST") return confirmNewsletter(request, env);
     const applicationRoute = routeApplicationPath(path);

@@ -6,6 +6,7 @@ import { recordPopupStage, type PopupExperiment, type PopupMeasurement } from "@
 import { discountConsentVersion, discountSignupCopy, newsletterLandingConsentVersion, popupConsentVersions } from "@/lib/discount-signup";
 import { SignupFacebookFollow } from "./SignupFacebookFollow";
 import { signupVisitComplete, visitAtSignup } from "@/lib/signup-visit";
+import { metaSignup } from "@/lib/meta-pageview.mjs";
 import { campaignSignup, recordJourneyStep } from "@/lib/visitor-journey.mjs";
 
 type Offer = { experiment: PopupExperiment; headline: string; intro?: string; getMeasurement: () => PopupMeasurement | null };
@@ -24,10 +25,11 @@ export function DiscountSignup({ locale, offer, newsletterLanding = false }: { l
     try {
       const visit = await visitAtSignup();
       const campaign = campaignSignup();
+      const meta = metaSignup();
       const response = await fetch("/api/members/newsletter/subscribe", {
         method: "POST", credentials: "same-origin", headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
-          email: form.get("email"), locale, form: formName, visit, campaign,
+          email: form.get("email"), locale, form: formName, visit, campaign, meta,
           ...(offer
             ? { consentVersion: popupConsentVersions[offer.experiment], measurement: offer.getMeasurement() }
             : { consentVersion: newsletterLanding ? newsletterLandingConsentVersion : discountConsentVersion }),

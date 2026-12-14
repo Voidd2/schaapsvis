@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { metaChoice, metaConsentKey, metaSection, reportMetaPage } from "@/lib/meta-pageview.mjs";
+import { metaChoice, saveMetaChoice, metaSection, reportMetaPage, observeMeta } from "@/lib/meta-pageview.mjs";
 import { createPortal } from "react-dom";
 import { routeTarget } from "@/lib/route-links";
 import { usePathname } from "next/navigation";
@@ -24,7 +24,7 @@ const cookieCopy = {
     withdraw: "U kunt uw toestemming altijd intrekken via Cookie-instellingen.",
     personal: "Mijn bezoek delen als ik me inschrijf",
     marketing: "Facebookadvertenties van Schaap’s via Meta",
-    marketingInfo: "Mag de Meta-pixel aan Meta doorgeven welke openbare rubriek u bekijkt? Meta ontvangt ook uw IP-adres en browsergegevens en kan cookies gebruiken om u onze advertenties te tonen.",
+    marketingInfo: "Mogen we voor Facebookadvertenties aan Meta doorgeven welke rubrieken u bekijkt, hoe lang u actief bent, hoe ver u scrolt, of u de video bekijkt, op een contact- of locatielink klikt of zich inschrijft voor e-mail? Meta krijgt uw IP-adres en browsergegevens en kan cookies gebruiken. Uw e-mailadres delen we niet.",
     allowMarketing: "Ja, voor advertenties",
     error: "Uw keuze kon niet worden bevestigd. Controleer uw verbinding en probeer het opnieuw.",
   },
@@ -36,7 +36,7 @@ const cookieCopy = {
     withdraw: "You can withdraw your consent at any time in Cookie settings.",
     personal: "Share my visit when I sign up",
     marketing: "Schaap’s Facebook ads via Meta",
-    marketingInfo: "May the Meta pixel tell Meta which public section you visit? Meta also receives your IP address and browser data and may use cookies to show you our ads.",
+    marketingInfo: "For Facebook ads, may we tell Meta which sections you view, active time, scrolling, video views, contact and location clicks and newsletter signups? Meta receives your IP address and browser data and may use cookies. We never send your email address.",
     allowMarketing: "Yes, for advertising",
     error: "Your choice could not be confirmed. Check your connection and try again.",
   },
@@ -48,7 +48,7 @@ const cookieCopy = {
     withdraw: "Sie können Ihre Einwilligung jederzeit unter „Cookie-Einstellungen“ widerrufen.",
     personal: "Meinen Besuch bei der Anmeldung teilen",
     marketing: "Facebook-Werbung von Schaap’s über Meta",
-    marketingInfo: "Darf das Meta-Pixel Meta mitteilen, welchen öffentlichen Bereich Sie besuchen? Meta erhält auch Ihre IP-Adresse und Browserdaten und kann Cookies verwenden, um Ihnen unsere Werbung zu zeigen.",
+    marketingInfo: "Dürfen wir für Facebook-Werbung besuchte Bereiche, aktive Zeit, Scrolltiefe, Videoaufrufe, Kontakt- und Standortklicks sowie Newsletter-Anmeldungen an Meta melden? Meta erhält IP-Adresse und Browserdaten und kann Cookies nutzen. Ihre E-Mail-Adresse geben wir nicht weiter.",
     allowMarketing: "Ja, für Werbung",
     error: "Ihre Auswahl konnte nicht bestätigt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   },
@@ -95,8 +95,9 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
       if (lastReported.current !== pathname && reportMetaPage(pathname)) lastReported.current = pathname;
     };
     report();
+    const stopMeta = observeMeta(pathname);
     document.addEventListener("visibilitychange",report);
-    return () => document.removeEventListener("visibilitychange",report);
+    return () => { stopMeta?.(); document.removeEventListener("visibilitychange",report); };
   }, [marketingChoice, pathname]);
 
   useEffect(() => {
@@ -144,7 +145,7 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
 
   function chooseMarketing(allow: boolean) {
     try {
-      window.localStorage.setItem(metaConsentKey, allow ? "accepted" : "declined");
+      saveMetaChoice(allow);
       window.dispatchEvent(new Event(CONSENT_EVENT));
     } catch { setFailed(true); }
   }
@@ -157,7 +158,7 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
     setMarketing(ads);
     try {
       // Apply before any async work, so a later withdrawal in another tab always wins.
-      window.localStorage.setItem(metaConsentKey, ads ? "accepted" : "declined");
+      saveMetaChoice(ads);
       window.localStorage.setItem(CONSENT_KEY, value);
       window.localStorage.setItem("sv-analytics-consent-v1", value);
       if (value === "declined") revokeJourney();

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
-import { metaChoice, metaConsentKey, metaSection, reportMetaPage } from "../src/lib/meta-pageview.mjs";
+import { legacyMetaKey, metaSignup, observeMeta, metaChoice, metaConsentKey, metaSection, reportMetaPage } from "../src/lib/meta-pageview.mjs";
 
 // No network. Record exactly what the browser would receive.
 const calls = [];
@@ -76,3 +76,68 @@ assert.equal(metaChoice(), "");
 assert.equal(visit("/nl"), false);
 assert.equal(calls.length, cases.length);
 console.log("Meta PageView: consent, revocation, host, private routes, visibility and payload checks passed.");
+
+// Consent upgrade, page lifecycle, idle/hidden time, depth and interaction checks.
+const events = () => calls.slice(cases.length).map(url => url.searchParams.get("ev"));
+window.localStorage.getItem = key => storage.get(key);
+storage.delete(metaConsentKey);
+storage.set(legacyMetaKey,"accepted");
+assert.equal(metaChoice(),"");
+assert.equal(metaSignup(),undefined);
+storage.set(legacyMetaKey,"declined");
+assert.equal(metaChoice(),"declined");
+storage.set(metaConsentKey,"accepted");
+location.pathname = "/nl/varlaks";
+let now = 0, tick;
+globalThis.performance = {now:()=>now};
+globalThis.setInterval = fn => {tick=fn; return 123;};
+globalThis.clearInterval = id => {assert.equal(id,123); tick=null;};
+const listeners = new Map();
+const target = {
+  addEventListener(name,fn){listeners.set(name,fn);},
+  removeEventListener(name,fn){assert.equal(listeners.get(name),fn);listeners.delete(name);},
+};
+const frame = {postMessage(){}};
+Object.assign(window, target, {innerHeight:500,scrollY:0});
+globalThis.document = Object.assign(window.document,target,{
+  documentElement:{scrollHeight:4000},querySelector:()=>null,
+});
+const stop = observeMeta(location.pathname);
+assert.deepEqual(metaSignup(),{section:"/nl/varlaks",consent:true,version:"meta-events-v2"});
+now = 9999;tick();assert.deepEqual(events(),[]);
+now = 10000;tick();assert.deepEqual(events(),["Active10s"]);
+document.visibilityState="hidden";listeners.get("visibilitychange")();
+now += 89000;tick();assert.deepEqual(events(),["Active10s"]);
+document.visibilityState="visible";listeners.get("visibilitychange")();
+now += 62000;tick();assert.deepEqual(events(),["Active10s","Active30s"]);
+listeners.get("keydown")();now+=21000;tick();
+assert.deepEqual(events(),["Active10s","Active30s","Active60s"]);
+for (const scrollY of [0,500,1510,2500,3500,3500]) {
+  window.scrollY=scrollY;listeners.get("scroll")();
+}
+assert.deepEqual(events().slice(3),["Scroll25","Scroll50","Scroll75","Scroll100"]);
+for (const href of ["https://wa.me/123?text=private","tel:123","https://www.google.nl/maps/place/test",origin+"/nl/viswinkel-leiden"]) {
+  const link=Object.assign(new URL(href),{dataset:{}});
+  for(let i=0;i<2;i++) listeners.get("click")({target:{closest:()=>link}});
+}
+assert.deepEqual(events().slice(7),["WhatsAppClick","PhoneClick","DirectionsClick","LocationClick"]);
+for(let i=0;i<2;i++) listeners.get("input")({target:{matches:()=>true,get value(){throw Error("field read")}}});
+assert.deepEqual(events().slice(11),["NewsletterStart"]);
+document.querySelector=()=>({contentWindow:frame});
+const msg=data=>listeners.get("message")({origin:"https://player.vimeo.com",source:frame,data});
+msg({event:"playing"});
+msg({event:"ended",data:{seconds:100,duration:100}});
+msg({method:"getPlayed",value:[[99,100]]});
+assert.deepEqual(events().slice(12),["VideoStart"]);
+msg({method:"getPlayed",value:[[0,96]]});
+assert.deepEqual(events().slice(12),["VideoStart","VideoComplete"]);
+for (const url of calls.slice(cases.length)) {
+  assert.equal(url.searchParams.get("dl"),origin+"/nl/varlaks");
+  assert.doesNotMatch(url.href,/private|secret|fbclid|email|123\?/);
+}
+storage.set(metaConsentKey,"declined");
+assert.equal(metaSignup(),undefined);
+stop();
+assert.equal(tick,null);assert.equal(listeners.size,0);
+assert.equal(observeMeta(location.pathname),undefined);
+console.log("Meta events: thresholds, background, idle, video, clicks, signup, consent migration and cleanup passed.");
