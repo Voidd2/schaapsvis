@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS campaign_landings (
+  day TEXT NOT NULL,
+  ad TEXT NOT NULL,
+  landings INTEGER NOT NULL DEFAULT 0,
+  checks INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY(day,ad)
+);

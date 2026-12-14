@@ -3,7 +3,7 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 export default defineConfig(() => ({
   worker: defineWorker({
     name: "schaapsvis",
-    entrypoint: "vinext/server/fetch-handler",
+    entrypoint: "./workers/site.mjs",
     // Match the production date and retain its strict fetch flag, plus the
     // Node compatibility required by vinext.
     compatibilityDate: "2026-10-19",
@@ -28,6 +28,7 @@ export default defineConfig(() => ({
     },
     env: {
       ASSETS: bindings.assets(),
+      CAMPAIGN_TOTALS: bindings.worker({worker: "schaapsvis-members"}),
       IMAGES: bindings.images(),
       SITE_PUBLIC: bindings.text("launch-approved"),
     },

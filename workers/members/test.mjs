@@ -1,3 +1,5 @@
+import { recordLanding } from "../landing.mjs";
+import { landingSchema, cleanupLandings } from "./src/landings.mjs";
 import assert from "node:assert/strict";
 import { checkStudentRecovery } from "./student-recovery-tests.mjs";
 import { engagementSchema } from "./src/campaign-engagement.mjs";
@@ -537,6 +539,47 @@ assert.equal(reportBody.summary.clicks, 1);
 assert.equal(reportBody.daily.length, 7);
 assert.equal(reportBody.pages.length, 2);
 await checkJourneys({call,sqlite,env,sessionCookie,testDigest});
+
+// The server counter receives no visitor information and never creates consented visits.
+{
+ const migration = await readFile(new URL("../../migrations/0028_campaign_landings.sql",import.meta.url),"utf8");
+ assert.equal(migration.trim().replaceAll("\r\n","\n"),landingSchema.trim());
+ const url = env.SITE_ORIGIN+"/nl/varlaks?utm_source=facebook&utm_medium=paid_social&utm_campaign=varlaks_leiden_202612&utm_content=svz_";
+ const html = new Response("",{headers:{"content-type":"text/html; charset=utf-8"}});
+ let sends=0;
+ const service = {fetch(request){
+   sends++;
+   assert.deepEqual([...request.headers],[]);
+   assert.equal(request.body,null);
+   assert.match(request.url,/^https:\/\/campaign\.internal\/(landing|check)\/fb_svz26_[0-9-]+$/);
+   return memberWorker.fetch(request,env);
+ }};
+ const visit=(href,headers={},method="GET",response=html)=>recordLanding(new Request(href,{headers,method}),response,service);
+ const report=async()=> (await (await call("/api/members/admin/analytics?days=30",{cookie:sessionCookie})).json()).journeys.campaign;
+ const before=await report();
+ for(const code of ["05","10","13","14","02_07_06","08_09_04","11_03_01"]){
+   await visit(url+code+"&fbclid=secret",{cookie:"declined", "sec-fetch-dest":"document","CF-Connecting-IP":"192.0.2.1","User-Agent":"Mozilla/5.0 [FBAN/FB4A]"});
+   await visit(url+code+"&sv_check=1");
+ }
+ await visit(url+"05");
+ for(const headers of [{rsc:"1"},{"Sec-Purpose":"prefetch"},{purpose:"prerender"},{"next-router-prefetch":"1"},{"sec-fetch-dest":"image"},{"user-agent":"facebookexternalhit/1.1"},{"user-agent":"Googlebot/2.1"}])await visit(url+"05",headers);
+ for(const href of [url+"99",url+"05&utm_content=svz_10",url+"05&_rsc=x",url.replace("paid_social","social")+"05",url.replace(env.SITE_ORIGIN,"https://preview.example")+"05"])await visit(href);
+ await visit(url+"05",{},"HEAD");
+ await visit(url+"05",{},"GET",new Response("",{status:404}));
+ await visit(url+"05",{},"GET",new Response("{}"));
+ assert.equal(sends,15);
+ assert.equal((await call("/api/members/landing/fb_svz26_05",{method:"POST"})).status,404);
+ const after=await report();
+ assert.deepEqual(after.daily,before.daily);
+ assert.equal(after.landings.length,7);
+ for(const row of after.landings){
+   assert.equal(row.landings,row.ad==="fb_svz26_05"?2:1);
+   assert.equal(row.checks,1);
+ }
+ await cleanupLandings(env.DB,new Date(Date.now()+31*86400000));
+ assert.deepEqual((await report()).landings,[]);
+ console.log("Landing totals: all seven codes, reload, QA, bot filters, consent separation and retention passed.");
+}
 if(process.env.CAMPAIGN_BROWSER_ORIGIN) {
   const {checkCampaignBrowser}=await import("./campaign-browser-tests.mjs");
   await checkCampaignBrowser({call,sqlite,sessionCookie});

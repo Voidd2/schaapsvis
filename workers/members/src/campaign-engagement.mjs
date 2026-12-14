@@ -1,3 +1,4 @@
+import { landingReport } from "./landings.mjs";
 import { varlaksAds, varlaksCampaign } from "../../../src/lib/journey-shared.mjs";
 
 // Also support Worker deployments ahead of migrations (see 0027).
@@ -71,5 +72,7 @@ export async function campaignReport(db, since, at) {
     FROM visitor_journeys j JOIN campaign_engagement e ON j.session_hash=e.session_hash
     WHERE j.revoked=0 AND j.started_at>=? AND j.expires_at>? AND j.started_at<=?
     GROUP BY day, j.source ORDER BY day,j.source`).bind(since,at,at).all();
-  return {campaign:varlaksCampaign,since,until:at.slice(0,10),daily:rows.results.filter(r=>varlaksAds.includes(r.ad))};
+  const until = at.slice(0,10);
+  const landings = await landingReport(db,since,until);
+  return {campaign:varlaksCampaign,since,until,landings,daily:rows.results.filter(r=>varlaksAds.includes(r.ad))};
 }

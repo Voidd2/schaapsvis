@@ -1,3 +1,4 @@
+import { collectLanding, cleanupLandings } from "./landings.mjs";
 import { actionEmail, verificationCodeEmail, campaignEmail, accountEmailText, studentDecisionEmail } from "./email-templates.mjs";
 import { validPopupMeasurement, popupExposure, countNewPopupSubscription, popupReport } from "./popup-experiment.mjs";
 import { publicAnalyticsPath, analyticsTarget, analyticsReport, validCampaignMetric, ensureCampaignTable } from "./analytics.mjs";
@@ -2845,6 +2846,7 @@ function routeAppleWalletWebService(pathname) {
 
 const memberWorker = {
   async fetch(request, env, context) {
+    if (request.url.startsWith("https://campaign.internal/")) return collectLanding(request, env);
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/$/, "") || "/";
     const method = request.method.toUpperCase();
@@ -2941,7 +2943,7 @@ const memberWorker = {
     if (env.DB) tasks.push(ensureEngagement(env.DB).then(()=>env.DB.prepare("DELETE FROM campaign_receipts WHERE expires_at<=?").bind(nowIso()).run()));
     if (env.DB) tasks.push(env.DB.prepare("DELETE FROM visitor_journeys WHERE expires_at<=?").bind(nowIso()).run());
     const scheduledAt = new Date(_controller?.scheduledTime || Date.now());
-    if (scheduledAt.getUTCHours() === 2 && scheduledAt.getUTCMinutes() === 0) tasks.push(cleanupAnalytics(env), cleanupSecurityRecords(env));
+    if (scheduledAt.getUTCHours() === 2 && scheduledAt.getUTCMinutes() === 0) tasks.push(cleanupAnalytics(env), cleanupSecurityRecords(env), cleanupLandings(env.DB, scheduledAt));
     if (env.MEMBERS_ENABLED === "on") tasks.push(processNewsletterDeliveries(env), retryStudentDecisions(env));
     context.waitUntil(Promise.allSettled(tasks));
   },

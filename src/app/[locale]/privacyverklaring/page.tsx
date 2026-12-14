@@ -141,6 +141,7 @@ export default async function PrivacyverklaringPage({ params }: { params: Promis
         <section id="emailaanbiedingen"><h2 className="font-display text-2xl font-bold text-slate-900">{c.consent}</h2><p className="mt-3">{c.consentText}</p></section>
         <section id="cookiebeleid" className="space-y-7 scroll-mt-32 md:scroll-mt-48">
           <h2 className="font-display text-2xl font-bold text-slate-900">{cookiePolicyLabel[language]}</h2>
+          <p>{language === "nl" ? "Als u via een VÅRLAKS-advertentie binnenkomt, telt onze server hoe vaak de pagina per advertentie wordt opgevraagd. Hiervoor gebruiken we geen cookies. We bewaren alleen totalen per dag en advertentiecode voor maximaal 30 dagen. Deze telling staat los van uw bezoekgeschiedenis en wordt niet naar Meta gestuurd." : language === "de" ? "Bei Aufrufen über eine VÅRLAKS-Anzeige zählt unser Server die Seitenabrufe pro Anzeige ohne Cookies. Wir speichern nur Summen pro Tag und Anzeigencode für höchstens 30 Tage. Diese Zählung bleibt vom Besuchsverlauf getrennt und wird nicht an Meta gesendet." : "When you arrive through a VÅRLAKS ad, our server counts page requests by ad without cookies. We keep only totals by day and ad code for up to 30 days. These counts are separate from browsing histories and are not sent to Meta."}</p>
           <section id="meta-pixel" className="scroll-mt-36">
             <h3 className="font-display text-xl font-bold text-slate-900">{c.metaTitle}</h3>
             <p className="mt-3">{c.metaInfo}</p>

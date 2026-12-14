@@ -12,42 +12,46 @@ const copy={
   title:"Facebook · VÅRLAKS Leiden",total:"Hele campagne",ad:"Advertentie",from:"Van",to:"Tot en met",reset:"Hele periode",
   labels:["Bezoeken","Gem. actief","E-mail gestart","Nieuw","Conversie","Video gestart","Uitgekeken","Locaties","Routes","WhatsApp","Telefoon"],
   views:["Resultaten","Actieve tijd","Scroll & film","Contact","Alles"],
-  empty:"Geen gemeten bezoeken in deze periode. Alleen bezoeken met toestemming en een herkende advertentielink tellen mee.",
+  landing:"Landingen", consented:"Bezoeken met toestemming", empty:"Geen landingen of gemeten bezoeken in deze periode.",
+  info:"Landingen tellen opgevraagde advertentiepagina’s, ook zonder cookies. Herladen kan meetellen. Bezoektijd en conversie gaan alleen over bezoeken met toestemming.",tests:"Testaanvragen buiten de telling",since:"De landingteller startte op 14 december 2026. Eerdere aanvragen zijn niet opgenomen.",
   note:"Conversie is het percentage bezoeken met minstens één nieuw e-mailadres. Een start telt bij de eerste invoer. Bestaande adressen en herhaalde inschrijvingen tellen niet als nieuw.",
-  help:"Hoe tellen we?",details:"Per bezoek met meettoestemming blijft de eerste advertentie bewaard bij doorklikken in hetzelfde tabblad. Actieve tijd loopt op zichtbare pagina’s tot 30 seconden na activiteit, ook tijdens de film. De tijdgrenzen en scrolldieptes zijn percentages van alle bezoeken. Scroll en film tellen per bezoek op de VÅRLAKS-pagina. Uitgekeken betekent het einde bereikt en minstens 95% afgespeeld. Contactcijfers tellen klikken, ook op vervolgpagina’s. Datums volgen de start van het bezoek in UTC. Maximaal 30 dagen beschikbaar, vanaf de start van deze meting.",
+  help:"Hoe tellen we?",details:"Per bezoek met meettoestemming blijft de eerste advertentie bewaard bij doorklikken in hetzelfde tabblad. Actieve tijd loopt op zichtbare pagina’s tot 30 seconden na activiteit, ook tijdens de film. De tijdgrenzen en scrolldieptes zijn percentages van bezoeken met toestemming. Scroll en film tellen per bezoek op de VÅRLAKS-pagina. Uitgekeken betekent het einde bereikt en minstens 95% afgespeeld. Contactcijfers tellen klikken, ook op vervolgpagina’s. Datums volgen de start van het bezoek in UTC. Maximaal 30 dagen beschikbaar, vanaf de start van deze meting.",
  },
  en:{
   title:"Facebook · VÅRLAKS Leiden",total:"Full campaign",ad:"Ad",from:"From",to:"Through",reset:"Full period",
   labels:["Visits","Avg. active","Email starts","New","Conversion","Video starts","Completed","Locations","Directions","WhatsApp","Phone"],
   views:["Results","Active time","Scroll & video","Contact","All"],
-  empty:"No measured visits in this period. Only consented visits from recognised ad links count.",
+  landing:"Landings", consented:"Consented visits", empty:"No landings or measured visits during this period.",
+  info:"Landings count ad page requests, even without cookies. Reloads may count. Active time and conversion use only consented visits.",tests:"Test requests excluded from totals",since:"Landing counts started on 14 December 2026. Earlier requests are not included.",
   note:"Conversion is the share of visits with at least one new email address. First input counts as a start. Existing addresses and repeat signups do not count as new.",
-  help:"How we count",details:"The first ad is retained across pages in the same tab with consent. Active time counts visible time up to 30 seconds from activity, including video playback. Time thresholds and scroll depth are shares of all visits. Scroll and video count once per visit on the VÅRLAKS page. Completion requires reaching the end and watching at least 95%. Contact counts clicks across pages. Dates use the start of the visit in UTC, up to 30 days since tracking began.",
+  help:"How we count",details:"The first ad is retained across pages in the same tab with consent. Active time counts visible time up to 30 seconds from activity, including video playback. Time thresholds and scroll depth are shares of consented visits. Scroll and video count once per visit on the VÅRLAKS page. Completion requires reaching the end and watching at least 95%. Contact counts clicks across pages. Dates use the start of the visit in UTC, up to 30 days since tracking began.",
  },
  de:{
   title:"Facebook · VÅRLAKS Leiden",total:"Gesamte Kampagne",ad:"Anzeige",from:"Von",to:"Bis einschließlich",reset:"Gesamter Zeitraum",
   labels:["Besuche","Ø aktiv","E-Mail begonnen","Neu","Conversion","Film gestartet","Zu Ende gesehen","Standorte","Routen","WhatsApp","Telefon"],
   views:["Ergebnisse","Aktive Zeit","Scrollen & Film","Kontakt","Alle"],
-  empty:"Keine gemessenen Besuche im Zeitraum. Nur erkannte Anzeigen mit Einwilligung zählen.",
+  landing:"Aufrufe", consented:"Besuche mit Einwilligung", empty:"Keine Aufrufe oder gemessenen Besuche im Zeitraum.",
+  info:"Aufrufe zählen Seitenabrufe über Anzeigen auch ohne Cookies. Erneutes Laden kann mitzählen. Aktive Zeit und Conversion beziehen sich nur auf Besuche mit Einwilligung.",tests:"Nicht mitgezählte Testanfragen",since:"Die Zählung begann am 14. Dezember 2026. Frühere Aufrufe sind nicht enthalten.",
   note:"Conversion ist der Anteil der Besuche mit mindestens einer neuen E-Mail-Adresse. Die erste Eingabe zählt als Beginn. Bestehende Adressen und Wiederholungen zählen nicht als neu.",
-  help:"Wie zählen wir?",details:"Mit Einwilligung bleibt die erste Anzeige im selben Tab beim Seitenwechsel erhalten. Aktive Zeit zählt bei sichtbarer Seite bis 30 Sekunden nach Aktivität, auch bei Filmwiedergabe. Zeitgrenzen und Scrolltiefe sind Anteile aller Besuche. Scrollen und Film zählen einmal pro Besuch der VÅRLAKS-Seite. Filmabschluss erfordert das Ende und mindestens 95 % Wiedergabe. Kontakt zählt Klicks auf allen Folgeseiten. Maßgeblich ist der Besuchsbeginn in UTC, maximal 30 Tage seit Messbeginn.",
+  help:"Wie zählen wir?",details:"Mit Einwilligung bleibt die erste Anzeige im selben Tab beim Seitenwechsel erhalten. Aktive Zeit zählt bei sichtbarer Seite bis 30 Sekunden nach Aktivität, auch bei Filmwiedergabe. Zeitgrenzen und Scrolltiefe sind Anteile der Besuche mit Einwilligung. Scrollen und Film zählen einmal pro Besuch der VÅRLAKS-Seite. Filmabschluss erfordert das Ende und mindestens 95 % Wiedergabe. Kontakt zählt Klicks auf allen Folgeseiten. Maßgeblich ist der Besuchsbeginn in UTC, maximal 30 Tage seit Messbeginn.",
  }
 };
-const fields=["visits","activeMs","starts","signups","converted","played","finished","locations","directions","whatsapp","phone","t10","t30","t60","d25","d50","d75","d100"] as const;
+const fields=["landings","visits","activeMs","starts","signups","converted","played","finished","locations","directions","whatsapp","phone","t10","t30","t60","d25","d50","d75","d100"] as const;
 type Field=typeof fields[number];
 type Counts=Record<Field,number>;
-export type CampaignData={campaign:string;since:string;until:string;daily:(Counts & {day:string;ad:string})[]};
+export type CampaignData={campaign:string;since:string;until:string;landings?:{day:string;ad:string;landings:number;checks:number}[];daily:(Omit<Counts,"landings"> & {day:string;ad:string})[]};
 type Item={key:string;name:string;counts:Counts};
 const views:Field[][]=[
- ["visits","activeMs","starts","signups","converted"],
+ ["landings","visits","activeMs","starts","signups","converted"],
  ["visits","activeMs","t10","t30","t60"],
  ["visits","d25","d50","d75","d100","played","finished"],
  ["visits","locations","directions","whatsapp","phone"],
  [...fields]
 ];
-function sum(rows:Counts[]){
+function sum(rows:CampaignData["daily"],landings:number){
  const result=Object.fromEntries(fields.map(k=>[k,0])) as Counts;
- for(const row of rows) for(const key of fields) result[key]+=row[key];
+ for(const row of rows) for(const key of fields) if(key!=="landings") result[key]+=row[key];
+ result.landings=landings;
  return result;
 }
 const isRate=(key:Field)=>key==="converted" || /^[td]\d/.test(key);
@@ -61,10 +65,14 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
  const [view,setView]=useState(0);
  const [sort,setSort]=useState<{field:Field|"ad";desc:boolean}>({field:"signups",desc:true});
  const daily=data.daily.filter(r=>r.day>=start && r.day<=end);
- const total:Item={name:c.total,key:"",counts:sum(daily)};
- const items=Object.entries(varlaksVariants).map(([key,code])=>({name:names[key]||key,key,counts:sum(daily.filter(r=>r.ad===code))}));
+ const deliveries=(data.landings??[]).filter(r=>r.day>=start&&r.day<=end);
+ const landingCount=(ad?:string)=>deliveries.reduce((n,r)=>(!ad||ad===r.ad)?n+r.landings:n,0);
+ const checks=deliveries.reduce((n,r)=>n+r.checks,0);
+ const checkedAds=new Set(deliveries.filter(r=>r.checks>0).map(r=>r.ad));
+ const total:Item={name:c.total,key:"",counts:sum(daily,landingCount())};
+ const items=Object.entries(varlaksVariants).map(([key,code])=>({name:names[key]||key,key,counts:sum(daily.filter(r=>r.ad===code),landingCount(code))}));
  const columns=views[view];
- const labels=[...c.labels,"> 10 s","> 30 s","> 60 s","↓ 25%","↓ 50%","↓ 75%","↓ 100%"];
+ const labels=[c.landing,c.consented,...c.labels.slice(1),"> 10 s","> 30 s","> 60 s","↓ 25%","↓ 50%","↓ 75%","↓ 100%"];
  const percent=new Intl.NumberFormat(language,{style:"percent",maximumFractionDigits:1});
  const number=new Intl.NumberFormat(language);
  const time=new Intl.NumberFormat(language,{maximumFractionDigits:1});
@@ -106,7 +114,8 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
    <div className="my-4 flex flex-wrap gap-1.5">{c.views.map((label,i)=><button key={i} type="button" aria-pressed={i===view}
      className={"min-h-10 rounded-lg px-3 text-sm font-semibold "+(i===view?"bg-sky-900 text-white":"bg-sky-50 text-sky-900")}
      onClick={()=>{setView(i);if(sort.field!=="ad"&&!views[i].includes(sort.field))setSort({field:views[i][1],desc:true})}}>{label}</button>)}</div>
-   {!total.counts.visits&&<p role="status" className="mb-3 text-sm text-slate-700">{c.empty}</p>}
+   <p className="mb-3 max-w-5xl text-sm text-slate-700">{c.info}</p>
+   {!total.counts.landings&&!total.counts.visits&&<p role="status" className="mb-3 text-sm text-slate-700">{c.empty}</p>}
    <div className="overflow-x-auto rounded-lg border border-sky-100" tabIndex={0} role="region" aria-label={c.title}>
     <table className="w-full border-separate border-spacing-0 text-right text-sm tabular-nums" aria-label={c.title}>
       <thead className="bg-sky-950 text-white"><tr>{header("ad")}{columns.map(header)}</tr></thead>
@@ -119,6 +128,7 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
     </table>
    </div>
    <p className="mt-4 max-w-5xl text-sm text-slate-700">{c.note}</p>
-   <details className="mt-2 text-sm"><summary className="cursor-pointer font-semibold text-sky-900">{c.help}</summary><p className="mt-2 max-w-5xl">{c.details}</p></details>
+   <details className="mt-2 text-sm"><summary className="cursor-pointer font-semibold text-sky-900">{c.help}</summary><p className="mt-2 max-w-5xl">{c.since} {c.details}</p>
+     {checks>0&&<p className="mt-2">{c.tests} · {number.format(checks)} ({checkedAds.size}/{items.length} {language==="nl"?"advertenties":language==="de"?"Anzeigen":"ads"})</p>}</details>
  </section>;
 }
