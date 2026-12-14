@@ -1,3 +1,4 @@
+import { ShopArchive } from "./ShopArchive";
 import { ProductLinks } from "./ProductLinks";
 import { StaticResponsiveImage } from "./StaticResponsiveImage";
 import { BEELD } from "@/lib/beeld";
@@ -75,6 +76,7 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
       </div>}
     </div>
   </div></Sectie>
+  {kind === "viswinkel-leiden" && <ShopArchive locale={locale} />}
   {kind === "viswinkel-leiden" && locatieKaarten}
   {app&&c.steps&&<Sectie grond="zand"><h2 className="text-3xl mb-7">{u.steps}</h2><ol className="grid md:grid-cols-3 gap-8">{c.steps.map(([title,text],i)=><li key={title} className="border-t-2 border-sky-700 pt-5"><p className="kapitaal mb-3">{u.step} {i+1}</p><h3 className="text-xl mb-3">{title}</h3><p>{text}</p></li>)}</ol></Sectie>}
 

@@ -4,7 +4,7 @@ export const CONTENT_DATES: Record<string, string> = {
   "/": "2026-12-04",
   "/ons-verhaal": "2026-12-08T00:29:00+01:00",
   "/viswinkel-voorschoten": "2026-12-08",
-  "/viswinkel-leiden": "2026-12-08T00:29:00+01:00",
+  "/viswinkel-leiden": "2026-12-15",
   "/marktkraam-leiden": "2026-12-06",
   "/too-good-to-go": "2026-12-15",
   "/bezoek-ons": "2026-12-03",
