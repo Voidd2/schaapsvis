@@ -231,7 +231,7 @@ export const products: Product[] = [
   {
     "slug": "tonijnfilet",
     "naam": "Tonijnfilet",
-    "desc": "Verse tonijnfilet (Thunnus albacares) — stevig, rood visvlees met een volle smaak. Lekker gegrild of gebakken. Voor rauwe bereidingen gelden aparte veiligheidsmaatregelen.",
+    "desc": "Onze geelvintonijn van AAA-kwaliteit is stevig en vol van smaak. Voor sushi, sashimi of tartaar selecteren we tonijn die u rauw kunt eten.",
     "categorie": "verse-vis",
     "ingredienten": "Geelvintonijn (Thunnus albacares) [VIS]. Geen toegevoegde stoffen.",
     "bevat": [

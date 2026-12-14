@@ -85,9 +85,9 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Unser VÅRLAKS-Lachs eignet sich für Pfanne, Ofen und Grill. Wählen Sie ein gleichmäßiges Filet für Portionen oder ein größeres Stück zum Teilen. Auf unserer eigenen Lachsseite finden Sie Informationen zu Herkunft und Zertifizierung sowie Ideen zur Zubereitung."
   ], related:["zeekraal","gerookte-zalm-high-seas"] },
   tonijnfilet: { text:[
-    "Tonijnfilet heeft een stevige structuur en laat zich in duidelijke porties snijden. Voor een warme maaltijd passen sesam, sojasaus of gegrilde groenten erbij. Dep het oppervlak droog voor een mooie bakrand. Wilt u een bereiding met rauwe tonijn maken, bespreek dan vooraf met ons of de actuele levering daarvoor geschikt is.",
-    "Tuna fillet has a firm texture and can be cut into individual portions. Sesame, soy sauce and grilled vegetables suit a warm tuna dish. Pat the surface dry before searing. If you plan to serve tuna raw, discuss whether the current supply is suitable with us before buying.",
-    "Thunfischfilet hat eine feste Konsistenz und lässt sich gut portionieren. Sesam, Sojasauce und Grillgemüse passen zu einem warmen Gericht. Vor dem Braten trocken tupfen. Für eine rohe Zubereitung besprechen Sie bitte vor dem Kauf mit uns, ob die aktuelle Lieferung dafür geeignet ist."
+    "Snijd de tonijn voor sashimi dwars op de draad in dunne plakjes en voor tartaar in kleine, gelijkmatige blokjes. Liever een tonijnsteak van de grill? Dep de filet eerst droog voor een mooi bruin korstje. Lekker met sesam en sojasaus.",
+    "For sashimi, slice the tuna thinly across the grain. For tartare, cut it into small, even cubes. Prefer a grilled tuna steak? Pat the fillet dry before grilling for a golden crust. Serve with sesame seeds and soy sauce.",
+    "Schneiden Sie den Thunfisch für Sashimi quer zur Faser in dünne Scheiben und für Tatar in kleine, gleichmäßige Würfel. Lieber ein Thunfischsteak vom Grill? Tupfen Sie das Filet vor dem Grillen trocken, damit es schön bräunt. Dazu passen Sesam und Sojasauce."
   ], related:["zeewiersalade","varlaks-zalm"] },
   "gerookte-zalm-high-seas": { text:[
     "Luxe gerookte zalm is makkelijk te serveren bij ontbijt, brunch of een voorgerecht. Leg de plakjes los op toast of combineer ze met komkommer en roomkaas. Citroen en dille geven frisheid zonder de rooksmaak te overheersen. Wilt u zalm door een warm gerecht mengen, dan zijn onze gerookte zalmsnippers ook een praktische keuze.",
