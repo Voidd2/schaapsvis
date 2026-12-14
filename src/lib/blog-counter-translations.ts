@@ -215,7 +215,7 @@ export const counterTranslations: Record<string,{en:BlogTranslation;de:BlogTrans
         {
           "kop": "Choosing at the counter",
           "alineas": [
-            "Check the batch label for origin and size. Tell us whether you want one oyster per guest as a canapé or a plate of several kinds. Serve shallot vinegar on the side."
+            "Do you prefer a fresh, briny oyster or one with a mild, nutty flavour? Tell us what you like and how many people you’re serving. We’ll help you choose and suggest how many oysters to take home."
           ]
         }
       ]
@@ -234,7 +234,7 @@ export const counterTranslations: Record<string,{en:BlogTranslation;de:BlogTrans
         {
           "kop": "An der Theke wählen",
           "alineas": [
-            "Herkunft und Größe finden Sie auf dem Etikett der Partie. Sagen Sie uns, ob Sie eine Auster pro Gast als Häppchen oder einen Teller mit mehreren Sorten planen. Schalottenessig können Sie separat reichen."
+            "Mögen Sie Austern lieber frisch und leicht salzig oder mild und nussig? Sagen Sie uns, was Ihnen schmeckt und für wie viele Personen Sie planen. Wir helfen Ihnen gern bei der Auswahl und empfehlen Ihnen die passende Anzahl."
           ]
         }
       ]

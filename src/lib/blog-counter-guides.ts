@@ -213,7 +213,7 @@ export const counterGuides: BlogPost[] = [
       {
         "kop": "Zo kiest u aan de toonbank",
         "alineas": [
-          "Bekijk het etiket van de partij voor de herkomst en de maat. Vertel ons of u één oester per gast als hapje wilt serveren of een bord met verschillende oesters. Sjalottenazijn kunt u apart op tafel zetten."
+          "Houdt u van een frisse, zilte smaak of juist van een milde, nootachtige oester? Vertel ons wat u lekker vindt en met hoeveel mensen u bent. We helpen u graag kiezen en adviseren u over de hoeveelheid."
         ]
       }
     ],
