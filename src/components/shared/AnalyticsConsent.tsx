@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { metaChoice, metaConsentKey, metaSection, reportMetaPage } from "@/lib/meta-pageview.mjs";
 import { createPortal } from "react-dom";
 import { routeTarget } from "@/lib/route-links";
 import { usePathname } from "next/navigation";
@@ -22,6 +23,9 @@ const cookieCopy = {
     message: "Mogen we meten hoe u onze website gebruikt en uw bezoek koppelen aan uw nieuwsbriefinschrijving?",
     withdraw: "U kunt uw toestemming altijd intrekken via Cookie-instellingen.",
     personal: "Mijn bezoek delen als ik me inschrijf",
+    marketing: "Facebookadvertenties van Schaap’s via Meta",
+    marketingInfo: "Mag de Meta-pixel aan Meta doorgeven welke openbare rubriek u bekijkt? Meta ontvangt ook uw IP-adres en browsergegevens en kan cookies gebruiken om u onze advertenties te tonen.",
+    allowMarketing: "Ja, voor advertenties",
     error: "Uw keuze kon niet worden bevestigd. Controleer uw verbinding en probeer het opnieuw.",
   },
   en: {
@@ -31,6 +35,9 @@ const cookieCopy = {
     message: "May we measure how you use our website and link your visit to your newsletter signup?",
     withdraw: "You can withdraw your consent at any time in Cookie settings.",
     personal: "Share my visit when I sign up",
+    marketing: "Schaap’s Facebook ads via Meta",
+    marketingInfo: "May the Meta pixel tell Meta which public section you visit? Meta also receives your IP address and browser data and may use cookies to show you our ads.",
+    allowMarketing: "Yes, for advertising",
     error: "Your choice could not be confirmed. Check your connection and try again.",
   },
   de: {
@@ -40,6 +47,9 @@ const cookieCopy = {
     message: "Dürfen wir messen, wie Sie unsere Website nutzen, und Ihren Besuch mit Ihrer Newsletter-Anmeldung verknüpfen?",
     withdraw: "Sie können Ihre Einwilligung jederzeit unter „Cookie-Einstellungen“ widerrufen.",
     personal: "Meinen Besuch bei der Anmeldung teilen",
+    marketing: "Facebook-Werbung von Schaap’s über Meta",
+    marketingInfo: "Darf das Meta-Pixel Meta mitteilen, welchen öffentlichen Bereich Sie besuchen? Meta erhält auch Ihre IP-Adresse und Browserdaten und kann Cookies verwenden, um Ihnen unsere Werbung zu zeigen.",
+    allowMarketing: "Ja, für Werbung",
     error: "Ihre Auswahl konnte nicht bestätigt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   },
 } as const;
@@ -68,12 +78,26 @@ function send(event: "page_view" | "link_click", path: string, target?: string) 
 export function AnalyticsConsent({ locale }: { locale: string }) {
   const pathname = usePathname() ?? `/${locale}`;
   const choice = useSyncExternalStore(subscribeConsent, readConsent, () => "unknown");
+  const marketingChoice = useSyncExternalStore(subscribeConsent, metaChoice, () => "unknown");
+  const lastReported = useRef("");
+  const [marketing,setMarketing] = useState(false);
   const [editing,setEditing] = useState(false);
   const [custom,setCustom] = useState(false);
   const [general,setGeneral] = useState(false);
   const [personal,setPersonal] = useState(false);
   const [busy,setBusy] = useState(false);
   const [failed,setFailed] = useState(false);
+
+  useEffect(() => {
+    if (marketingChoice !== "accepted" || lastReported.current !== pathname) lastReported.current = "";
+    if (marketingChoice !== "accepted") return;
+    const report = () => {
+      if (lastReported.current !== pathname && reportMetaPage(pathname)) lastReported.current = pathname;
+    };
+    report();
+    document.addEventListener("visibilitychange",report);
+    return () => document.removeEventListener("visibilitychange",report);
+  }, [marketingChoice, pathname]);
 
   useEffect(() => {
     if (choice === "declined") revokeJourney();
@@ -118,12 +142,22 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
   const copy = cookieCopy[language];
   const policyPath = `/${language}/privacyverklaring`;
 
-  async function choose(value: "accepted" | "declined", share: boolean) {
+  function chooseMarketing(allow: boolean) {
+    try {
+      window.localStorage.setItem(metaConsentKey, allow ? "accepted" : "declined");
+      window.dispatchEvent(new Event(CONSENT_EVENT));
+    } catch { setFailed(true); }
+  }
+
+  async function choose(value: "accepted" | "declined", share: boolean, ads: boolean) {
     setBusy(true);
     setFailed(false);
     setGeneral(value === "accepted");
     setPersonal(share);
+    setMarketing(ads);
     try {
+      // Apply before any async work, so a later withdrawal in another tab always wins.
+      window.localStorage.setItem(metaConsentKey, ads ? "accepted" : "declined");
       window.localStorage.setItem(CONSENT_KEY, value);
       window.localStorage.setItem("sv-analytics-consent-v1", value);
       if (value === "declined") revokeJourney();
@@ -136,6 +170,7 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
   }
 
   function reopenSettings() {
+    setMarketing(marketingChoice === "accepted");
     setPersonal(sharedVisitVersion() === visitConsentVersion);
     setGeneral(choice === "accepted");
     setFailed(false);
@@ -143,7 +178,9 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
     setEditing(true);
   }
 
-  if ((choice || pathname === policyPath) && !editing && !busy) {
+  // An old analytics grant never grants marketing. Respect previous refusals.
+  const marketingOnly = choice === "accepted" && !marketingChoice && !!metaSection(pathname) && !editing && !busy;
+  if ((choice || pathname === policyPath) && !editing && !busy && !marketingOnly) {
     return <button type="button" onClick={reopenSettings} className="cookie-settings-trigger fixed bottom-3 left-3 z-[79] rounded-full border border-sky-200 bg-white px-4 py-2 text-sm font-semibold text-sky-900 shadow-lg hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 sm:bottom-5 sm:left-5">
       {copy.settings}
     </button>;
@@ -158,7 +195,8 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
     <div className="min-h-0 overflow-y-auto">
       <h2 className="font-display text-xl font-bold text-slate-900">{copy.title}</h2>
       <div className="mt-1 space-y-1 text-sm">
-        <p>{copy.message}</p>
+        {!marketingOnly && <p>{copy.message}</p>}
+        <p>{copy.marketingInfo}</p>
         <p>{copy.withdraw}</p>
       </div>
       {custom && (
@@ -172,14 +210,18 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
               onChange={e => setPersonal(e.target.checked)} />
             {copy.personal}
           </label>
+          <label className="flex min-h-11 items-center gap-2 font-semibold">
+            <input type="checkbox" checked={marketing} onChange={e => setMarketing(e.target.checked)} />
+            {copy.marketing}
+          </label>
         </div>
       )}
       {failed && <p role="alert">{copy.error}</p>}
     </div>
     <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1">
       <div className="grid w-full grid-cols-2 gap-2 sm:w-auto">
-        <button type="button" disabled={busy} className="knop knop-lijn" onClick={() => choose("declined", false)}>{copy.no}</button>
-        <button type="button" disabled={busy} className="knop knop-lijn" onClick={() => custom ? choose(general ? "accepted" : "declined", personal) : choose("accepted", true)}>{custom ? copy.save : copy.yes}</button>
+        <button type="button" disabled={busy} className="knop knop-lijn" onClick={() => marketingOnly ? chooseMarketing(false) : choose("declined", false, false)}>{copy.no}</button>
+        <button type="button" disabled={busy} className="knop knop-lijn" onClick={() => marketingOnly ? chooseMarketing(true) : custom ? choose(general ? "accepted" : "declined", personal, marketing) : choose("accepted", true, true)}>{marketingOnly ? copy.allowMarketing : custom ? copy.save : copy.yes}</button>
       </div>
       {!custom && <button type="button" disabled={busy} className="min-h-8 text-sm underline" onClick={reopenSettings}>{copy.choices}</button>}
       <a className="inline-flex min-h-8 items-center text-sm underline" href={`${policyPath}#cookiebeleid`}

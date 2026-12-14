@@ -9,7 +9,11 @@ const copy = {
   nl: {
     title: "Privacy bij Schaap’s Vishandel",
     description: "Lees welke gegevens Schaap’s Vishandel gebruikt voor uw account, studentenkorting en kortingsmails, hoe lang we ze bewaren en hoe u contact opneemt.",
-    eyebrow: "Bijgewerkt op 24 november 2026",
+    eyebrow: "Bijgewerkt op 14 december 2026",
+    metaTitle: "Facebookadvertenties via de Meta-pixel",
+    metaInfo: "Alleen met uw toestemming melden we bezoeken aan openbare rubrieken aan Meta Platforms Ireland. Uw browser stuurt de rubriek, het tijdstip, uw IP-adres en browsergegevens. Afhankelijk van uw instellingen kan Meta cookies gebruiken en uw bezoek koppelen aan uw Meta-account om u op Facebook advertenties van Schaap’s te tonen. U kunt tot 180 dagen na uw laatste gemelde bezoek in onze advertentiedoelgroep blijven.",
+    metaChoice: "Wij delen via deze pixel geen formuliergegevens, e-mailadressen, bestelgegevens of bezoeken aan uw account. Uw browser bewaart uw keuze lokaal. U kunt weigeren en de website gewoon gebruiken. Via Cookie-instellingen kunt u uw toestemming intrekken. Dan stoppen nieuwe meldingen. Eerdere meldingen worden daarmee niet automatisch verwijderd.",
+    metaLink: "Privacybeleid van Meta",
     visitTitle:"Uw bezoek delen bij inschrijving",
     visitText:"Na uw keuze onthoudt dit tabblad maximaal twintig openbare pagina’s. Alleen bij een nieuwe inschrijving voor kortingsmails koppelen we ze aan het e-mailadres dat u invult, samen met het IP-adres bij inschrijving en de plaats die onze hostingprovider Cloudflare daarbij schat. Een mobiel netwerk of VPN kan een andere plaats aangeven. We gebruiken deze gegevens om te begrijpen welke producten belangstelling wekken en uit welke plaatsen inschrijvingen komen. Tijdens dit bezoek kunnen tot dertig minuten na de inschrijving nieuwe openbare pagina’s worden toegevoegd. Alleen bevoegde beheerders kunnen het overzicht bekijken. We bewaren het maximaal dertig dagen vanaf uw keuze. Kies op deze browser ‘Weigeren’ of zet de aparte keuze uit en sla op om de gegevens te wissen. Dat kan ook via uw privacyverzoek of bij afmelding van de kortingsmails. De keuze is vrijwillig.",
     intro: "U kunt de website zonder account bekijken. Hieronder leest u welke gegevens wij gebruiken als u een studentenpas aanvraagt of u aanmeldt voor kortingsmails.",
@@ -39,7 +43,11 @@ const copy = {
   en: {
     title: "Privacy at Schaap’s Vishandel",
     description: "Learn how Schaap’s Vishandel uses information for accounts, student discounts and marketing emails, how long we keep it and how to contact us.",
-    eyebrow: "Updated 24 November 2026",
+    eyebrow: "Updated 14 December 2026",
+    metaTitle: "Facebook ads via the Meta pixel",
+    metaInfo: "Only with your consent do we report visits to public sections to Meta Platforms Ireland. Your browser sends the section, time, IP address and browser information. Depending on your settings, Meta may use cookies and link the visit to your Meta account to show you ads from Schaap’s on Facebook. You may remain in our advertising audience for up to 180 days after your last reported visit.",
+    metaChoice: "The pixel excludes form data, email addresses, order details and account visits. Your browser stores your choice locally. You can decline and use the website as usual. Withdraw consent in Cookie settings to stop new reports. This does not automatically erase earlier reports.",
+    metaLink: "Meta privacy policy",
     visitTitle:"Sharing your visit when you sign up",
     visitText:"Your tab remembers up to twenty public pages after you opt in. On a new discount email signup we link these pages to the email you enter, your signup IP address and the approximate city provided by our host Cloudflare. Mobile networks and VPNs may show another city. We use this to understand product interest and where signups come from. Public pages may be added during this visit for up to thirty minutes after signup. Only authorised administrators can view the record. It expires within thirty days of your choice. Reject in this browser’s cookie settings, or turn off this choice and save, to erase it. You may also request erasure or unsubscribe from offers. Sharing is optional.",
     intro: "You can browse the website without an account. Below we explain which data we use when you apply for a student pass or sign up for discount emails.",
@@ -69,7 +77,11 @@ const copy = {
   de: {
     title: "Datenschutz bei Schaap’s Vishandel",
     description: "So verarbeitet Schaap’s Vishandel Daten für Konten, Studentenrabatte und Angebotsmails. Lesen Sie mehr über die Speicherdauer und Ihre Kontaktmöglichkeiten.",
-    eyebrow: "Aktualisiert am 24. November 2026",
+    eyebrow: "Aktualisiert am 14. Dezember 2026",
+    metaTitle: "Facebook-Werbung über das Meta-Pixel",
+    metaInfo: "Nur mit Ihrer Einwilligung melden wir Besuche öffentlicher Bereiche an Meta Platforms Ireland. Ihr Browser übermittelt den Bereich, den Zeitpunkt, Ihre IP-Adresse und Browserdaten. Je nach Ihren Einstellungen kann Meta Cookies verwenden und den Besuch mit Ihrem Meta-Konto verknüpfen, um Ihnen auf Facebook Werbung von Schaap’s zu zeigen. Sie können bis zu 180 Tage nach Ihrem letzten gemeldeten Besuch in unserer Werbezielgruppe bleiben.",
+    metaChoice: "Über das Pixel übermitteln wir keine Formulardaten, E-Mail-Adressen, Bestelldaten oder Besuche in Ihrem Kontobereich. Ihr Browser speichert Ihre Auswahl lokal. Sie können ablehnen und die Website wie gewohnt nutzen. Ein Widerruf in den Cookie-Einstellungen stoppt weitere Meldungen. Frühere Meldungen werden dadurch nicht automatisch gelöscht.",
+    metaLink: "Datenschutzrichtlinie von Meta",
     visitTitle:"Besuch bei der Anmeldung teilen",
     visitText:"Nach der Einwilligung merkt sich dieser Tab bis zu zwanzig öffentliche Seiten. Bei einer neuen Anmeldung für Angebotsmails verknüpfen wir die Seiten mit der angegebenen E-Mail-Adresse, der IP-Adresse bei Anmeldung und dem vom Hostinganbieter Cloudflare geschätzten Ort. Bei Mobilfunk oder VPN kann ein anderer Ort angezeigt werden. Damit möchten wir das Interesse an Produkten und die regionale Herkunft der Anmeldungen verstehen. Bis zu dreißig Minuten nach der Anmeldung können weitere öffentliche Seiten dieses Besuchs hinzukommen. Nur berechtigte Administratoren haben Zugriff. Das Protokoll verfällt spätestens dreißig Tage nach Ihrer Einwilligung. Mit ‘Ablehnen’ oder durch Abwählen und Speichern in den Cookie-Einstellungen dieses Browsers löschen Sie die Daten. Das geht auch per Löschanfrage oder durch Abmelden von den Angebotsmails.",
     intro: "Sie können die Website ohne Konto besuchen. Hier erfahren Sie, welche Daten wir nutzen, wenn Sie einen Studentenpass beantragen oder Rabatt-E-Mails abonnieren.",
@@ -129,6 +141,12 @@ export default async function PrivacyverklaringPage({ params }: { params: Promis
         <section id="emailaanbiedingen"><h2 className="font-display text-2xl font-bold text-slate-900">{c.consent}</h2><p className="mt-3">{c.consentText}</p></section>
         <section id="cookiebeleid" className="space-y-7 scroll-mt-32 md:scroll-mt-48">
           <h2 className="font-display text-2xl font-bold text-slate-900">{cookiePolicyLabel[language]}</h2>
+          <section id="meta-pixel" className="scroll-mt-36">
+            <h3 className="font-display text-xl font-bold text-slate-900">{c.metaTitle}</h3>
+            <p className="mt-3">{c.metaInfo}</p>
+            <p className="mt-3">{c.metaChoice}</p>
+            <a className="mt-3 inline-block font-semibold text-sky-800 underline" href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">{c.metaLink} ↗</a>
+          </section>
           <section id="inschrijfbezoek" className="scroll-mt-36">
             <h3 className="font-display text-xl font-bold text-slate-900">{c.visitTitle}</h3>
             <p className="mt-3">{notice.signup} {notice.linking} {notice.retention}</p>

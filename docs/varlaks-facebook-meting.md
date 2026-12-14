@@ -1,6 +1,8 @@
 # Facebook en VÅRLAKS
 
-Het afgeschermde rapport staat op /nl/beheer/overzicht#facebook-varlaks. Het gebruikt dezelfde meetkeuze, IP-uitsluiting en tabbladsessie als de bezoekstatistieken. Geen Meta Pixel of koppeling aan de e-maillijst. Inschrijving en afzonderlijk toestemming geven voor een persoonlijk bezoekoverzicht blijven onafhankelijk.
+Het afgeschermde rapport staat op /nl/beheer/overzicht#facebook-varlaks. Het gebruikt dezelfde meetkeuze, IP-uitsluiting en tabbladsessie als de bezoekstatistieken. Dit rapport gebruikt geen Meta-pixel en heeft geen koppeling aan de e-maillijst. Inschrijving en afzonderlijk toestemming geven voor een persoonlijk bezoekoverzicht blijven onafhankelijk.
+
+De aparte marketingkeuze in Cookie-instellingen regelt de doelgroep ‘SV | Websitebezoekers | 180D’. Alleen na toestemming stuurt de browser een PageView via de afbeeldingspixel op het live domein. Alleen de taal en openbare rubriek gaan in de pagina-URL mee. De pixel ontvangt geen formulierwaarden, URL-parameters, fragmenten of nieuwsbriefgegevens. Intrekken stopt volgende meldingen. Controleer de afscherming lokaal met `node scripts/check-meta-consent.mjs` en daadwerkelijke ontvangst in Meta Gebeurtenisbeheer.
 
 ## Herkomst en meetregels
 
