@@ -420,10 +420,10 @@ export const receptenPraktisch: Recept[] = [
   },
   {
     slug: "vissoep-rouille-croutons",
-    bijgewerkt: "2026-10-27",
+    bijgewerkt: "2026-12-15",
     hoofdproduct: "vissoep",
     title: "Rijke vissoep met rouille en croutons",
-    subtitle: "Onze huisgemaakte vissoep, opgediend zoals in Frankrijk",
+    subtitle: "In onze viswinkel aan de Herenstraat 48 in Leiden vindt u verschillende vissoepen. Elke week wisselen we de smaken.",
     tijd: "15 min",
     moeilijkheid: "Makkelijk",
     tags: ["Snel", "Makkelijk", "Bijzonder"],
@@ -431,7 +431,7 @@ export const receptenPraktisch: Recept[] = [
     seizoen: "Jaarrond — op z'n best in herfst en winter",
     fotoLabel: "Vissoep met croutons en rouille",
     vanSchaap: [
-      "1 liter bereide vissoep — vraag naar beschikbaarheid",
+      "1 liter bereide vissoep",
       "200 g rauwe kabeljauwblokjes (optioneel)",
     ],
     vanSupermarkt: [
@@ -448,7 +448,7 @@ export const receptenPraktisch: Recept[] = [
       "Rooster plakjes stokbrood circa 5 minuten in een voorverwarmde oven van 200°C.",
       "Verdeel de soep over vier kommen. Serveer met brood, saus en kaas.",
     ],
-    verhaal: "Begin met bereide vissoep. De broodcroutons, knoflookmayonaise in rouillestijl en kaas maken er een eenvoudig voorgerecht voor vier personen van.",
+    verhaal: "Kies bij ons in de winkel uw favoriete vissoep. Bestrijk het geroosterde stokbrood met de rouille en strooi er wat geraspte kaas over. Leg het brood vlak voor het serveren op de soep, dan blijft het lekker knapperig.",
     seoKeywords: "vissoep recept, vissoep rouille, vissoep serveren",
     keuken: "Frans geïnspireerd",
   },

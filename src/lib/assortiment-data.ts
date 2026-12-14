@@ -231,7 +231,7 @@ export const products: Product[] = [
   {
     "slug": "tonijnfilet",
     "naam": "Tonijnfilet",
-    "desc": "Onze geelvintonijn van AAA-kwaliteit is stevig en vol van smaak. Voor sushi, sashimi of tartaar selecteren we tonijn die u rauw kunt eten.",
+    "desc": "Onze geelvintonijn van AAA-kwaliteit is stevig en vol van smaak. U kunt de filet rauw eten als sashimi, in sushi of als tonijntartaar.",
     "categorie": "verse-vis",
     "ingredienten": "Geelvintonijn (Thunnus albacares) [VIS]. Geen toegevoegde stoffen.",
     "bevat": [
@@ -366,7 +366,7 @@ export const products: Product[] = [
   {
     "slug": "creuse-oesters",
     "naam": "Creuse oesters",
-    "desc": "Franse creuse oesters (Crassostrea gigas) — zout, fris en romig van smaak. Verkrijgbaar per dozijn. De maat kan per levering verschillen.",
+    "desc": "Bij de eerste hap proeft u de zee. Onze Franse creuses zijn fris en zilt, met een romige afdronk. Lekker puur of met een paar druppels citroen. Verkrijgbaar per dozijn.",
     "categorie": "schaal-schelp",
     "ingredienten": "Oesters (Crassostrea gigas) [WEEKDIEREN].",
     "bevat": [
@@ -560,10 +560,9 @@ export const products: Product[] = [
   },
   {
     "slug": "fine-de-claire-oesters",
-    "naam": "Fine de claire-oesters",
-    "desc": "Franse Fine de Claire oesters (Crassostrea gigas) uit Marennes-Oléron, IGP-beschermd. Mild en licht nootachtig — rijpen na in de kleirijke claires. Per dozijn.",
+    "naam": "Fine de Claire-oesters",
+    "desc": "Onze Fines de Claire uit het Franse Marennes-Oléron smaken mild en licht nootachtig. Proef de eerste oester eens puur, dan komt die subtiele smaak mooi naar voren. Verkrijgbaar per dozijn.",
     "categorie": "schaal-schelp",
-    "badge": "IGP",
     "ingredienten": "Oesters (Crassostrea gigas) [WEEKDIEREN].",
     "bevat": [
       "WEEKDIEREN"

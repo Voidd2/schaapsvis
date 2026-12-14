@@ -140,9 +140,9 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Ein Muscheltopf mit Zwiebel, Lauch und Sellerie ist eine klassische Zubereitung. Verwenden Sie einen großen Topf, dessen Inhalt sich beim Kochen durchschütteln lässt. Brot oder Pommes und eine Sauce ergänzen die Mahlzeit. Fragen Sie vorher nach Lieferung und passender Menge."
   ], related:["gebakken-mosselen","kokkels"] },
   "creuse-oesters": { text:[
-    "Creuse oesters passen bij een voorgerecht of een feestelijk moment aan tafel. Leg ze bij het serveren stevig neer, zodat het vocht in de schelp blijft. Citroen of sjalottenazijn kunt u apart aanbieden; zo kiest iedereen zelf hoeveel smaak hij toevoegt. Geef bij aankoop aan hoeveel personen mee-eten en of u hulp bij het openen nodig heeft.",
-    "Cupped oysters suit a starter or a special occasion. Position them securely when serving to retain their liquor. Offer lemon or shallot vinegar separately so everyone can season to taste. Tell us how many people you are serving and whether you need advice on opening them.",
-    "Felsenaustern passen als Vorspeise oder zu einem besonderen Anlass. Beim Servieren stabil hinlegen, damit die Flüssigkeit in der Schale bleibt. Zitrone oder Schalottenessig separat anbieten. Nennen Sie uns die Personenzahl und fragen Sie gern nach Tipps zum Öffnen."
+    "Eet u de oesters pas later? Dan raden we aan ze zelf vlak voor het serveren te openen. Vindt u dat lastig? Vraag ons gerust om ze alvast een stukje te openen. Thuis hoeft u dan alleen nog een klein zetje te geven en blijft er meer oestervocht in de schelp.",
+    "Serving the oysters later? We recommend opening them yourself just before serving. If you find that tricky, ask us to loosen the shells for you. Then it only takes a gentle nudge to open them at home, keeping more of the oyster liquor in the shell.",
+    "Möchten Sie die Austern erst später essen? Dann empfehlen wir Ihnen, sie erst kurz vor dem Servieren selbst zu öffnen. Fällt Ihnen das schwer? Auf Wunsch öffnen wir die Schalen für Sie einen Spalt. Zu Hause genügt dann ein kleiner Schubs und mehr von der Flüssigkeit bleibt in der Schale."
   ], related:["fine-de-claire-oesters","coquilles"] },
   kokkels: { text:[
     "Kokkels geven pasta of een visgerecht een zilte smaak. Bereid ze met knoflook, peterselie en een kleine hoeveelheid kookvocht. Het vocht uit de schelpen is ook bruikbaar voor de saus. Ze zijn soms in de winkel beschikbaar en anders op aanvraag; neem op tijd contact op als u een gerecht met kokkels plant.",
@@ -215,9 +215,9 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Räucherlachsstücke lassen sich leicht in einem Gericht verteilen. Geben Sie sie erst zum Schluss zu Pasta oder Rührei, damit sie nicht unnötig lange mitgaren. Auch für Salat oder Toast geeignet. Für größere Scheiben zum Anrichten wählen Sie unseren feinen Räucherlachs."
   ], related:["gerookte-zalm-high-seas","zalmsalade"] },
   "fine-de-claire-oesters": { text:[
-    "Fine de Claire is een specifieke keuze binnen het oesteraanbod. Wilt u juist deze oesters, vraag dan vooraf welke variant beschikbaar is; creuse oesters hebben we altijd. Serveer met citroen of een beetje sjalottenazijn apart. Voor een proeverij kunt u met ons bespreken hoeveel oesters u wilt en wat past bij de rest van uw menu.",
-    "Fine de Claire is a specific choice within the oyster range. Ask ahead if you want this variety; cupped oysters are always stocked. Offer lemon or shallot vinegar separately. For a tasting, discuss the number of oysters and the rest of your menu with us.",
-    "Fine de Claire ist eine bestimmte Auswahl innerhalb des Austernangebots. Fragen Sie vorher nach dieser Sorte; Felsenaustern haben wir immer. Zitrone oder Schalottenessig separat servieren. Für eine Verkostung besprechen wir gern die gewünschte Anzahl und Ihr übriges Menü."
+    "Eet u de oesters pas later? Dan raden we aan ze zelf vlak voor het serveren te openen. Vindt u dat lastig? Vraag ons gerust om ze alvast een stukje te openen. Thuis hoeft u dan alleen nog een klein zetje te geven en blijft er meer oestervocht in de schelp.",
+    "Serving the oysters later? We recommend opening them yourself just before serving. If you find that tricky, ask us to loosen the shells for you. Then it only takes a gentle nudge to open them at home, keeping more of the oyster liquor in the shell.",
+    "Möchten Sie die Austern erst später essen? Dann empfehlen wir Ihnen, sie erst kurz vor dem Servieren selbst zu öffnen. Fällt Ihnen das schwer? Auf Wunsch öffnen wir die Schalen für Sie einen Spalt. Zu Hause genügt dann ein kleiner Schubs und mehr von der Flüssigkeit bleibt in der Schale."
   ], related:["creuse-oesters","coquilles"] },
   garnalenkroketten: { text:[
     "Garnalenkroketten combineren een krokante buitenkant met een zachte vulling. Ze passen als warme snack, als voorgerecht met een salade of bij de lunch. Serveer kort na het bakken en leg saus apart, zodat de korst knapperig blijft. Wilt u garnalen in een koud gerecht gebruiken, bekijk dan onze Hollandse of Noorse garnalen.",

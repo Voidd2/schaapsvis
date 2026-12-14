@@ -116,14 +116,14 @@ const RANGE: Record<string, RangeCopy> = {
     de: "Diese Miesmuscheln werden in den Gewässern Zeelands gezüchtet, einer bekannten niederländischen Muschelregion.",
   },
   "creuse-oesters": {
-    nl: "Creuse-oesters zijn Japanse oesters die in Europese kustwateren worden gekweekt; de naam zegt op zichzelf niet waar een specifieke partij is gekweekt.",
-    en: "Cupped oysters are Pacific oysters farmed in European coastal waters; the name alone does not identify where a particular batch was grown.",
-    de: "Felsenaustern sind Pazifische Austern, die in europäischen Küstengewässern gezüchtet werden; der Name allein verrät nicht den Ort einer bestimmten Partie.",
+    nl: "Onze creuses komen uit Frankrijk. De naam ‘creuse’ verwijst naar de diepe, komvormige schelp.",
+    en: "Our creuse oysters come from France. The name ‘creuse’ refers to their deep, cupped shell.",
+    de: "Unsere Creuse-Austern kommen aus Frankreich. Der Name „Creuse“ bezieht sich auf die tiefe, gewölbte Schale.",
   },
   "fine-de-claire-oesters": {
-    nl: "Fine de Claire-oesters rijpen in de claires van Marennes-Oléron aan de Franse Atlantische kust.",
-    en: "Fine de Claire oysters are matured in the claires of Marennes-Oléron on the French Atlantic coast.",
-    de: "Fine-de-Claire-Austern reifen in den Claires von Marennes-Oléron an der französischen Atlantikküste.",
+    nl: "Onze Fines de Claire komen uit Marennes-Oléron aan de Franse Atlantische kust.",
+    en: "Our Fines de Claire come from Marennes-Oléron on the French Atlantic coast.",
+    de: "Unsere Fines de Claire stammen aus Marennes-Oléron an der französischen Atlantikküste.",
   },
   kokkels: {
     nl: "De gewone kokkel leeft in ondiepe zand- en slikgebieden langs de Europese Atlantische kust en in de Noordzee.",

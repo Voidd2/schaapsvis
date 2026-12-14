@@ -45,7 +45,7 @@ export default async function RecipeDetail({params}:Props){
  if(!raw)notFound();
  const r=localizeRecipe(raw,locale),c=recipeCopy(locale),image=localizedRecipeImage(r),contact=bestelContact(locale);
  const fish = raw.hoofdproduct ? getProduct(raw.hoofdproduct) : undefined;
- const inRegularRange = fish && productAvailability(fish, locale).regular;
+ const inRegularRange = fish && (fish.beschikbaar === "shop-only" || productAvailability(fish, locale).regular);
  const fishLink = inRegularRange ? { label: c.hours, href: `/${locale}/bezoek-ons` } : contact;
  const schema=recipeSchema(r, {
    url: `${BEDRIJF.domein}/${locale}/recepten/${slug}`, origin: BEDRIJF.domein,
@@ -62,7 +62,6 @@ export default async function RecipeDetail({params}:Props){
  <div className="mb-10"><p className="kapitaal mb-2">{c.counter}</p><blockquote className="citaat">{r.verhaal}</blockquote></div>
  <h2 id="bereiding" className="text-[1.6rem] mb-6 scroll-mt-32">{c.method}</h2><p className="mb-6 text-sm leading-relaxed">{r.porties&&`${locale==="en"?"Original method for":locale==="de"?"Grundrezept für":"Bereiding van het basisrecept voor"} ${r.porties} ${c.people}. `}{c.timing}</p>
  <ol className="border-t border-sky-100">{r.bereidingswijze.map((step,i)=><li key={i} id={`stap-${i+1}`} className="scroll-mt-32 grid grid-cols-[2.5rem_1fr] gap-x-4 py-4 border-b border-sky-100"><span className="text-xl" style={{color:"var(--navy)"}}>{i+1}</span><p className="leading-relaxed">{step}</p></li>)}</ol>
- <aside className="mt-8 rounded-xl p-5" style={{background:"var(--linen)"}}><h3 className="mb-2 text-lg">{c.safe}</h3><p className="text-sm leading-relaxed">{r.veiligheid??c.safety}</p><a className="inline-block mt-3 text-sm underline underline-offset-4" href="https://www.voedingscentrum.nl/nl/thema/5xveilig/vis.aspx" target="_blank" rel="noopener noreferrer">{c.source}</a><p className="mt-4 text-sm leading-relaxed">{c.pregnancy}</p><a className="inline-block mt-2 text-sm underline underline-offset-4" href="https://www.voedingscentrum.nl/encyclopedie/vis.aspx" target="_blank" rel="noopener noreferrer">{c.pregnancyLink}</a></aside>
  <p className="mt-8 text-sm"><span className="kapitaal">{recipeLabel(r.moeilijkheid,locale)}</span> {recipeDifficultyNote(r.moeilijkheid,locale)}</p>
  {r.bijgewerkt && <EditorialDate date={r.bijgewerkt} locale={locale} />}
  </div><div>
