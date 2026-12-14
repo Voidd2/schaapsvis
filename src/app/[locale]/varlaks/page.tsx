@@ -87,13 +87,12 @@ export default async function VarlaksPage({ params }: Props) {
           <StaticResponsiveImage src={base+"zalmfilet-1200.webp"} width={1200} height={836} alt={c.fileAlt} sizes="(max-width:740px) 57vw, 710px" loading="lazy" />
         </div>
         <div className={s.columns}>
-          <div className={s.prose}>
+          <div>
             <p className={s.kicker}>{c.quality}</p><h2>{c.welfareTitle}</h2>
+          </div>
+          <div className={s.prose}>
             <p>{c.farming}</p><p>{c.care}</p>
             <a href="#certificaten" className={s.textLink}>{c.proofs} ↓</a>
-          </div>
-          <div className={s.prose}><h2>{c.cutTitle}</h2><p>{c.cut}</p><p>{c.service}</p>
-            <a href={whatsapp} className={s.textLink} target="_blank" rel="noopener noreferrer">{c.chat} ↗</a>
           </div>
         </div>
       </div>
@@ -114,6 +113,16 @@ export default async function VarlaksPage({ params }: Props) {
         ))}
       </div>
     </div>
+    <VarlaksLocations locale={lang}/>
+    <section className={s.contact} id="contact-zalm">
+      <div className={s.wrap}>
+        <div><h2>{c.contact}</h2><p>{c.contactText}</p></div>
+        <div className={s.actions}>
+          <a href={whatsapp} className={s.primary} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden />{c.chat}</a>
+          <a href={"tel:"+BEDRIJF.telefoon.e164} className={s.outline}><Phone size={17} aria-hidden />{c.call} · {BEDRIJF.telefoon.weergave}</a>
+        </div>
+      </div>
+    </section>
     <section className={s.wrap+" "+s.history}>
       <ArchiveSlideshow label={c.archive} controls={c.controls}>
         <StaticResponsiveImage src={BEELD.historie2000.bestand} alt={c.personAlt} width={1600} height={1329} sizes="(max-width:900px) 88vw, 570px" loading="lazy" />
@@ -123,16 +132,6 @@ export default async function VarlaksPage({ params }: Props) {
         <p className={s.kicker}>{c.since}</p><h2>{c.choice}</h2>
         <p>{c.personal}</p><p>{c.vision}</p>
         <Link className={s.textLink} href={prefix+"/ons-verhaal"}>{c.history} →</Link>
-      </div>
-    </section>
-    <VarlaksLocations locale={lang}/>
-    <section className={s.contact} id="contact-zalm">
-      <div className={s.wrap}>
-        <div><h2>{c.contact}</h2><p>{c.contactText}</p></div>
-        <div className={s.actions}>
-          <a href={whatsapp} className={s.primary} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden />{c.chat}</a>
-          <a href={"tel:"+BEDRIJF.telefoon.e164} className={s.outline}><Phone size={17} aria-hidden />{c.call} · {BEDRIJF.telefoon.weergave}</a>
-        </div>
       </div>
     </section>
     <section className={s.faq} aria-labelledby="varlaks-questions">

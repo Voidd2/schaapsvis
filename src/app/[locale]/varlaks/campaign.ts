@@ -24,9 +24,6 @@ export const campaign = {
     farming: "In de koude, heldere fjorden van Noord-Noorwegen krijgt onze zalm volop ruimte om te zwemmen. Daar groeit hij in zijn eigen tempo op. Dat geeft de filet zijn stevige structuur.",
     care: "De families achter VÅRLAKS brengen hun zalm groot zonder antibiotica. Ze houden de gezondheid van de vissen en de kwaliteit van het water nauwlettend in de gaten.",
     proofs: "Bekijk de certificaten van onze leverancier",
-    cutTitle: "Vers van het mes",
-    cut: "Bij onze toonbank in Leiden en Voorschoten kiest u zelf uw stuk zalm. We snijden de filet voor u op het gewenste gewicht.",
-    service: "Wilt u een heel stuk of liever losse porties? Geef uw voorkeur door, dan leggen we de zalm voor u klaar.",
     credit: "Bron",
     underwater: {
       label: "Onder water",
@@ -93,9 +90,6 @@ export const campaign = {
     farming: "In the cold, clear fjords of northern Norway, our salmon have plenty of space to swim. They grow at their own pace, giving the fillet its firm texture.",
     care: "The families behind VÅRLAKS raise their salmon without antibiotics and keep a close eye on fish health and water quality.",
     proofs: "View our supplier’s certificates",
-    cutTitle: "Freshly cut to order",
-    cut: "Choose your piece of salmon at our counters in Leiden and Voorschoten. We’ll cut the fillet to your preferred weight.",
-    service: "Would you like one large piece or individual portions? Let us know and we’ll set it aside for you.",
     credit: "Source",
     underwater: {
       label: "Under water",
@@ -162,9 +156,6 @@ export const campaign = {
     farming: "In den kalten, klaren Fjorden Nordnorwegens haben die Lachse viel Platz zum Schwimmen. Sie wachsen in ihrem eigenen Tempo. So bekommt das Filet seine feste Struktur.",
     care: "Die Familienbetriebe von VÅRLAKS ziehen ihre Lachse ohne Antibiotika auf. Sie achten auf die Gesundheit der Fische und die Wasserqualität.",
     proofs: "Zertifikate unseres Lieferanten ansehen",
-    cutTitle: "Frisch für Sie geschnitten",
-    cut: "An unseren Fischtheken in Leiden und Voorschoten wählen Sie Ihr Stück Lachs aus. Wir schneiden das Filet nach Ihrem Wunschgewicht zu.",
-    service: "Möchten Sie ein großes Stück oder einzelne Portionen? Sagen Sie uns Bescheid, dann legen wir den Lachs für Sie zurück.",
     credit: "Quelle",
     underwater: {
       label: "Unter Wasser",
