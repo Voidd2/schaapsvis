@@ -79,5 +79,5 @@ export const CONTENT_DATES: Record<string, string> = {
   "/assortiment/gebakken-ansjovis": "2026-12-01",
   "/assortiment/zeekraal": "2026-12-01",
   "/studentenkorting": "2026-12-01",
-  "/blog": "2026-12-08",
+  "/blog": "2026-12-15",
 };

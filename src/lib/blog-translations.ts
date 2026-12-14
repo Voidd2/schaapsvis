@@ -5,7 +5,70 @@ export type BlogTranslation={title:string;excerpt:string;photo:string;sections:B
 export const BLOG_TRANSLATIONS:Record<string,{en:BlogTranslation;de:BlogTranslation}>={
  [fridayLunch.slug]: fridayLunchTranslations,
  ...counterTranslations,
-...{"visgeschenk-geven-koelen-en-afhalen": {"en": {"title": "Giving a seafood gift: from collection to the fridge", "excerpt": "Plan a chilled seafood gift for family, colleagues or partners: contents, transport, handover and storage.", "photo": "Example of Schaap’s gift packaging", "sections": [{"kop": "Start with the recipient", "alineas": ["A seafood gift should suit the time when it will be eaten. First check preferences, allergies and whether a fridge will be available on arrival. A surprise package left on a desk for hours is not a good choice for chilled fish."]}, {"kop": "Agree contents and collection together", "alineas": ["Tell us the number of recipients, your budget and preferred collection date. Discuss whether you want one large gift or individual packages. At Schaap’s we confirm contents, packaging and price personally. Gift photos are examples; an enquiry is not yet an order."]}, {"kop": "Keep the journey short and cold", "alineas": ["Bring an insulated bag with ice packs and take the package straight to a fridge at 4°C. Do not leave it in the car or on a warm reception table. Give the recipient the use-by date and storage advice, which may differ by product."]}, {"kop": "For a team, agree a handover time", "alineas": ["Choose a clear handover time so everyone can take their gift away chilled. Label each package for its recipient and retain the original product information. If someone will arrive much later, discuss another collection time or a suitable alternative first."]}, {"kop": "Allergies and vulnerable guests", "alineas": ["Fish, crustaceans, molluscs and sauces can contain different allergens. Check the precise contents before choosing a package. Raw and cold-smoked fish are unsuitable for some people, including during pregnancy. Mention this in advance so we can discuss an appropriate choice."]}]}, "de": {"title": "Ein Fischgeschenk geben: von der Abholung bis zum Kühlschrank", "excerpt": "So planen Sie ein gekühltes Fischgeschenk für Familie, Kollegen oder Geschäftspartner: Inhalt, Transport, Übergabe und Lagerung.", "photo": "Beispiel einer Schaap’s-Geschenkverpackung", "sections": [{"kop": "Beim Empfänger anfangen", "alineas": ["Ein Fischgeschenk sollte zum Zeitpunkt passen, an dem es gegessen wird. Klären Sie Vorlieben, Allergien und ob bei der Ankunft ein Kühlschrank verfügbar ist. Ein Überraschungspaket, das stundenlang auf dem Schreibtisch steht, eignet sich nicht für gekühlten Fisch."]}, {"kop": "Inhalt und Abholung gemeinsam abstimmen", "alineas": ["Nennen Sie Empfängerzahl, Budget und gewünschten Abholtermin. Besprechen Sie auch, ob Sie ein großes Geschenk oder einzelne Pakete wünschen. Bei Schaap’s bestätigen wir Inhalt, Verpackung und Preis persönlich. Geschenkfotos sind Beispiele; eine Anfrage ist noch keine Bestellung."]}, {"kop": "Den Transport kurz und kühl halten", "alineas": ["Bringen Sie eine Kühltasche mit Kühlakkus mit und legen Sie das Paket direkt in einen Kühlschrank bei 4°C. Lassen Sie es nicht im Auto oder auf einem warmen Empfangstisch stehen. Geben Sie Verbrauchsdatum und Lagerhinweise weiter; diese können je nach Produkt abweichen."]}, {"kop": "Für Teams einen Übergabetermin vereinbaren", "alineas": ["Vereinbaren Sie eine klare Übergabezeit, damit alle ihr Paket sofort gekühlt mitnehmen können. Kennzeichnen Sie die Pakete und bewahren Sie die ursprünglichen Produktinformationen auf. Kommt jemand deutlich später, besprechen Sie vorher einen anderen Abholtermin oder eine passende Alternative."]}, {"kop": "Allergien und empfindliche Gäste", "alineas": ["Fisch, Krebstiere, Weichtiere und Saucen können unterschiedliche Allergene enthalten. Prüfen Sie die genaue Zusammensetzung vor der Auswahl. Roher und kalt geräucherter Fisch eignen sich nicht für alle, unter anderem während der Schwangerschaft. Nennen Sie dies vorab, damit wir eine passende Auswahl besprechen können."]}]}}},
+ "visgeschenk-geven-koelen-en-afhalen": {
+   "en": {
+     "title": "A side of smoked salmon or caviar as a gift?",
+     "excerpt": "A whole side of smoked salmon for a family brunch or a tin of caviar for two? At Schaap’s in Leiden, we can help you choose a gift for the occasion.",
+     "photo": "Smoked salmon on bread with dill",
+     "sections": [
+       {
+         "kop": "For someone who loves hosting",
+         "alineas": [
+           "Getting together for a family brunch on Sunday? Bring your host a whole side of smoked salmon. Add a basket of bread, some lemon and a few sprigs of dill for a festive centrepiece."
+         ]
+       },
+       {
+         "kop": "How to serve a side of smoked salmon",
+         "alineas": [
+           "Lay the salmon on a long board or platter. Loosen a few slices at one end so the first guest can help themselves. Set out a bowl of cream cheese with chives. A slice of crusty baguette brings out the delicate smoky flavour."
+         ]
+       },
+       {
+         "kop": "Caviar for a celebration for two",
+         "alineas": [
+           "A tin of caviar makes a lovely birthday or anniversary gift. Include a few blinis. A dab of crème fraîche and a small spoonful of caviar turn them into a festive bite in minutes."
+         ]
+       },
+       {
+         "kop": "Visit our fish shop in Leiden",
+         "alineas": [
+           "You’ll find us at Herenstraat 48. Tell us how many people you’re serving and when you’d like to collect your salmon or caviar. We can advise on quantities and prices. You can also reach us on WhatsApp."
+         ]
+       }
+     ]
+   },
+   "de": {
+     "title": "Eine Seite Räucherlachs oder Kaviar verschenken?",
+     "excerpt": "Eine ganze Seite Räucherlachs für den Familienbrunch oder eine Dose Kaviar für zwei? Bei Schaap’s in Leiden helfen wir Ihnen bei der Auswahl.",
+     "photo": "Räucherlachs auf Brot mit Dill",
+     "sections": [
+       {
+         "kop": "Für alle, die gern Gäste haben",
+         "alineas": [
+           "Kommt am Sonntag die ganze Familie zum Brunch zusammen? Bringen Sie Ihren Gastgebern eine ganze Seite Räucherlachs mit. Mit einem Brotkorb, etwas Zitrone und ein paar Zweigen Dill ist der Tisch gleich festlich gedeckt."
+         ]
+       },
+       {
+         "kop": "So servieren Sie eine ganze Seite Räucherlachs",
+         "alineas": [
+           "Legen Sie den Lachs auf ein langes Brett oder eine Platte. Lösen Sie an einem Ende schon ein paar Scheiben, damit sich der erste Gast leicht bedienen kann. Stellen Sie eine Schale Frischkäse mit Schnittlauch dazu. Auf knusprigem Baguette kommt das feine Raucharoma besonders gut zur Geltung."
+         ]
+       },
+       {
+         "kop": "Kaviar für einen besonderen Abend zu zweit",
+         "alineas": [
+           "Eine Dose Kaviar ist ein schönes Geschenk zum Geburtstag oder Jahrestag. Schenken Sie ein paar Blinis dazu. Mit etwas Crème fraîche und einem kleinen Löffel Kaviar zaubern Sie in wenigen Minuten einen festlichen Happen."
+         ]
+       },
+       {
+         "kop": "Besuchen Sie unser Fischgeschäft in Leiden",
+         "alineas": [
+           "Sie finden uns in der Herenstraat 48. Sagen Sie uns, für wie viele Personen Sie planen und wann Sie den Lachs oder Kaviar abholen möchten. Wir beraten Sie gern zu Mengen und Preisen. Sie erreichen uns auch per WhatsApp."
+         ]
+       }
+     ]
+   }
+ },
  "verse-vis-bewaren-en-bereiden-tips": {
  en:{title:"Storing and preparing fresh fish: tips from the fishmonger",excerpt:"Fresh fish needs careful handling. Practical advice on transport, refrigeration, freezing and cooking your purchase.",photo:"Fresh cod fillet to keep chilled and cook",sections:[{alineas:["Fresh fish needs careful transport, refrigeration and preparation. Always follow the storage advice given at purchase and the information on the packaging."]},{kop:"Freshness and safety are different",alineas:["Smell and appearance help assess quality but do not prove fish is safe.","If fish smells unpleasant or you are unsure how it was stored, do not eat it; ask for advice."]},{kop:"Refrigerating fish",alineas:["Transport fish in a cool bag and refrigerate it promptly at 4°C in a covered container. Preferably eat unpackaged fresh fish on the day of purchase.","Respect the use-by date. Keep raw fish separate from ready-to-eat food; harmful bacteria are not always visible or detectable by smell."]},{kop:"Freezing and thawing",alineas:["Ask whether the product is suitable for home freezing and whether it has already been thawed. Wrap securely and follow the product’s advice.","Thaw covered in the fridge, not on the worktop. Previous freezing alone does not establish suitability for eating raw."]},{kop:"Check that fish is cooked through",alineas:["Use clean utensils and prevent cross-contamination. Cook raw fish thoroughly; time alone does not prove it is done.","The time needed depends on thickness and cooking method. Ask us for advice for your fillet."]},{kop:"Extra care for vulnerable groups",alineas:["Pregnant people, young children, older people and those with weakened immunity should avoid raw fish and smoked fish that has not been thoroughly heated. Separate advice on fish species also applies during pregnancy.","Read the Dutch Nutrition Centre’s guidance or discuss personal questions with a qualified health professional."]}]},
  de:{title:"Frischen Fisch lagern und zubereiten: Tipps vom Fischhändler",excerpt:"Frischer Fisch braucht sorgfältigen Umgang. Praktische Tipps zu Transport, Kühlung, Einfrieren und Zubereitung Ihres Einkaufs.",photo:"Frisches Kabeljaufilet zum gekühlten Lagern und Zubereiten",sections:[{alineas:["Frischer Fisch braucht sorgfältigen Transport, Kühlung und Zubereitung. Beachten Sie immer die beim Kauf erhaltenen Lagerhinweise und die Verpackungsinformationen."]},{kop:"Frische und Sicherheit sind verschieden",alineas:["Geruch und Aussehen helfen bei der Qualitätsbeurteilung, beweisen aber nicht, dass Fisch sicher ist.","Riecht der Fisch unangenehm oder sind Sie unsicher über die Lagerung? Essen Sie ihn nicht und fragen Sie nach Rat."]},{kop:"Fisch im Kühlschrank lagern",alineas:["Fisch in einer Kühltasche transportieren und zu Hause sofort abgedeckt bei 4°C kühlen. Unverpackten frischen Fisch möglichst am Kauftag essen.","Das Verbrauchsdatum beachten. Rohen Fisch von verzehrfertigen Speisen trennen; krankmachende Bakterien sind nicht immer sichtbar oder zu riechen."]},{kop:"Einfrieren und Auftauen",alineas:["Fragen Sie, ob sich das Produkt zum Einfrieren zu Hause eignet und ob es bereits aufgetaut wurde. Gut verpacken und den Produkthinweisen folgen.","Abgedeckt im Kühlschrank auftauen, nicht auf der Arbeitsplatte. Früheres Einfrieren allein beweist keine Eignung für rohen Verzehr."]},{kop:"Garheit prüfen",alineas:["Sauberes Küchenzubehör verwenden und Kreuzkontamination vermeiden. Rohen Fisch vollständig durchgaren; die Zeit allein beweist keine Garheit.","Die nötige Zeit hängt von Dicke und Zubereitung ab. Fragen Sie uns nach Rat für Ihr Filet."]},{kop:"Besondere Vorsicht für gefährdete Gruppen",alineas:["Schwangere, kleine Kinder, ältere Menschen und Menschen mit geschwächtem Immunsystem sollten rohen und nicht vollständig erhitzten Räucherfisch meiden. Für Schwangere gelten zusätzlich eigene Empfehlungen zu Fischarten.","Lesen Sie die Hinweise des niederländischen Ernährungszentrums oder besprechen Sie persönliche Fragen mit einer qualifizierten Gesundheitsfachkraft."]}]}

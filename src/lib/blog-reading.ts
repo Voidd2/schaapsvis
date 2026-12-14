@@ -3,8 +3,8 @@ import type { BlogPost } from "./blog";
 // Editorial choices, rather than matching every occurrence of a keyword.
 const topics = [
   ["welke-vis-voor-gourmet", "hoeveel-vis-per-persoon", "vis-op-rooster-of-in-pakketje"],
-  ["bijgerechten-bij-een-koude-visschaal", "vissalade-op-toast", "visschaal-borrel-voorschoten", "visgeschenk-geven-koelen-en-afhalen"],
-  ["gravad-lax-koudgerookte-warmgerookte-zalm", "echt-gerookte-vis-vs-kunstmatige-rooksmaak", "zalm-bakken-pan-of-oven"],
+  ["bijgerechten-bij-een-koude-visschaal", "vissalade-op-toast", "visschaal-borrel-voorschoten"],
+  ["visgeschenk-geven-koelen-en-afhalen", "gravad-lax-koudgerookte-warmgerookte-zalm", "echt-gerookte-vis-vs-kunstmatige-rooksmaak", "zalm-bakken-pan-of-oven"],
   ["hele-schol-of-scholfilet", "vis-kiezen-voor-vissoep", "verse-vis-bewaren-en-bereiden-tips"],
   ["creuse-fine-de-claire-oester-etiket", "viskalender-welke-vis-in-welk-seizoen", "hollandse-nieuwe-waarom-juni-haring-anders-smaakt", "de-echte-hollandse-garnaal"],
   ["kibbeling-voorschoten-vrijdag", "kibbeling-vs-lekkerbek-het-verschil", "vis-avondeten-voorschoten", "vrijdaglunch-voorschoten-broodje-vis"],
@@ -39,6 +39,7 @@ const targets: Record<string, ContextLink> = {
   markt: { href: "/marktkraam-leiden", terms: [["Botermarkt", "Aalmarkt"], ["Botermarkt", "Aalmarkt"], ["Botermarkt", "Aalmarkt"]] },
 };
 const selections: Record<string, string[]> = {
+  "visgeschenk-geven-koelen-en-afhalen": ["rookzalm"],
   "vrijdaglunch-voorschoten-broodje-vis": ["haringbroodje", "rookzalm", "garnalen", "winkel"],
   "welke-vis-voor-gourmet": ["kabeljauw"],
   "gravad-lax-koudgerookte-warmgerookte-zalm": ["gravad"],
