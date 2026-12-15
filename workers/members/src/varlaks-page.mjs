@@ -45,8 +45,9 @@ export async function pageReport(db, since, at) {
     SUM(p.active_ms>=10000) AS t10, SUM(p.active_ms>=30000) AS t30, SUM(p.active_ms>=60000) AS t60,
     SUM(p.depth>=25) AS d25, SUM(p.depth>=50) AS d50, SUM(p.depth>=75) AS d75, SUM(p.depth>=100) AS d100,
     ${sections.join(", ")}, SUM(p.played) AS played, SUM(p.whatsapp) AS whatsapp,
-    SUM(p.signup_started) AS starts, SUM(p.new_signups) AS signups, SUM(p.new_signups>0) AS converted
+    SUM(COALESCE(f.on_varlaks,0)) AS fieldClicks, SUM(p.signup_started) AS starts, SUM(p.new_signups) AS signups, SUM(p.new_signups>0) AS converted
     FROM varlaks_page_visits p JOIN visitor_journeys j ON p.session_hash=j.session_hash
+    LEFT JOIN newsletter_field_clicks f ON f.session_hash=j.session_hash
     WHERE j.revoked=0 AND p.first_seen>=? AND p.first_seen<=? AND j.expires_at>?
     GROUP BY 1,2 ORDER BY visits DESC`).bind(since,at,at).all();
   return result.results;

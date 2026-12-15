@@ -10,39 +10,39 @@ const names:Record<string,string> = {
 const copy={
  nl:{
   title:"Facebook · VÅRLAKS Leiden",total:"Hele campagne",ad:"Advertentie",from:"Van",to:"Tot en met",reset:"Hele periode",
-  labels:["Bezoeken","Gem. actief","E-mail gestart","Nieuw","Conversie","Video gestart","Uitgekeken","Locaties","Routes","WhatsApp","Telefoon"],
+  labels:["Bezoeken","Gem. actief","E-mailveld aangeklikt","E-mail gestart","Nieuw","Conversie","Video gestart","Uitgekeken","Locaties","Routes","WhatsApp","Telefoon"],
   views:["Resultaten","Actieve tijd","Scroll & film","Contact","Alles"],
   landing:"Landingen", consented:"Bezoeken met toestemming", empty:"Geen landingen of gemeten bezoeken in deze periode.",
-  info:"Landingen tellen opgevraagde advertentiepagina’s, ook zonder cookies. Herladen kan meetellen. Bezoektijd en conversie gaan alleen over bezoeken met toestemming.",tests:"Testaanvragen buiten de telling",since:"De landingteller startte op 14 december 2026. Eerdere aanvragen zijn niet opgenomen.",
-  note:"Conversie is het percentage bezoeken met minstens één nieuw e-mailadres. Een start telt bij de eerste invoer. Bestaande adressen en herhaalde inschrijvingen tellen niet als nieuw.",
+  info:"Landingen tellen opgevraagde advertentiepagina’s, ook zonder cookies. Herladen kan meetellen. Bezoektijd, klikken en e-mailstappen meten we alleen met toestemming.",tests:"Testaanvragen buiten de telling",since:"De landingteller startte op 14 december 2026. Eerdere aanvragen zijn niet opgenomen.",
+  note:"Conversie is het percentage bezoeken met minstens één nieuw e-mailadres. Per gemeten bezoek tellen we één klik of tik op het e-mailveld. De eerste invoer telt als start. Bestaande adressen en herhaalde inschrijvingen tellen niet als nieuw.",
   help:"Hoe tellen we?",details:"Per bezoek met meettoestemming blijft de eerste advertentie bewaard bij doorklikken in hetzelfde tabblad. Actieve tijd loopt op zichtbare pagina’s tot 30 seconden na activiteit, ook tijdens de film. De tijdgrenzen en scrolldieptes zijn percentages van bezoeken met toestemming. Scroll en film tellen per bezoek op de VÅRLAKS-pagina. Uitgekeken betekent het einde bereikt en minstens 95% afgespeeld. Contactcijfers tellen klikken, ook op vervolgpagina’s. Datums volgen de start van het bezoek in UTC. Maximaal 30 dagen beschikbaar, vanaf de start van deze meting.",
  },
  en:{
   title:"Facebook · VÅRLAKS Leiden",total:"Full campaign",ad:"Ad",from:"From",to:"Through",reset:"Full period",
-  labels:["Visits","Avg. active","Email starts","New","Conversion","Video starts","Completed","Locations","Directions","WhatsApp","Phone"],
+  labels:["Visits","Avg. active","Email field clicked","Email starts","New","Conversion","Video starts","Completed","Locations","Directions","WhatsApp","Phone"],
   views:["Results","Active time","Scroll & video","Contact","All"],
   landing:"Landings", consented:"Consented visits", empty:"No landings or measured visits during this period.",
-  info:"Landings count ad page requests, even without cookies. Reloads may count. Active time and conversion use only consented visits.",tests:"Test requests excluded from totals",since:"Landing counts started on 14 December 2026. Earlier requests are not included.",
-  note:"Conversion is the share of visits with at least one new email address. First input counts as a start. Existing addresses and repeat signups do not count as new.",
+  info:"Landings count ad page requests, even without cookies. Reloads may count. We measure time, clicks and signup steps only with consent.",tests:"Test requests excluded from totals",since:"Landing counts started on 14 December 2026. Earlier requests are not included.",
+  note:"Conversion is the share of visits with at least one new email address. We count one click or tap on the email field per measured visit. First input counts as a start. Existing addresses and repeat signups do not count as new.",
   help:"How we count",details:"The first ad is retained across pages in the same tab with consent. Active time counts visible time up to 30 seconds from activity, including video playback. Time thresholds and scroll depth are shares of consented visits. Scroll and video count once per visit on the VÅRLAKS page. Completion requires reaching the end and watching at least 95%. Contact counts clicks across pages. Dates use the start of the visit in UTC, up to 30 days since tracking began.",
  },
  de:{
   title:"Facebook · VÅRLAKS Leiden",total:"Gesamte Kampagne",ad:"Anzeige",from:"Von",to:"Bis einschließlich",reset:"Gesamter Zeitraum",
-  labels:["Besuche","Ø aktiv","E-Mail begonnen","Neu","Conversion","Film gestartet","Zu Ende gesehen","Standorte","Routen","WhatsApp","Telefon"],
+  labels:["Besuche","Ø aktiv","E-Mail-Feld angeklickt","E-Mail begonnen","Neu","Conversion","Film gestartet","Zu Ende gesehen","Standorte","Routen","WhatsApp","Telefon"],
   views:["Ergebnisse","Aktive Zeit","Scrollen & Film","Kontakt","Alle"],
   landing:"Aufrufe", consented:"Besuche mit Einwilligung", empty:"Keine Aufrufe oder gemessenen Besuche im Zeitraum.",
-  info:"Aufrufe zählen Seitenabrufe über Anzeigen auch ohne Cookies. Erneutes Laden kann mitzählen. Aktive Zeit und Conversion beziehen sich nur auf Besuche mit Einwilligung.",tests:"Nicht mitgezählte Testanfragen",since:"Die Zählung begann am 14. Dezember 2026. Frühere Aufrufe sind nicht enthalten.",
-  note:"Conversion ist der Anteil der Besuche mit mindestens einer neuen E-Mail-Adresse. Die erste Eingabe zählt als Beginn. Bestehende Adressen und Wiederholungen zählen nicht als neu.",
+  info:"Aufrufe zählen Seitenabrufe über Anzeigen auch ohne Cookies. Erneutes Laden kann mitzählen. Besuchsdauer, Klicks und Anmeldeschritte messen wir nur mit Einwilligung.",tests:"Nicht mitgezählte Testanfragen",since:"Die Zählung begann am 14. Dezember 2026. Frühere Aufrufe sind nicht enthalten.",
+  note:"Conversion ist der Anteil der Besuche mit mindestens einer neuen E-Mail-Adresse. Pro gemessenem Besuch zählt ein Klick oder Tippen auf das E-Mail-Feld. Die erste Eingabe zählt als Beginn. Bestehende Adressen und Wiederholungen zählen nicht als neu.",
   help:"Wie zählen wir?",details:"Mit Einwilligung bleibt die erste Anzeige im selben Tab beim Seitenwechsel erhalten. Aktive Zeit zählt bei sichtbarer Seite bis 30 Sekunden nach Aktivität, auch bei Filmwiedergabe. Zeitgrenzen und Scrolltiefe sind Anteile der Besuche mit Einwilligung. Scrollen und Film zählen einmal pro Besuch der VÅRLAKS-Seite. Filmabschluss erfordert das Ende und mindestens 95 % Wiedergabe. Kontakt zählt Klicks auf allen Folgeseiten. Maßgeblich ist der Besuchsbeginn in UTC, maximal 30 Tage seit Messbeginn.",
  }
 };
-const fields=["landings","visits","activeMs","starts","signups","converted","played","finished","locations","directions","whatsapp","phone","t10","t30","t60","d25","d50","d75","d100"] as const;
+const fields=["landings","visits","activeMs","fieldClicks","starts","signups","converted","played","finished","locations","directions","whatsapp","phone","t10","t30","t60","d25","d50","d75","d100"] as const;
 type Field=typeof fields[number];
 type Counts=Record<Field,number>;
 export type CampaignData={campaign:string;since:string;until:string;landings?:{day:string;ad:string;landings:number;checks:number}[];daily:(Omit<Counts,"landings"> & {day:string;ad:string})[]};
 type Item={key:string;name:string;counts:Counts};
 const views:Field[][]=[
- ["landings","visits","activeMs","starts","signups","converted"],
+ ["landings","visits","activeMs","fieldClicks","starts","signups","converted"],
  ["visits","activeMs","t10","t30","t60"],
  ["visits","d25","d50","d75","d100","played","finished"],
  ["visits","locations","directions","whatsapp","phone"],
@@ -50,7 +50,7 @@ const views:Field[][]=[
 ];
 function sum(rows:CampaignData["daily"],landings:number){
  const result=Object.fromEntries(fields.map(k=>[k,0])) as Counts;
- for(const row of rows) for(const key of fields) if(key!=="landings") result[key]+=row[key];
+ for(const row of rows) for(const key of fields) if(key!=="landings") result[key]+=row[key] ?? 0;
  result.landings=landings;
  return result;
 }
@@ -77,6 +77,7 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
  const number=new Intl.NumberFormat(language);
  const time=new Intl.NumberFormat(language,{maximumFractionDigits:1});
  function format(r:Counts,key:Field){
+   if (!r.visits && (key==="fieldClicks" || key==="starts" || key==="signups")) return "—";
    const v=value(r,key);
    if(v===null) return "—";
    if(key==="activeMs") return time.format(v/1000)+" s";

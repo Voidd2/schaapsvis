@@ -23,6 +23,14 @@ export async function storeJourney(env, hash, body, now = new Date(), receiptHas
     await ensureEngagement(env.DB);
     const batch = [visit, ...engagementStatements(env.DB,hash,s,at,receiptHash),
       ...pageStatements(env.DB,hash,s,at,body.pageReceipt===true ? receiptHash : null)];
+    // One row per visit, including when a later click is on VÅRLAKS itself.
+    if (s.fieldClicked || s.varlaks?.fieldClicked) {
+      batch.push(env.DB.prepare(`INSERT INTO newsletter_field_clicks(session_hash,on_varlaks)
+        SELECT session_hash,? FROM visitor_journeys
+        WHERE session_hash=? AND revoked=0 AND expires_at>? AND source=? AND seq>=?
+        ON CONFLICT(session_hash) DO UPDATE SET on_varlaks=MAX(on_varlaks,excluded.on_varlaks)`)
+        .bind(s.varlaks?.fieldClicked ? 1 : 0,hash,at,s.source,s.seq));
+    }
     if (receiptHash) batch.push(env.DB.prepare("DELETE FROM campaign_receipts WHERE receipt_hash=?").bind(receiptHash));
     await env.DB.batch(batch);
   } else await visit.run();
@@ -36,6 +44,7 @@ export async function forgetJourney(env, hash, now = new Date()) {
     VALUES (?,?,?,?,1) ON CONFLICT(session_hash) DO UPDATE SET revoked=1,source='',landing='',last_page='',pages='[]',
     views=0,clicks=0,visible_ms=0,email_entered=0,draft_saved=0,region_selected=0,subscribed=0,signup_error=0,contact=0`)
     .bind(hash,now.toISOString(),now.toISOString(),new Date(+now+30*86400000).toISOString()),
+    env.DB.prepare("DELETE FROM newsletter_field_clicks WHERE session_hash=?").bind(hash),
     env.DB.prepare("DELETE FROM campaign_engagement WHERE session_hash=?").bind(hash),
     env.DB.prepare("DELETE FROM varlaks_page_visits WHERE session_hash=?").bind(hash)]);
 }

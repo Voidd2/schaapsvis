@@ -53,7 +53,6 @@ export default async function VarlaksPage({ params }: Props) {
         </div>
       </div>
     </header>
-    <div id="varlaks-consent" className={s.consent} />
     <section id="ontdek" className={s.facts}>
       <div className={s.wrap}>
         <h2>{c.factsTitle}</h2>

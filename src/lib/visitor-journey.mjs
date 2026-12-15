@@ -175,13 +175,26 @@ export function observeJourney(path) {
   const visibility=()=>{elapsed();visible=document.visibilityState==="visible";if(visible)activity();send(!visible);};
   const hide=()=>{elapsed();visible=false;send(true);};
   const show=()=>{visible=document.visibilityState==="visible";clockAt=Date.now();activity();send();};
+  const emailField=field=>field instanceof HTMLInputElement && field.name==="email" &&
+    field.type==="email" && field.closest("form[data-newsletter-form]");
   const input=event=>{
     const field=event.target;
-    if(field instanceof HTMLInputElement && field.name==="email" && field.type==="email" && field.value && field.closest("form[data-newsletter-form]")) {
+    if(emailField(field) && field.value) {
       recordJourneyStep(field.validity.valid ? "emailEntered" : "signupStarted");
     }
   };
   const click=event=>{
+    if (emailField(event.target)) {
+      const s=getSession();
+      if (!s || s.excluded) return;
+      const onPage=isVarlaks(currentPath);
+      if (!onPage && !varlaksAds.includes(s.source)) return;
+      if (s.fieldClicked && (!onPage || s.varlaks.fieldClicked)) return;
+      if (onPage) s.varlaks.fieldClicked=true;
+      s.fieldClicked=true;
+      send();
+      return;
+    }
     const anchor=event.target instanceof Element ? event.target.closest("a[href]") : null;
     if(!anchor) return;
     const s=getSession();if(!s)return;

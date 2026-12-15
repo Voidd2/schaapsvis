@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { allowsPopupAnalytics, popupHeadline, recordPopupStage, type PopupExperiment, type PopupMeasurement, type PopupVariant } from "@/lib/discount-popup";
+import { scheduleDiscountOffer } from "@/lib/discount-offer-timing.mjs";
 import { X } from "lucide-react";
 import { DiscountSignup } from "@/components/shared/DiscountSignup";
 import { discountSignupCopy } from "@/lib/discount-signup";
@@ -49,34 +50,13 @@ function OfferDialog({ locale, experiment }: { locale: string; experiment: Popup
   useEffect(() => {
     const element = dialog.current;
     if (!element || alreadyShown(experiment)) return;
-    let timer = 0;
-
-    function schedule() {
-      window.clearTimeout(timer);
-      if (document.hidden || alreadyShown(experiment)) return;
-      timer = window.setTimeout(() => {
-        if (!element?.isConnected || document.hidden || alreadyShown(experiment)) return;
-        const film = document.querySelector("#film iframe")?.getBoundingClientRect();
-        if (document.fullscreenElement || document.querySelector('dialog[open], .cookie-choice-banner:focus-within, .cookie-choice-banner:hover, .cookie-choice-banner[data-customizing], .cookie-choice-banner[aria-busy="true"]') ||
-            (film && film.bottom > 0 && film.top < innerHeight) ||
-            document.activeElement?.matches("input, textarea, select, #film button")) {
-          schedule();
-          return;
-        }
-        setVariant(randomVariant(experiment));
-        measurement.current = null;
-        setOpen(true);
-        shownInSession.add(experiment);
-        try { localStorage.setItem(`sv-${experiment}-discount-shown-at`, String(Date.now())); } catch { /* Still once per page session. */ }
-      }, 12000);
-    }
-
-    schedule();
-    document.addEventListener("visibilitychange", schedule);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("visibilitychange", schedule);
-    };
+    return scheduleDiscountOffer(experiment === "varlaks", () => element.isConnected && !alreadyShown(experiment), () => {
+      setVariant(randomVariant(experiment));
+      measurement.current = null;
+      setOpen(true);
+      shownInSession.add(experiment);
+      try { localStorage.setItem(`sv-${experiment}-discount-shown-at`, String(Date.now())); } catch { /* Once per session. */ }
+    });
   }, [experiment]);
 
   useEffect(() => {

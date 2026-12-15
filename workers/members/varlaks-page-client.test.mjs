@@ -1,3 +1,4 @@
+import { scheduleDiscountOffer } from "../../src/lib/discount-offer-timing.mjs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { analyticsConsentKey } from "../../src/lib/journey-shared.mjs";
@@ -55,12 +56,18 @@ test("VÅRLAKS counts only visible page time and on-page actions in a consented 
   recordFilmOrScroll("scroll-25");
   const dispatch=(name,target)=>document.dispatchEvent(Object.defineProperty(new Event(name),"target",{value:target}));
   dispatch("click",new Anchor());
+  dispatch("click",new Email());
+  const afterClick=hits.length;
+  assert.equal(hits.at(-1).varlaks.fieldClicked,true);
+  assert.equal(hits.at(-1).varlaks.signupStarted,false);
+  dispatch("click",new Email());
+  assert.equal(hits.length,afterClick);
   dispatch("input",new Email());
   assert.equal(campaignSignup().consent,true);
   recordJourneyStep("subscribed",crypto.randomUUID());
   const end=hits.at(-1);
   assert.equal(end.pageReceipt,true);
-  assert.deepEqual(end.varlaks,{visibleMs:44000,activeMs:34000,depth:50,sections:["order"],signupStarted:true,whatsapp:true,played:false,narrow:true});
+  assert.deepEqual(end.varlaks,{visibleMs:44000,activeMs:34000,depth:50,sections:["order"],fieldClicked:true,signupStarted:true,whatsapp:true,played:false,narrow:true});
   assert.equal(end.visibleMs,56000);
   stop();
   location.pathname="/nl";
@@ -73,4 +80,35 @@ test("VÅRLAKS counts only visible page time and on-page actions in a consented 
   stop=observeJourney(location.pathname);
   assert.equal(hits.at(-1).varlaks.visibleMs,44000);
   assert.equal(hits.at(-1).id,end.id);
+});
+
+test("Only VÅRLAKS opens at six seconds or 25% depth, with priority for cookie choices and the film", t => {
+  t.mock.timers.enable({apis:["setTimeout"]});
+  let shown=0, bottom=240, banner=false, video=false;
+  const win=Object.assign(new EventTarget(),{innerHeight:200,setTimeout,clearTimeout});
+  const doc=Object.assign(new EventTarget(),{
+    hidden:false,
+    getElementById:()=>({getBoundingClientRect:()=>({top:win.innerHeight-bottom, height:1000})}),
+    querySelector:selector=>selector==="#film iframe" ?
+      (video ? {getBoundingClientRect:()=>({top:30,bottom:400})} : null) : banner,
+  });
+  globalThis.window=win;
+  globalThis.document=doc;
+  t.after(()=>{delete globalThis.window;delete globalThis.document;});
+  const start=(isVarlaks=true)=>scheduleDiscountOffer(isVarlaks,()=>true,()=>shown++);
+  const scroll=()=>win.dispatchEvent(new Event("scroll"));
+  const tick=ms=>t.mock.timers.tick(ms);
+  start();
+  tick(5999);scroll();assert.equal(shown,0);
+  tick(1);assert.equal(shown,1);
+  start();
+  bottom=250;scroll();scroll();assert.equal(shown,2);
+  tick(6000);assert.equal(shown,2);
+  banner=true;
+  start();scroll();tick(6000);assert.equal(shown,2);
+  banner=false;video=true;tick(750);assert.equal(shown,2);
+  video=false;tick(750);assert.equal(shown,3);
+  start(false);scroll();tick(6000);assert.equal(shown,3);
+  tick(6000);assert.equal(shown,4);
+  const cancel=start();cancel();scroll();tick(6000);assert.equal(shown,4);
 });

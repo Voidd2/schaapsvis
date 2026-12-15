@@ -109,7 +109,12 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
   for (const [i,code] of codes.entries()) {
     const source=visitCategory(tagged+"svz_"+code,"",origin);
     const id=crypto.randomUUID();ids.push(id);
-    const start={...base,id,source,signupStarted:true,subscribed:true,new_signups:99};
+    const tap={...base,id,source,fieldClicked:true};
+    assert.equal((await post(tap)).status,202);
+    await post(tap);
+    const clicked=(await dayRows()).find(r=>r.ad===source);
+    assert.deepEqual([clicked.fieldClicks,clicked.starts,clicked.signups],[1,0,0]);
+    const start={...tap,seq:2,signupStarted:true,subscribed:true,new_signups:99};
     assert.equal((await post(start)).status,202);
     const final={...start,seq:3,pages:["/nl/varlaks","/nl/nieuwsbrief"],lastPage:"/nl/nieuwsbrief",views:2,
       activeMs:times[i],visibleMs:90000,depth:[0,25,50,75,100,100,25][i],played:i>1,finished:i>4,locations:i,directions:2,phone:1,whatsapp:3};
@@ -121,7 +126,7 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
     assert.ok(duplicate,"do not reveal subscription status");
     await post({...final,seq:4,receipt:duplicate});
     const row=(await dayRows()).find(r=>r.ad===source);
-    assert.equal(row.visits,1);assert.equal(row.signups,1);assert.equal(row.converted,1);
+    assert.equal(row.visits,1);assert.equal(row.fieldClicks,1);assert.equal(row.signups,1);assert.equal(row.converted,1);
     assert.equal(row.activeMs,times[i]);assert.equal(row.starts,1);
     for(const n of [10,30,60]) assert.equal(row["t"+n],+(times[i]>n*1000));
     for(const n of [25,50,75,100]) assert.equal(row["d"+n],+(final.depth>=n));
@@ -134,7 +139,7 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
   const pageId=crypto.randomUUID();
   const visit={...base,id:pageId,source:"google",pages:["/nl","/en/varlaks"],views:2,lastPage:"/en/varlaks",
     visibleMs:65000,varlaks:{narrow:true,visibleMs:42100,activeMs:32000,depth:75,sections:["film","order","order","private"],
-      signupStarted:true,whatsapp:true,played:true,new_signups:44}};
+      fieldClicked:true,signupStarted:true,whatsapp:true,played:true,new_signups:44}};
   await post({...visit,consent:false});
   assert.deepEqual(await pageRows(),[]);
   await post(visit);
@@ -149,7 +154,7 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
   assert.equal(g.channel,"google");
   assert.deepEqual([g.visits,g.activeMs,g.visibleMs,g.t30,g.t60,g.d75,g.d100],[1,32000,42100,1,0,1,0]);
   assert.deepEqual([g.facts,g.film,g.order,g.faq,g.whatsapp,g.narrow,g.played],[1,1,1,0,1,1,1]);
-  assert.deepEqual([g.starts,g.signups,g.converted],[1,1,1]);
+  assert.deepEqual([g.fieldClicks,g.starts,g.signups,g.converted],[1,1,1,1]);
   assert.equal((await dayRows()).length,7);
   assert.ok(!JSON.stringify(g).includes("private"));
   const both={...visit,source:"fb_svz26_05",id:crypto.randomUUID(),pages:["/nl/varlaks"],lastPage:"/nl/varlaks",pageReceipt:true};
@@ -163,6 +168,7 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
   await forget(both.id);await forget(pageId);await post({...visit,seq:50});
   assert.deepEqual(await pageRows(),[]);
   assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM varlaks_page_visits").get().n,0);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM newsletter_field_clicks").get().n,7);
   const beforeSaved=(await pageStats()).varlaksSaved;
   for (const address of ["svz-qa-footer","svz-qa-footer"]) {
     const res=await call("/api/members/newsletter/subscribe",{method:"POST",headers:{"CF-Connecting-IP":"192.0.2.78"},
@@ -184,6 +190,7 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
   await post({...other,id:ids[0],source:"fb_svz26_05",seq:11});
   assert.equal((await dayRows()).length,6);
   assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM campaign_engagement").get().n,6);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM newsletter_field_clicks").get().n,6);
   sqlite.exec("DELETE FROM visitor_journeys;DELETE FROM newsletter_subscriptions WHERE email LIKE 'svz-qa-%@example.test'");
   console.log("All seven ads: strict time thresholds, scroll, video, clicks, replays, duplicates, reactivation and erasure passed.");
   console.log("Visitor journeys: consent, source sanitisation, deduplication, exclusion, reports and erasure passed.");

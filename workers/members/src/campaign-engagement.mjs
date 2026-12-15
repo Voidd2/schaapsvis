@@ -20,10 +20,14 @@ CREATE TABLE IF NOT EXISTS campaign_receipts (
   receipt_hash TEXT PRIMARY KEY,
   expires_at TEXT NOT NULL
 );`;
+export const fieldClickSchema = `CREATE TABLE IF NOT EXISTS newsletter_field_clicks (
+  session_hash TEXT PRIMARY KEY REFERENCES visitor_journeys(session_hash) ON DELETE CASCADE,
+  on_varlaks INTEGER NOT NULL
+);`;
 const ready = new WeakSet();
 export async function ensureEngagement(db) {
   if (ready.has(db)) return;
-  await db.batch([...engagementSchema.split(";").filter(s=>s.trim()).map(s=>db.prepare(s)), db.prepare(pageSchema)]);
+  await db.batch([...engagementSchema.split(";").filter(s=>s.trim()).map(s=>db.prepare(s)), db.prepare(pageSchema), db.prepare(fieldClickSchema)]);
   ready.add(db);
 }
 
@@ -68,8 +72,9 @@ export async function campaignReport(db, since, at) {
     SUM(depth>=25) AS d25,SUM(depth>=50) AS d50,SUM(depth>=75) AS d75,SUM(depth>=100) AS d100,
     SUM(played) AS played,SUM(finished) AS finished,SUM(locations) AS locations,
     SUM(directions) AS directions,SUM(whatsapp) AS whatsapp,SUM(phone) AS phone,
-    SUM(signup_started) AS starts,SUM(new_signups) AS signups,SUM(new_signups>0) AS converted
+    COUNT(f.session_hash) AS fieldClicks, SUM(signup_started) AS starts,SUM(new_signups) AS signups,SUM(new_signups>0) AS converted
     FROM visitor_journeys j JOIN campaign_engagement e ON j.session_hash=e.session_hash
+    LEFT JOIN newsletter_field_clicks f ON f.session_hash=j.session_hash
     WHERE j.revoked=0 AND j.started_at>=? AND j.expires_at>? AND j.started_at<=?
     GROUP BY day, j.source ORDER BY day,j.source`).bind(since,at,at).all();
   const until = at.slice(0,10);

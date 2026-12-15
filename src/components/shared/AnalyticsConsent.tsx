@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { metaChoice, saveMetaChoice, metaSection, reportMetaPage, observeMeta } from "@/lib/meta-pageview.mjs";
-import { createPortal } from "react-dom";
 import { routeTarget } from "@/lib/route-links";
 import { usePathname } from "next/navigation";
 import { flushVisitErasures, recordVisitPage, setVisitChoice, sharedVisitVersion, visitChanged } from "@/lib/signup-visit";
@@ -190,12 +189,8 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
     </button>;
   }
 
-  // On the campaign page the initial choice sits below the hero. Reopened
-  // settings stay next to the visitor, including when opened from the footer.
-  const slot = !choice && pathname === `/${locale}/varlaks` && typeof document !== "undefined"
-    ? document.getElementById("varlaks-consent") : null;
-  const banner = <aside aria-label={copy.title} aria-busy={busy} data-customizing={editing || undefined}
-    className={`cookie-choice-banner mx-auto flex max-w-xl flex-col gap-3 border-sky-200 bg-white p-5 text-slate-900 ${slot ? "border-b" : "fixed inset-x-3 bottom-3 z-[80] max-h-[85dvh] rounded-2xl border shadow-xl"}`}>
+  return <aside aria-label={copy.title} aria-busy={busy} data-customizing={editing || undefined}
+    className="cookie-choice-banner fixed inset-x-3 bottom-3 z-[80] mx-auto flex max-h-[85dvh] max-w-xl flex-col gap-3 rounded-2xl border border-sky-200 bg-white p-5 text-slate-900 shadow-xl">
     <div className="min-h-0 overflow-y-auto text-left">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-display text-xl font-bold text-slate-900">{copy.title}</h2>
@@ -242,6 +237,5 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
       </button>
     </div>
   </aside>;
-  return slot ? createPortal(banner, slot) : banner;
 }
 

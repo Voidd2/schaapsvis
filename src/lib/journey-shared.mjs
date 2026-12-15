@@ -32,6 +32,7 @@ function pageSnapshot(body) {
     activeMs: Number.isSafeInteger(p.activeMs) ? Math.min(visibleMs, Math.max(0, p.activeMs)) : 0,
     depth: [25,50,75,100].includes(p.depth) ? p.depth : 0,
     sections: pageSections.filter(k => Array.isArray(p.sections) && p.sections.includes(k)),
+    fieldClicked: p.fieldClicked === true,
     signupStarted: p.signupStarted === true,
     whatsapp: p.whatsapp === true,
     played: p.played === true,
@@ -46,6 +47,7 @@ function engagement(body) {
     depth: [25,50,75,100].includes(body.depth) ? body.depth : 0,
     played: body.played===true || body.finished===true,
     finished: body.finished===true,
+    fieldClicked: body.fieldClicked === true,
     signupStarted: body.signupStarted===true || body.emailEntered===true,
     ...Object.fromEntries(adCounters.map(k=>[k,count(k)])),
   };

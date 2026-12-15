@@ -10,9 +10,6 @@
 .wrap { width:min(88%,1240px); margin-inline:auto; }
 .page h1,.page h2,.page h3 { font-family:var(--font-display); color:inherit; letter-spacing:-.034em; line-height:1.13; text-wrap:balance; }
 .page h2 { font-size:clamp(2rem,3.35vw,3.15rem); }
-.consent aside { text-align:left; font-size:1rem; line-height:1.45; color:var(--ink); }
-.consent h2 { font-size:1.2rem; }
-.consent button,.consent a { min-height:44px; }
 .page h3 { font-size:1.4rem; }
 .page .kicker { font-weight:700; letter-spacing:.15em; font-size:.79rem; text-transform:uppercase; color:var(--green); margin:0 0 1rem; line-height:1.45; }
 .page .kicker::before { content:""; display:inline-block; width:2.1rem; height:2px; background:currentColor; vertical-align:middle; margin-right:.8rem; }

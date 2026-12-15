@@ -23,12 +23,13 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
     p.on("pageerror",e=>errors.push(String(e)));
     await p.addInitScript(choice=>{
       localStorage.setItem("sv-analytics-consent-v2",choice);
+      localStorage.setItem("sv-meta-events-v2","declined");
       localStorage.setItem("sv-discounts-subscribed","1");
     },consent);
     if(index===0)await p.addInitScript(()=>{
       localStorage.removeItem("sv-discounts-subscribed");
       const schedule=window.setTimeout.bind(window);
-      window.setTimeout=(fn,ms,...args)=>schedule(fn,ms===12000?1800:ms,...args);
+      window.setTimeout=(fn,ms,...args)=>schedule(fn,ms===6000?1800:ms,...args);
     });
     await p.context().route("**/*",async route=>{
       const req=route.request(),u=new URL(req.url());
@@ -95,6 +96,7 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
       if(i)await p.waitForFunction(()=>JSON.parse(sessionStorage.getItem("sv-journey-tab-v1"))?.lastPage===location.pathname);
       const form=p.locator(i===0?'dialog[open] form[data-newsletter-form="varlaks"]':i%2?'form[data-newsletter-form="newsletter-landing"]':'form[data-newsletter-form="footer"]').first();
       await form.evaluate(el=>{const panel=el.closest("details");if(panel)panel.open=true});
+      await form.locator('input[type=email]').click();
       await form.locator('input[type=email]').fill("svz-browser-"+(i===6?0:i)+"@example.test");
       const submitted=p.waitForResponse(r=>r.url().endsWith("/newsletter/subscribe"),{timeout:25000});
       await form.locator('button[type=submit]').click();
@@ -126,7 +128,7 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
       await p.evaluate(()=>document.fonts.ready);
       const total=panel.locator('[data-ad="total"]');
       const check=async (k,v)=>assert.equal((await total.locator('[data-field="'+k+'"]').innerText()).replace(/\s/g,""),v);
-      await check("visits","7");await check("starts","7");await check("signups","6");await check("converted","85,7%");
+      await check("visits","7");await check("fieldClicks","7");await check("starts","7");await check("signups","6");await check("converted","85,7%");
       await panel.getByRole("button",{name:"Nieuw",exact:true}).click();
       assert.equal(await panel.locator("tbody tr").nth(1).getAttribute("data-ad"),"svz_02_07_06");
       await panel.getByRole("button",{name:"Nieuw",exact:true}).click();

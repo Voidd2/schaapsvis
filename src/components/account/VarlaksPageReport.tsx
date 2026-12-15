@@ -7,7 +7,7 @@ const depths = ["d25","d50","d75","d100"] as const;
 const sections = ["facts","film","quality","technology","locations","order","faq","certificates"] as const;
 const times = ["t10","t30","t60"] as const;
 type Field = typeof depths[number] | typeof sections[number] | typeof times[number] |
-  "visits" | "activeMs" | "visibleMs" | "starts" | "converted" | "signups" | "whatsapp" | "played";
+  "visits" | "activeMs" | "visibleMs" | "fieldClicks" | "starts" | "converted" | "signups" | "whatsapp" | "played";
 export type PageRow = Record<Field,number> & {channel:string;narrow:number};
 type Props = {rows:PageRow[];saved?:{total:number;popup:number};language:keyof typeof copy;days:number};
 
@@ -17,7 +17,7 @@ const copy = {
     popup:"via de pop-up", footer:"via het formulier onderaan", savedNote:"Alle bronnen, ook zonder meettoestemming. Elk nieuw adres telt één keer.",
     source:"Herkomst", all:"Alle bronnen", ads:"Facebook · zalmadvertenties", facebook:"Facebook · overig",
     screen:"Schermbreedte", sizes:["Alle schermen","Smaller dan 768 px","Vanaf 768 px"],
-    metrics:["Bezoeken","Gem. actief","Gem. in beeld","E-mail gestart","Nieuwe adressen","Conversie"],
+    metrics:["Bezoeken","Gem. actief","Gem. in beeld","E-mailveld aangeklikt","E-mail gestart","Nieuwe adressen","Conversie"],
     intro:"Gemeten bezoeken", empty:"Nog geen gemeten bezoeken voor deze selectie. De grafieken vullen zich na toestemming.",
     reach:"Hoe ver komen bezoekers?", seen:"Welke onderdelen komen in beeld?", time:"Hoe lang blijven ze actief?",
     parts:["Kenmerken","Film","Kwaliteit","Onder water","Verkooppunten","WhatsApp-bestelknop","Veelgestelde vragen","Certificaten"],
@@ -30,7 +30,7 @@ const copy = {
     popup:"via the popup",footer:"via the footer",savedNote:"All sources, including visitors without analytics consent. New addresses count once.",
     source:"Source",all:"All sources",ads:"Facebook · salmon ads",facebook:"Facebook · other",
     screen:"Screen width",sizes:["All screens","Below 768 px","768 px and up"],
-    metrics:["Visits","Avg. active","Avg. visible","Email started","New addresses","Conversion"],
+    metrics:["Visits","Avg. active","Avg. visible","Email field clicked","Email started","New addresses","Conversion"],
     intro:"Measured visits",empty:"No measured visits for these filters yet. Charts require consent.",
     reach:"How far do visitors get?",seen:"Which sections come into view?",time:"How long do they stay active?",
     parts:["Highlights","Film","Quality","Underwater","Locations","WhatsApp order button","FAQ","Certificates"],
@@ -43,7 +43,7 @@ const copy = {
     popup:"über das Pop-up",footer:"über die Fußzeile",savedNote:"Alle Quellen, auch ohne Messeinwilligung. Jede neue Adresse zählt einmal.",
     source:"Quelle",all:"Alle Quellen",ads:"Facebook · Lachsanzeigen",facebook:"Facebook · andere",
     screen:"Bildschirmbreite",sizes:["Alle Bildschirme","Unter 768 px","Ab 768 px"],
-    metrics:["Besuche","Ø aktiv","Ø sichtbar","Eingabe begonnen","Neue Adressen","Conversion"],
+    metrics:["Besuche","Ø aktiv","Ø sichtbar","E-Mail-Feld angeklickt","Eingabe begonnen","Neue Adressen","Conversion"],
     intro:"Gemessene Besuche",empty:"Noch keine gemessenen Besuche für diese Auswahl. Die Messung erfordert eine Einwilligung.",
     reach:"Wie weit scrollen Besucher?",seen:"Welche Abschnitte werden sichtbar?",time:"Wie lange bleiben sie aktiv?",
     parts:["Merkmale","Film","Qualität","Unter Wasser","Verkaufsstellen","WhatsApp-Bestellknopf","Häufige Fragen","Zertifikate"],
@@ -58,7 +58,7 @@ export function VarlaksPageReport({rows,saved,language,days}:Props) {
   const [channel,setChannel]=useState("");
   const [width,setWidth]=useState("");
   const selected=rows.filter(r=>(!channel || channel===r.channel) && (!width || +width===r.narrow));
-  const sum=(k:Field)=>selected.reduce((total,row)=>total+row[k],0);
+  const sum=(k:Field)=>selected.reduce((total,row)=>total+(row[k] ?? 0),0);
   const visits=sum("visits");
   const percentage=new Intl.NumberFormat(language,{style:"percent",maximumFractionDigits:1});
   const rate=(value:number)=>visits ? percentage.format(value/visits) : "—";
@@ -67,7 +67,7 @@ export function VarlaksPageReport({rows,saved,language,days}:Props) {
     const seconds=Math.round(sum(key)/visits/1000);
     return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
   }
-  const metrics=[visits,avg("activeMs"),avg("visibleMs"),sum("starts"),sum("signups"),rate(sum("converted"))];
+  const metrics=[visits,avg("activeMs"),avg("visibleMs"),sum("fieldClicks"),sum("starts"),sum("signups"),rate(sum("converted"))];
   function bars(title:string,keys:readonly Field[],labels:string[]) {
     return <div className="min-w-0">
       <h4 className="mb-4 text-base font-semibold">{title}</h4>
@@ -108,7 +108,7 @@ export function VarlaksPageReport({rows,saved,language,days}:Props) {
       </label>
     </div>
     {!visits ? <p className="my-4 rounded-lg bg-sky-50 p-4">{c.empty}</p> : <>
-      <dl className="my-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">{metrics.map((v,i)=>
+      <dl className="my-5 grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">{metrics.map((v,i)=>
         <div key={i} className="rounded-xl bg-sky-50 p-3"><dt className="text-sm">{c.metrics[i]}</dt><dd className="text-2xl font-bold tabular-nums">{v}</dd></div>)}</dl>
       <div className="grid gap-7 lg:grid-cols-2">
         <div className="space-y-6">
