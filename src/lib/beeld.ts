@@ -95,7 +95,7 @@ export const BEELD = {
   winkelToonbank: {
     waar: "Viswinkel Leiden",
     wat: "Verse vis in de vitrine van de winkel aan de Herenstraat.",
-    bestand: "/images/schaaps/toonbank-herenstraat-leiden.webp",
+    bestand: "/images/schaaps/toonbank/vitrine-verse-vis.webp",
     alt: "Hele vissen en visfilets in de toonbank aan de Herenstraat in Leiden",
     vertalingen: {
       en: { alt: "Whole fish and fish fillets in the display counter at Herenstraat in Leiden" },

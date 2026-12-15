@@ -2,10 +2,6 @@ import { siteLanguage } from "@/lib/language";
 import { ShopGallery } from "./ShopGallery";
 
 const archive = [
-  { file: "toonbank-herenstraat-leiden", existing: true, width: 1200, height: 650,
-    nl: ["Onze toonbank aan de Herenstraat", "Hele vissen, witvisfilets en zalm op ijs achter het glas"],
-    en: ["Our fish counter on Herenstraat", "Whole fish, white fish fillets and salmon on ice behind the glass"],
-    de: ["Unsere Fischtheke in der Herenstraat", "Ganze Fische, weiße Fischfilets und Lachs auf Eis hinter Glas"] },
   { file: "vitrine-verse-vis", width: 1360, height: 1020,
     nl: ["Een kijkje in de vitrine", "Van bovenaf gezien liggen oesters, makreel, tonijn en zalm naast elkaar op ijs"],
     en: ["A closer look at the display", "Overhead view of oysters, mackerel, tuna and salmon on ice"],
