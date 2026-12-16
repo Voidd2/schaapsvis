@@ -11,7 +11,6 @@ import styles from "./DiscountOfferPopup.module.css";
 
 const shownInSession = new Set<PopupExperiment>();
 const popupCooldownMs = 7 * 24 * 60 * 60 * 1000;
-const excludedPath = /\/(?:account|beheer|studentenkorting|kortingsbon|bestellen|nieuwsbrief|privacyverklaring)(?:\/|$)/;
 
 function alreadyShown(experiment: PopupExperiment) {
   if (shownInSession.has(experiment)) return true;
@@ -29,7 +28,6 @@ function randomVariant(experiment: PopupExperiment): PopupVariant {
 
 export function DiscountOfferPopup({ locale }: { locale: string }) {
   const pathname = usePathname() || `/${locale}`;
-  if (excludedPath.test(pathname)) return null;
   const experiment = /^\/(nl|en|de)\/varlaks\/?$/.test(pathname) ? "varlaks" : "sitewide";
   return <OfferDialog key={pathname} locale={locale} experiment={experiment} />;
 }

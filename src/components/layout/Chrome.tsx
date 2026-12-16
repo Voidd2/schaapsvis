@@ -1,7 +1,16 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
+
+const excludedPath = /\/(?:account|beheer|studentenkorting|kortingsbon|bestellen|nieuwsbrief|privacyverklaring)(?:\/|$)/;
+
+// A failed optional download must not take down consent, navigation or reports.
+const OptionalOffer = lazy(() =>
+  import("../shared/DiscountOfferPopup")
+    .then(({ DiscountOfferPopup }) => ({ default: DiscountOfferPopup }))
+    .catch(() => ({ default: () => <></> })),
+);
 
 /**
  * Welke jas de site aan heeft.
@@ -17,10 +26,12 @@ import type { ReactNode } from "react";
 export function Chrome({
   header,
   footer,
+  offerLocale,
   children,
 }: {
   header: ReactNode;
   footer: ReactNode;
+  offerLocale?: string;
   children: ReactNode;
 }) {
   const pathname = usePathname() ?? "";
@@ -32,7 +43,12 @@ export function Chrome({
   return (
     <>
       {header}
-      <main id="inhoud" className="flex-1">{children}</main>
+      <main id="inhoud" className="flex-1">
+        {children}
+        {offerLocale && pathname && !excludedPath.test(pathname) && (
+          <Suspense fallback={null}><OptionalOffer locale={offerLocale} /></Suspense>
+        )}
+      </main>
       {footer}
     </>
   );
