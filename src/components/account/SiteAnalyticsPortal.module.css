@@ -1,0 +1,14 @@
+.start {
+  visibility: hidden;
+  position: absolute;
+  animation: notice 0s 12s forwards;
+}
+@keyframes notice {
+  to { visibility: visible; position: static; }
+}
+.start + .reports {
+  animation: stalled 0s 12s forwards;
+}
+@keyframes stalled {
+  to { visibility: hidden; height: 0; overflow: hidden; }
+}

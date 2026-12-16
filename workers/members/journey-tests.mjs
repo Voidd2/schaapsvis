@@ -117,7 +117,7 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
     const start={...tap,seq:2,signupStarted:true,subscribed:true,new_signups:99};
     assert.equal((await post(start)).status,202);
     const final={...start,seq:3,pages:["/nl/varlaks","/nl/nieuwsbrief"],lastPage:"/nl/nieuwsbrief",views:2,
-      activeMs:times[i],visibleMs:90000,depth:[0,25,50,75,100,100,25][i],played:i>1,finished:i>4,locations:i,directions:2,phone:1,whatsapp:3};
+      activeMs:times[i],visibleMs:90000,depth:[0,25,50,75,90,100,25][i],played:i>1,finished:i>4,locations:i,directions:2,phone:1,whatsapp:3};
     const email="svz-qa-"+i+"@example.test";
     const receipt=await signup(email,i);
     assert.ok(receipt);
@@ -129,10 +129,41 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
     assert.equal(row.visits,1);assert.equal(row.fieldClicks,1);assert.equal(row.signups,1);assert.equal(row.converted,1);
     assert.equal(row.activeMs,times[i]);assert.equal(row.starts,1);
     for(const n of [10,30,60]) assert.equal(row["t"+n],+(times[i]>n*1000));
-    for(const n of [25,50,75,100]) assert.equal(row["d"+n],+(final.depth>=n));
+    for(const n of [25,50,75,90,100]) assert.equal(row["d"+n],+(final.depth>=n));
     for(const field of ["locations","directions","phone","whatsapp","played","finished"]) assert.equal(row[field],+final[field]);
   }
   assert.equal((await dayRows()).length,7);
+  const panel=(name,cookie=sessionCookie)=>call("/api/members/admin/analytics?days=30&section="+name,{cookie});
+  assert.equal((await panel("campaign","")).status,403);
+  assert.equal((await panel("campaign&format=html","")).status,403);
+  assert.equal((await panel("invalid")).status,400);
+  const basic=await panel("campaign&format=html");
+  assert.equal(basic.status,200);
+  assert.match(basic.headers.get("Cache-Control"),/no-store/);
+  const html=await basic.text();
+  for (const code of codes) assert.ok(html.includes("svz_"+code));
+  assert.ok(!html.includes("@example.test"));
+  const compare=async()=>{
+    const result=await panel("campaign");
+    assert.equal(result.status,200);
+    const {campaign}=await result.json();
+    const raw=sqlite.prepare(`SELECT source AS ad, COUNT(*) AS visits, SUM(new_signups) AS signups,
+      SUM(new_signups>0) AS converted FROM visitor_journeys JOIN campaign_engagement USING(session_hash)
+      WHERE revoked=0 AND started_at>=? AND started_at<? AND expires_at>? GROUP BY source ORDER BY source`)
+      .all(campaign.since,new Date(Date.parse(campaign.until)+86400000).toISOString(),new Date().toISOString());
+    assert.deepEqual(campaign.daily.map(({ad,visits,signups,converted})=>({ad,visits,signups,converted})),
+      raw.map(row=>({...row})));
+    return campaign.daily;
+  };
+  assert.equal((await compare()).length,7);
+  const original=env.DB.prepare;
+  try {
+    env.DB.prepare=function(sql){ if(sql.includes("FROM site_analytics_daily"))throw new Error("site panel unavailable");return original.call(this,sql); };
+    assert.equal((await panel("site")).status,503);
+    assert.equal((await panel("campaign")).status,200);
+    assert.equal((await panel("page")).status,200);
+    assert.equal((await panel("journeys")).status,200);
+  } finally {env.DB.prepare=original;}
   const pageStats=async()=> (await (await call("/api/members/admin/analytics?days=30",{cookie:sessionCookie})).json());
   const pageRows=async()=> (await pageStats()).journeys.varlaksPage;
   assert.deepEqual(await pageRows(),[],"legacy visits do not dilute the new metrics");
@@ -177,12 +208,20 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
   }
   assert.deepEqual((await pageStats()).varlaksSaved,{total:beforeSaved.total+1,popup:beforeSaved.popup});
   console.log("Varlaks page visits, sections, consent, conversions and erasure passed.");
+  for (const [i,code] of codes.entries()) {
+    const source=visitCategory(tagged+"svz_"+code+"#film","",origin);
+    const snapshot={...base,id:ids[i],seq:10,source,depth:90,
+      varlaks:{sections:["reachV2","film","film","order","emailForm"],depth:90}};
+    await post(snapshot);await post(snapshot);
+    const row=(await compare()).find(r=>r.ad===source);
+    assert.deepEqual([row.observed,row.d90,row.filmReach,row.orderReach,row.formReach],[1,1,1,1,1]);
+  }
   const known="svz-qa-0@example.test";
   sqlite.prepare("UPDATE newsletter_subscriptions SET status='unsubscribed' WHERE email=?").run(known);
-  const other={...base,id:ids[1],source:"fb_svz26_10",seq:5};
+  const other={...base,id:ids[1],source:"fb_svz26_10",seq:11};
   await post({...other,receipt:await signup(known,0)});
   assert.equal((await dayRows()).find(r=>r.ad===other.source).signups,1,"reactivation is not acquisition");
-  await post({...other,seq:6,source:"fb_svz26_05",phone:998});
+  await post({...other,seq:12,source:"fb_svz26_05",phone:998});
   assert.equal((await dayRows()).find(r=>r.ad===other.source).phone,1,"cannot overwrite first source");
   assert.equal(await signup("svz-qa-7@example.test",7,false),undefined);
   assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM campaign_receipts").get().n,0);

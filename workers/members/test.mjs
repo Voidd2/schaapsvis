@@ -565,10 +565,10 @@ await checkJourneys({call,sqlite,env,sessionCookie,testDigest});
  const before=await report();
  for(const code of ["05","10","13","14","02_07_06","08_09_04","11_03_01"]){
    await visit(url+code+"&fbclid=secret",{cookie:"declined", "sec-fetch-dest":"document","CF-Connecting-IP":"192.0.2.1","User-Agent":"Mozilla/5.0 [FBAN/FB4A]"});
-   await visit(url+code+"&sv_check=1");
+   await visit(url+code+"&sv_check=1",{"sec-fetch-dest":"document","User-Agent":"Mozilla/5.0 (Linux; Android) Instagram 360.0"});
  }
  await visit(url+"05");
- for(const headers of [{rsc:"1"},{"Sec-Purpose":"prefetch"},{purpose:"prerender"},{"next-router-prefetch":"1"},{"sec-fetch-dest":"image"},{"user-agent":"facebookexternalhit/1.1"},{"user-agent":"Googlebot/2.1"}])await visit(url+"05",headers);
+ for(const headers of [{"user-agent":"meta-externalagent/1.1"},{"user-agent":"facebookexternalhit/1.1"},{rsc:"1"},{"Sec-Purpose":"prefetch"},{purpose:"prerender"},{"next-router-prefetch":"1"},{"sec-fetch-dest":"image"},{"user-agent":"Googlebot/2.1"}])await visit(url+"05",headers);
  for(const href of [url+"99",url+"05&utm_content=svz_10",url+"05&_rsc=x",url.replace("paid_social","social")+"05",url.replace(env.SITE_ORIGIN,"https://preview.example")+"05"])await visit(href);
  await visit(url+"05",{},"HEAD");
  await visit(url+"05",{},"GET",new Response("",{status:404}));

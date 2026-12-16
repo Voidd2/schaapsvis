@@ -26,6 +26,25 @@ function elapsed() {
   }
   clockAt=now;
 }
+// Consult the browser's original document only after opt-in. Never cache or
+// forward the URL. This also handles a cleaned URL in the same SPA document.
+let entryChecked = false;
+function entrySource() {
+  const source = visitCategory(location.href,document.referrer,location.origin);
+  if (!entryChecked && !varlaksAds.includes(source) && !new URL(location.href).searchParams.has("utm_campaign")) {
+    const original = globalThis.performance?.getEntriesByType?.("navigation")?.[0]?.name;
+    if (original) {
+      const ad = visitCategory(original,"",location.origin);
+      if (varlaksAds.includes(ad)) return {source:ad,entryPage:journeyPath(new URL(original).pathname)};
+    }
+  }
+  return {source};
+}
+export function campaignVisit() {
+  if (!allowsJourney() || !isVarlaks(location.pathname)) return false;
+  if (currentPath!==journeyPath(location.pathname)) { elapsed(); currentPath=journeyPath(location.pathname); }
+  return varlaksAds.includes(getSession()?.source);
+}
 function getSession() {
   if (!allowsJourney() || !journeyPath(currentPath)) return null;
   const now=Date.now();
@@ -33,13 +52,23 @@ function getSession() {
     const saved=JSON.parse(sessionStorage.getItem(key)||"null");
     if (saved && journeySnapshot({...saved,consent:true,version:journeyVersion})) session=saved;
   } catch { /* Start a fresh visit when browser storage is unavailable. */ }
-  if (!session || now-session.last>journeyIdleMs || now-session.started>journeyMaxMs) {
-    session={id:crypto.randomUUID(),seq:0,source:visitCategory(location.href,document.referrer,location.origin),pages:[],lastPage:currentPath,
+  const expired = !session || now-session.last>journeyIdleMs || now-session.started>journeyMaxMs;
+  // On client-side navigation the URL can change before the outgoing
+  // component flushes. Never assign the next ad to the outgoing page.
+  const leaving=journeyPath(location.pathname)!==currentPath;
+  if (leaving && expired) return null;
+  const entry = !leaving && (expired || !varlaksAds.includes(session.source)) ? entrySource() : session;
+  entryChecked = true;
+  // A real ad arrival starts a new paid visit instead of relabelling earlier
+  // organic activity. The first paid source then wins for this tab session.
+  if (expired || (!varlaksAds.includes(session.source) && varlaksAds.includes(entry.source))) {
+    session={id:crypto.randomUUID(),seq:0,source:entry.source,entryPage:entry.entryPage,pages:[],lastPage:currentPath,
       views:0,clicks:0,visibleMs:0,emailEntered:false,draftSaved:false,regionSelected:false,subscribed:false,signupError:false,contact:false,started:now,last:now};
     clockAt=now;
     activeUntil=now+30000;
   }
   if (session.lastPage!==currentPath || !session.pages.length) {
+    session.last=now;
     if (session.pages.length<journeyMaxPages) session.pages.push(currentPath);
     session.views++;
     session.lastPage=currentPath;
@@ -47,11 +76,11 @@ function getSession() {
   if (isVarlaks(currentPath) && !session.varlaks) {
     session.varlaks = { visibleMs:0, activeMs:0, depth:0, sections:[], narrow: window.innerWidth < 768 };
   }
-  session.last=now;
   return session;
 }
-function send(beacon=false) {
+function send() {
   if (!allowsJourney() || !journeyPath(currentPath)) return;
+  if (!visible && session && Date.now()-session.last>journeyIdleMs) return;
   elapsed();
   const s=getSession();
   if (!s || s.excluded) return;
@@ -60,8 +89,7 @@ function send(beacon=false) {
   if (!data) return;
   const receipt=s.receipt;
   const body=JSON.stringify({...data,consent:true,version:journeyVersion,receipt,pageReceipt:receipt && s.pageReceipt});
-  try { if (beacon && navigator.sendBeacon?.("/api/members/analytics/visits",new Blob([body],{type:"application/json"}))) return; } catch { /* Fall back to fetch. */ }
-  void fetch("/api/members/analytics/visits",{method:"POST",headers:{"Content-Type":"application/json"},body,keepalive:true,credentials:"same-origin"})
+  void fetch("/api/members/analytics/visits",{method:"POST",referrerPolicy:"origin",headers:{"Content-Type":"application/json"},body,keepalive:true,credentials:"same-origin"})
     .then(async response=>{
       if(!response.ok) return;
       const result=await response.json();
@@ -85,31 +113,34 @@ export function campaignSignup() {
 }
 
 function activity() {
-  if (!visible || !allowsJourney()) return;
+  if (!visible || !allowsJourney() || document.visibilityState!=="visible") return;
+  if (session && Date.now()-session.last>journeyIdleMs) getSession();
   elapsed();
+  if (session) session.last=Date.now();
   activeUntil=Date.now()+30000;
 }
 
 export function recordFilmOrScroll(metric) {
   try {
     if(!allowsJourney() || !isVarlaks(location.pathname)) return;
-    if(currentPath!==location.pathname) { elapsed(); currentPath=location.pathname; }
+    if(currentPath!==journeyPath(location.pathname)) { elapsed(); currentPath=journeyPath(location.pathname); }
     const s=getSession();
-    if(!s || s.excluded) return;
+    if(!s || s.excluded || document.visibilityState!=="visible") return;
     if(metric==="watching"){activity();return;}
     const p=s.varlaks;
     if (pageSections.includes(metric)) {
       if (!p.sections.includes(metric)) {
         p.sections.push(metric);
-        persist(); // Flushed by the next heartbeat, page change or hide.
+        persist();
+        if (metric!=="reachV2") send(); // A short visit may end before the next heartbeat.
       }
       return;
     }
     if (metric==="video-start") p.played=true;
-    if (/^scroll-(25|50|75|100)$/.test(metric)) p.depth=Math.max(p.depth,Number(metric.slice(7)));
+    if (/^scroll-(25|50|75|90|100)$/.test(metric)) p.depth=Math.max(p.depth,Number(metric.slice(7)));
     if(metric==="video-start" && !s.played) s.played=true;
     else if(metric==="video-finish" && !s.finished) s.played=s.finished=true;
-    else if(/^scroll-(25|50|75|100)$/.test(metric) && Number(metric.slice(7))>(s.depth||0)) s.depth=Number(metric.slice(7));
+    else if(/^scroll-(25|50|75|90|100)$/.test(metric) && Number(metric.slice(7))>(s.depth||0)) s.depth=Number(metric.slice(7));
     else return;
     send();
   } catch { /* Optional measurement. */ }
@@ -120,9 +151,9 @@ export function recordJourneyStep(step,receipt) {
   if (!["signupStarted","emailEntered","draftSaved","regionSelected","subscribed","signupError"].includes(step)) return;
   try {
     if (!allowsJourney() || !journeyPath(location.pathname)) return;
-    currentPath=location.pathname;
+    currentPath=journeyPath(location.pathname);
     const s=getSession();
-    if (!s) return;
+    if (!s || s.excluded) return;
     const onPage=isVarlaks(currentPath);
     const firstInput=onPage && !s.varlaks.signupStarted && ["signupStarted","emailEntered","subscribed"].includes(step);
     if (firstInput) s.varlaks.signupStarted=true;
@@ -142,7 +173,7 @@ export async function flushJourneyErasures() {
     const completed=[];
     for (const [id,expiry] of Object.entries(pending)) {
       if (!validJourneyId(id) || Number(expiry)<Date.now()) {completed.push(id);continue;}
-      const r=await fetch("/api/members/analytics/visits/forget",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id}),keepalive:true});
+      const r=await fetch("/api/members/analytics/visits/forget",{method:"POST",referrerPolicy:"origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({id}),keepalive:true});
       if(r.ok) completed.push(id);
     }
     // Another tab may have queued an erasure while these requests were in flight.
@@ -162,18 +193,19 @@ export function revokeJourney() {
     }
     sessionStorage.removeItem(key);
   } catch { /* Optional browser storage. */ }
+  entryChecked=true;
   session=null;visible=false;clockAt=0;activeUntil=0;
   void flushJourneyErasures();
 }
 
 export function observeJourney(path) {
-  currentPath=path;
+  currentPath=journeyPath(path);
   void flushJourneyErasures();
   if (!allowsJourney() || !journeyPath(path)) return ()=>{};
   visible=document.visibilityState==="visible";clockAt=Date.now();activeUntil=clockAt+30000;
   send();
-  const visibility=()=>{elapsed();visible=document.visibilityState==="visible";if(visible)activity();send(!visible);};
-  const hide=()=>{elapsed();visible=false;send(true);};
+  const visibility=()=>{elapsed();visible=document.visibilityState==="visible";if(visible)activity();send();};
+  const hide=()=>{elapsed();visible=false;send();};
   const show=()=>{visible=document.visibilityState==="visible";clockAt=Date.now();activity();send();};
   const emailField=field=>field instanceof HTMLInputElement && field.name==="email" &&
     field.type==="email" && field.closest("form[data-newsletter-form]");
@@ -214,18 +246,18 @@ export function observeJourney(path) {
   };
   const signals=["pointerdown","pointermove","keydown","scroll","touchstart"];
   for(const name of signals) window.addEventListener(name,activity,{capture:true,passive:true});
-  const timer=setInterval(()=>{if(document.visibilityState==="visible")send();},15000);
+  const timer=setInterval(()=>{if(document.visibilityState==="visible" && (!session || Date.now()-session.last<=journeyIdleMs))send();},15000);
   document.addEventListener("visibilitychange",visibility);
   document.addEventListener("input",input,true);
   document.addEventListener("click",click,true);
   window.addEventListener("pagehide",hide);
   window.addEventListener("pageshow",show);
   return ()=>{
-    for(const name of signals) window.removeEventListener(name,activity,true);
-    clearInterval(timer);send(true);visible=false;clockAt=0;
+    for(const name of signals) window.removeEventListener(name,activity,{capture:true});
+    clearInterval(timer);send();visible=false;clockAt=0;
     document.removeEventListener("visibilitychange",visibility);
-    document.removeEventListener("input",input,true);
-    document.removeEventListener("click",click,true);
+    document.removeEventListener("input",input,{capture:true});
+    document.removeEventListener("click",click,{capture:true});
     window.removeEventListener("pagehide",hide);
     window.removeEventListener("pageshow",show);
   };

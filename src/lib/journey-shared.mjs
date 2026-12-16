@@ -21,7 +21,7 @@ export const varlaksAds = [...variants.values()];
 export const varlaksVariants = Object.fromEntries(variants);
 export const adCounters = ["locations","directions","whatsapp","phone"];
 export const isVarlaks = path => /^\/(nl|en|de)\/varlaks\/?$/.test(path);
-export const pageSections = ["facts", "film", "quality", "technology", "locations", "order", "faq", "certificates"];
+export const pageSections = ["facts", "film", "quality", "technology", "locations", "order", "faq", "certificates", "emailForm", "reachV2"];
 
 function pageSnapshot(body) {
   const p = body.varlaks;
@@ -30,7 +30,7 @@ function pageSnapshot(body) {
   return {varlaks: {
     visibleMs,
     activeMs: Number.isSafeInteger(p.activeMs) ? Math.min(visibleMs, Math.max(0, p.activeMs)) : 0,
-    depth: [25,50,75,100].includes(p.depth) ? p.depth : 0,
+    depth: [25,50,75,90,100].includes(p.depth) ? p.depth : 0,
     sections: pageSections.filter(k => Array.isArray(p.sections) && p.sections.includes(k)),
     fieldClicked: p.fieldClicked === true,
     signupStarted: p.signupStarted === true,
@@ -44,7 +44,7 @@ function engagement(body) {
   const count = key => Number.isSafeInteger(body[key]) && body[key]>0 && body[key]<=10000 ? body[key] : 0;
   return {
     activeMs: Number.isSafeInteger(body.activeMs) ? Math.min(body.visibleMs,Math.max(0,body.activeMs)) : 0,
-    depth: [25,50,75,100].includes(body.depth) ? body.depth : 0,
+    depth: [25,50,75,90,100].includes(body.depth) ? body.depth : 0,
     played: body.played===true || body.finished===true,
     finished: body.finished===true,
     fieldClicked: body.fieldClicked === true,
@@ -59,7 +59,7 @@ export function visitCategory(href, referrer, origin) {
   let url;
   try { url = new URL(href, origin); } catch { return source; }
   const tags = url.searchParams;
-  if (url.origin !== origin || journeyPath(url.pathname) !== "/nl/varlaks" ||
+  if (url.origin !== origin || !isVarlaks(url.pathname) ||
       tags.get("utm_source") !== "facebook" || tags.get("utm_medium") !== "paid_social" ||
       tags.get("utm_campaign") !== varlaksCampaign ||
       ["utm_campaign","utm_source","utm_medium","utm_content"].some(key => tags.getAll(key).length !== 1)) return source;
@@ -89,7 +89,7 @@ export function validJourneyId(value) {
 
 export function journeySnapshot(body) {
   if (body?.consent !== true || body.version !== journeyVersion || !validJourneyId(body.id) ||
-      !(journeySources.includes(body.source) || (varlaksAds.includes(body.source) && body.pages?.[0] === "/nl/varlaks")) || !Number.isSafeInteger(body.seq) || body.seq < 1 || body.seq > 10000 ||
+      !(journeySources.includes(body.source) || (varlaksAds.includes(body.source) && (isVarlaks(body.pages?.[0]) || isVarlaks(body.entryPage)))) || !Number.isSafeInteger(body.seq) || body.seq < 1 || body.seq > 10000 ||
       !Number.isSafeInteger(body.visibleMs) || body.visibleMs < 0 || body.visibleMs > journeyMaxMs ||
       !Array.isArray(body.pages) || !body.pages.length || body.pages.length > journeyMaxPages ||
       body.pages.some(path => !journeyPath(path) || journeyPath(path) !== path) ||
@@ -98,6 +98,7 @@ export function journeySnapshot(body) {
       !Number.isSafeInteger(body.clicks) || body.clicks < 0 || body.clicks > 10000) return null;
   return {
     ...(varlaksAds.includes(body.source) ? engagement(body) : {}),
+    ...(varlaksAds.includes(body.source) && isVarlaks(body.entryPage) ? {entryPage:journeyPath(body.entryPage)} : {}),
     ...pageSnapshot(body),
     id: body.id, seq: body.seq, source: body.source, pages: body.pages, lastPage: body.lastPage,
     views: body.views, clicks: body.clicks, visibleMs: body.visibleMs,

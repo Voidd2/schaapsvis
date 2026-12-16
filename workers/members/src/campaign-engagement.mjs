@@ -1,6 +1,6 @@
 import { landingReport } from "./landings.mjs";
 import { pageSchema } from "./varlaks-page.mjs";
-import { varlaksAds, varlaksCampaign } from "../../../src/lib/journey-shared.mjs";
+import { pageSections, varlaksAds, varlaksCampaign } from "../../../src/lib/journey-shared.mjs";
 
 // Also support Worker deployments ahead of migrations (see 0027).
 export const engagementSchema = `CREATE TABLE IF NOT EXISTS campaign_engagement (
@@ -66,15 +66,24 @@ export function engagementStatements(db, hash, s, at, receiptHash) {
 
 export async function campaignReport(db, since, at) {
   await ensureEngagement(db);
+  const bit = key => 1 << pageSections.indexOf(key);
+  // One row per visit in each joined table. Old sessions lack the 90% and
+  // form-observer marker, so their unobserved metrics must stay unavailable.
   const rows=await db.prepare(`SELECT substr(j.started_at,1,10) AS day, j.source AS ad,
-    COUNT(*) AS visits, SUM(active_ms) AS activeMs,
-    SUM(active_ms>10000) AS t10, SUM(active_ms>30000) AS t30, SUM(active_ms>60000) AS t60,
-    SUM(depth>=25) AS d25,SUM(depth>=50) AS d50,SUM(depth>=75) AS d75,SUM(depth>=100) AS d100,
-    SUM(played) AS played,SUM(finished) AS finished,SUM(locations) AS locations,
-    SUM(directions) AS directions,SUM(whatsapp) AS whatsapp,SUM(phone) AS phone,
-    COUNT(f.session_hash) AS fieldClicks, SUM(signup_started) AS starts,SUM(new_signups) AS signups,SUM(new_signups>0) AS converted
+    COUNT(*) AS visits, SUM(e.active_ms) AS activeMs,
+    SUM(e.active_ms>10000) AS t10, SUM(e.active_ms>30000) AS t30, SUM(e.active_ms>60000) AS t60,
+    SUM(e.depth>=25) AS d25,SUM(e.depth>=50) AS d50,SUM(e.depth>=75) AS d75,
+    SUM(e.depth>=90) AS d90,SUM(e.depth>=100) AS d100,
+    SUM((COALESCE(p.sections,0) & ${bit("reachV2")})!=0) AS observed,
+    SUM((COALESCE(p.sections,0) & ${bit("film")})!=0) AS filmReach,
+    SUM((COALESCE(p.sections,0) & ${bit("order")})!=0) AS orderReach,
+    SUM((COALESCE(p.sections,0) & ${bit("emailForm")})!=0) AS formReach,
+    SUM(e.played) AS played,SUM(e.finished) AS finished,SUM(e.locations) AS locations,
+    SUM(e.directions) AS directions,SUM(e.whatsapp) AS whatsapp,SUM(e.phone) AS phone,
+    COUNT(f.session_hash) AS fieldClicks, SUM(e.signup_started) AS starts,SUM(e.new_signups) AS signups,SUM(e.new_signups>0) AS converted
     FROM visitor_journeys j JOIN campaign_engagement e ON j.session_hash=e.session_hash
     LEFT JOIN newsletter_field_clicks f ON f.session_hash=j.session_hash
+    LEFT JOIN varlaks_page_visits p ON p.session_hash=j.session_hash
     WHERE j.revoked=0 AND j.started_at>=? AND j.expires_at>? AND j.started_at<=?
     GROUP BY day, j.source ORDER BY day,j.source`).bind(since,at,at).all();
   const until = at.slice(0,10);

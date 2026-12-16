@@ -4,7 +4,9 @@ import { validPopupMeasurement, popupExposure, countNewPopupSubscription, popupR
 import { publicAnalyticsPath, analyticsTarget, analyticsReport, validCampaignMetric, ensureCampaignTable } from "./analytics.mjs";
 import { storeJourney, forgetJourney, journeyReport } from "./journeys.mjs";
 import { leadSection, checkNewAddress, sendLead } from "./meta-lead.mjs";
-import { ensureEngagement, issueReceipt } from "./campaign-engagement.mjs";
+import { pageReport } from "./varlaks-page.mjs";
+import { basicCampaign } from "./basic-campaign.mjs";
+import { campaignReport, ensureEngagement, issueReceipt } from "./campaign-engagement.mjs";
 import { journeyVersion, validJourneyId, journeySnapshot, journeySources } from "../../../src/lib/journey-shared.mjs";
 import { signupVisitPath, maxVisitPages, legacyVisitConsentVersion, visitConsentVersion, visitMinutes } from "../../../src/lib/signup-visit-path.mjs";
 import { clientDeviceInfo } from "./device-info.mjs";
@@ -615,11 +617,38 @@ async function collectPopupStage(request, env, experiment) {
 }
 
 async function adminAnalytics(request, env) {
+  const params = new URL(request.url).searchParams;
+  const basic = params.get("format")==="html" && params.get("section")==="campaign";
   const admin = await requireAdmin(request, env);
-  if (!admin) return json({ error: "forbidden" }, 403);
-  const daysValue = Number(new URL(request.url).searchParams.get("days") || 30);
+  if (!admin) return basic ? new Response("Log in als beheerder via het vertrouwde netwerk.", {status:403,headers:{"Cache-Control":"no-store"}}) : json({ error: "forbidden" }, 403);
+  const daysValue = Number(params.get("days") || 30);
   const days = Number.isInteger(daysValue) ? Math.min(90, Math.max(1, daysValue)) : 30;
-  const report = await analyticsReport(env, days);
+  const section = params.get("section");
+  const now = new Date(), at = now.toISOString();
+  const since = new Date(+now-(days-1)*86400000).toISOString().slice(0,10);
+  const visitsSince = new Date(+now-(Math.min(days,30)-1)*86400000).toISOString().slice(0,10);
+  // Each panel has its own authenticated request, timeout and retry. Keep
+  // the old composite response for clients already open during rollout.
+  if (section) {
+    try {
+      const result = data => json(data,200,{"Server-Timing":"report;dur="+(Date.now()-Number(now))});
+      if (section==="campaign") {
+        const campaign=await campaignReport(env.DB,visitsSince,at);
+        if (basic) return basicCampaign(campaign);
+        return result({campaign,enabled:env.ANALYTICS_ENABLED==="on"});
+      }
+      if (section==="journeys") return result({journeys:await journeyReport(env,days,now,false)});
+      if (section==="page") {
+        await ensureEngagement(env.DB);
+        return result({varlaksPage:await pageReport(env.DB,visitsSince,at)});
+      }
+      if (section==="site") return result(await analyticsReport(env,days,now,false));
+      if (["varlaks","locations","sitewide"].includes(section))
+        return result({popup:await popupReport(env.DB,since,at.slice(0,10),section)});
+      return json({error:"unknown_section"},400);
+    } catch { return basic ? new Response("Het campagnerapport kon niet laden. Vernieuw de pagina om opnieuw te proberen.",{status:503,headers:{"Cache-Control":"no-store"}}) : json({error:"report_unavailable"},503); }
+  }
+  const report = await analyticsReport(env, days, now);
   const [popup, locationsPopup, sitewidePopup] = await Promise.all(
     ["varlaks", "locations", "sitewide"].map(experiment => popupReport(env.DB, report.since, report.until, experiment))
   );

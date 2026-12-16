@@ -46,7 +46,7 @@ export function allowsPopupAnalytics() {
 export function recordPopupStage(experiment: PopupExperiment, measurement: PopupMeasurement, stage: "shown" | "filled") {
   if (!allowsPopupAnalytics()) return;
   void fetch(`/api/members/analytics/${experiment}-popup`, {
-    method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+    method: "POST", referrerPolicy: "origin", headers: { "Content-Type": "application/json" }, keepalive: true,
     body: JSON.stringify({ measurement, stage }),
   }).catch(() => undefined);
 }

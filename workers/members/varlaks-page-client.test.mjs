@@ -112,3 +112,88 @@ test("Only VÅRLAKS opens at six seconds or 25% depth, with priority for cookie 
   tick(6000);assert.equal(shown,4);
   const cancel=start();cancel();scroll();tick(6000);assert.equal(shown,4);
 });
+
+test("Paid attribution from opt-in to a different language and form, including mobile referrers",async t=>{
+  let now=100000;
+  t.mock.method(Date,"now",()=>now);
+  const storage=()=>{
+    const map=new Map();
+    return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k),map};
+  };
+  const site="https://example.test";
+  const set=(key,value)=>{
+    const property=Object.getOwnPropertyDescriptor(globalThis,key);
+    Object.defineProperty(globalThis,key,{configurable:true,value});
+    t.after(()=>property?Object.defineProperty(globalThis,key,property):delete globalThis[key]);
+  };
+  const hits=[];
+  set("window",Object.assign(new EventTarget(),{innerWidth:390}));
+  set("document",Object.assign(new EventTarget(),{visibilityState:"visible",referrer:""}));
+  set("localStorage",storage());
+  set("sessionStorage",storage());
+  set("location",new URL(site));
+  set("fetch",async(path,init)=>{
+    assert.equal(init.referrerPolicy,"origin");
+    assert.doesNotMatch(init.body,/fbclid|utm_|@|https?:|0612345678/);
+    if(!path.endsWith("forget"))hits.push(JSON.parse(init.body));
+    return {ok:true,json:async()=>({ok:true})};
+  });
+  let original;
+  t.mock.method(performance,"getEntriesByType",()=>[{name:original}]);
+  for (const [index,code] of ["02_07_06","05","08_09_04","10","11_03_01","13","14"].entries()){
+    const api=await import("../../src/lib/visitor-journey.mjs?ad="+code);
+    original=site+"/nl/varlaks?utm_source=facebook&utm_medium=paid_social&utm_campaign=varlaks_leiden_202612&utm_content=svz_"+code+"&fbclid=private"+(index%2?"":"#film");
+    location.href=original;
+    document.referrer=index%2?"https://l.instagram.com/":"https://l.facebook.com/";
+    localStorage.map.clear();sessionStorage.map.clear();hits.length=0;
+    if(index%2===0) {
+      api.observeJourney(location.pathname)();
+      assert.equal(sessionStorage.map.size,0);
+      assert.equal(hits.length,0);
+      location.href=site+(index===4?"/nl/contact":"/de/varlaks#film");
+    }
+    localStorage.setItem(analyticsConsentKey,"accepted");
+    if(index===1){
+      location.href=site+"/nl/contact";
+      const other=api;
+      original=location.href;
+      const leave=other.observeJourney(location.pathname);
+      location.href=site+"/nl/varlaks?utm_source=facebook&utm_medium=paid_social&utm_campaign=varlaks_leiden_202612&utm_content=svz_05";
+      leave();
+      assert.ok(hits.every(h=>!h.source.startsWith("fb_svz26_")));
+      hits.length=0;
+    }
+    const stop=api.observeJourney(location.pathname);
+    t.after(()=>{if(globalThis.document) stop()});
+    const first=hits.at(-1);
+    assert.equal(first.source,"fb_svz26_"+code.replaceAll("_","-"));
+    if(index!==4) {
+      for(const depth of [25,25,50,75,90,90,50])api.recordFilmOrScroll("scroll-"+depth);
+      api.recordFilmOrScroll("film");
+      assert.equal(hits.at(-1).depth,90);
+      assert.equal(hits.filter(h=>h.depth===25).length,1);
+    }
+    now+=90000;
+    document.visibilityState="hidden";document.dispatchEvent(new Event("visibilitychange"));
+    assert.equal(hits.at(-1).activeMs,30000);
+    now+=60000;
+    document.visibilityState="visible";document.dispatchEvent(new Event("visibilitychange"));
+    assert.equal(hits.at(-1).activeMs,30000);
+    stop();
+    location.href=site+"/en/nieuwsbrief";
+    const next=await import("../../src/lib/visitor-journey.mjs?newsletter="+code);
+    const end=next.observeJourney(location.pathname);
+    t.after(()=>{if(globalThis.document) end()});
+    assert.equal(next.campaignSignup().consent,true);
+    assert.equal(hits.at(-1).source,first.source);
+    assert.equal(hits.at(-1).id,first.id);
+    assert.equal(hits.at(-1).signupStarted,true);
+    const n=hits.length;
+    localStorage.setItem(analyticsConsentKey,"declined");
+    next.revokeJourney();
+    next.recordJourneyStep("subscribed",crypto.randomUUID());
+    assert.equal(next.campaignSignup(),undefined);
+    assert.equal(sessionStorage.map.size,0);
+    end();assert.equal(hits.length,n);
+  }
+});

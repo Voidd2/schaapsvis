@@ -36,27 +36,33 @@ const copy={
   help:"Wie zählen wir?",details:"Mit Einwilligung bleibt die erste Anzeige im selben Tab beim Seitenwechsel erhalten. Aktive Zeit zählt bei sichtbarer Seite bis 30 Sekunden nach Aktivität, auch bei Filmwiedergabe. Zeitgrenzen und Scrolltiefe sind Anteile der Besuche mit Einwilligung. Scrollen und Film zählen einmal pro Besuch der VÅRLAKS-Seite. Filmabschluss erfordert das Ende und mindestens 95 % Wiedergabe. Kontakt zählt Klicks auf allen Folgeseiten. Maßgeblich ist der Besuchsbeginn in UTC, maximal 30 Tage seit Messbeginn.",
  }
 };
-const fields=["landings","visits","activeMs","fieldClicks","starts","signups","converted","played","finished","locations","directions","whatsapp","phone","t10","t30","t60","d25","d50","d75","d100"] as const;
+const fields=["landings","visits","activeMs","fieldClicks","starts","signups","converted","played","finished","locations","directions","whatsapp","phone","t10","t30","t60","d25","d50","d75","d90","d100","filmReach","orderReach","formReach"] as const;
 type Field=typeof fields[number];
-type Counts=Record<Field,number>;
+type Counts=Record<Field,number> & {observed:number};
 export type CampaignData={campaign:string;since:string;until:string;landings?:{day:string;ad:string;landings:number;checks:number}[];daily:(Omit<Counts,"landings"> & {day:string;ad:string})[]};
 type Item={key:string;name:string;counts:Counts};
 const views:Field[][]=[
  ["landings","visits","activeMs","fieldClicks","starts","signups","converted"],
  ["visits","activeMs","t10","t30","t60"],
- ["visits","d25","d50","d75","d100","played","finished"],
+ ["visits","d25","d50","d75","d90","d100","filmReach","orderReach","formReach","played","finished"],
  ["visits","locations","directions","whatsapp","phone"],
  [...fields]
 ];
 function sum(rows:CampaignData["daily"],landings:number){
  const result=Object.fromEntries(fields.map(k=>[k,0])) as Counts;
- for(const row of rows) for(const key of fields) if(key!=="landings") result[key]+=row[key] ?? 0;
+ result.observed=0;
+ for(const row of rows) {
+   result.observed+=row.observed ?? 0;
+   for(const key of fields) if(key!=="landings") result[key]+=row[key] ?? 0;
+ }
  result.landings=landings;
  return result;
 }
-const isRate=(key:Field)=>key==="converted" || /^[td]\d/.test(key);
+const isRate=(key:Field)=>key==="converted" || key.endsWith("Reach") || /^[td]\d/.test(key);
 function value(r:Counts,key:Field){
- return isRate(key)||key==="activeMs" ? r.visits ? r[key]/r.visits : null : r[key];
+ if (key==="visits" || key==="landings") return r[key];
+ if (!r.visits || ((key==="d90" || key.endsWith("Reach")) && r.observed!==r.visits)) return null;
+ return isRate(key)||key==="activeMs" ? r[key]/r.visits : r[key];
 }
 
 export function CampaignComparison({data,language}:{data:CampaignData;language:keyof typeof copy}){
@@ -72,12 +78,12 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
  const total:Item={name:c.total,key:"",counts:sum(daily,landingCount())};
  const items=Object.entries(varlaksVariants).map(([key,code])=>({name:names[key]||key,key,counts:sum(daily.filter(r=>r.ad===code),landingCount(code))}));
  const columns=views[view];
- const labels=[c.landing,c.consented,...c.labels.slice(1),"> 10 s","> 30 s","> 60 s","↓ 25%","↓ 50%","↓ 75%","↓ 100%"];
+ const reach=language==="nl"?["Film in beeld","Bestelknop in beeld","E-mailveld in beeld"]:language==="de"?["Film sichtbar","Bestellbutton sichtbar","E-Mail-Feld sichtbar"]:["Film visible","Order button visible","Email field visible"];
+ const labels=[c.landing,c.consented,...c.labels.slice(1),"> 10 s","> 30 s","> 60 s","↓ 25%","↓ 50%","↓ 75%","↓ 90%","↓ 100%",...reach];
  const percent=new Intl.NumberFormat(language,{style:"percent",maximumFractionDigits:1});
  const number=new Intl.NumberFormat(language);
  const time=new Intl.NumberFormat(language,{maximumFractionDigits:1});
  function format(r:Counts,key:Field){
-   if (!r.visits && (key==="fieldClicks" || key==="starts" || key==="signups")) return "—";
    const v=value(r,key);
    if(v===null) return "—";
    if(key==="activeMs") return time.format(v/1000)+" s";
@@ -116,6 +122,9 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
      className={"min-h-10 rounded-lg px-3 text-sm font-semibold "+(i===view?"bg-sky-900 text-white":"bg-sky-50 text-sky-900")}
      onClick={()=>{setView(i);if(sort.field!=="ad"&&!views[i].includes(sort.field))setSort({field:views[i][1],desc:true})}}>{label}</button>)}</div>
    <p className="mb-3 max-w-5xl text-sm text-slate-700">{c.info}</p>
+   {total.counts.landings>0&&!total.counts.visits&&<p role="status" className="mb-3 rounded-lg bg-amber-50 p-3 text-sm">
+    {language==="nl"?"Wel landingen, geen gemeten advertentiebezoeken. Het aantal inschrijvingen via deze advertenties is onbekend.":language==="de"?"Aufrufe ohne gemessene Anzeigenbesuche. Anmeldungen sind unbekannt.":"Landings without measured ad visits. Ad signups are unknown."}
+   </p>}
    {!total.counts.landings&&!total.counts.visits&&<p role="status" className="mb-3 text-sm text-slate-700">{c.empty}</p>}
    <div className="overflow-x-auto rounded-lg border border-sky-100" tabIndex={0} role="region" aria-label={c.title}>
     <table className="w-full border-separate border-spacing-0 text-right text-sm tabular-nums" aria-label={c.title}>
@@ -128,8 +137,8 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
       </tr>)}</tbody>
     </table>
    </div>
-   <p className="mt-4 max-w-5xl text-sm text-slate-700">{c.note}</p>
-   <details className="mt-2 text-sm"><summary className="cursor-pointer font-semibold text-sky-900">{c.help}</summary><p className="mt-2 max-w-5xl">{c.since} {c.details}</p>
+   <p className="mt-4 max-w-5xl text-sm text-slate-700">{c.note} {language==="nl"?"Een streepje betekent dat meetgegevens ontbreken. WhatsApp en telefoon tellen klikken, geen bestellingen.":language==="de"?"Ein Strich bedeutet fehlende Messdaten. Kontaktklicks sind keine Bestellungen.":"A dash means missing measurements. Contact clicks are not orders."}</p>
+   <details className="mt-2 text-sm"><summary className="cursor-pointer font-semibold text-sky-900">{c.help}</summary><p className="mt-2 max-w-5xl">{c.since} {c.details} {language==="nl"?"Scrolldiepte is het verste punt in beeld, ook na een sprong naar de film. Bereik telt alleen onderdelen op VÅRLAKS die minstens voor de helft in beeld kwamen. De landingteller kan winkelverkeer bevatten. Bekende linkvoorvertoningen worden eruit gefilterd.":language==="de"?"Die Tiefe umfasst Sprünge. Reichweite zählt zu mindestens 50 % sichtbare Elemente.":"Depth includes jumps. Reach counts elements at least 50% in view."}</p>
      {checks>0&&<p className="mt-2">{c.tests} · {number.format(checks)} ({checkedAds.size}/{items.length} {language==="nl"?"advertenties":language==="de"?"Anzeigen":"ads"})</p>}</details>
  </section>;
 }

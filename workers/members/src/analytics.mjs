@@ -24,7 +24,7 @@ export async function ensureCampaignTable(db) {
 }
 
 const campaignMetrics = new Set([
-  "view", "scroll-25", "scroll-50", "scroll-75", "scroll-100",
+  "view", "scroll-25", "scroll-50", "scroll-75", "scroll-90", "scroll-100",
   "video-start", "video-25", "video-50", "video-75", "video-95",
   "phone", "whatsapp", "locations",
   ...routes.flatMap(route => ["route-" + route.slice(6), "location-" + route.slice(6)]),
@@ -37,7 +37,8 @@ export function validCampaignMetric(path, body) {
 
 export function analyticsTarget(value, origin) {
   if (typeof value !== "string" || value.length > 500) return "";
-  if (routes.includes(value)) return value;
+  if (routes.includes(value) || ["contact:phone","contact:email","contact:whatsapp"].includes(value) ||
+      /^external:[a-z0-9.-]{1,160}$/.test(value)) return value;
   try {
     const url = new URL(value, origin);
     if (url.protocol === "tel:") return "contact:phone";
@@ -49,7 +50,7 @@ export function analyticsTarget(value, origin) {
   } catch { return ""; }
 }
 
-export async function analyticsReport(env, days, now = new Date()) {
+export async function analyticsReport(env, days, now = new Date(), legacyRows = true) {
   await ensureCampaignTable(env.DB);
   const until = now.toISOString().slice(0, 10);
   const since = new Date(now.getTime() - (days - 1) * 86400000).toISOString().slice(0, 10);
@@ -62,7 +63,7 @@ export async function analyticsReport(env, days, now = new Date()) {
     env.DB.prepare(`SELECT path, ${metrics} ${where} GROUP BY path ORDER BY views DESC, clicks DESC, path LIMIT 30`).bind(since, until),
     env.DB.prepare(`SELECT path, target, SUM(count) AS count ${where} AND event='link_click' GROUP BY path, target ORDER BY count DESC, path, target LIMIT 30`).bind(since, until),
     // Compatibility for already-open pages during the independent site/API rollout.
-    env.DB.prepare(`SELECT day, event, path, target, count ${where} ORDER BY day DESC, count DESC LIMIT 2000`).bind(since, until),
+    legacyRows ? env.DB.prepare(`SELECT day, event, path, target, count ${where} ORDER BY day DESC, count DESC LIMIT 2000`).bind(since, until) : env.DB.prepare("SELECT 1 WHERE 0"),
     // Operational counts from saved subscriptions, independent of browser tracking.
     env.DB.prepare(`SELECT COUNT(*) AS saved,
       COALESCE(SUM(status='subscribed'),0) AS active,

@@ -74,7 +74,7 @@ function send(event: "page_view" | "link_click", path: string, target?: string) 
   try { if (localStorage.getItem(CONSENT_KEY) !== "accepted") return; } catch { return; }
   if (!path || PRIVATE_PATH.test(path)) return;
   const body = JSON.stringify({ consent: true, event, path, ...(target ? { target } : {}) });
-  void fetch("/api/members/analytics", { method: "POST", headers: { "Content-Type": "application/json" }, body, credentials: "same-origin", keepalive: true }).catch(() => undefined);
+  void fetch("/api/members/analytics", { method: "POST", referrerPolicy: "origin", headers: { "Content-Type": "application/json" }, body, credentials: "same-origin", keepalive: true }).catch(() => undefined);
 }
 
 export function AnalyticsConsent({ locale }: { locale: string }) {
@@ -132,9 +132,14 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const target = new URL(anchor.href);
       const route = routeTarget(target.href);
-      // Drafts may contain wishes/allergies: record only the destination path.
-      target.search = ""; target.hash = "";
-      send("link_click", pathname, route ?? target.href);
+      // Classify locally. Never transmit contact details, queries or absolute URLs.
+      const label = route ?? (target.protocol === "tel:" ? "contact:phone"
+        : target.protocol === "mailto:" ? "contact:email"
+        : !["http:", "https:"].includes(target.protocol) ? ""
+        : ["wa.me","api.whatsapp.com","web.whatsapp.com"].includes(target.hostname) ? "contact:whatsapp"
+        : target.origin === location.origin ? target.pathname
+        : "external:" + target.hostname);
+      if (label) send("link_click", pathname, label);
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });

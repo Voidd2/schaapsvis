@@ -49,7 +49,7 @@ export async function forgetJourney(env, hash, now = new Date()) {
     env.DB.prepare("DELETE FROM varlaks_page_visits WHERE session_hash=?").bind(hash)]);
 }
 
-export async function journeyReport(env, days, now = new Date()) {
+export async function journeyReport(env, days, now = new Date(), includeDetails = true) {
   const since = new Date(+now-(Math.min(days,30)-1)*86400000).toISOString().slice(0,10);
   const endedBefore = new Date(+now-journeyIdleMs).toISOString();
   const where = `FROM visitor_journeys WHERE revoked=0 AND started_at>=? AND expires_at>?`;
@@ -67,8 +67,8 @@ export async function journeyReport(env, days, now = new Date()) {
     env.DB.prepare(`SELECT started_at,last_seen_at,${channel} AS source,landing,last_page,pages,views,clicks,visible_ms,email_entered,draft_saved,region_selected,subscribed,signup_error,contact,
       last_seen_at<? AS ended ${where} ORDER BY started_at DESC,session_hash LIMIT 100`).bind(endedBefore,since,now.toISOString()),
   ]);
-  const campaign = await campaignReport(env.DB,since,now.toISOString());
-  const varlaksPage = await pageReport(env.DB,since,now.toISOString());
-  return {since,retentionDays:30,campaign,varlaksPage,summary:summary.results[0],sources:sources.results,landings:landings.results,
+  const campaign = includeDetails && await campaignReport(env.DB,since,now.toISOString());
+  const varlaksPage = includeDetails && await pageReport(env.DB,since,now.toISOString());
+  return {since,retentionDays:30,...(includeDetails && {campaign,varlaksPage}),summary:summary.results[0],sources:sources.results,landings:landings.results,
     recent:recent.results.map(row=>({...row,pages:JSON.parse(row.pages)}))};
 }

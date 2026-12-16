@@ -3,7 +3,7 @@
 import { MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { analyticsConsentEvent, analyticsConsentKey } from "@/lib/journey-shared.mjs";
-import { recordFilmOrScroll } from "@/lib/visitor-journey.mjs";
+import { campaignVisit, recordFilmOrScroll } from "@/lib/visitor-journey.mjs";
 import s from "./campaign.module.css";
 
 function consent() {
@@ -13,17 +13,13 @@ function consent() {
 
 function trackCampaign(root: HTMLElement, seen: Set<string>) {
   const path = location.pathname;
-  const tags = new URLSearchParams(location.search);
-  const paid = ["facebook","fb"].includes(tags.get("utm_source")?.toLowerCase() ?? "") &&
-    ["paid_social","paid-social","cpc","paid"].includes(tags.get("utm_medium")?.toLowerCase() ?? "");
-  const audience = paid ? "facebook" : "other";
   function count(metric: string, once = true) {
     if ((once && seen.has(metric)) || !consent()) return;
     if (once) seen.add(metric);
     if(metric.startsWith("scroll-") || metric==="video-start") recordFilmOrScroll(metric);
     void fetch("/api/members/analytics", {
-      method:"POST", headers:{"Content-Type":"application/json"}, credentials:"same-origin", keepalive:true,
-      body:JSON.stringify({consent:true,event:"varlaks",path,audience,metric}),
+      method:"POST", referrerPolicy:"origin", headers:{"Content-Type":"application/json"}, credentials:"same-origin", keepalive:true,
+      body:JSON.stringify({consent:true,event:"varlaks",path,audience:campaignVisit() ? "facebook" : "other",metric}),
     }).catch(()=>undefined);
   }
 
@@ -31,8 +27,10 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
     if (!consent() || document.visibilityState !== "visible") return;
     const rect = root.getBoundingClientRect();
     if (!rect.height) return;
+    // Depth describes the furthest edge in view, not evidence that a
+    // skipped block was read. The landmark observer measures that separately.
     const depth = (window.innerHeight - rect.top + 1) / rect.height;
-    for (const n of [25,50,75,100]) if (depth >= n/100) count("scroll-"+n);
+    for (const n of [25,50,75,90,100]) if (depth >= n/100) count("scroll-"+n);
   }
   function click(event: MouseEvent) {
     const link = event.target instanceof Element ? event.target.closest("a") : null;
@@ -48,7 +46,7 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
   const frame = () => root.querySelector<HTMLIFrameElement>("#film iframe")?.contentWindow;
   let ended = false, duration = 0, lastSample = -1, baseline = 0, resetBaseline = false;
   function message(event: MessageEvent) {
-    if (event.origin !== origin || event.source !== frame() || !consent()) return;
+    if (event.origin !== origin || event.source !== frame() || !consent() || document.visibilityState !== "visible") return;
     let data = event.data;
     if (typeof data === "string") {
       try { data = JSON.parse(data); } catch { return; }
@@ -96,20 +94,39 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
   }
   const observer = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(entries=>{
     if (!consent() || document.visibilityState !== "visible") return;
-    for (const entry of entries) if(entry.intersectionRatio>=0.5) recordFilmOrScroll(targets.get(entry.target)!);
+    for (const entry of entries) {
+      const key = targets.get(entry.target);
+      if (key && entry.intersectionRatio>=0.5 && entry.target.isConnected) recordFilmOrScroll(key);
+    }
   },{threshold:0.5});
+  // Both the footer and the asynchronously mounted offer can contain this field.
+  const refreshForms = () => {
+    if (!observer || !consent() || document.visibilityState !== "visible") return;
+    for (const [el,key] of targets) if (key==="emailForm" && !el.isConnected) {
+      observer.unobserve(el); targets.delete(el);
+    }
+    for (const field of document.querySelectorAll('form[data-newsletter-form] input[type="email"][name="email"]')) {
+      if (!targets.has(field)) { targets.set(field,"emailForm"); observer.observe(field); }
+    }
+  };
+  const forms = new MutationObserver(refreshForms);
+  const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scroll);
   const observeSections = () => {
     observer?.disconnect();
     if (!consent() || document.visibilityState !== "visible") return;
+    if (observer) recordFilmOrScroll("reachV2");
+    refreshForms();
     for (const target of targets.keys()) observer?.observe(target);
     scroll();
   };
   let active = false;
   function sync() {
-    if (!consent()) { active = false; observer?.disconnect(); seen.clear(); ended=false; return; }
+    if (!consent()) { active = false; observer?.disconnect(); forms.disconnect(); resize?.disconnect(); seen.clear(); ended=false; return; }
     if (active) return;
     active = true;
     count("view");
+    forms.observe(document.body,{childList:true,subtree:true});
+    resize?.observe(root);
     resetBaseline = Boolean(frame());
     frame()?.postMessage({method:"ping"},origin);
     observeSections();
@@ -117,6 +134,7 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
   document.addEventListener("visibilitychange",observeSections);
   window.addEventListener("message",message);
   window.addEventListener("scroll",scroll,{passive:true});
+  window.addEventListener("resize",scroll);
   window.addEventListener(analyticsConsentEvent,sync);
   window.addEventListener("storage",sync);
   document.addEventListener("click",click,true);
@@ -126,6 +144,8 @@ function trackCampaign(root: HTMLElement, seen: Set<string>) {
     document.removeEventListener("visibilitychange",observeSections);
     window.removeEventListener("message",message);
     window.removeEventListener("scroll",scroll);
+    window.removeEventListener("resize",scroll);
+    forms.disconnect(); resize?.disconnect();
     window.removeEventListener(analyticsConsentEvent,sync);
     window.removeEventListener("storage",sync);
     document.removeEventListener("click",click,true);
