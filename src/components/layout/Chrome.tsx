@@ -1,7 +1,15 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { lazy, Suspense, type ReactNode } from "react";
+import { Component, lazy, Suspense, type ReactNode } from "react";
+
+// Catch failed client chunks as well as render errors, without retrying
+// denied resources or falling back to another measurement mechanism.
+export class SectionBoundary extends Component<{ children: ReactNode; fallback?: ReactNode }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? this.props.fallback ?? null : this.props.children; }
+}
 
 const excludedPath = /\/(?:account|beheer|studentenkorting|kortingsbon|bestellen|nieuwsbrief|privacyverklaring)(?:\/|$)/;
 
@@ -42,14 +50,14 @@ export function Chrome({
 
   return (
     <>
-      {header}
+      <SectionBoundary>{header}</SectionBoundary>
       <main id="inhoud" className="flex-1">
         {children}
         {offerLocale && pathname && !excludedPath.test(pathname) && (
-          <Suspense fallback={null}><OptionalOffer locale={offerLocale} /></Suspense>
+          <SectionBoundary><Suspense fallback={null}><OptionalOffer locale={offerLocale} /></Suspense></SectionBoundary>
         )}
       </main>
-      {footer}
+      <SectionBoundary>{footer}</SectionBoundary>
     </>
   );
 }

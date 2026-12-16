@@ -9,6 +9,7 @@ import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { ADRES_REGEL, BEDRIJF } from "@/lib/bedrijf";
 import { BEELD } from "@/lib/beeld";
 import { ShopHours } from "@/components/shared/ShopHours";
+import { SectionBoundary } from "./Chrome";
 import { FooterPanel } from "./FooterPanel";
 import styles from "./footer.module.css";
 
@@ -95,7 +96,9 @@ export function Footer() {
         </FooterPanel>
 
         <FooterPanel className={styles.panel} title={t("kopNieuwsbrief")}>
-          <NewsletterSignup compact locale={locale} />
+          <SectionBoundary fallback={<Link href={p("/nieuwsbrief")}>{t("kopNieuwsbrief")}</Link>}>
+            <NewsletterSignup compact locale={locale} />
+          </SectionBoundary>
         </FooterPanel>
 
         <div className={styles.directory}>
@@ -122,7 +125,9 @@ export function Footer() {
           <small>© {jaar} {BEDRIJF.naam}<span> · {t("opgericht", { jaar: BEDRIJF.opgericht, oprichter: BEDRIJF.oprichter })}</span></small>
           <div className={styles.privacy}>
             <Link href={p("/privacyverklaring")}>{t("privacy")}</Link>
-            <AnalyticsConsent locale={locale} />
+            <SectionBoundary fallback={<span>{locale === "nl" ? "Cookie-instellingen konden niet laden." : locale === "de" ? "Cookie-Einstellungen konnten nicht geladen werden." : "Cookie settings could not load."}</span>}>
+              <AnalyticsConsent locale={locale} />
+            </SectionBoundary>
           </div>
         </div>
       </div>
