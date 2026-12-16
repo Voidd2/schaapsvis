@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { SignupFacebookFollow } from "./SignupFacebookFollow";
+import { OptionalFollow } from "./OptionalFollow";
 import { signupVisitComplete, visitAtSignup } from "@/lib/signup-visit";
 import { metaSignup } from "@/lib/meta-pageview.mjs";
 import { campaignSignup, recordJourneyStep } from "@/lib/visitor-journey.mjs";
@@ -86,7 +86,7 @@ export function NewsletterSignup({ compact = false, locale = "nl" }: { compact?:
   if (success) return <div className={`space-y-4 ${compact ? "text-slate-100" : "text-slate-900"}`}>
     <p role="status" tabIndex={-1} ref={node => { node?.focus({preventScroll:true}); }}>{t.sent}</p>
     {message && <p role="status" className="text-sm">{message}</p>}
-    <SignupFacebookFollow locale={language} compact={compact} />
+    <OptionalFollow locale={language} compact={compact} />
   </div>;
 
   return <div className={compact ? "space-y-3" : "max-w-xl space-y-4"}>

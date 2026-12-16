@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { recordPopupStage, type PopupExperiment, type PopupMeasurement } from "@/lib/discount-popup";
 import { discountConsentVersion, discountSignupCopy, newsletterLandingConsentVersion, popupConsentVersions } from "@/lib/discount-signup";
-import { SignupFacebookFollow } from "./SignupFacebookFollow";
+import { OptionalFollow } from "./OptionalFollow";
 import { signupVisitComplete, visitAtSignup } from "@/lib/signup-visit";
 import { metaSignup } from "@/lib/meta-pageview.mjs";
 import { campaignSignup, recordJourneyStep } from "@/lib/visitor-journey.mjs";
@@ -49,7 +49,7 @@ export function DiscountSignup({ locale, offer, newsletterLanding = false }: { l
   return <div className="discount-signup">
     {state === "success" ? <div>
       <div><h2 tabIndex={-1} ref={node => { node?.focus(); }}>{t.success}</h2><p>{t.next}</p></div>
-      {!newsletterLanding && <SignupFacebookFollow locale={locale} />}
+      {!newsletterLanding && <OptionalFollow locale={locale} />}
       <Link href={`/${locale}/assortiment`} className="collection-text-link">{t.range} →</Link>
     </div> : <>
       {offer && <><h2>{offer.headline}</h2>{offer.intro ? <p>{offer.intro}</p> : null}</>}
