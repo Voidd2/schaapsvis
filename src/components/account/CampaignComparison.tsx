@@ -10,7 +10,7 @@ const names:Record<string,string> = {
 const copy={
  nl:{
   title:"Facebook · VÅRLAKS Leiden",total:"Hele campagne",ad:"Advertentie",from:"Van",to:"Tot en met",reset:"Hele periode",
-  labels:["Bezoeken","Gem. actief","E-mailveld aangeklikt","E-mail gestart","Nieuw","Conversie","Video gestart","Uitgekeken","Locaties","Routes","WhatsApp","Telefoon"],
+  labels:["Bezoeken","Gem. actief","E-mailveld aangeklikt","E-mail gestart","Nieuw","Conversie","Video gestart","Uitgekeken","Locaties","Routes","WhatsApp-klikken","Belklikken"],
   views:["Resultaten","Actieve tijd","Scroll & film","Contact","Alles"],
   landing:"Landingen", consented:"Bezoeken met toestemming", empty:"Geen landingen of gemeten bezoeken in deze periode.",
   info:"Landingen tellen opgevraagde advertentiepagina’s, ook zonder cookies. Herladen kan meetellen. Bezoektijd, klikken en e-mailstappen meten we alleen met toestemming.",tests:"Testaanvragen buiten de telling",since:"De landingteller startte op 14 december 2026. Eerdere aanvragen zijn niet opgenomen.",
@@ -19,7 +19,7 @@ const copy={
  },
  en:{
   title:"Facebook · VÅRLAKS Leiden",total:"Full campaign",ad:"Ad",from:"From",to:"Through",reset:"Full period",
-  labels:["Visits","Avg. active","Email field clicked","Email starts","New","Conversion","Video starts","Completed","Locations","Directions","WhatsApp","Phone"],
+  labels:["Visits","Avg. active","Email field clicked","Email starts","New","Conversion","Video starts","Completed","Locations","Directions","WhatsApp clicks","Call clicks"],
   views:["Results","Active time","Scroll & video","Contact","All"],
   landing:"Landings", consented:"Consented visits", empty:"No landings or measured visits during this period.",
   info:"Landings count ad page requests, even without cookies. Reloads may count. We measure time, clicks and signup steps only with consent.",tests:"Test requests excluded from totals",since:"Landing counts started on 14 December 2026. Earlier requests are not included.",
@@ -28,7 +28,7 @@ const copy={
  },
  de:{
   title:"Facebook · VÅRLAKS Leiden",total:"Gesamte Kampagne",ad:"Anzeige",from:"Von",to:"Bis einschließlich",reset:"Gesamter Zeitraum",
-  labels:["Besuche","Ø aktiv","E-Mail-Feld angeklickt","E-Mail begonnen","Neu","Conversion","Film gestartet","Zu Ende gesehen","Standorte","Routen","WhatsApp","Telefon"],
+  labels:["Besuche","Ø aktiv","E-Mail-Feld angeklickt","E-Mail begonnen","Neu","Conversion","Film gestartet","Zu Ende gesehen","Standorte","Routen","WhatsApp-Klicks","Telefonklicks"],
   views:["Ergebnisse","Aktive Zeit","Scrollen & Film","Kontakt","Alle"],
   landing:"Aufrufe", consented:"Besuche mit Einwilligung", empty:"Keine Aufrufe oder gemessenen Besuche im Zeitraum.",
   info:"Aufrufe zählen Seitenabrufe über Anzeigen auch ohne Cookies. Erneutes Laden kann mitzählen. Besuchsdauer, Klicks und Anmeldeschritte messen wir nur mit Einwilligung.",tests:"Nicht mitgezählte Testanfragen",since:"Die Zählung begann am 14. Dezember 2026. Frühere Aufrufe sind nicht enthalten.",
@@ -36,16 +36,16 @@ const copy={
   help:"Wie zählen wir?",details:"Mit Einwilligung bleibt die erste Anzeige im selben Tab beim Seitenwechsel erhalten. Aktive Zeit zählt bei sichtbarer Seite bis 30 Sekunden nach Aktivität, auch bei Filmwiedergabe. Zeitgrenzen und Scrolltiefe sind Anteile der Besuche mit Einwilligung. Scrollen und Film zählen einmal pro Besuch der VÅRLAKS-Seite. Filmabschluss erfordert das Ende und mindestens 95 % Wiedergabe. Kontakt zählt Klicks auf allen Folgeseiten. Maßgeblich ist der Besuchsbeginn in UTC, maximal 30 Tage seit Messbeginn.",
  }
 };
-const fields=["landings","visits","activeMs","fieldClicks","starts","signups","converted","played","finished","locations","directions","whatsapp","phone","t10","t30","t60","d25","d50","d75","d90","d100","filmReach","orderReach","formReach"] as const;
+const fields=["landings","visits","activeMs","fieldClicks","starts","signups","converted","played","finished","locations","directions","whatsapp","phone","t10","t30","t60","d25","d50","d75","d90","d100","filmReach","orderReach","formReach","contactVisits","whatsappVisits","phoneVisits"] as const;
 type Field=typeof fields[number];
 type Counts=Record<Field,number> & {observed:number};
 export type CampaignData={campaign:string;since:string;until:string;landings?:{day:string;ad:string;landings:number;checks:number}[];daily:(Omit<Counts,"landings"> & {day:string;ad:string})[]};
 type Item={key:string;name:string;counts:Counts};
 const views:Field[][]=[
- ["landings","visits","activeMs","fieldClicks","starts","signups","converted"],
+ ["landings","visits","activeMs","fieldClicks","starts","signups","converted","contactVisits"],
  ["visits","activeMs","t10","t30","t60"],
  ["visits","d25","d50","d75","d90","d100","filmReach","orderReach","formReach","played","finished"],
- ["visits","locations","directions","whatsapp","phone"],
+ ["landings","visits","contactVisits","whatsappVisits","phoneVisits","whatsapp","phone","locations","directions"],
  [...fields]
 ];
 function sum(rows:CampaignData["daily"],landings:number){
@@ -79,7 +79,8 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
  const items=Object.entries(varlaksVariants).map(([key,code])=>({name:names[key]||key,key,counts:sum(daily.filter(r=>r.ad===code),landingCount(code))}));
  const columns=views[view];
  const reach=language==="nl"?["Film in beeld","Bestelknop in beeld","E-mailveld in beeld"]:language==="de"?["Film sichtbar","Bestellbutton sichtbar","E-Mail-Feld sichtbar"]:["Film visible","Order button visible","Email field visible"];
- const labels=[c.landing,c.consented,...c.labels.slice(1),"> 10 s","> 30 s","> 60 s","↓ 25%","↓ 50%","↓ 75%","↓ 90%","↓ 100%",...reach];
+ const contactLabels=language==="nl"?["Bezoeken met contactklik","Met WhatsApp-klik","Met belklik"]:language==="de"?["Besuche mit Kontaktklick","Mit WhatsApp-Klick","Mit Telefonklick"]:["Visits with a contact click","With WhatsApp click","With call click"];
+ const labels=[c.landing,c.consented,...c.labels.slice(1),"> 10 s","> 30 s","> 60 s","↓ 25%","↓ 50%","↓ 75%","↓ 90%","↓ 100%",...reach,...contactLabels];
  const percent=new Intl.NumberFormat(language,{style:"percent",maximumFractionDigits:1});
  const number=new Intl.NumberFormat(language);
  const time=new Intl.NumberFormat(language,{maximumFractionDigits:1});
@@ -122,8 +123,11 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
      className={"min-h-10 rounded-lg px-3 text-sm font-semibold "+(i===view?"bg-sky-900 text-white":"bg-sky-50 text-sky-900")}
      onClick={()=>{setView(i);if(sort.field!=="ad"&&!views[i].includes(sort.field))setSort({field:views[i][1],desc:true})}}>{label}</button>)}</div>
    <p className="mb-3 max-w-5xl text-sm text-slate-700">{c.info}</p>
+   {(view===3||view===4)&&<p className="mb-3 max-w-5xl text-sm text-slate-700">
+     {language==="nl"?"Een bezoek telt één keer bij contact, ook bij meerdere klikken of gebruik van beide knoppen. De klikkolommen tellen iedere klik. Eén persoon kan meerdere bezoeken hebben. Een klik bevestigt geen gesprek of verzonden bericht.":language==="de"?"Pro Besuch zählt ein Kontakt, auch bei Klicks auf beide Schaltflächen. Die Klickspalten zählen jeden Klick. Besuche sind keine eindeutigen Personen. Ein Klick bestätigt kein Gespräch und keine Nachricht.":"Each visit counts once for contact, even if both buttons were used. Click columns count every click. One person can visit more than once. A click does not confirm a call or message."}
+   </p>}
    {total.counts.landings>0&&!total.counts.visits&&<p role="status" className="mb-3 rounded-lg bg-amber-50 p-3 text-sm">
-    {language==="nl"?"Wel landingen, geen gemeten advertentiebezoeken. Het aantal inschrijvingen via deze advertenties is onbekend.":language==="de"?"Aufrufe ohne gemessene Anzeigenbesuche. Anmeldungen sind unbekannt.":"Landings without measured ad visits. Ad signups are unknown."}
+    {language==="nl"?"Wel landingen, geen gemeten advertentiebezoeken. Contactklikken en inschrijvingen via deze advertenties zijn onbekend.":language==="de"?"Aufrufe ohne gemessene Anzeigenbesuche. Kontaktklicks und Anmeldungen sind unbekannt.":"Landings without measured ad visits. Contact clicks and signups are unknown."}
    </p>}
    {!total.counts.landings&&!total.counts.visits&&<p role="status" className="mb-3 text-sm text-slate-700">{c.empty}</p>}
    <div className="overflow-x-auto rounded-lg border border-sky-100" tabIndex={0} role="region" aria-label={c.title}>

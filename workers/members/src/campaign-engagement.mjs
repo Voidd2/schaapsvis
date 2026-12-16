@@ -80,6 +80,8 @@ export async function campaignReport(db, since, at) {
     SUM((COALESCE(p.sections,0) & ${bit("emailForm")})!=0) AS formReach,
     SUM(e.played) AS played,SUM(e.finished) AS finished,SUM(e.locations) AS locations,
     SUM(e.directions) AS directions,SUM(e.whatsapp) AS whatsapp,SUM(e.phone) AS phone,
+    SUM(e.whatsapp>0) AS whatsappVisits, SUM(e.phone>0) AS phoneVisits,
+    SUM(e.whatsapp>0 OR e.phone>0) AS contactVisits,
     COUNT(f.session_hash) AS fieldClicks, SUM(e.signup_started) AS starts,SUM(e.new_signups) AS signups,SUM(e.new_signups>0) AS converted
     FROM visitor_journeys j JOIN campaign_engagement e ON j.session_hash=e.session_hash
     LEFT JOIN newsletter_field_clicks f ON f.session_hash=j.session_hash

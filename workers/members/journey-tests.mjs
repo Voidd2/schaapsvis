@@ -114,10 +114,11 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
     await post(tap);
     const clicked=(await dayRows()).find(r=>r.ad===source);
     assert.deepEqual([clicked.fieldClicks,clicked.starts,clicked.signups],[1,0,0]);
+    assert.deepEqual([clicked.contactVisits,clicked.whatsappVisits,clicked.phoneVisits],[0,0,0]);
     const start={...tap,seq:2,signupStarted:true,subscribed:true,new_signups:99};
     assert.equal((await post(start)).status,202);
     const final={...start,seq:3,pages:["/nl/varlaks","/nl/nieuwsbrief"],lastPage:"/nl/nieuwsbrief",views:2,
-      activeMs:times[i],visibleMs:90000,depth:[0,25,50,75,90,100,25][i],played:i>1,finished:i>4,locations:i,directions:2,phone:1,whatsapp:3};
+      activeMs:times[i],visibleMs:90000,depth:[0,25,50,75,90,100,25][i],played:i>1,finished:i>4,locations:i,directions:2,phone:i===2?0:1,whatsapp:i===3?0:3};
     const email="svz-qa-"+i+"@example.test";
     const receipt=await signup(email,i);
     assert.ok(receipt);
@@ -130,6 +131,7 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
     assert.equal(row.activeMs,times[i]);assert.equal(row.starts,1);
     for(const n of [10,30,60]) assert.equal(row["t"+n],+(times[i]>n*1000));
     for(const n of [25,50,75,90,100]) assert.equal(row["d"+n],+(final.depth>=n));
+    assert.deepEqual([row.contactVisits,row.whatsappVisits,row.phoneVisits],[1,Number(final.whatsapp>0),Number(final.phone>0)]);
     for(const field of ["locations","directions","phone","whatsapp","played","finished"]) assert.equal(row[field],+final[field]);
   }
   assert.equal((await dayRows()).length,7);
@@ -141,6 +143,8 @@ export async function checkJourneys({call,sqlite,env,sessionCookie,testDigest}) 
   assert.equal(basic.status,200);
   assert.match(basic.headers.get("Cache-Control"),/no-store/);
   const html=await basic.text();
+  assert.ok(html.includes("Bezoeken met contactklik"));
+  assert.ok(html.includes("<td>7</td><td>6</td><td>6</td><td>18</td><td>6</td></tr>"));
   for (const code of codes) assert.ok(html.includes("svz_"+code));
   assert.ok(!html.includes("@example.test"));
   const compare=async()=>{
