@@ -33,7 +33,7 @@ function ReportLink({ href, children }: { href: string; children: React.ReactNod
 type Language = keyof typeof analyticsCopy;
 type Sections = {
  campaign: {campaign:CampaignData;enabled:boolean};
- page: {varlaksPage:PageRow[]};
+ page: {varlaksPage:PageRow[];networkExcluded?:boolean};
  journeys: {journeys:JourneyReportData};
  site: Report;
 } & Record<"varlaks"|"locations"|"sitewide",{popup:PopupRow[]}>;
@@ -112,8 +112,8 @@ export function SiteAnalyticsPortal({ locale }: { locale: string }) {
     {!enabled && <p role="alert">{c.inactive}</p>}
     <CampaignComparison data={campaign} language={language}/>
    </>}</ReportSection>
-   <ReportSection {...common} part="page">{({varlaksPage})=>
-     <VarlaksPageReport rows={varlaksPage} language={language} days={days}/>}</ReportSection>
+   <ReportSection {...common} part="page">{({varlaksPage,networkExcluded})=>
+     <VarlaksPageReport rows={varlaksPage} language={language} days={days} networkExcluded={networkExcluded}/>}</ReportSection>
    <ReportSection {...common} part="site">{report=><SiteReport report={report} language={language}/>}</ReportSection>
    <ReportSection {...common} part="journeys">{({journeys})=><VisitorJourneyReport report={journeys} locale={language}/>}</ReportSection>
    {(["varlaks","locations","sitewide"] as const).map(part=><ReportSection key={part} {...common} part={part}>

@@ -1,3 +1,4 @@
+import { excludedFromAnalytics } from "./analytics-exclusion.mjs";
 import { varlaksAds, visitCategory } from "../src/lib/journey-shared.mjs";
 
 const origin = "https://schaapsvishandel.nl";
@@ -16,6 +17,7 @@ export async function recordLanding(request, response, service) {
       headers.has("x-middleware-prefetch") || /prefetch|prerender/i.test([headers.get("purpose"),headers.get("sec-purpose"),headers.get("x-purpose")].join(" ")) ||
       /bot\b|crawler|spider|facebookexternalhit|meta-external|preview|lighthouse|headlesschrome/i.test(headers.get("user-agent") || "")) return;
 
+  if (await excludedFromAnalytics(request)) return;
   // Send only a validated category to the private binding. Never forward the original request.
   const path = url.searchParams.get("sv_check") === "1" ? "check" : "landing";
   const result = await service.fetch(new Request("https://campaign.internal/" + path + "/" + ad, {method:"POST"}));

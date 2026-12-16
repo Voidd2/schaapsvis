@@ -1,3 +1,4 @@
+import { journeyVersion } from "../../src/lib/journey-shared.mjs";
 import { recordLanding } from "../landing.mjs";
 import { landingSchema, cleanupLandings } from "./src/landings.mjs";
 import assert from "node:assert/strict";
@@ -563,6 +564,26 @@ await checkJourneys({call,sqlite,env,sessionCookie,testDigest});
  const visit=(href,headers={},method="GET",response=html)=>recordLanding(new Request(href,{headers,method}),response,service);
  const report=async()=> (await (await call("/api/members/admin/analytics?days=30",{cookie:sessionCookie})).json()).journeys.campaign;
  const before=await report();
+ // Exercise both configured owner addresses against in-memory fixtures only.
+ // Never write the addresses into test output or into analytics.
+ const config=await readFile(new URL("./wrangler.jsonc",import.meta.url),"utf8");
+ const owners=config.match(/"ADMIN_IPS"\s*:\s*"([^"]+)"/)[1].split(",").map(ip=>ip.trim());
+ assert.ok(owners.some(ip=>ip.includes(":")) && owners.some(ip=>ip.includes(".")));
+ const previousAdmins=env.ADMIN_IPS;
+ try {
+   env.ADMIN_IPS=owners.join(",");
+   for(const ip of owners){
+     const headers={"CF-Connecting-IP":ip.toUpperCase(),"X-Forwarded-For":"192.0.2.55"};
+     await visit(url+"05",headers);
+     const body={id:crypto.randomUUID(),consent:true,version:journeyVersion,seq:1,source:"fb_svz26_05",pages:["/nl/varlaks"],lastPage:"/nl/varlaks",views:1,clicks:1,visibleMs:1000,whatsapp:1};
+     const result=await call("/api/members/analytics/visits",{method:"POST",headers,body});
+     assert.equal((await result.json()).excluded,true);
+     const page=await call("/api/members/admin/analytics?section=page",{cookie:sessionCookie,headers});
+     assert.equal((await page.json()).networkExcluded,true);
+   }
+ } finally {env.ADMIN_IPS=previousAdmins;}
+ assert.equal(sends,0,"excluded landings must not reach the counter");
+ assert.deepEqual(await report(),before);
  for(const code of ["05","10","13","14","02_07_06","08_09_04","11_03_01"]){
    await visit(url+code+"&fbclid=secret",{cookie:"declined", "sec-fetch-dest":"document","CF-Connecting-IP":"192.0.2.1","User-Agent":"Mozilla/5.0 [FBAN/FB4A]"});
    await visit(url+code+"&sv_check=1",{"sec-fetch-dest":"document","User-Agent":"Mozilla/5.0 (Linux; Android) Instagram 360.0"});

@@ -9,7 +9,7 @@ const times = ["t10","t30","t60"] as const;
 type Field = typeof depths[number] | typeof sections[number] | typeof times[number] |
   "visits" | "activeMs" | "visibleMs" | "fieldClicks" | "starts" | "converted" | "signups" | "whatsapp" | "played";
 export type PageRow = Record<Field,number> & {channel:string;narrow:number};
-type Props = {rows:PageRow[];saved?:{total:number;popup:number};language:keyof typeof copy;days:number};
+type Props = {networkExcluded?:boolean;rows:PageRow[];saved?:{total:number;popup:number};language:keyof typeof copy;days:number};
 
 const copy = {
   nl: {
@@ -56,7 +56,7 @@ const copy = {
   },
 };
 
-export function VarlaksPageReport({rows,saved,language,days}:Props) {
+export function VarlaksPageReport({rows,saved,language,days,networkExcluded}:Props) {
   const c=copy[language];
   const [channel,setChannel]=useState("");
   const [width,setWidth]=useState("");
@@ -88,6 +88,12 @@ export function VarlaksPageReport({rows,saved,language,days}:Props) {
   }
   return <section id="varlaks-pagina" className="my-6 min-w-0 scroll-mt-32 rounded-2xl border border-sky-100 bg-white p-4 sm:p-6">
     <h2 className="text-2xl">{c.title}</h2>
+    {networkExcluded===true && <p className="mt-2 text-sm font-medium text-emerald-800">
+      {language==="nl"?"Je huidige IP-adres is uitgesloten. Nieuwe bezoeken en klikken vanaf dit adres tellen niet mee.":language==="de"?"Ihre aktuelle IP-Adresse ist ausgeschlossen. Neue Besuche und Klicks von dieser Adresse werden nicht gezählt.":"Your current IP address is excluded. New visits and clicks from this address are not counted."}
+    </p>}
+    {networkExcluded===false && <p role="alert" className="mt-2 text-sm font-medium text-amber-900">
+      {language==="nl"?"Je huidige IP-adres is niet uitgesloten.":language==="de"?"Ihre aktuelle IP-Adresse ist nicht ausgeschlossen.":"Your current IP address is not excluded."}
+    </p>}
     {saved && <div className="my-4 rounded-xl bg-emerald-50 p-4 text-emerald-950">
       <p className="font-semibold">{c.saved} · {days} {c.period}</p>
       <p className="my-1 flex flex-wrap items-baseline gap-x-4"><strong className="text-3xl">{saved.total}</strong>

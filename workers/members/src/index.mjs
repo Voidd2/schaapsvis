@@ -1,3 +1,4 @@
+import { excludedFromAnalytics } from "../../analytics-exclusion.mjs";
 import { collectLanding, cleanupLandings } from "./landings.mjs";
 import { actionEmail, verificationCodeEmail, campaignEmail, accountEmailText, studentDecisionEmail } from "./email-templates.mjs";
 import { validPopupMeasurement, popupExposure, countNewPopupSubscription, popupReport } from "./popup-experiment.mjs";
@@ -580,7 +581,7 @@ async function collectAnalytics(request, env) {
   if (body.event === "link_click" && !target) return json({ error: "invalid_target" }, 400);
   if (!env.AUTH_PEPPER) return json({ error: "analytics_unavailable" }, 503);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (env.ANALYTICS_EXCLUDED_IP_HASH && await digest(ip) === env.ANALYTICS_EXCLUDED_IP_HASH) return json({ok:true}, 202);
+  if (await excludedFromAnalytics(request, env)) return json({ok:true}, 202);
   const key = await hmac(env.AUTH_PEPPER, `analytics:ip:${ip}`);
   if (!await rateLimit(env.DB, key, 240, 15 * 60 * 1000)) return json({ error: "rate_limited" }, 429);
   const date = new Date().toISOString().slice(0, 10);
@@ -600,8 +601,7 @@ async function collectAnalytics(request, env) {
 
 async function mayMeasurePopup(request, env, measurement, experiment) {
   if (env.ANALYTICS_ENABLED !== "on" || !validPopupMeasurement(measurement, experiment)) return false;
-  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  return !env.ANALYTICS_EXCLUDED_IP_HASH || await digest(ip) !== env.ANALYTICS_EXCLUDED_IP_HASH;
+  return !await excludedFromAnalytics(request, env);
 }
 
 async function collectPopupStage(request, env, experiment) {
@@ -640,7 +640,7 @@ async function adminAnalytics(request, env) {
       if (section==="journeys") return result({journeys:await journeyReport(env,days,now,false)});
       if (section==="page") {
         await ensureEngagement(env.DB);
-        return result({varlaksPage:await pageReport(env.DB,visitsSince,at)});
+        return result({varlaksPage:await pageReport(env.DB,visitsSince,at),networkExcluded:await excludedFromAnalytics(request, env)});
       }
       if (section==="site") return result(await analyticsReport(env,days,now,false));
       if (["varlaks","locations","sitewide"].includes(section))
@@ -663,7 +663,7 @@ async function collectJourney(request, env, forget = false) {
   if (!validJourneyId(body?.id)) return json({ error: "invalid_visit" }, 400);
   if (!forget && (env.ANALYTICS_ENABLED !== "on" || !journeySnapshot(body))) return json({ error: "invalid_visit" }, 400);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (!forget && env.ANALYTICS_EXCLUDED_IP_HASH && await digest(ip) === env.ANALYTICS_EXCLUDED_IP_HASH) return json({ ok: true, excluded: true }, 202);
+  if (!forget && await excludedFromAnalytics(request, env)) return json({ ok: true, excluded: true }, 202);
   if (!await rateLimit(env.DB, await hmac(env.AUTH_PEPPER, `journey:ip:${ip}`), 600, 15*60*1000)) return json({ error: "rate_limited" }, 429);
   const hash = await hmac(env.AUTH_PEPPER, `journey:${body.id}`);
   if (forget) await forgetJourney(env, hash);
@@ -769,7 +769,7 @@ async function visitChoice(request, env, action) {
   }
   if (!supportsVisitVersion(body?.version) || body.consent !== true || env.ANALYTICS_ENABLED !== "on") return json({error:"consent_required"}, 400);
   const ip = request.headers.get("CF-Connecting-IP") || "";
-  if (!ip || (env.ANALYTICS_EXCLUDED_IP_HASH && await digest(ip) === env.ANALYTICS_EXCLUDED_IP_HASH)) return json({ok:true});
+  if (!ip || (await excludedFromAnalytics(request, env))) return json({ok:true});
   if (action === "grant") {
     const key = await hmac(env.AUTH_PEPPER, `signup-visit:${ip}`);
     if (!await rateLimit(env.DB,key,60,3600000)) return json({error:"rate_limited"},429);
@@ -804,7 +804,7 @@ async function visitChoice(request, env, action) {
 async function signupVisitStatement(request, env, visit, email, at, newAccountId = null) {
   if (env.ANALYTICS_ENABLED !== "on" || !supportsVisitVersion(visit?.version) || !isVisitToken(visit.token) || !isCaptureId(visit.captureId) || !Array.isArray(visit.pages)) return null;
   const ip = request.headers.get("CF-Connecting-IP");
-  if (!ip || !/^[\da-f:.]{3,45}$/i.test(ip) || (env.ANALYTICS_EXCLUDED_IP_HASH && await digest(ip) === env.ANALYTICS_EXCLUDED_IP_HASH)) return null;
+  if (!ip || !/^[\da-f:.]{3,45}$/i.test(ip) || (await excludedFromAnalytics(request, env))) return null;
   const pages = visit.pages.slice(-maxVisitPages).map(signupVisitPath).filter(Boolean);
   const entryPath = signupVisitPath(visit.entryPath) || null;
   const trafficSource = visit.version === visitConsentVersion && entryPath && journeySources.includes(visit.trafficSource) ? visit.trafficSource : null;
@@ -2421,7 +2421,7 @@ async function subscribeNewsletter(request, env, context) {
   let receipt;
   if (body.campaign?.consent === true && body.campaign.version === journeyVersion &&
       env.ANALYTICS_ENABLED === "on" && (directFooter || discountsForm || newsletterLanding || popupOffer) &&
-      (!env.ANALYTICS_EXCLUDED_IP_HASH || await digest(ip)!==env.ANALYTICS_EXCLUDED_IP_HASH)) {
+      !await excludedFromAnalytics(request, env)) {
     try {
       await ensureEngagement(env.DB);
       receipt=crypto.randomUUID();
