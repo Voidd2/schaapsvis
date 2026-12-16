@@ -46,6 +46,7 @@ export const BEDRIJF = {
 
   /** Apart WhatsApp-nummer, door eigenaar bevestigd op 3 november 2026. */
   whatsapp: "31624811678",
+  whatsappKerst: "31625194111",
 
   /** EIGENAAR: vul hier je e-mailadres in; zolang dit null is toont de site geen e-mail. */
   email: null as string | null,
@@ -142,8 +143,8 @@ export const VERKOOPPUNTEN: Verkooppunt[] = [
    WhatsApp
    ═══════════════════════════════════════════════════════════════════════════ */
 
-export function whatsappLink(bericht: string): string {
-  return `https://wa.me/${BEDRIJF.whatsapp}?text=${encodeURIComponent(bericht)}`;
+export function whatsappLink(bericht: string, nummer: string = BEDRIJF.whatsapp): string {
+  return `https://wa.me/${nummer}?text=${encodeURIComponent(bericht)}`;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

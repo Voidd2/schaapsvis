@@ -9,6 +9,7 @@ import { christmasCopy } from "./copy";
 import styles from "./page.module.css";
 
 const pad = "/kerstbestellingen";
+const kerstLink = (bericht: string) => whatsappLink(bericht, BEDRIJF.whatsappKerst);
 const image = "/images/kerst/visschaal-schaaps-leiden.webp";
 const dishes = [
   { key: "oysters", photo: "/images/kerst/oesters.webp", width: 780, height: 780, recipe: null },
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ChristmasOrders({ params }: Props) {
   const { locale } = await params;
   const c = christmasCopy[siteLanguage(locale)];
-  const chat = <a className={styles.chat} href={whatsappLink(c.message)}><MessageCircle size={20} aria-hidden="true" />{c.action}</a>;
+  const chat = <a className={styles.chat} href={kerstLink(c.message)}><MessageCircle size={20} aria-hidden="true" />{c.action}</a>;
   return <article className={styles.page}>
     <Schema data={kruimelSchema(locale, [{ naam: BEDRIJF.naamKort, pad: "/" }, { naam: c.name, pad }])} />
     <header className={styles.hero}>
@@ -55,7 +56,7 @@ export default async function ChristmasOrders({ params }: Props) {
               <div key={path}>
                 <h3>{heading}</h3>
                 <p>{text}</p>
-                <div><a className={styles.chat} href={whatsappLink(message)}><MessageCircle size={18} aria-hidden="true" />{action}</a></div>
+                <div><a className={styles.chat} href={kerstLink(message)}><MessageCircle size={18} aria-hidden="true" />{action}</a></div>
                 <Link href={`/${locale}/${path}`}>{label} →</Link>
               </div>
             ))}
@@ -72,7 +73,7 @@ export default async function ChristmasOrders({ params }: Props) {
               <StaticResponsiveImage src={photo} alt={alt} width={width} height={height} sizes="(max-width: 760px) 90vw, (max-width: 1050px) 45vw, 310px" className={styles.dish} />
               <h3>{heading}</h3><p>{text}</p>
               {recipe ? <Link href={`/${locale}/recepten/${recipe}`}>{label} →</Link>
-                : <a href={whatsappLink(`${c.message}\n${heading}`)}>{label} →</a>}
+                : <a href={kerstLink(`${c.message}\n${heading}`)}>{label} →</a>}
             </div>;
           })}
         </div>
