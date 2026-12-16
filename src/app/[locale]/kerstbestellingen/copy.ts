@@ -14,7 +14,8 @@ export const christmasCopy = {
     "shop": "Viswinkel Leiden · Herenstraat 48",
     "price": "Wat kost uw kerstbestelling?",
     "priceText": "Bij sommige vissoorten kan de prijs rond kerst wisselen. App ons de gewenste datum, het aantal personen en wat u wilt serveren. U krijgt van ons de actuele prijs voordat u beslist.",
-    "message": "Hallo Schaap’s Vishandel, ik wil graag vis voor kerst afhalen in de winkel aan de Herenstraat 48 in Leiden.\nGewenste afhaaldatum:\nAantal personen:\nVoorgerecht, hoofdgerecht of borrel:\nMijn wensen (bijvoorbeeld coquilles of een visschaal):\nWat raden jullie aan en wat is de actuele prijs?",
+    "message": "Hallo Schaap’s Vishandel,\n\nIk wil graag vis voor kerst afhalen in de winkel aan de Herenstraat 48 in Leiden. Ik ben op zoek naar",
+    "products": {"platter": "een visschaal", "scallops": "coquilles", "oysters": "een doosje oesters", "caviar": "kaviaar"},
     "platter": "Een visschaal voor kerst bestellen",
     "platterText": "Wilt u een koude visschotel bij de borrel of als voorgerecht? Geef door voor hoeveel mensen de schaal is en welke vis u graag lust. Wij adviseren u over de samenstelling en geven vooraf de prijs door.",
     "platterLink": "Bijgerechten voor een koude visschaal",
@@ -50,9 +51,7 @@ export const christmasCopy = {
     },
     "scallopAlt": "Coquilles voor de zwarte verpakking met het opschrift Premium Quality Scallops",
     "platterAction": "Visschaal aanvragen",
-    "scallopsAction": "Coquilles aanvragen",
-    "platterMessage": "Hallo Schaap’s, ik wil graag een visschaal voor kerst afhalen in de winkel in Leiden.\nAfhaaldatum:\nAantal personen:\nBorrel of voorgerecht:\nMijn voorkeuren:\nWat raadt u aan en wat kost het?",
-    "scallopsMessage": "Hallo Schaap’s, ik wil graag coquilles voor kerst afhalen in de winkel in Leiden.\nAfhaaldatum:\nAantal personen:\nBorrel of voorgerecht:\nMijn voorkeuren:\nWat raadt u aan en wat kost het?"
+    "scallopsAction": "Coquilles aanvragen"
   },
   "en": {
     "name": "Christmas orders",
@@ -69,7 +68,8 @@ export const christmasCopy = {
     "shop": "Leiden fish shop · Herenstraat 48",
     "price": "How much will your Christmas order cost?",
     "priceText": "Prices for some fish can vary around Christmas. Message us with your date, the number of guests and what you’d like to serve. We’ll give you the current price before you decide.",
-    "message": "Hello Schaap’s Vishandel, I’d like to collect a Christmas order at your Leiden shop, Herenstraat 48.\nPreferred collection date:\nNumber of people:\nStarter, main course or drinks party:\nWhat I have in mind (e.g. scallops or a seafood platter):\nWhat would you recommend and what is the current price?",
+    "message": "Hello Schaap’s Vishandel,\n\nI’d like to pick up some fish for Christmas at your shop at Herenstraat 48 in Leiden. I’m looking for",
+    "products": {"platter": "a seafood platter", "scallops": "scallops", "oysters": "a box of oysters", "caviar": "caviar"},
     "platter": "A seafood platter for the Christmas table",
     "platterText": "Will you serve the platter with drinks or as a starter? Tell us your preferences in your WhatsApp message. We’ll help you choose the fish and quantities for your platter.",
     "platterLink": "Sides for a cold seafood platter",
@@ -105,9 +105,7 @@ export const christmasCopy = {
     },
     "scallopAlt": "Shelled scallops in front of their black Premium Quality Scallops tub",
     "platterAction": "Ask about a platter",
-    "scallopsAction": "Ask about scallops",
-    "platterMessage": "Hello, I’d like to collect a Christmas seafood platter at your Leiden shop.\nCollection date:\nNumber of people:\nDrinks or starter:\nPreferences:\nWhat do you recommend and how much will it cost?",
-    "scallopsMessage": "Hello, I’d like to collect scallops for Christmas at your Leiden shop.\nCollection date:\nNumber of people:\nDrinks or starter:\nPreferences:\nWhat do you recommend and how much will it cost?"
+    "scallopsAction": "Ask about scallops"
   },
   "de": {
     "name": "Weihnachtsbestellungen",
@@ -124,7 +122,8 @@ export const christmasCopy = {
     "shop": "Fischgeschäft in Leiden · Herenstraat 48",
     "price": "Was kostet Ihre Weihnachtsbestellung?",
     "priceText": "Bei manchen Fischarten können die Preise rund um Weihnachten schwanken. Schreiben Sie uns, an welchem Tag und für wie viele Personen Sie kochen und was Sie servieren möchten. Sie erfahren den aktuellen Preis, bevor Sie sich entscheiden.",
-    "message": "Hallo Schaap’s Vishandel, ich möchte Fisch zu Weihnachten in Ihrem Geschäft an der Herenstraat 48 in Leiden abholen.\nGewünschter Abholtag:\nAnzahl der Personen:\nVorspeise, Hauptgericht oder Aperitif:\nMeine Wünsche (z. B. Jakobsmuscheln oder eine Fischplatte):\nWas empfehlen Sie und wie hoch ist der aktuelle Preis?",
+    "message": "Hallo Schaap’s Vishandel,\n\nich möchte für Weihnachten Fisch in Ihrem Geschäft in der Herenstraat 48 in Leiden abholen. Ich suche",
+    "products": {"platter": "eine Fischplatte", "scallops": "Jakobsmuscheln", "oysters": "eine Schachtel Austern", "caviar": "Kaviar"},
     "platter": "Eine Fischplatte für die Festtafel",
     "platterText": "Reichen Sie die Platte zum Aperitif oder als Vorspeise? Teilen Sie uns Ihre Wünsche per WhatsApp mit. Wir helfen Ihnen gern bei der Auswahl der Fische und der passenden Menge.",
     "platterLink": "Beilagen zur kalten Fischplatte",
@@ -160,8 +159,6 @@ export const christmasCopy = {
     },
     "scallopAlt": "Ausgelöste Jakobsmuscheln vor ihrer schwarzen Verpackung mit der Aufschrift Premium Quality Scallops",
     "platterAction": "Fischplatte anfragen",
-    "scallopsAction": "Jakobsmuscheln anfragen",
-    "platterMessage": "Hallo, ich möchte eine Fischplatte zu Weihnachten im Geschäft in Leiden abholen.\nAbholdatum:\nPersonenzahl:\nZum Aperitif oder als Vorspeise:\nMeine Wünsche:\nWas empfehlen Sie und wie viel kostet es?",
-    "scallopsMessage": "Hallo, ich möchte Jakobsmuscheln zu Weihnachten im Geschäft in Leiden abholen.\nAbholdatum:\nPersonenzahl:\nZum Aperitif oder als Vorspeise:\nMeine Wünsche:\nWas empfehlen Sie und wie viel kostet es?"
+    "scallopsAction": "Jakobsmuscheln anfragen"
   }
 };
