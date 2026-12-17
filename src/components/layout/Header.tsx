@@ -13,12 +13,7 @@ import { WinkelStatus } from "./WinkelStatus";
 import { BEDRIJF, ADRES_REGEL } from "@/lib/bedrijf";
 import { BEELD } from "@/lib/beeld";
 
-/**
- * De kop van de site is opgezet als een krantenkop: een smalle informatiebalk
- * met adres, openingsstatus en telefoonnummer, en daaronder de naam met de
- * navigatie. Geen doorzichtige balk met vervaging, geen ronde pillen — dat
- * leest als een sjabloon, en dit is een winkel uit 1938.
- */
+
 export function Header() {
   const t = useTranslations("nav");
   const locale = useLocale();
@@ -104,20 +99,20 @@ export function Header() {
   const christmasLink = (
     <a href={onChristmasPage ? "#top" : christmasPath} className="nav-christmas" aria-current={onChristmasPage ? "page" : undefined}>
       <TreePine size={20} aria-hidden="true" />
-      {t("kerstbestellingen")}
+      <span className="xmas-full">{t("kerstbestellingen")}</span><span className="xmas-short">{locale === "nl" ? "Kerst" : locale === "de" ? "Weihnachten" : "Christmas"}</span>
       <ArrowRight size={18} aria-hidden="true" />
     </a>
   );
 
   return (
-    <div ref={headerRoot} className="site-header sticky top-0 z-50" onClick={event => {
+    <div ref={headerRoot} className="site-header sticky top-0 z-50" data-home={pathname === p("") || undefined} onClick={event => {
       if (!(event.target as HTMLElement).closest("a")) return;
       setOpen(false);
       event.currentTarget.querySelectorAll("details[open]").forEach(details => details.removeAttribute("open"));
     }}>
       {/* ── Informatiebalk ──────────────────────────────────────────────── */}
       <div
-        className="text-[0.8rem] tracking-wide"
+        className="fish-info text-[0.8rem] tracking-wide"
         style={{ backgroundColor: "var(--navy-dark)", color: "rgba(250,246,239,0.72)" }}
       >
         <div className="site-container min-h-8 py-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -137,7 +132,7 @@ export function Header() {
         style={{ backgroundColor: "var(--cream)", borderBottom: "1px solid var(--linen)" }}
       >
         <div className="site-header-row site-container flex items-center justify-between gap-3 lg:gap-6 min-h-[4.4rem] py-2">
-          <a href={p("")} className="min-w-0 leading-none flex items-center gap-2 sm:gap-3">
+          <a href={p("")} className="fish-brand min-w-0 leading-none flex items-center gap-2 sm:gap-3">
             {logo && (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img

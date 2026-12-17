@@ -53,6 +53,11 @@ export default async function ProductDetailPage({params}: Props) {
   const c = productCopy(lang), category = CATEGORY_NAMES[lang][product.categorie], photo = productPhoto(product,lang), voeding = getVoeding(slug);
   const seizoen = productNote(getSeizoen(slug), lang);
   const availability = productAvailability(product,lang);
+  const pickup = {
+    nl: ["Laat klaarleggen via WhatsApp", "Hallo Schaap’s Vishandel, ik wil graag " + product.naam + " laten klaarleggen."],
+    en: ["Reserve via WhatsApp", "Hello Schaap’s Vishandel, I’d like to reserve " + product.naam + " for pickup."],
+    de: ["Per WhatsApp reservieren", "Hallo Schaap’s Vishandel, ich möchte " + product.naam + " zur Abholung reservieren."],
+  }[lang];
   const guide = productGuide(slug, lang);
   const relatedProducts = guide.related.map(relatedSlug => localizedProduct(relatedSlug, lang)).filter(p => p !== undefined);
   const enquiry = slug === "blacktiger-garnalen"
@@ -137,8 +142,10 @@ export default async function ProductDetailPage({params}: Props) {
           <p><span className="kapitaal mr-2">{c.available}</span><strong>{availability.label}</strong></p>
         </div>
         <div className="flex flex-wrap items-center gap-4 product-intro-actions">
-          {!availability.regular && <a href={enquiry.href} className="knop knop-navy">{enquiry.label}</a>}
-          <Link href={`/${lang}/bezoek-ons`} className={availability.regular ? "knop knop-navy" : "font-semibold underline underline-offset-4"}>{c.hours} →</Link>
+          {availability.regular
+            ? <a href={whatsappLink(pickup[1])} className="knop knop-navy">{pickup[0]}</a>
+            : <a href={enquiry.href} className="knop knop-navy">{enquiry.label}</a>}
+          <Link href={`/${lang}/bezoek-ons`} className="font-semibold underline underline-offset-4">{c.hours} →</Link>
         </div>
         {availability.regular && <LocationLinks locale={lang} context={product.categorie === "verse-vis" ? "fresh" : forLunch ? "lunch" : undefined} />}
         {["coquilles", "creuse-oesters"].includes(slug) && !availability.unavailable && (

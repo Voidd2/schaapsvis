@@ -60,6 +60,7 @@ for(const l of locales){
  const home = messages[l].home;
  const locations = load('local-pages-copy').localLocations(l);
  const homeTexts = [
+  home.introTitle, home.introCity, home.pinOysters, home.pinBream, home.pinSalmon, home.whatsappOrder, home.fishCounter,
   home.locatiesKop, home.winkelUren, home.winkelPagina, home.marktdagen,
   ...locations.map(p => p.adres),
   ...locations.filter(p => p.id !== 'winkel').map(p => p.dagen),
