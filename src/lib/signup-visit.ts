@@ -56,7 +56,8 @@ export async function setVisitChoice(allow:boolean, requestedVersion = legacyVis
     localStorage.removeItem(GRANT);
     sessionStorage.removeItem(TRAIL);
     window.dispatchEvent(new Event(visitChanged));
-    await flushVisitErasures();
+    // The local revocation is immediate. Pending deletions retry when back online.
+    await flushVisitErasures().catch(() => {});
     return;
   }
   if (old && (old.version === requestedVersion || old.version === visitConsentVersion)) return;
@@ -69,10 +70,11 @@ export async function setVisitChoice(allow:boolean, requestedVersion = legacyVis
 async function obtainGrant(old: Grant | null, requestedVersion: string) {
   const intent = crypto.randomUUID();
   localStorage.setItem(INTENT,intent);
-  const grant = await post("grant",{consent:true,version:requestedVersion,previousToken:old?.token});
-  if (!grant.token) {
+  // The optional server grant can be unavailable (for instance on a preview).
+  // Keep the explicit preference locally, but never invent a tracking token.
+  const grant = await post("grant",{consent:true,version:requestedVersion,previousToken:old?.token}).catch(() => null);
+  if (!grant?.token) {
     if (localStorage.getItem(INTENT) === intent) {
-      // Remember the choice on excluded networks without creating a measurable visit.
       const choice = old ?? {version:requestedVersion, expires:new Date(Date.now() + 30 * 86400000).toISOString()};
       localStorage.setItem(GRANT, JSON.stringify({...choice, selectedVersion:requestedVersion}));
       localStorage.removeItem(INTENT);
@@ -83,7 +85,7 @@ async function obtainGrant(old: Grant | null, requestedVersion: string) {
     // Two tabs can reconfirm the same unused legacy token. Only erase it if neither choice still uses it.
     if (grant.token === old?.token && (localStorage.getItem(INTENT) || readGrant()?.token === grant.token)) return;
     localStorage.setItem(ERASE+grant.token,String(Date.parse(grant.expires)));
-    await flushVisitErasures();
+    await flushVisitErasures().catch(() => {});
     return;
   }
   if (old && old.version !== grant.version) sessionStorage.removeItem(TRAIL);

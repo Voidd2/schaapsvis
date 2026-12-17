@@ -10,9 +10,7 @@ export function scheduleDiscountOffer(varlaks, eligible, show) {
     if (done || document.hidden || !eligible()) return;
     due = true;
     const film = document.querySelector("#film iframe")?.getBoundingClientRect();
-    const banner = varlaks ? ".cookie-choice-banner" :
-      '.cookie-choice-banner:focus-within, .cookie-choice-banner:hover, .cookie-choice-banner[data-customizing], .cookie-choice-banner[aria-busy="true"]';
-    if (document.fullscreenElement || document.querySelector("dialog[open], " + banner) ||
+    if (document.fullscreenElement || document.querySelector("dialog[open], .cookie-choice-banner") ||
         (film && film.bottom > 0 && film.top < window.innerHeight) ||
         document.activeElement?.matches("input, textarea, select, #film button")) {
       timer = window.setTimeout(attempt, varlaks ? 750 : 12000);
