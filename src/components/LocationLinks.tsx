@@ -24,6 +24,29 @@ const lunch = {
   de: { leiden: "Fisch zum Mittagessen in Leiden · Herenstraat 48", voorschoten: "Freitags zu unserem Fischstand in Voorschoten · Hoogvliet" },
 };
 
+const recipe = {
+  nl: { label: "Vis voor dit recept halen", shop: "Viswinkel Leiden · Herenstraat 48", market: "Leidse markt · wo en za", friday: "Voorschoten · vrijdag bij Hoogvliet" },
+  en: { label: "Where to buy fish for this recipe", shop: "Leiden fish shop · Herenstraat 48", market: "Leiden market · Wed and Sat", friday: "Voorschoten · Fridays at Hoogvliet" },
+  de: { label: "Fisch für dieses Rezept kaufen", shop: "Fischgeschäft Leiden · Herenstraat 48", market: "Leidener Markt · Mi und Sa", friday: "Voorschoten · freitags bei Hoogvliet" },
+};
+
+export function RecipeLocations({ locale, shopOnly }: { locale: string; shopOnly: boolean }) {
+  const lang = locale === "en" || locale === "de" ? locale : "nl";
+  const c = recipe[lang];
+  return (
+    <nav aria-label={c.label} className="mt-6 border-t border-sky-100 pt-4 print:hidden">
+      <p className="kapitaal mb-2">{c.label}</p>
+      <div className="flex flex-wrap gap-x-6 gap-y-3 font-semibold underline-offset-4">
+        <Link className="underline" href={`/${lang}/viswinkel-leiden`}>{c.shop} →</Link>
+        {!shopOnly && <>
+          <Link className="underline" href={`/${lang}/marktkraam-leiden`}>{c.market} →</Link>
+          <Link className="underline" href={`/${lang}/viswinkel-voorschoten`}>{c.friday} →</Link>
+        </>}
+      </div>
+    </nav>
+  );
+}
+
 /** Direct location links without implying that every product is always in stock. */
 export function LocationLinks({ locale, context }: { locale: string; context?: "fresh" | "lunch" | "visit" }) {
   const lang = locale === "en" || locale === "de" ? locale : "nl";

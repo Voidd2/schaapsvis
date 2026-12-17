@@ -1,3 +1,4 @@
+import { ChristmasPlatterLink } from "@/components/ChristmasPlatterLink";
 import { seasonalCatalogOpen } from "@/lib/seasonal-availability";
 import { productHref } from "@/lib/product-href";
 import Link from "next/link";
@@ -80,6 +81,7 @@ export default async function AssortimentPage({ params }: { params: Promise<{ lo
             {seasonalCatalogOpen && <><Link href={`/${locale}/visschalen`} className="collection-text-link">{c.platter}<ArrowUpRight size={17} aria-hidden="true" /></Link>
             <Link href={`/${locale}/barbecue-gourmet`} className="collection-text-link">{bbq("assortimentLink")}<ArrowUpRight size={17} aria-hidden="true" /></Link></>}
           </div>
+          <ChristmasPlatterLink locale={locale} />
         </div>
         <figure className="collection-hero-image">
           <Link href={productHref(locale, "varlaks-zalm")} aria-label={locale === "de" ? "Produktinformationen zu VÅRLAKS-Lachs ansehen" : locale === "en" ? "View VÅRLAKS salmon product information" : "Bekijk de productinformatie over VÅRLAKS-zalm"}>

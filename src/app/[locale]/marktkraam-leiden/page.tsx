@@ -24,9 +24,9 @@ const products = [
   { slug: "varlaks-zalm", photo: "/images/schaaps/varlaks-viskraam-voorschoten.webp" },
 ];
 const marketLabels = {
-  nl: { overview: "De viskraam van Schaap’s op de Leidse markt met klanten", salmon: "Zalmfilets in de viskraam", friday: "Viskraam in Voorschoten op vrijdag" },
-  en: { overview: "Schaap’s fish stall at Leiden market with customers", salmon: "Salmon fillets at the fish stall", friday: "Friday fish stall in Voorschoten" },
-  de: { overview: "Schaap’s Fischstand auf dem Leidener Markt mit Kundschaft", salmon: "Lachsfilets am Fischstand", friday: "Fischstand in Voorschoten am Freitag" },
+  nl: { directions: "Route naar de viskraam", overview: "De viskraam van Schaap’s op de Leidse markt met klanten", salmon: "Zalmfilets in de viskraam", friday: "Viskraam in Voorschoten op vrijdag" },
+  en: { directions: "Get directions to the stall", overview: "Schaap’s fish stall at Leiden market with customers", salmon: "Salmon fillets at the fish stall", friday: "Friday fish stall in Voorschoten" },
+  de: { directions: "Anfahrt zum Fischstand", overview: "Schaap’s Fischstand auf dem Leidener Markt mit Kundschaft", salmon: "Lachsfilets am Fischstand", friday: "Fischstand in Voorschoten am Freitag" },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -59,7 +59,7 @@ export default async function Page({ params }: Props) {
             <h1>{copy.title}</h1>
             <p className={styles.intro}>{copy.intro}</p>
             <div className={styles.actions}>
-              <Link className="knop knop-rood" href={`/${lang}/assortiment`}>{ui.range}</Link>
+              <a className="knop knop-rood" href="#marktdagen">{labels.directions}</a>
               <a className="knop knop-lijn-licht" href={contact.href} target="_blank" rel="noopener noreferrer">{contact.label}</a>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default async function Page({ params }: Props) {
       </div>
     </header>
 
-    <section id="marktdagen" className={`${styles.wrap} ${styles.section}`} aria-labelledby="market-places">
+    <section id="marktdagen" className={`scroll-mt-44 ${styles.wrap} ${styles.section}`} aria-labelledby="market-places">
       <h2 id="market-places">{ui.locations}</h2>
       <div className={styles.schedule}>
         {stalls.map(place => {
@@ -103,6 +103,7 @@ export default async function Page({ params }: Props) {
           <h2 id="market-days">{copy.heading}</h2>
           {copy.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           <div className={styles.storyLinks}>
+            <Link href={`/${lang}/assortiment`}>{ui.range}</Link>
             <Link href={`/${lang}/viswinkel-leiden`}>{ui.shop} · Herenstraat 48, Leiden</Link>
             <Link href={`/${lang}/varlaks#certificaten`}>{ui.cert}</Link>
             <Link href={`/${lang}/recepten`}>{ui.recipes}</Link>

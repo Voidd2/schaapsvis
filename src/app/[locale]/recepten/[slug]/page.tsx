@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { RecipeServings, ReceptTools, ServingCount, ShoppingItem } from "@/components/recepten/ReceptTools";
 import { ReceptFoto } from "@/components/recepten/ReceptFoto";
-import { LocationLinks } from "@/components/LocationLinks";
+import { RecipeLocations } from "@/components/LocationLinks";
 import { Schema } from "@/components/Schema";
 import { Sectie } from "@/components/ui/Sectie";
 import { PaginaKop, PaginaSlot } from "@/components/ui/PaginaKop";
@@ -57,7 +57,9 @@ export default async function RecipeDetail({params}:Props){
  <Schema data={[schema,kruimelSchema(locale,[{naam:BEDRIJF.naamKort,pad:"/"},{naam:c.recipes,pad:"/recepten"},{naam:r.title,pad:`/recepten/${slug}`}])]} />
  <PaginaKop className="recipe-detail-heading" kruimels={[{naam:BEDRIJF.naamKort,href:`/${locale}`},{naam:c.recipes,href:`/${locale}/recepten`},{naam:r.title}]} label={r.tags.map(t=>recipeLabel(t,locale)).join(" · ")} titel={r.title} intro={r.subtitle} feiten={[{label:c.time,waarde:r.tijd},{label:c.difficulty,waarde:recipeLabel(r.moeilijkheid,locale)},{label:c.cuisine,waarde:r.keuken??c.dutch},{label:r.porties?(locale==="en"?"Original recipe":locale==="de"?"Grundrezept":"Basisrecept"):c.season,waarde:r.porties?`${r.porties} ${c.people}`:r.seizoen??c.year}]} />
  <div className="recipe-detail-lead-image mx-auto max-w-4xl px-4"><ReceptFoto beeld={image} titel={r.title} priority /></div>
- <Sectie grond="papier"><ReceptTools fish={r.vanSchaap} pantry={r.vanSupermarkt} />
+ <Sectie grond="papier"><ReceptTools fish={r.vanSchaap} pantry={r.vanSupermarkt}>
+   <RecipeLocations locale={locale} shopOnly={fish?.beschikbaar === "shop-only"} />
+ </ReceptTools>
  <div className="grid lg:grid-cols-[1.35fr_0.65fr] gap-10 lg:gap-16"><div>
  <div className="mb-10"><p className="kapitaal mb-2">{c.counter}</p><blockquote className="citaat">{r.verhaal}</blockquote></div>
  <h2 id="bereiding" className="text-[1.6rem] mb-6 scroll-mt-32">{c.method}</h2><p className="mb-6 text-sm leading-relaxed">{r.porties&&`${locale==="en"?"Original method for":locale==="de"?"Grundrezept für":"Bereiding van het basisrecept voor"} ${r.porties} ${c.people}. `}{c.timing}</p>
@@ -67,7 +69,6 @@ export default async function RecipeDetail({params}:Props){
  </div><div>
  {r.hoofdproduct&&<Link className="inline-block mb-5 underline font-semibold" href={productHref(locale, r.hoofdproduct)}>{c.more} →</Link>}
  <div id="ingredienten" className="pt-4 scroll-mt-28" style={{borderTop:"2px solid var(--navy)"}}><p className="kapitaal mb-3">{c.shop} · <ServingCount /></p><ul className="mb-5">{r.vanSchaap.map(item=><li key={item} className="py-2 border-b border-sky-100"><ShoppingItem item={item} /></li>)}</ul>{!inRegularRange && <p className="text-sm mb-4">{c.checkAvailability}</p>}<a href={fishLink.href} className="knop knop-navy">{fishLink.label}</a></div>
- <LocationLinks locale={locale} />
  <div className="mt-10 pt-4 border-t-2 border-sky-100"><p className="kapitaal mb-3">{c.market} · <ServingCount /></p><ul>{r.vanSupermarkt.map(item=><li key={item} className="py-2 border-b border-sky-100"><ShoppingItem item={item} /></li>)}</ul></div>
  </div></div><Link href={`/${locale}/recepten`} className="inline-block mt-12 font-semibold underline underline-offset-4">← {c.back}</Link></Sectie>
  <PaginaSlot titel={c.slot} tekst={c.policy} knoppen={[{label:contact.label,href:contact.href,extern:true},{label:c.platter,href:`/${locale}/visschalen`,soort:"lijn"},{label:BEDRIJF.telefoon.weergave,href:`tel:${BEDRIJF.telefoon.e164}`,extern:true,soort:"lijn"}]} />

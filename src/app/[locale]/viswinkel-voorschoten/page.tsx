@@ -40,9 +40,9 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
   const t=(text:string)=>voorschotenText(text,locale);
   return paginaMetadata({
     locale, pad: "/viswinkel-voorschoten",
-    title: t("Visboer Voorschoten | Elke vrijdag bij Hoogvliet | Schaap’s"),
+    title: t("Visboer Voorschoten | Vrijdag 08.30–17.30 bij Hoogvliet"),
     image: kraamFoto.bestand,
-    description: t("Verse vis kopen in Voorschoten? Elke vrijdag van 08:30 tot 17:30 staan we bij Hoogvliet, Veurseweg 18. Bekijk de route of vraag via WhatsApp naar de prijs."),
+    description: t("Verse vis kopen in Voorschoten? Haal op vrijdag haring, kibbeling of verse vis bij Hoogvliet aan de Veurseweg 18. Bestel vooraf via WhatsApp."),
   });
 }
 
@@ -80,16 +80,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <div>
         <p className="kapitaal">{t("Schaap’s Vishandel · sinds 1938")}</p>
         <h1>{t("Visboer Voorschoten: elke vrijdag bij Hoogvliet")}</h1>
-        <p className="fresh-intro">{t("Vrijdag boodschappen doen bij Hoogvliet? Op de parkeerplaats aan de Veurseweg vindt u onze blauw-witte viskraam. Haal er een broodje haring of warme kibbeling en neem verse zalm of kabeljauw mee voor thuis.")}</p>
+        <p className="fresh-intro">{t("Haal een broodje haring of warme kibbeling bij onze blauw-witte kraam. Liever zelf koken? Neem verse zalm of kabeljauw mee.")}</p>
         <div className="mt-6 rounded-xl border border-sky-200 bg-white p-5">
           <p className="font-semibold text-lg">{t("Elke vrijdag · 08:30–17:30")}</p>
           <p className="mt-1">{t("Parkeerplaats Hoogvliet · Veurseweg 18")}<br />{t("2252 AA Voorschoten")}</p>
-          <p className="mt-3 text-sm">{t("Vis bestellen voor vrijdag? App ons welke vis u wilt en hoe laat u langskomt. We geven u vooraf de prijs.")}</p>
         </div>
         <div className="flex flex-wrap gap-3 mt-6">
           <a className="knop knop-rood" href={kraam.mapsUrl} target="_blank" rel="noopener noreferrer">{t("Route naar de viskraam")}</a>
           <a className="knop knop-lijn" href={pickupUrl}>{t("Vraag via WhatsApp →")}</a>
         </div>
+        <p className="mt-3 text-sm">{t("Vis bestellen voor vrijdag? App ons welke vis u wilt en hoe laat u langskomt. We geven u vooraf de prijs.")}</p>
         <Link prefetch={false} className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/assortiment`}>{t("Bekijk ons visassortiment")} →</Link>
       </div>
       <figure>

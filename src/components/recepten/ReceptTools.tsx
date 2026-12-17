@@ -35,7 +35,7 @@ export function ServingCount() {
   return <>{people} {people === 1 ? l.single : recipeCopy(locale).people}</>;
 }
 
-export function ReceptTools({ fish, pantry }: { fish: string[]; pantry: string[] }) {
+export function ReceptTools({ fish, pantry, children }: { fish: string[]; pantry: string[]; children: React.ReactNode }) {
   const { base, people, setPeople, locale } = useServings();
   const c = recipeCopy(locale);
   const l = labels[locale as keyof typeof labels] ?? labels.nl;
@@ -58,6 +58,7 @@ export function ReceptTools({ fish, pantry }: { fish: string[]; pantry: string[]
       <a className="knop knop-lijn" href="#ingredienten">{c.list}</a>
       <a className="knop knop-navy" href="#bereiding">{c.jump}</a>
     </div>
+    {children}
     {open && <div id="boodschappenlijst" className="recipe-checklist mt-6">
       <h2 className="text-xl mb-3">{c.list} · <ServingCount /></h2>
       <p className="text-sm mb-4">{checked.length} {c.of} {items.length} {c.checked}. {c.temporary}</p>

@@ -13,12 +13,12 @@ check(response.status === 200, 'Landing page must return 200');
 check(!response.headers.get('x-robots-tag')?.includes('noindex'), 'Landing page must be indexable');
 check(!/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html), 'No noindex meta');
 check(html.includes(`rel="canonical" href="${canonical}"`), 'Self canonical');
-check(/<title>Visboer Voorschoten \| Elke vrijdag bij Hoogvliet/.test(html), 'Local search title');
+check(/<title>Visboer Voorschoten \| Vrijdag 08\.30–17\.30 bij Hoogvliet/.test(html), 'Local search title');
 check(html.includes('name="description" content="Verse vis kopen in Voorschoten?'), 'Local description');
 check(html.includes(`property="og:url" content="${canonical}"`), 'Social canonical');
 check((main.match(/<h1\b/g) || []).length === 1, 'Exactly one H1');
 const hero = main.match(/<header\b[^>]*class="fresh-hero"[\s\S]*?<\/header>/)?.[0] || '';
-for (const text of ['Visboer Voorschoten', 'Hoogvliet', '08:30', '17:30', 'Veurseweg 18', '2252 AA', 'wat het kost', 'Vraag via WhatsApp']) {
+for (const text of ['Visboer Voorschoten', 'Hoogvliet', '08:30', '17:30', 'Veurseweg 18', '2252 AA', 'We geven u vooraf de prijs', 'Vraag via WhatsApp']) {
   check(hero.includes(text), `Hero missing ${text}`);
 }
 check(main.includes('prijs voordat u beslist'), 'Price is made clear before purchase');
@@ -41,8 +41,8 @@ const faqSection = main.match(/Vragen over vis kopen in Voorschoten<\/h2>([\s\S]
 check((faqSection.match(/<summary\b/g) || []).length === 6, 'Six questions in the visible FAQ');
 check(!schemas.some(s => s['@type'] === 'FAQPage'), 'No obsolete FAQ rich-result markup');
 for (const [locale, h1, pricePhrase] of [
-  ['en', 'Fishmonger in Voorschoten: every Friday at Hoogvliet', 'availability and prices'],
-  ['de', 'Fischstand in Voorschoten: jeden Freitag bei Hoogvliet', 'Auswahl und Preisen'],
+  ['en', 'Fishmonger in Voorschoten: every Friday at Hoogvliet', 'confirm the price in advance'],
+  ['de', 'Fischstand in Voorschoten: jeden Freitag bei Hoogvliet', 'Der Preis hängt'],
 ]) {
   const localized = await fetch(origin + `/${locale}/viswinkel-voorschoten`);
   const localizedHtml = await localized.text();
