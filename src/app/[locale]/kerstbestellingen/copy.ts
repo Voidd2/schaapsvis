@@ -5,9 +5,9 @@ export const christmasCopy = {
     "description": "Bestel een visschaal, coquilles of oesters voor kerst via WhatsApp. We adviseren over porties en prijs. Afhalen in Leiden, ook als u uit Voorschoten komt.",
     "heading": "Heeft u uw kerstbestelling al doorgegeven?",
     "intro": "Voor uw kerstdiner kunnen we bijna alles regelen. Denk aan een visschaal om te delen, oesters voor bij de borrel of een mooi stuk vis voor de oven. Geef uw wensen op tijd door via WhatsApp, samen met de afhaaldatum en het aantal personen. Wij denken graag mee en laten u weten wat het kost.",
-    "action": "Bespreek uw kerstbestelling via WhatsApp",
+    "action": "Geef uw kerstbestelling door",
     "image": "Visschaal van Schaap’s met gerookte vis, zalmrolletjes, gevulde eieren en Nederlandse vlaggetjes",
-    "menu": "Wat komt er bij u op de kersttafel?",
+    "menu": "Ideeën voor uw kersttafel",
     "special": "Heeft u al een recept of zoekt u een andere vissoort? Stuur het gerust mee. We kijken graag wat we voor u kunnen meenemen.",
     "pickup": "Afhalen bij de viswinkel in Leiden",
     "pickupText": "Komt u uit Voorschoten of woont u in Leiden? Alle kerstbestellingen haalt u af in onze viswinkel aan de Herenstraat 48, 2313 AL Leiden. We spreken de afhaaldatum en het tijdstip met u af via WhatsApp.",
@@ -15,7 +15,6 @@ export const christmasCopy = {
     "price": "Wat kost uw kerstbestelling?",
     "priceText": "Bij sommige vissoorten kan de prijs rond kerst wisselen. App ons de gewenste datum, het aantal personen en wat u wilt serveren. U krijgt van ons de actuele prijs voordat u beslist.",
     "message": "Hallo Schaap’s Vishandel,\n\nIk wil graag vis voor kerst afhalen in de winkel aan de Herenstraat 48 in Leiden. Ik ben op zoek naar",
-    "products": {"platter": "een visschaal", "scallops": "coquilles", "oysters": "een doosje oesters", "caviar": "kaviaar"},
     "platter": "Een visschaal voor kerst bestellen",
     "platterText": "Wilt u een koude visschotel bij de borrel of als voorgerecht? Geef door voor hoeveel mensen de schaal is en welke vis u graag lust. Wij adviseren u over de samenstelling en geven vooraf de prijs door.",
     "platterLink": "Bijgerechten voor een koude visschaal",
@@ -27,14 +26,12 @@ export const christmasCopy = {
       "oysters": [
         "Een doosje oesters",
         "Een doosje oesters voor bij het aperitief? Geef door voor hoeveel gasten u bestelt. Wij adviseren u over het aantal en laten u weten wat een doosje op uw afhaaldatum kost.",
-        "Oesters met citroen en zeekraal",
-        "Vraag naar een doosje oesters"
+        "Oesters met citroen en zeekraal"
       ],
       "caviar": [
         "Kaviaar",
         "Een klein lepeltje kaviaar op een blini maakt een feestelijk hapje. Vertel ons met hoeveel mensen u bent, dan bespreken we de hoeveelheid en de actuele prijs.",
-        "Een schaaltje zwarte kaviaar met een lepel",
-        "Vraag naar kaviaar"
+        "Een schaaltje zwarte kaviaar met een lepel"
       ],
       "tuna": [
         "Tonijn met sesam",
@@ -49,9 +46,7 @@ export const christmasCopy = {
         "Bekijk het kabeljauwrecept"
       ]
     },
-    "scallopAlt": "Coquilles voor de zwarte verpakking met het opschrift Premium Quality Scallops",
-    "platterAction": "Visschaal aanvragen",
-    "scallopsAction": "Coquilles aanvragen"
+    "scallopAlt": "Coquilles voor de zwarte verpakking met het opschrift Premium Quality Scallops"
   },
   "en": {
     "name": "Christmas orders",
@@ -59,9 +54,9 @@ export const christmasCopy = {
     "description": "Order scallops, seafood platters, oysters or caviar for Christmas. Collect at our Leiden fish shop, also if you’re coming from Voorschoten. Ask for prices on WhatsApp.",
     "heading": "Have you placed your Christmas order yet?",
     "intro": "We can arrange almost anything for your Christmas fish dinner, from a seafood platter to share or oysters with drinks to a whole piece of fish for the oven. Send us your wish list on WhatsApp well ahead of time, along with your collection date and guest count. We’ll help you choose and let you know the price.",
-    "action": "Discuss your Christmas order on WhatsApp",
+    "action": "Place your Christmas order",
     "image": "Schaap’s seafood platter with smoked fish, salmon rolls, filled eggs and Dutch flags",
-    "menu": "A platter to share or scallops to start?",
+    "menu": "Ideas for your Christmas table",
     "special": "Already have a recipe or a different fish in mind? Send us the details and we’ll check what we can bring in for you.",
     "pickup": "Collect at our fish shop in Leiden",
     "pickupText": "Collect your Christmas order at Herenstraat 48, 2313 AL Leiden. If you know us from our Friday stall by Hoogvliet in Voorschoten, Christmas collection is at the Leiden shop too. We’ll agree on a date and time with you on WhatsApp.",
@@ -69,7 +64,6 @@ export const christmasCopy = {
     "price": "How much will your Christmas order cost?",
     "priceText": "Prices for some fish can vary around Christmas. Message us with your date, the number of guests and what you’d like to serve. We’ll give you the current price before you decide.",
     "message": "Hello Schaap’s Vishandel,\n\nI’d like to pick up some fish for Christmas at your shop at Herenstraat 48 in Leiden. I’m looking for",
-    "products": {"platter": "a seafood platter", "scallops": "scallops", "oysters": "a box of oysters", "caviar": "caviar"},
     "platter": "A seafood platter for the Christmas table",
     "platterText": "Will you serve the platter with drinks or as a starter? Tell us your preferences in your WhatsApp message. We’ll help you choose the fish and quantities for your platter.",
     "platterLink": "Sides for a cold seafood platter",
@@ -81,14 +75,12 @@ export const christmasCopy = {
       "oysters": [
         "A box of oysters",
         "Serving oysters with drinks? Tell us how many guests you’re expecting. We’ll suggest a quantity and quote the price for a box on your collection date.",
-        "Oysters with lemon and samphire",
-        "Ask about a box of oysters"
+        "Oysters with lemon and samphire"
       ],
       "caviar": [
         "Caviar",
         "A small spoonful of caviar on a blini makes a festive canapé. Tell us how many people are coming and we’ll help with quantities and the current price.",
-        "A small bowl of black caviar with a spoon",
-        "Ask about caviar"
+        "A small bowl of black caviar with a spoon"
       ],
       "tuna": [
         "Sesame tuna steak",
@@ -103,9 +95,7 @@ export const christmasCopy = {
         "See the cod recipe"
       ]
     },
-    "scallopAlt": "Shelled scallops in front of their black Premium Quality Scallops tub",
-    "platterAction": "Ask about a platter",
-    "scallopsAction": "Ask about scallops"
+    "scallopAlt": "Shelled scallops in front of their black Premium Quality Scallops tub"
   },
   "de": {
     "name": "Weihnachtsbestellungen",
@@ -113,9 +103,9 @@ export const christmasCopy = {
     "description": "Jakobsmuscheln, Fischplatten, Austern oder Kaviar zu Weihnachten bestellen. Abholung im Fischgeschäft in Leiden, auch für Gäste aus Voorschoten. Preise per WhatsApp.",
     "heading": "Haben Sie schon für Weihnachten bestellt?",
     "intro": "Für Ihr Weihnachtsessen mit Fisch können wir fast alles besorgen. Wie wäre es mit einer Fischplatte zum Teilen, Austern zum Aperitif oder einem schönen Stück Fisch für den Ofen? Schreiben Sie uns rechtzeitig per WhatsApp, was Sie sich wünschen, wann Sie Ihre Bestellung abholen möchten und für wie viele Personen Sie planen. Wir beraten Sie gern und nennen Ihnen den Preis.",
-    "action": "Weihnachtsbestellung per WhatsApp besprechen",
+    "action": "Weihnachtsbestellung aufgeben",
     "image": "Fischplatte von Schaap’s mit Räucherfisch, Lachsröllchen, gefüllten Eiern und niederländischen Fähnchen",
-    "menu": "Eine Fischplatte zum Teilen oder Jakobsmuscheln als Vorspeise?",
+    "menu": "Ideen für Ihr Weihnachtsessen",
     "special": "Haben Sie schon ein Rezept oder suchen Sie eine andere Fischart? Schicken Sie uns Ihre Wünsche. Wir schauen, was wir für Sie besorgen können.",
     "pickup": "Abholung im Fischgeschäft in Leiden",
     "pickupText": "Sie holen Ihre Weihnachtsbestellung an der Herenstraat 48, 2313 AL Leiden ab. Kennen Sie uns vom Freitagsstand bei Hoogvliet in Voorschoten? Auch Ihre Weihnachtsbestellung liegt im Leidener Geschäft bereit. Tag und Uhrzeit der Abholung vereinbaren wir per WhatsApp.",
@@ -123,7 +113,6 @@ export const christmasCopy = {
     "price": "Was kostet Ihre Weihnachtsbestellung?",
     "priceText": "Bei manchen Fischarten können die Preise rund um Weihnachten schwanken. Schreiben Sie uns, an welchem Tag und für wie viele Personen Sie kochen und was Sie servieren möchten. Sie erfahren den aktuellen Preis, bevor Sie sich entscheiden.",
     "message": "Hallo Schaap’s Vishandel,\n\nich möchte für Weihnachten Fisch in Ihrem Geschäft in der Herenstraat 48 in Leiden abholen. Ich suche",
-    "products": {"platter": "eine Fischplatte", "scallops": "Jakobsmuscheln", "oysters": "eine Schachtel Austern", "caviar": "Kaviar"},
     "platter": "Eine Fischplatte für die Festtafel",
     "platterText": "Reichen Sie die Platte zum Aperitif oder als Vorspeise? Teilen Sie uns Ihre Wünsche per WhatsApp mit. Wir helfen Ihnen gern bei der Auswahl der Fische und der passenden Menge.",
     "platterLink": "Beilagen zur kalten Fischplatte",
@@ -135,14 +124,12 @@ export const christmasCopy = {
       "oysters": [
         "Eine Schachtel Austern",
         "Möchten Sie zum Aperitif Austern servieren? Nennen Sie uns die Gästezahl. Wir empfehlen Ihnen die passende Menge und nennen Ihnen den Preis für eine Schachtel an Ihrem Abholtag.",
-        "Austern mit Zitrone und Queller",
-        "Eine Schachtel Austern anfragen"
+        "Austern mit Zitrone und Queller"
       ],
       "caviar": [
         "Kaviar",
         "Ein kleiner Löffel Kaviar auf einem Blini passt gut zum Aperitif. Nennen Sie uns die Zahl Ihrer Gäste. Wir beraten Sie zur Menge und teilen Ihnen den aktuellen Preis mit.",
-        "Schale mit schwarzem Kaviar und einem Löffel",
-        "Kaviar anfragen"
+        "Schale mit schwarzem Kaviar und einem Löffel"
       ],
       "tuna": [
         "Thunfisch mit Sesamkruste",
@@ -157,8 +144,6 @@ export const christmasCopy = {
         "Zum Kabeljaurezept"
       ]
     },
-    "scallopAlt": "Ausgelöste Jakobsmuscheln vor ihrer schwarzen Verpackung mit der Aufschrift Premium Quality Scallops",
-    "platterAction": "Fischplatte anfragen",
-    "scallopsAction": "Jakobsmuscheln anfragen"
+    "scallopAlt": "Ausgelöste Jakobsmuscheln vor ihrer schwarzen Verpackung mit der Aufschrift Premium Quality Scallops"
   }
 };

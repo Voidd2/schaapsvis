@@ -5,7 +5,6 @@ import { Schema } from "@/components/Schema";
 import { BEDRIJF, whatsappLink } from "@/lib/bedrijf";
 import { siteLanguage } from "@/lib/language";
 import { kruimelSchema, paginaMetadata } from "@/lib/seo";
-import { ChristmasChoice } from "./ChristmasChoice";
 import { christmasCopy } from "./copy";
 import styles from "./page.module.css";
 
@@ -28,9 +27,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ChristmasOrders({ params }: Props) {
   const { locale } = await params;
   const c = christmasCopy[siteLanguage(locale)];
-  const kerstLink = (product?: keyof typeof c.products) =>
-    whatsappLink(c.message + (product ? " " + c.products[product] : "") + "...", BEDRIJF.whatsappKerst);
-  const chat = <a className={styles.chat} href={kerstLink()}><MessageCircle size={20} aria-hidden="true" />{c.action}</a>;
+  const orderLink = whatsappLink(c.message + "...", BEDRIJF.whatsappKerst);
   return <article className={styles.page}>
     <Schema data={kruimelSchema(locale, [{ naam: BEDRIJF.naamKort, pad: "/" }, { naam: c.name, pad }])} />
     <header className={styles.hero}>
@@ -39,7 +36,7 @@ export default async function ChristmasOrders({ params }: Props) {
           <p className={styles.places}>{c.shop}</p>
           <h1>{c.heading}</h1>
           <p className={styles.intro}>{c.intro}</p>
-          <ChristmasChoice locale={locale} message={c.message} action={c.action} />
+          <a className={styles.chat} href={orderLink}><MessageCircle size={20} aria-hidden="true" />{c.action}</a>
         </div>
         <div>
           <StaticResponsiveImage src={image} alt={c.image} width={1200} height={800} sizes="(max-width: 760px) 100vw, (max-width: 1280px) 52vw, 640px" loading="eager" fetchPriority="high" className={styles.photo} />
@@ -52,14 +49,13 @@ export default async function ChristmasOrders({ params }: Props) {
         <div className={styles.feature}>
           <div className={styles.grid}>
             {[
-              { heading: c.platter, text: c.platterText, action: c.platterAction, href: kerstLink("platter"), path: "blog/bijgerechten-bij-een-koude-visschaal", label: c.platterLink },
-              { heading: c.scallops, text: c.scallopsText, action: c.scallopsAction, href: kerstLink("scallops"), path: "assortiment/coquilles", label: c.scallopsLink },
-            ].map(({ heading, text, action, href, path, label }) => (
+              { heading: c.platter, text: c.platterText, path: "blog/bijgerechten-bij-een-koude-visschaal", label: c.platterLink },
+              { heading: c.scallops, text: c.scallopsText, path: "assortiment/coquilles", label: c.scallopsLink },
+            ].map(({ heading, text, path, label }) => (
               <div key={path}>
                 <h3>{heading}</h3>
                 <p>{text}</p>
-                <div><a className={styles.chat} href={href}><MessageCircle size={18} aria-hidden="true" />{action}</a></div>
-                <Link href={`/${locale}/${path}`}>{label} →</Link>
+                <Link href={`/${locale}/${path}`}>{label}</Link>
               </div>
             ))}
           </div>
@@ -74,16 +70,15 @@ export default async function ChristmasOrders({ params }: Props) {
             return <div key={key}>
               <StaticResponsiveImage src={photo} alt={alt} width={width} height={height} sizes="(max-width: 760px) 90vw, (max-width: 1050px) 45vw, 310px" className={styles.dish} />
               <h3>{heading}</h3><p>{text}</p>
-              {recipe ? <Link href={`/${locale}/recepten/${recipe}`}>{label} →</Link>
-                : <a href={kerstLink(key)}>{label} →</a>}
+              {recipe && <Link href={`/${locale}/recepten/${recipe}`}>{label}</Link>}
             </div>;
           })}
         </div>
         <p className={styles.special}>{c.special}</p>
       </section>
       <div className={styles.details}>
-        <section><h2>{c.price}</h2><p>{c.priceText}</p>{chat}</section>
-        <section><h2>{c.pickup}</h2><p>{c.pickupText}</p><Link href={`/${locale}/viswinkel-leiden`}>{c.shop} →</Link></section>
+        <section><h2>{c.price}</h2><p>{c.priceText}</p></section>
+        <section><h2>{c.pickup}</h2><p>{c.pickupText}</p><Link href={`/${locale}/viswinkel-leiden`}>{c.shop}</Link></section>
       </div>
     </div>
   </article>;

@@ -31,17 +31,6 @@
   .feature { flex-direction: column; align-items: start; gap: .75rem; }
   .scallops { width: min(80%, 16rem); align-self: center; }
   .recipes { grid-template-columns: 1fr; }
-}
-
-.choice { margin-top: 1.2rem; min-width: 0; }
-.choice legend { font-weight: 750; font-size: 1.1rem; }
-.choice p { color: #46566b; font-size: .94rem; margin-block: .2rem .8rem; }
-.choice div { display: flex; flex-wrap: wrap; gap: 8px; }
-.choice label { display: flex; gap: 8px; align-items: center; padding: 8px 13px; font-size: .94rem; font-weight: 600; min-height: 44px; cursor: pointer; border: 1px solid #becbd7; border-radius: 12px; background: #fff; }
-.choice label:has(:checked) { border-color: var(--navy); color: var(--navy); background: #e6edfd; }
-.choice input { width: 17px; height: 17px; accent-color: var(--navy); }
-@media (max-width: 760px) {
   .heroGrid > div { min-width: 0; }
   .hero h1 { overflow-wrap: anywhere; }
-  .choice label { padding-inline: 9px; font-size: .88rem; }
 }
