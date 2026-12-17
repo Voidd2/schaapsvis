@@ -13,7 +13,7 @@
   .site-header-row { flex-wrap:nowrap; gap:12px; min-height:82px }
   .site-header-row > nav { order:0; flex:1; justify-content:center; border:0; padding:0; gap:2px }
   .site-header-row > nav .nav-christmas { order:1; padding:8px 12px; margin-left:6px; gap:6px; font-size:15px; text-transform:none; letter-spacing:0; border-radius:12px }
-  .nav-christmas svg:last-child,.xmas-full { display:none }
+  .xmas-full { display:none }
   .xmas-short { display:inline }
   .site-header-row > div { gap:8px }
   .site-header-row > div nav :is(a,span)[class*="min-h-11"] { min-width:28px }
@@ -62,19 +62,19 @@
 .fish-order:hover { background:#123a9f }
 .fish-rating { width:fit-content; margin-top:24px; font-size:15px; color:#46566b }
 .fish-rating>span:first-child { color:#e8a400; gap:2px }
-.fish-photo { position:relative; border-radius:24px; background:var(--sand); aspect-ratio:7/6 }
-.fish-photo img { width:100%; height:100%; object-fit:cover; border-radius:inherit }
-.fish-vitrine figcaption { margin-top:12px; font-size:14px; color:var(--grijs) }
-.fish-pin { position:absolute; display:grid; gap:3px; padding:11px 15px; border-radius:6px; background:white; box-shadow:0 2px 0 #13233a14,0 14px 26px -10px #13233a73; transition:transform .25s; transform-origin:50% 120% }
-.fish-pin::after { content:""; position:absolute; left:50%; top:100%; width:3px; height:30px; background:linear-gradient(90deg,#526174,#dce1e4,#576371); border-radius:0 0 2px 2px }
-.fish-pin b { font:400 clamp(16px,1.44vw,21px)/1.12 var(--font-display) }
-.fish-pin small { color:#46566b; font-size:14px; line-height:1.3 }
-.pin-oysters { left:5%; top:3%; transform:rotate(-5deg) }
-.pin-bream { right:10%; top:12%; transform:rotate(3deg) }
-.pin-salmon { right:13%; top:56%; transform:rotate(-3deg) }
-.fish-pin:is(:focus-visible,:hover) { transform:rotate(0) scale(1.05); z-index:2 }
-.fish-pin mark,.fish-days mark { background:var(--lemon); color:var(--ink); border-radius:20px; font:800 12px/1.35 var(--font-body); padding:4px 10px }
-.fish-pin mark { position:absolute; top:-16px; right:-8px; transform:rotate(6deg) }
+.fish-photo { position:relative; overflow:hidden; isolation:isolate; border-radius:24px; background:var(--sand); aspect-ratio:7/6; touch-action:pan-y pinch-zoom }
+.fish-slide { position:absolute; inset:0; opacity:0; transition:opacity .65s ease-in-out; pointer-events:none }
+.fish-slide[aria-hidden=false] { opacity:1 }
+.fish-slide img { width:100%; height:100%; object-fit:cover }
+.fish-slide:first-child img { object-position:58% center }
+.fish-controls { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); display:flex; align-items:center; background:#0b1c34cf; border-radius:28px; color:white; padding-inline:5px 10px }
+.fish-controls button { display:grid; place-items:center; width:32px; height:42px; cursor:pointer; border-radius:18px }
+.fish-controls button:first-child { width:40px }
+.fish-controls button:focus-visible { outline:2px solid white; outline-offset:-3px }
+.fish-controls button[aria-current]::before { content:""; width:8px; height:8px; border-radius:6px; background:#ffffff9c }
+.fish-controls button[aria-current=true]::before { width:21px; background:white }
+@media(prefers-reduced-motion:reduce) { .fish-slide { transition:none } }
+.fish-days mark { background:var(--lemon); color:var(--ink); border-radius:20px; font:800 12px/1.35 var(--font-body); padding:4px 10px }
 .fish-week { background:var(--sand); scroll-margin-top:130px }
 .fish-heading { display:flex; gap:15px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:30px }
 .fish-heading h2 { font-size:clamp(34px,3.55vw,52px) }
@@ -108,7 +108,6 @@
   #day-places article:not([hidden]) { flex-wrap:wrap; gap:14px }
   #day-places article>a { margin:0 }
   .fish-actions { font-size:16px }
-  .fish-pin small { display:none }
   .fish-days button { padding-inline:10px }
 }
 @media(max-width:860px) {
@@ -134,11 +133,6 @@
   .fish-rating svg { width:15px }
   .fish-hero .fish-width { gap:24px }
   .fish-photo { border-radius:17px }
-  .fish-pin { padding:8px 10px; min-height:44px; align-items:center }
-  .fish-pin b { font-size:clamp(13px,3.6vw,17px) }
-  .fish-pin::after { height:17px }
-  .pin-bream { right:8% }
-  .fish-vitrine figcaption { font-size:13px }
   .fish-days button span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   .fish-days button[aria-pressed=true] { color:var(--navy); box-shadow:inset 0 0 0 2px var(--navy) }
   #day-places article:not([hidden]) { display:grid; grid-template-columns:1fr; gap:10px }
@@ -148,6 +142,9 @@
   .home-page .home-counter-intro { padding:24px 20px }
 }
 
+@media(max-width:290px) {
+  .fish-brand > span { display:none }
+}
 @media(max-width:360px) {
   .fish-brand > span > span:first-child { font-size:15px; max-width:6.5rem }
   .fish-status { font-size:13px }

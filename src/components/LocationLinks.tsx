@@ -37,10 +37,10 @@ export function RecipeLocations({ locale, shopOnly }: { locale: string; shopOnly
     <nav aria-label={c.label} className="mt-6 border-t border-sky-100 pt-4 print:hidden">
       <p className="kapitaal mb-2">{c.label}</p>
       <div className="flex flex-wrap gap-x-6 gap-y-3 font-semibold underline-offset-4">
-        <Link className="underline" href={`/${lang}/viswinkel-leiden`}>{c.shop} →</Link>
+        <Link className="underline" href={`/${lang}/viswinkel-leiden`}>{c.shop}</Link>
         {!shopOnly && <>
-          <Link className="underline" href={`/${lang}/marktkraam-leiden`}>{c.market} →</Link>
-          <Link className="underline" href={`/${lang}/viswinkel-voorschoten`}>{c.friday} →</Link>
+          <Link className="underline" href={`/${lang}/marktkraam-leiden`}>{c.market}</Link>
+          <Link className="underline" href={`/${lang}/viswinkel-voorschoten`}>{c.friday}</Link>
         </>}
       </div>
     </nav>
@@ -52,7 +52,7 @@ export function LocationLinks({ locale, context }: { locale: string; context?: "
   const lang = locale === "en" || locale === "de" ? locale : "nl";
   const c = context ? { fresh, lunch, visit }[context][lang] : copy[lang];
   return <nav aria-label={copy[lang].label} className="mt-6 flex min-w-0 flex-col items-start gap-3 text-base">
-    <Link href={`/${lang}/viswinkel-leiden`} className="max-w-full font-semibold underline underline-offset-4">{c.leiden} →</Link>
-    <Link href={`/${lang}/viswinkel-voorschoten`} className="max-w-full font-semibold underline underline-offset-4">{c.voorschoten} →</Link>
+    <Link href={`/${lang}/viswinkel-leiden`} className="max-w-full font-semibold underline underline-offset-4">{c.leiden}</Link>
+    <Link href={`/${lang}/viswinkel-voorschoten`} className="max-w-full font-semibold underline underline-offset-4">{c.voorschoten}</Link>
   </nav>;
 }

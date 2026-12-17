@@ -1,7 +1,7 @@
 import { publicLink } from "@/lib/seasonal-availability";
 import { discountSignupCopy } from "@/lib/discount-signup";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { NewsletterSignup } from "@/components/shared/NewsletterSignup";
 import { AnalyticsConsent } from "@/components/shared/AnalyticsConsent";
@@ -43,8 +43,7 @@ export function Footer() {
       links: [
         { href: p("/ons-verhaal"), label: nav("verhaal") },
         { href: p("/varlaks"), label: locale === "de" ? "VÅRLAKS-Lachs" : locale === "en" ? "VÅRLAKS salmon" : "VÅRLAKS-zalm" },
-        { href: p("/studentenkorting"), label: locale === "de" ? "Studentenrabatt" : locale === "en" ? "Student discount" : "Studentenkorting" },
-        { href: p("/account"), label: locale === "de" ? "Studentenkonto" : locale === "en" ? "Student account" : "Studentenaccount" },
+        { href: p("/account"), label: locale === "de" ? "Mein Konto" : locale === "en" ? "My account" : "Mijn account" },
         { href: p("/recepten"), label: nav("recepten") },
         { href: p("/blog"), label: nav("blog") },
         { href: p("/beeldverantwoording"), label: locale === "de" ? "Bildnachweise" : locale === "en" ? "Image credits" : "Beeldverantwoording" },
@@ -70,7 +69,7 @@ export function Footer() {
             <div>
               <strong>{BEDRIJF.naam}</strong>
               <a className={styles.address} href={BEDRIJF.maps.route} aria-label={`${shared("route")} · ${ADRES_REGEL}`}>
-                {ADRES_REGEL}<ArrowUpRight size={15} aria-hidden="true" />
+                {ADRES_REGEL}
               </a>
             </div>
           </div>

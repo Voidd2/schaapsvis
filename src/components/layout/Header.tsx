@@ -4,7 +4,7 @@ import { publicLink } from "@/lib/seasonal-availability";
 import { discountSignupCopy } from "@/lib/discount-signup";
 
 import Link from "next/link";
-import { ArrowRight, TreePine } from "lucide-react";
+import { TreePine } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
@@ -63,7 +63,6 @@ export function Header() {
     { href: p("/assortiment"), label: t("assortiment") },
     { href: p("/visschalen"), label: t("visschalen") },
     { href: p("/varlaks#film"), label: locale === "de" ? "VÅRLAKS-Lachs" : locale === "en" ? "VÅRLAKS salmon" : "VÅRLAKS-zalm" },
-    { href: p("/studentenkorting"), label: t("studentenkorting") },
     { href: p("/recepten"), label: t("recepten") },
     { href: p("/bezoek-ons"), label: t("locaties") },
   ];
@@ -76,7 +75,7 @@ export function Header() {
   ];
   const childrenFor = (href: string) => href === p("/assortiment") ? productLinks.filter(publicLink) : href === p("/visschalen") ? platterLinks.filter(publicLink) : [];
   const accountLinks = [
-    { href: p("/account"), label: locale === "de" ? "Studentenkonto" : locale === "en" ? "Student account" : "Studentenaccount" },
+    { href: p("/account"), label: locale === "de" ? "Mein Konto" : locale === "en" ? "My account" : "Mijn account" },
     { href: p("/aanbiedingen"), label: discountSignupCopy(locale).title },
   ];
   const extraLinks = [
@@ -100,7 +99,6 @@ export function Header() {
     <a href={onChristmasPage ? "#top" : christmasPath} className="nav-christmas" aria-current={onChristmasPage ? "page" : undefined}>
       <TreePine size={20} aria-hidden="true" />
       <span className="xmas-full">{t("kerstbestellingen")}</span><span className="xmas-short">{locale === "nl" ? "Kerst" : locale === "de" ? "Weihnachten" : "Christmas"}</span>
-      <ArrowRight size={18} aria-hidden="true" />
     </a>
   );
 
@@ -268,7 +266,7 @@ export function Header() {
             <nav aria-label={locale === "de" ? "Hauptnavigation" : locale === "en" ? "Main navigation" : "Hoofdnavigatie"} className="site-container py-2">
               {primaryLinks.filter(publicLink).map(({ href, label }) => <div key={href}>
                 <Link href={href} onClick={() => setOpen(false)} aria-current={isActief(href) ? "page" : undefined} className={`mobile-main-link ${href === p("/feestdagen") ? "nav-season" : ""}`}>{label}</Link>
-                {childrenFor(href).map(link => <Link className="mobile-sub-link" key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label} →</Link>)}
+                {childrenFor(href).map(link => <Link className="mobile-sub-link" key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>)}
               </div>)}
 
               <p className="pt-5 pb-1 text-[0.8rem] font-bold uppercase tracking-[0.18em]" style={{ color: "var(--gold)" }}>

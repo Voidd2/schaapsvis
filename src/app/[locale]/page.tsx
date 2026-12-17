@@ -1,10 +1,10 @@
 import { seasonalCatalogOpen } from "@/lib/seasonal-availability";
 import { productHref } from "@/lib/product-href";
-import studentMarket from "@/lib/student-market.json";
+import { CounterSlider } from "@/components/home/CounterSlider";
 import { ShopHours } from "@/components/shared/ShopHours";
 import { Week } from "@/components/home/Week";
 import { WinkelStatus } from "@/components/layout/WinkelStatus";
-import { ArrowRight, MapPin, MessageCircle, Search, Star } from "lucide-react";
+import { MapPin, MessageCircle, Search, Star } from "lucide-react";
 import { PlatterPhotoNote } from "@/components/PlatterPhotoNote";
 import { StaticResponsiveImage as Image } from "@/components/StaticResponsiveImage";
 import Link from "next/link";
@@ -62,8 +62,12 @@ export default async function HomePage({
   const h = await getTranslations({ locale, namespace: "home" });
   const nav = await getTranslations({ locale, namespace: "nav" });
 
-  const counter = BEELD.winkelToonbank;
-  const alt = locale === "en" || locale === "de" ? counter.vertalingen[locale].alt : counter.alt;
+  const photos = [
+    [BEELD.oestersInDeWinkel, 1600, 1066],
+    [BEELD.winkelToonbank, 1360, 1020],
+    [BEELD.vitrineMarktkraam, 2880, 2160],
+    [BEELD.kraamToonbank, 870, 580],
+  ] as const;
   const locations = localLocations(locale);
 
   return (
@@ -85,28 +89,21 @@ export default async function HomePage({
             </div>
             <div className="fish-actions">
               <a className="fish-order" href={whatsappLink(h("whatsappDraft"))} target="_blank" rel="noopener noreferrer"><MessageCircle size={21}/>{h("whatsappOrder")}</a>
-              <Link prefetch={false} href={`/${locale}/assortiment`}>{h("knopVandaag")} <ArrowRight size={19}/></Link>
+              <Link prefetch={false} href={`/${locale}/assortiment`}>{h("knopVandaag")}</Link>
             </div>
             <a className="fish-rating" href="#reviews">
               <span aria-hidden>{[1,2,3,4,5].map(i => <Star key={i} size={18} fill="currentColor"/>)}</span>
               <span><strong>{Number(googleRating).toLocaleString(locale)}</strong> {h("reviewCount", {count:googleReviewCount})}</span>
             </a>
           </div>
-          <figure className="fish-vitrine">
-            <div className="fish-photo">
-              <Image src={counter.bestand} alt={alt} width={1360} height={1020} sizes="(max-width: 860px) 94vw, (max-width: 1350px) 50vw, 640px" loading="eager" fetchPriority="high" preloadAvif />
-              <Link prefetch={false} className="fish-pin pin-oysters" href={productHref(locale, "creuse-oesters")}>
-                <b>{h("pinOysters")}</b><small>{h("pinOystersNote")}</small>
-              </Link>
-              <Link prefetch={false} className="fish-pin pin-bream" href={productHref(locale, "dorade")}>
-                <b>{h("pinBream")}</b><small>{h("pinBreamNote")}</small>
-              </Link>
-              <Link prefetch={false} className="fish-pin pin-salmon" href={productHref(locale, "varlaks-zalm")}>
-                <mark>{h("pinCustom")}</mark><b>{h("pinSalmon")}</b><small>{h("pinSalmonNote")}</small>
-              </Link>
-            </div>
-            <figcaption>{h("counterCaption")}</figcaption>
-          </figure>
+          <CounterSlider locale={locale}>
+            {photos.map(([photo, width, height], i) => (
+              <Image key={photo.bestand} src={photo.bestand}
+                alt={locale === "en" || locale === "de" ? photo.vertalingen[locale].alt : photo.alt}
+                width={width} height={height} sizes="(max-width: 860px) 94vw, (max-width: 1350px) 50vw, 640px"
+                loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} preloadAvif={i === 0} />
+            ))}
+          </CounterSlider>
         </div>
       </section>
 
@@ -115,7 +112,7 @@ export default async function HomePage({
           <summary>{h("locatiesKop")} · {h("winkelUren")}</summary>
           <div>
             <div>
-              <Link href={`/${locale}/viswinkel-leiden`}>{h("winkelPagina")} →</Link>
+              <Link href={`/${locale}/viswinkel-leiden`}>{h("winkelPagina")}</Link>
               <ShopHours locale={locale} />
               <a href={`tel:${BEDRIJF.telefoon.e164}`}>{BEDRIJF.telefoon.weergave}</a>
             </div>
@@ -124,7 +121,7 @@ export default async function HomePage({
               {["markt-woensdag", "voorschoten", "markt"].map(id => {
                 const place = locations.find(item => item.id === id)!;
                 return <p key={id}>{place.dagen}<br />
-                  <Link prefetch={false} href={`/${locale}/${id === "voorschoten" ? "viswinkel-voorschoten" : "marktkraam-leiden#" + id}`}>{place.adres}, {place.plaats} →</Link>
+                  <Link prefetch={false} href={`/${locale}/${id === "voorschoten" ? "viswinkel-voorschoten" : "marktkraam-leiden#" + id}`}>{place.adres}, {place.plaats}</Link>
                 </p>;
               })}
             </div>
@@ -139,7 +136,7 @@ export default async function HomePage({
             <h2>{h("kerstKop")}</h2>
             <p className="home-christmas-description">{h("kerstTekst")}</p>
             <a href={`/${locale}/kerstbestellingen`} className="home-counter-link">
-              {h("kerstLink")} <span aria-hidden="true">→</span>
+              {h("kerstLink")}
             </a>
           </div>
           <div className="home-counter-photo">
@@ -205,7 +202,7 @@ export default async function HomePage({
             <Link href={`/${locale}/visschalen`} className="knop knop-navy">
               {h("visschaalLink")}
             </Link>
-            <div className="mt-5 flex flex-wrap gap-5"><Link href={`/${locale}/feestdagen`} className="season-link">{locale === "nl" ? "Feestdagen" : locale === "de" ? "Festtage" : "Festive season"} →</Link><Link href={`/${locale}/barbecue-gourmet`} className="collection-text-link">Barbecue & gourmet →</Link></div>
+            <div className="mt-5 flex flex-wrap gap-5"><Link href={`/${locale}/feestdagen`} className="season-link">{locale === "nl" ? "Feestdagen" : locale === "de" ? "Festtage" : "Festive season"}</Link><Link href={`/${locale}/barbecue-gourmet`} className="collection-text-link">Barbecue & gourmet</Link></div>
           </div>
         </div>
       </Sectie>}
@@ -219,7 +216,7 @@ export default async function HomePage({
           <div className="home-story-narrative">
             <Kop label={h("verhaalLabel")} titel={h("verhaalKop")} />
             <p className="lees mb-6">{h("verhaalTekst")}</p>
-            <Link href={`/${locale}/ons-verhaal`} className="font-semibold underline underline-offset-4">{h("verhaalLink")} →</Link>
+            <Link href={`/${locale}/ons-verhaal`} className="font-semibold underline underline-offset-4">{h("verhaalLink")}</Link>
           </div>
           <figure className="home-story-quote">
             <blockquote>&ldquo;{h("verhaalCitaat")}&rdquo;</blockquote>
@@ -228,11 +225,6 @@ export default async function HomePage({
         </div>
       </Sectie>
 
-      <section className="home-student"><div className="section-wrap">
-        <strong className="home-student-discount">10<span>%</span></strong>
-        <div><p className="kapitaal">{nav("studentenkorting")}</p><h2>{locale === "nl" ? "Ben jij mbo-, hbo- of wo-student?" : locale === "de" ? "Studierst du an einer MBO, HBO oder Universität?" : "Are you an MBO, HBO or university student?"}</h2><p>{studentMarket[locale as keyof typeof studentMarket].offer}</p></div>
-        <Link href={`/${locale}/studentenkorting`} className="knop knop-navy">{nav("studentenkorting")} →</Link>
-      </div></section>
       {/* ── Beoordelingen ─────────────────────────────────────────────────── */}
       <Sectie grond="papier" id="reviews">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -272,7 +264,7 @@ export default async function HomePage({
           className="inline-block mt-8 font-semibold underline underline-offset-4"
           style={{ color: "var(--navy)" }}
         >
-          {h("reviewAlle", { aantal: googleReviewCount })} &rarr;
+          {h("reviewAlle", { aantal: googleReviewCount })}
         </a>
       </Sectie>
 

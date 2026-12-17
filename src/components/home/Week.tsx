@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { openingRows, scheduledCounters } from "@/lib/openingHours";
 import type { Verkooppunt } from "@/lib/bedrijf";
 import { siteLanguage } from "@/lib/language";
@@ -38,7 +38,7 @@ export function Week({ locale, places, children }: { locale: string; places: Ver
   });
   return <section id="locaties" className="fish-week" aria-labelledby="week-heading">
     <div className="fish-width">
-      <div className="fish-heading"><h2 id="week-heading">{title}</h2><Link href={`/${locale}/bezoek-ons`}>{all} →</Link></div>
+      <div className="fish-heading"><h2 id="week-heading">{title}</h2><Link href={`/${locale}/bezoek-ons`}>{all}</Link></div>
       <div className="fish-planner">
         <div>
           <div className="fish-days" role="group" aria-label={choose}>
@@ -58,10 +58,10 @@ export function Week({ locale, places, children }: { locale: string; places: Ver
               <Image src={"/images/schaaps/" + photos[place.id] + ".webp"} alt="" width={196} height={144} loading="lazy" />
               <div>
                 <h3>{place.id === "winkel" ? store : place.naam}</h3>
-                <Link prefetch={false} href={`/${locale}/${place.target}`}>{place.adres + ", " + place.plaats} <span aria-hidden>→</span></Link>
+                <Link prefetch={false} href={`/${locale}/${place.target}`}>{place.adres + ", " + place.plaats}</Link>
                 {slot && <p>{slot.label} <strong>{slot.time}</strong></p>}
               </div>
-              <a href={place.mapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={17} />{route}<ArrowUpRight size={16} /></a>
+              <a href={place.mapsUrl} target="_blank" rel="noopener noreferrer"><MapPin size={17} />{route}</a>
             </article>;
           })}
           {children}

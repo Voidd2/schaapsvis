@@ -662,13 +662,6 @@ summary::-webkit-details-marker {
   .home-visit-link { display: inline-block; padding-block: 14px; margin-top: 12px; color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
   .heritage-stamp { display: grid; place-content: center; float: right; margin: 0 0 20px 24px; width: 96px; height: 96px; border: 1px solid var(--navy); border-radius: 50%; text-align: center; color: var(--navy); font-size: .8rem; line-height: 1.2; }
   .heritage-stamp strong { font: 700 1.65rem var(--font-display); }
-  .home-student { background: var(--cream); border-block: 1px solid var(--linen); }
-  .home-student > div { display: flex; align-items: center; gap: 32px; padding-block: 40px; }
-  .home-student h2 { font-size: clamp(1.5rem,2.5vw,2.1rem); margin: 8px 0; }
-  .home-student p:not(.kapitaal) { max-width: 570px; color: var(--charcoal); }
-  .home-student-discount { font: 700 4.5rem var(--font-display); color: var(--navy); }
-  .home-student-discount span { font-size: 2rem; }
-  .home-student .knop { flex-shrink: 0; }
   .season-link { color: #b32632; padding-block: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .collection-hero-grid { grid-template-columns: 1.4fr .6fr; gap: 40px; padding-block: 28px; }
   .collection-hero-copy { padding-block: 0; }
@@ -789,9 +782,6 @@ summary::-webkit-details-marker {
     .collection-hero-image { display: none; }
     .collection-hero-actions .collection-text-link { font-size: .9rem; }
     .favorite-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .home-student > div { flex-wrap: wrap; gap: 16px; }
-    .home-student-discount { font-size: 3rem; }
-    .home-student > div > div { flex: 1; min-width: 210px; }
     .home-hero > div { gap: 22px; }
     .home-hero h1 { max-width: 15ch; margin-bottom: 16px; }
     .home-hero p:not(.kapitaal) { font-size: 1rem; margin-bottom: 20px; }
@@ -826,7 +816,7 @@ summary::-webkit-details-marker {
   }
 
 /* Second shop refinement: compact layouts and early product actions. */
-.home-page > section:not(.home-hero):not(.home-student) { padding-block: 48px; }
+.home-page > section:not(.home-hero) { padding-block: 48px; }
 #aan-de-toonbank, #assortiment-viskraam { scroll-margin-top: 8rem; }
 .home-counter-banner {
   display: grid;
@@ -917,7 +907,7 @@ summary::-webkit-details-marker {
 @media(max-width:800px) {
   .product-intro { grid-template-columns: 1fr; grid-template-areas: "title" "image" "copy"; gap: 20px; }
   .product-intro-image { aspect-ratio: 3/2; max-height: 300px; }
-  .home-page > section:not(.home-hero):not(.home-student) { padding-block: 32px; }
+  .home-page > section:not(.home-hero) { padding-block: 32px; }
   .home-story,.home-story-with-photo { grid-template-columns: 1fr; gap: 24px; }
   .home-story-with-photo .home-story-quote { grid-column: auto; }
   .home-story-quote blockquote { font-size: 1.35rem; }
