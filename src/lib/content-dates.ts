@@ -21,7 +21,7 @@ export const CONTENT_DATES: Record<string, string> = {
   "/assortiment/schol": "2026-12-01",
   "/assortiment/scholfilet": "2026-12-01",
   "/assortiment/zeebaars": "2026-12-01",
-  "/assortiment/zeebaarsfilet": "2026-12-01",
+  "/assortiment/zeebaarsfilet": "2026-12-17",
   "/assortiment/dorade": "2026-12-01",
   "/assortiment/dorade-filet": "2026-12-01",
   "/assortiment/tarbot": "2026-12-01",
