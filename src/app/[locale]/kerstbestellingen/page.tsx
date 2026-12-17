@@ -5,7 +5,6 @@ import { Schema } from "@/components/Schema";
 import { BEDRIJF, whatsappLink } from "@/lib/bedrijf";
 import { siteLanguage } from "@/lib/language";
 import { kruimelSchema, paginaMetadata } from "@/lib/seo";
-import { ChristmasChoice } from "./ChristmasChoice";
 import { christmasCopy } from "./copy";
 import styles from "./page.module.css";
 
@@ -39,7 +38,7 @@ export default async function ChristmasOrders({ params }: Props) {
           <p className={styles.places}>{c.shop}</p>
           <h1>{c.heading}</h1>
           <p className={styles.intro}>{c.intro}</p>
-          <ChristmasChoice locale={locale} message={c.message} action={c.action} />
+          {chat}
         </div>
         <div>
           <StaticResponsiveImage src={image} alt={c.image} width={1200} height={800} sizes="(max-width: 760px) 100vw, (max-width: 1280px) 52vw, 640px" loading="eager" fetchPriority="high" className={styles.photo} />

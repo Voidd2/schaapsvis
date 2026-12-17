@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./winkel.css";
 
 export const metadata: Metadata = {
   title: "Schaap’s Vishandel | Viswinkel in Leiden sinds 1938",

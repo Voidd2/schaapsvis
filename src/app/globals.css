@@ -266,23 +266,36 @@ body:has(#mobile-navigation) .sv-whatsapp { opacity: 0; visibility: hidden; poin
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --navy: #1d4fd8;
-  --navy-dark: #13233a;
-  --lichtblauw: #e6edfd;
-  --cream: #fff;
-  --sand: #eef3f6;
-  --sand-diep: #e1e9ef;
-  --linen: #d3dde5;
-  --rood: #1d4fd8;
-  --rood-dark: #123a9f;
-  --salmon: #1d4fd8;
-  --gold: #1d4fd8;
-  --seafoam: #08715f;
-  --charcoal: #35465e;
-  --ink: #13233a;
-  --grijs: #5a687a;
-  --lemon: #ffe15a;
-  --font-display: var(--font-kop), Georgia, "Times New Roman", serif;
+  /* ── Blauw: de bannerkleur uit het logo ─────────────────────────────────── */
+  --navy: #075b82;
+  --navy-dark: #06435f;
+  /* Lichtblauw uit de vis in het logo — voor rustige vlakken, niet voor tekst. */
+  --lichtblauw: #cdeefa;
+
+  /* ── Papier ─────────────────────────────────────────────────────────────── */
+  --cream: #ffffff; /* heldere basis voor het lichtblauw-witte logo */
+  --sand: #effaff; /* lichtblauw vlak voor rustige afwisseling */
+  --sand-diep: #b8e5f5;
+  --linen: #d4eaf3;
+
+  /* ── Accenten ───────────────────────────────────────────────────────────── */
+  --rood: #0b93ca; /* bestaande actienaam, nu helder merkblauw */
+  --rood-dark: #0875a3;
+  --salmon: #0b93ca;
+  --gold: #177da6; /* bestaande accentnaam, nu merkblauw */
+  --seafoam: #08715f; /* uitsluitend voor positieve duurzaamheidsstatus */
+
+  /* ── Tekst ──────────────────────────────────────────────────────────────── */
+  --charcoal: #28414e;
+  --ink: #063c57;
+  --grijs: #58717d;
+
+  /* ── Typografie ─────────────────────────────────────────────────────────── */
+  /* --font-display en --font-source worden door next/font gezet op <html>.
+     Bitter voor de koppen: een schreefletter met blokvoetjes, zoals op een oud
+     winkelbord, maar wél gemaakt voor een scherm. Geen sierletter en ook geen
+     strak geometrisch merkfont. */
+  --font-display: var(--font-kop), "Bitter", Georgia, "Times New Roman", serif;
   --font-body: var(--font-source), -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -339,10 +352,11 @@ body:has(#mobile-navigation) .sv-whatsapp { opacity: 0; visibility: hidden; poin
     color: var(--ink);
     letter-spacing: -0.005em;
     line-height: 1.16;
-    font-weight: 400;
-    font-synthesis: none;
+    font-weight: 700;
   }
 
+  /* Caslon heeft van zichzelf al veel karakter: koppen mogen daarom rustig zijn.
+     Geen extra negatieve letterafstand, dat leest juist als een technisch merk. */
   h1 {
     letter-spacing: -0.015em;
   }

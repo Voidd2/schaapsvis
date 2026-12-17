@@ -2,9 +2,6 @@ import { seasonalCatalogOpen } from "@/lib/seasonal-availability";
 import { productHref } from "@/lib/product-href";
 import studentMarket from "@/lib/student-market.json";
 import { ShopHours } from "@/components/shared/ShopHours";
-import { Week } from "@/components/home/Week";
-import { WinkelStatus } from "@/components/layout/WinkelStatus";
-import { ArrowRight, MapPin, MessageCircle, Search, Star } from "lucide-react";
 import { PlatterPhotoNote } from "@/components/PlatterPhotoNote";
 import { StaticResponsiveImage as Image } from "@/components/StaticResponsiveImage";
 import Link from "next/link";
@@ -18,7 +15,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Sectie, Kop } from "@/components/ui/Sectie";
 import { PaginaSlot } from "@/components/ui/PaginaKop";
 import { Beeld } from "@/components/ui/Beeld";
-import { heeftBeeld, BEELD } from "@/lib/beeld";
+import { heeftBeeld, homepageHeroBeeld } from "@/lib/beeld";
 
 import { paginaMetadata } from "@/lib/seo";
 import { BEDRIJF, whatsappLink } from "@/lib/bedrijf";
@@ -62,75 +59,48 @@ export default async function HomePage({
   const h = await getTranslations({ locale, namespace: "home" });
   const nav = await getTranslations({ locale, namespace: "nav" });
 
-  const counter = BEELD.winkelToonbank;
-  const alt = locale === "en" || locale === "de" ? counter.vertalingen[locale].alt : counter.alt;
+  const heroBeeld = homepageHeroBeeld(locale);
   const locations = localLocations(locale);
+  const markets = (["markt-woensdag", "voorschoten", "markt"] as const)
+    .flatMap(id => locations.filter(location => location.id === id));
 
   return (
     <div className="home-page">
       <JsonLd locale={locale} locations="both" />
 
-      <section className="fish-hero" aria-labelledby="fish-title">
-        <div className="fish-width">
-          <div className="fish-copy">
-            <h1 id="fish-title">{h("introTitle")} <span>{h("introCity")}</span></h1>
-            <p className="fish-lead">{h.rich("inleiding", {
-              shop: text => <Link prefetch={false} href={`/${locale}/viswinkel-leiden`}>{text}</Link>,
-              market: text => <Link prefetch={false} href={`/${locale}/marktkraam-leiden`}>{text}</Link>,
-              stall: text => <Link prefetch={false} href={`/${locale}/viswinkel-voorschoten`}>{text}</Link>,
-            })}</p>
-            <div className="fish-status">
-              <WinkelStatus />
-              <a href={BEDRIJF.maps.route} target="_blank" rel="noopener noreferrer"><MapPin size={17} />{h("routeShop")}</a>
+      <section className="home-hero" style={{ backgroundColor: "var(--cream)" }}>
+        <div className="site-container grid md:grid-cols-[1.02fr_0.98fr] gap-10 lg:gap-16 items-center py-8 md:py-12">
+          <div>
+            <div className="home-hero-kicker mb-5">
+              <span className="home-hero-dot" aria-hidden />
+              <p className="kapitaal">{h("eyebrow")}</p>
             </div>
-            <div className="fish-actions">
-              <a className="fish-order" href={whatsappLink(h("whatsappDraft"))} target="_blank" rel="noopener noreferrer"><MessageCircle size={21}/>{h("whatsappOrder")}</a>
-              <Link prefetch={false} href={`/${locale}/assortiment`}>{h("knopVandaag")} <ArrowRight size={19}/></Link>
+            <h1 className="text-[2.3rem] md:text-[3.4rem] leading-[1.08] mb-6">{locale === "nl" ? "Schaap’s Vishandel in Leiden en Voorschoten" : locale === "de" ? "Schaap’s Fischgeschäft in Leiden und Voorschoten" : "Schaap’s fish shop in Leiden and Voorschoten"}</h1>
+            <p
+              className="text-[1.1rem] leading-relaxed max-w-xl mb-8"
+              style={{ color: "var(--charcoal)" }}
+            >
+              {h.rich("inleiding", {
+                shop: text => <Link prefetch={false} href={`/${locale}/viswinkel-leiden`} className="underline underline-offset-4">{text}</Link>,
+                market: text => <Link prefetch={false} href={`/${locale}/marktkraam-leiden`} className="underline underline-offset-4">{text}</Link>,
+                stall: text => <Link prefetch={false} href={`/${locale}/viswinkel-voorschoten`} className="underline underline-offset-4">{text}</Link>,
+              })}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link prefetch={false} href={`/${locale}/bezoek-ons`} className="knop knop-navy">{locale === "nl" ? "Route en openingstijden" : locale === "de" ? "Anfahrt und Öffnungszeiten" : "Directions and opening hours"} →</Link>
+              <Link prefetch={false} href={`/${locale}/assortiment`} className="knop knop-lijn">{h("knopVandaag")}</Link>
             </div>
-            <a className="fish-rating" href="#reviews">
-              <span aria-hidden>{[1,2,3,4,5].map(i => <Star key={i} size={18} fill="currentColor"/>)}</span>
-              <span><strong>{Number(googleRating).toLocaleString(locale)}</strong> {h("reviewCount", {count:googleReviewCount})}</span>
-            </a>
+
           </div>
-          <figure className="fish-vitrine">
-            <div className="fish-photo">
-              <Image src={counter.bestand} alt={alt} width={1360} height={1020} sizes="(max-width: 860px) 94vw, (max-width: 1350px) 50vw, 640px" loading="eager" fetchPriority="high" preloadAvif />
-              <Link prefetch={false} className="fish-pin pin-oysters" href={productHref(locale, "creuse-oesters")}>
-                <b>{h("pinOysters")}</b><small>{h("pinOystersNote")}</small>
-              </Link>
-              <Link prefetch={false} className="fish-pin pin-bream" href={productHref(locale, "dorade")}>
-                <b>{h("pinBream")}</b><small>{h("pinBreamNote")}</small>
-              </Link>
-              <Link prefetch={false} className="fish-pin pin-salmon" href={productHref(locale, "varlaks-zalm")}>
-                <mark>{h("pinCustom")}</mark><b>{h("pinSalmon")}</b><small>{h("pinSalmonNote")}</small>
-              </Link>
-            </div>
-            <figcaption>{h("counterCaption")}</figcaption>
-          </figure>
+
+          {/* De winkel zelf, zodra die foto er is. Geen close-up van vis: die
+              heeft elke vishandel, een gevel aan de Herenstraat niet. */}
+          <div className="home-hero-image-wrap">
+            <Image storefrontHero src={heroBeeld.src} alt={heroBeeld.alt} width={1280} height={720} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 48vw, 810px" className="home-hero-image" loading="eager" decoding="sync" fetchPriority="high" />
+            <span className="home-hero-image-label">{heroBeeld.caption}</span>
+          </div>
         </div>
       </section>
-
-      <Week locale={locale} places={locations}>
-        <details className="fish-all-hours">
-          <summary>{h("locatiesKop")} · {h("winkelUren")}</summary>
-          <div>
-            <div>
-              <Link href={`/${locale}/viswinkel-leiden`}>{h("winkelPagina")} →</Link>
-              <ShopHours locale={locale} />
-              <a href={`tel:${BEDRIJF.telefoon.e164}`}>{BEDRIJF.telefoon.weergave}</a>
-            </div>
-            <div>
-              <strong>{h("marktdagen")}</strong>
-              {["markt-woensdag", "voorschoten", "markt"].map(id => {
-                const place = locations.find(item => item.id === id)!;
-                return <p key={id}>{place.dagen}<br />
-                  <Link prefetch={false} href={`/${locale}/${id === "voorschoten" ? "viswinkel-voorschoten" : "marktkraam-leiden#" + id}`}>{place.adres}, {place.plaats} →</Link>
-                </p>;
-              })}
-            </div>
-          </div>
-        </details>
-      </Week>
 
       <Sectie grond="wit">
         <header id="aan-de-toonbank" className="home-counter-banner">
@@ -147,13 +117,6 @@ export default async function HomePage({
               sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 63vw, 1050px" loading="lazy" fetchPriority="low" />
           </div>
         </header>
-          <div className="fish-heading" id="toonbank">
-            <h2>{h("fishCounter")}</h2>
-            <form role="search" action={`/${locale}/assortiment#assortiment`} className="fish-finder">
-              <input type="search" name="zoek" placeholder={h("fishSearch")} aria-label={h("fishSearch")} />
-              <button type="submit" aria-label={h("fishSearch")}><Search size={22} /></button>
-            </form>
-          </div>
           <ul className="home-products grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8">
             {UITGELICHT.map((slug) => {
               const bron = products.find((x) => x.slug === slug);
@@ -210,7 +173,44 @@ export default async function HomePage({
         </div>
       </Sectie>}
 
-
+      <Sectie grond="wit" id="locaties">
+        <div className="home-visit">
+          <div>
+            <h2 className="text-[1.85rem] md:text-[2.5rem] leading-tight">{h("locatiesKop")}</h2>
+            <p className="mt-2">{BEDRIJF.adres.straat}, {BEDRIJF.adres.plaats}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href={BEDRIJF.maps.route} className="knop knop-navy">
+                {h("winkelRoute")} <span aria-hidden="true">↗</span>
+              </a>
+              <Link className="home-visit-link" href={`/${locale}/viswinkel-leiden`}>
+                {h("winkelPagina")} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          <div className="home-visit-details">
+            <details>
+              <summary>{h("winkelUren")}</summary>
+              <ShopHours locale={locale} />
+            </details>
+            <details>
+              <summary>{h("marktdagen")}</summary>
+              <ul className="home-visit-markets">
+                {markets.map(punt => (
+                  <li key={punt.id}>
+                    <strong>{punt.dagen}</strong>
+                    <Link
+                      className="home-visit-link"
+                      href={`/${locale}/${punt.id === "voorschoten" ? "viswinkel-voorschoten" : "marktkraam-leiden"}`}
+                    >
+                      {`${punt.adres}, ${punt.plaats}`} <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
+        </div>
+      </Sectie>
 
       {/* ── Sinds 1938 ────────────────────────────────────────────────────── */}
       <Sectie grond="zand">
@@ -234,7 +234,7 @@ export default async function HomePage({
         <Link href={`/${locale}/studentenkorting`} className="knop knop-navy">{nav("studentenkorting")} →</Link>
       </div></section>
       {/* ── Beoordelingen ─────────────────────────────────────────────────── */}
-      <Sectie grond="papier" id="reviews">
+      <Sectie grond="papier">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <Kop label={h("reviewLabel")} titel={h("reviewKop")} />
           <p className="mb-8" style={{ color: "var(--charcoal)" }}>
