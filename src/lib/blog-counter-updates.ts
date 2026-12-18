@@ -2,7 +2,7 @@ import type { BlogPost } from "./blog";
 type Revision={updated?:string;intro?:string[];heading?:string[];text?:string[];photo?:string[];links:string[][]};
 const revisions:Record<string,Revision>={
   "kibbeling-vs-lekkerbek-het-verschil": {
-    updated: "2026-11-28",
+    updated: "2026-12-18",
     "intro": [
       "Bij Schaap’s maken we kibbeling van stukjes pollak in beslag. Een lekkerbek is één hele heekfilet in een krokant jasje.",
       "At Schaap’s, kibbeling is made from bite-sized pieces of pollack in batter. A lekkerbek is one whole hake fillet in a crisp coating.",

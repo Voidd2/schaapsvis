@@ -87,10 +87,13 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
         <div className="flex flex-wrap gap-3 mt-6">
           <a className="knop knop-rood" href={kraam.mapsUrl} target="_blank" rel="noopener noreferrer">{t("Route naar de viskraam")}</a>
-          <a className="knop knop-lijn" href={pickupUrl}>{t("Vraag via WhatsApp →")}</a>
+          <a className="knop knop-lijn" href={pickupUrl}>{t("Bestellen via WhatsApp")}</a>
         </div>
         <p className="mt-3 text-sm">{t("Vis bestellen voor vrijdag? App ons welke vis u wilt en hoe laat u langskomt. We geven u vooraf de prijs.")}</p>
-        <Link prefetch={false} className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/assortiment`}>{t("Bekijk ons visassortiment")} →</Link>
+        <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 font-semibold underline underline-offset-4">
+          <Link prefetch={false} href={`/${locale}/assortiment`}>{t("Bekijk ons visassortiment")}</Link>
+          <a href={`tel:${BEDRIJF.telefoon.e164}`}>{t("Bel de winkel")} · {BEDRIJF.telefoon.weergave}</a>
+        </div>
       </div>
       <figure>
         <StaticResponsiveImage src={kraamFoto.bestand} alt={fotoTaal.alt} width={1600} height={900}

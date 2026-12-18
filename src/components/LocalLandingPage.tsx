@@ -12,6 +12,7 @@ import { localLocations, localPageCopy, localUI, type LocalPageKind } from "@/li
 import { BEDRIJF } from "@/lib/bedrijf";
 import { kruimelSchema } from "@/lib/seo";
 import { bestelContact } from "@/lib/bestel-contact";
+import { directionsLink } from "@/lib/route-links";
 
 export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "marktkraam-leiden">;locale:string}){
  const c = localPageCopy(kind, locale);
@@ -30,7 +31,7 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
          <h3 className="text-2xl mb-3">{c.shop ? <Link className="underline underline-offset-4" href={`/${locale}/marktkraam-leiden#${p.id}`}>{p.naam}</Link> : p.naam}</h3>
          <p className={app ? "mb-5" : undefined}>{p.adres}<br />{p.postcode} {p.plaats}</p>
          {!app && <p className="font-semibold my-4">{p.dagen}</p>}
-         <a href={p.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${u.route}: ${p.naam}`} className={app ? "knop knop-lijn mt-auto" : "knop knop-lijn"}>{u.route} →</a>
+         <a href={directionsLink(p.mapsUrl)} target="_blank" rel="noopener noreferrer" aria-label={`${u.route}: ${p.naam}`} className={app ? "knop knop-lijn mt-auto" : "knop knop-lijn"}>{u.route} →</a>
        </article>)}
      </div>
      {c.shop && <Link className="inline-block mt-6 underline font-semibold" href={`/${locale}/marktkraam-leiden`}>{c.shop.marketsLink} →</Link>}
@@ -50,7 +51,10 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
   <PaginaKop kruimels={[{naam:BEDRIJF.naamKort,href:`/${locale}`},{naam:c.name}]} label={app?"Too Good To Go · Leiden":u.since} titel={c.title} intro={c.intro} zijkant={c.shop && shop ? <div className="min-w-0">
     <address className="font-semibold not-italic">{shop.adres}, {shop.postcode} {shop.plaats}</address>
     <ShopHours locale={locale} />
-    <Link className="mt-4 inline-block underline underline-offset-4" href="#leidse-markten">{c.shop.marketShortcut} ↓</Link>
+    <div className="mt-4 flex flex-col items-start gap-3 underline underline-offset-4">
+      <Link href="#toonbank">{locale === "en" ? "See what’s on our fish counter" : locale === "de" ? "Blick in unsere Fischtheke" : "Bekijk onze vistoonbank"}</Link>
+      <Link href="#leidse-markten">{c.shop.marketShortcut}</Link>
+    </div>
   </div> : undefined} knoppen={kind==="viswinkel-leiden" && shop ? [{label:u.route,href:shop.mapsUrl,extern:true},{label:BEDRIJF.telefoon.weergave,href:`tel:${BEDRIJF.telefoon.e164}`,extern:true,soort:"lijn"}] : app?[{label:u.app,href:appUrl,extern:true},{label:u.locations,href:"#afhalen",soort:"lijn"}]:[{label:u.range,href:`/${locale}/assortiment`},{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true,soort:"lijn"}]}/>
   {kind !== "viswinkel-leiden" && locatieKaarten}
   <Sectie smal={app}><div className={app ? "" : "grid items-center gap-8 lg:grid-cols-2 lg:gap-14"}>

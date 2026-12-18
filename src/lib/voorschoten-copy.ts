@@ -1,5 +1,7 @@
 import { siteLanguage } from "./language";
 const TEXT:Record<string,readonly[string,string]>={
+ "Bestellen via WhatsApp":["Order via WhatsApp","Über WhatsApp bestellen"],
+ "Bel de winkel":["Call the shop","Im Laden anrufen"],
  "Bekijk de kerstbestellingen":["See Christmas orders","Zum Weihnachtsangebot"],
  "App ons uw wensen voor een visschaal, coquilles of oesters. Uw kerstbestelling haalt u op afspraak af in onze winkel aan de Herenstraat 48 in Leiden.":["Message us about a seafood platter, scallops or oysters. Collect your Christmas order at the agreed time at our Leiden shop, Herenstraat 48.","Schreiben Sie uns Ihre Wünsche für eine Fischplatte, Jakobsmuscheln oder Austern. Ihre Weihnachtsbestellung holen Sie zum vereinbarten Zeitpunkt in unserem Geschäft in der Herenstraat 48 in Leiden ab."],
  "Vis bestellen voor kerst vanuit Voorschoten?":["Ordering Christmas fish from Voorschoten?","Weihnachtsbestellung aus Voorschoten?"],
