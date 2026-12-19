@@ -2995,6 +2995,32 @@
       }
     ]
   },
+  "/images/editorial/visschaal-luxe-paling-makreel.webp": {
+    "sha256": "861e82190558e1c8b9ff68258b2a4666f3a65ce82c87cb5b36448bb1a6bbe4fb",
+    "originalBytes": 517682,
+    "variants": [
+      {
+        "src": "/images/responsive/visschaal-luxe-paling-makreel-861e82190558-320.webp",
+        "width": 320,
+        "bytes": 17406
+      },
+      {
+        "src": "/images/responsive/visschaal-luxe-paling-makreel-861e82190558-640.webp",
+        "width": 640,
+        "bytes": 56496
+      },
+      {
+        "src": "/images/responsive/visschaal-luxe-paling-makreel-861e82190558-960.webp",
+        "width": 960,
+        "bytes": 110700
+      },
+      {
+        "src": "/images/responsive/visschaal-luxe-paling-makreel-861e82190558-1280.webp",
+        "width": 1280,
+        "bytes": 166298
+      }
+    ]
+  },
   "/images/editorial/visschaal-standaard-zalmsalade.webp": {
     "sha256": "b0b0e779a6593ee12b60ad52f9ccc165b61d44b8114c0c05f7b957c5e9f4c16a",
     "originalBytes": 376064,
