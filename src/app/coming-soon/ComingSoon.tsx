@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { shopDayRange } from "@/lib/openingHours";
 import { BEDRIJF } from "@/lib/bedrijf";
-import { BEELD } from "@/lib/beeld";
 
 type Lang = "nl" | "en" | "de";
 
@@ -93,13 +92,20 @@ const LANGS: { code: Lang; label: string }[] = [
   { code: "de", label: "DE" },
 ];
 
-export function ComingSoon({ error = null }: { error?: "wrong" | "setup" | null }) {
+const previewLabels = {
+  nl: ["Testversie", "Wachtwoord van de testsite", "Bekijk de website"],
+  en: ["Website preview", "Preview password", "View the website"],
+  de: ["Vorschau", "Passwort der Testseite", "Website ansehen"],
+};
+
+export function ComingSoon({ preview = false, error = null }: { preview?: boolean; error?: "wrong" | "setup" | null }) {
   const [lang, setLang] = useState<Lang>("nl");
   const t = COPY[lang];
+  const [previewTitle, previewLabel, previewButton] = previewLabels[lang];
 
   return (
     <main
-      className="min-h-screen flex items-center justify-center px-6 py-16"
+      className={preview ? "shop-preview min-h-screen flex items-center justify-center px-5 py-8" : "min-h-screen flex items-center justify-center px-6 py-16"}
       style={{ backgroundColor: "var(--navy)", color: "var(--cream)" }}
     >
       <div className="w-full max-w-xl">
@@ -125,7 +131,7 @@ export function ComingSoon({ error = null }: { error?: "wrong" | "setup" | null 
         <div className="text-center">
           {/* The brand image is already public; the rest of the site stays locked. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={BEELD.logoBadge.bestand} alt="Schaap’s Vis — Leiden" width={96} height={96} className="mx-auto mb-5 rounded-full bg-white" />
+          <img src="/images/brand/schaapsvis-logo-192.png" alt="Schaap’s Vis — Leiden" width={96} height={96} className="mx-auto mb-5 rounded-full bg-white" />
           <p
             className="mb-8 text-[2rem] md:text-[2.4rem] leading-none"
             style={{ fontFamily: "var(--font-display)", color: "var(--cream)", fontWeight: 700 }}
@@ -144,9 +150,10 @@ export function ComingSoon({ error = null }: { error?: "wrong" | "setup" | null 
             className="text-4xl md:text-5xl font-bold leading-tight mb-6"
             style={{ color: "var(--cream)", fontFamily: "var(--font-display)" }}
           >
-            {t.title}
+            {preview ? previewTitle : t.title}
           </h1>
 
+          {!preview && <>
           <p className="text-base mb-4" style={{ color: "rgba(250,246,239,0.8)" }}>
             {t.body}
           </p>
@@ -204,6 +211,7 @@ export function ComingSoon({ error = null }: { error?: "wrong" | "setup" | null 
               </a>
             </div>
           </div>
+          </>}
         </div>
 
         {/* Beheer-login */}
@@ -215,9 +223,9 @@ export function ComingSoon({ error = null }: { error?: "wrong" | "setup" | null 
           <label
             htmlFor="password"
             className="block text-xs tracking-widest uppercase mb-2 text-center"
-            style={{ color: "rgba(250,246,239,0.45)" }}
+            style={{ color: "rgba(250,246,239,0.9)" }}
           >
-            {t.loginLabel}
+            {preview ? previewLabel : t.loginLabel}
           </label>
           {error && (
             <p
@@ -227,7 +235,7 @@ export function ComingSoon({ error = null }: { error?: "wrong" | "setup" | null 
               {error === "setup" ? t.setupError : t.error}
             </p>
           )}
-          <div className="flex gap-2">
+          <div className={preview ? "grid gap-3" : "flex gap-2"}>
             <input
               id="password"
               name="password"
@@ -235,15 +243,15 @@ export function ComingSoon({ error = null }: { error?: "wrong" | "setup" | null 
               required
               autoComplete="current-password"
               placeholder={t.placeholder}
-              className="flex-1 px-4 py-2.5 text-sm outline-none"
+              className="min-w-0 flex-1 px-4 py-2.5 text-base rounded-xl"
               style={{ backgroundColor: "var(--cream)", color: "var(--charcoal)" }}
             />
             <button
               type="submit"
-              className="px-5 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              className="px-5 py-2.5 text-base font-semibold text-white rounded-xl transition-opacity hover:opacity-90"
               style={{ backgroundColor: "var(--salmon)" }}
             >
-              {t.button}
+              {preview ? previewButton : t.button}
             </button>
           </div>
         </form>
