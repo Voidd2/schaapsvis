@@ -7,7 +7,7 @@ import { connection } from "next/server";
 import { StaticResponsiveImage as Image } from "@/components/StaticResponsiveImage";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Schema } from "@/components/Schema";
 import { Sectie } from "@/components/ui/Sectie";
 import { paginaMetadata } from "@/lib/seo";
@@ -17,6 +17,7 @@ import { gesorteerdAssortiment } from "@/lib/assortiment-volgorde";
 import { AssortimentFilter } from "./AssortimentFilter";
 import { localizeProduct } from "@/lib/product-localization";
 import { DIRKS_BARBECUE, selectieNaam } from "@/lib/dirks-selectie";
+import styles from "./Assortiment.module.css";
 
 const copy = {
   nl: {
@@ -72,30 +73,42 @@ export default async function AssortimentPage({ params }: { params: Promise<{ lo
         url: `${BEDRIJF.domein}/${locale}/barbecue-gourmet#${item.slug}`,
       }))],
     }} />
-    <header className="collection-hero">
-      <div className="section-wrap collection-hero-grid">
-        <div className="collection-hero-copy">
-          <p className="kapitaal">{c.label}</p><h1>{c.title}</h1><p className="collection-intro">{c.intro}</p>
-          <div className="collection-hero-actions">
-            <a className="knop knop-navy" href="#assortiment">{c.browse} ↓</a>
-            {seasonalCatalogOpen && <><Link href={`/${locale}/visschalen`} className="collection-text-link">{c.platter}<ArrowUpRight size={17} aria-hidden="true" /></Link>
-            <Link href={`/${locale}/barbecue-gourmet`} className="collection-text-link">{bbq("assortimentLink")}<ArrowUpRight size={17} aria-hidden="true" /></Link></>}
-          </div>
-          <ChristmasPlatterLink locale={locale} />
+    <header className={`section-wrap ${styles.intro}`}>
+        <div>
+          <p className="kapitaal">{c.label}</p>
+          <h1>{c.title}</h1>
+          <p className={styles.lead}>{c.intro}</p>
+          <a className="sr-only focus:not-sr-only" href="#assortiment">{c.browse}</a>
+          {seasonalCatalogOpen && <div className={styles.seasonal}>
+            <Link href={`/${locale}/visschalen`}>{c.platter}</Link>
+            <Link href={`/${locale}/barbecue-gourmet`}>{bbq("assortimentLink")}</Link>
+          </div>}
         </div>
-        <figure className="collection-hero-image">
-          <Link href={productHref(locale, "varlaks-zalm")} aria-label={locale === "de" ? "Produktinformationen zu VÅRLAKS-Lachs ansehen" : locale === "en" ? "View VÅRLAKS salmon product information" : "Bekijk de productinformatie over VÅRLAKS-zalm"}>
-            <Image width={1200} height={836} sizes="(max-width: 800px) 100vw, 50vw" src="/images/varlaks/zalmfilet-1200.webp" alt={locale === "de" ? "Zwei frische VÅRLAKS-Lachsfilets" : locale === "en" ? "Two fresh VÅRLAKS salmon fillets" : "Twee verse VÅRLAKS-zalmfilets"} priority />
-          </Link>
-        </figure>
-      </div>
+        <Link className={styles.salmon} href={productHref(locale, "varlaks-zalm")} aria-label={locale === "de" ? "Produktinformationen zu VÅRLAKS-Lachs ansehen" : locale === "en" ? "View VÅRLAKS salmon product information" : "Bekijk de productinformatie over VÅRLAKS-zalm"}>
+          <Image width={1200} height={836} sizes="(max-width: 760px) 1px, (max-width: 1380px) 40vw, 530px" src="/images/varlaks/zalmfilet-1200.webp" alt={locale === "de" ? "Zwei frische VÅRLAKS-Lachsfilets" : locale === "en" ? "Two fresh VÅRLAKS salmon fillets" : "Twee verse VÅRLAKS-zalmfilets"} priority />
+        </Link>
     </header>
-    <div id="assortiment"><AssortimentFilter localized={gesorteerdAssortiment.map(p => localizeProduct(p, locale))} /></div>
-    {seasonalCatalogOpen && <><aside className="collection-policy"><div className="section-wrap"><div><strong>{c.policy}</strong><p>{c.policySub}</p></div><a href={wa.href}><MessageCircle size={19} aria-hidden="true" />{wa.label}<ArrowUpRight size={17} aria-hidden="true" /></a></div></aside>
+    <div id="assortiment" className={styles.catalog}>
+      <AssortimentFilter localized={gesorteerdAssortiment.map(p => localizeProduct(p, locale))} />
+    </div>
+    {seasonalCatalogOpen && <><aside className="collection-policy"><div className="section-wrap"><div><strong>{c.policy}</strong><p>{c.policySub}</p></div><a href={wa.href}><MessageCircle size={19} aria-hidden="true" />{wa.label}</a></div></aside>
     <Sectie grond="zand"><div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
       <div><p className="kapitaal">{bbq("assortimentLink")}</p><h2 className="text-2xl md:text-3xl mt-2">{bbq("assortimentHeading")}</h2><p className="max-w-2xl mt-3 text-[#4d6370]">{bbq("assortimentIntro")}</p></div>
-      <Link href={`/${locale}/barbecue-gourmet`} className="knop knop-rood shrink-0">{bbq("assortimentLink")}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+      <Link href={`/${locale}/barbecue-gourmet`} className="knop knop-rood shrink-0">{bbq("assortimentLink")}</Link>
     </div></Sectie></>}
-    <section className="collection-contact"><div className="section-wrap"><div><p className="kapitaal">{locale === "nl" ? "Persoonlijk advies" : locale === "de" ? "Persönliche Beratung" : "Personal advice"}</p><h2>{c.question}</h2><p>{c.note}</p><LocationLinks locale={locale} context="fresh" /></div><a className="knop knop-rood" href={wa.href}><MessageCircle size={19} aria-hidden="true" />{wa.label}</a></div></section>
+    <section className={styles.contact}>
+      <div className="section-wrap">
+        <div>
+          <p className="kapitaal">{locale === "nl" ? "Persoonlijk advies" : locale === "de" ? "Persönliche Beratung" : "Personal advice"}</p>
+          <h2>{c.question}</h2>
+          <p className={styles.lead}>{c.note}</p>
+          <a className="knop knop-navy" href={wa.href}><MessageCircle size={19} aria-hidden="true" />{wa.label}</a>
+        </div>
+        <div>
+          <LocationLinks locale={locale} context="fresh" />
+          <ChristmasPlatterLink locale={locale} />
+        </div>
+      </div>
+    </section>
   </>;
 }

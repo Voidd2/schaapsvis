@@ -1,7 +1,10 @@
 import { seasonalCatalogOpen } from "@/lib/seasonal-availability";
 import { productHref } from "@/lib/product-href";
-import studentMarket from "@/lib/student-market.json";
+import { CounterSlider } from "@/components/home/CounterSlider";
 import { ShopHours } from "@/components/shared/ShopHours";
+import { Week } from "@/components/home/Week";
+import { WinkelStatus } from "@/components/layout/WinkelStatus";
+import { MapPin, MessageCircle, Search, Star } from "lucide-react";
 import { PlatterPhotoNote } from "@/components/PlatterPhotoNote";
 import { StaticResponsiveImage as Image } from "@/components/StaticResponsiveImage";
 import Link from "next/link";
@@ -15,7 +18,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Sectie, Kop } from "@/components/ui/Sectie";
 import { PaginaSlot } from "@/components/ui/PaginaKop";
 import { Beeld } from "@/components/ui/Beeld";
-import { heeftBeeld, homepageHeroBeeld } from "@/lib/beeld";
+import { heeftBeeld, BEELD } from "@/lib/beeld";
 
 import { paginaMetadata } from "@/lib/seo";
 import { BEDRIJF, whatsappLink } from "@/lib/bedrijf";
@@ -59,48 +62,74 @@ export default async function HomePage({
   const h = await getTranslations({ locale, namespace: "home" });
   const nav = await getTranslations({ locale, namespace: "nav" });
 
-  const heroBeeld = homepageHeroBeeld(locale);
+  const photos = [
+    [BEELD.oestersInDeWinkel, 1600, 1066],
+    [BEELD.winkelToonbank, 1360, 1020],
+    [BEELD.vitrineMarktkraam, 2880, 2160],
+    [BEELD.kraamToonbank, 870, 580],
+  ] as const;
   const locations = localLocations(locale);
-  const markets = (["markt-woensdag", "voorschoten", "markt"] as const)
-    .flatMap(id => locations.filter(location => location.id === id));
 
   return (
     <div className="home-page">
       <JsonLd locale={locale} locations="both" />
 
-      <section className="home-hero" style={{ backgroundColor: "var(--cream)" }}>
-        <div className="site-container grid md:grid-cols-[1.02fr_0.98fr] gap-10 lg:gap-16 items-center py-8 md:py-12">
-          <div>
-            <div className="home-hero-kicker mb-5">
-              <span className="home-hero-dot" aria-hidden />
-              <p className="kapitaal">{h("eyebrow")}</p>
+      <section className="fish-hero" aria-labelledby="fish-title">
+        <div className="fish-width">
+          <div className="fish-copy">
+            <h1 id="fish-title">{h("introTitle")} <span>{h("introCity")}<svg viewBox="0 0 310 20" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 16C58 3 195-3 285 6Q309 8 307 12C239 7 110 9 23 19Q1 20 3 16Z" fill="currentColor" />
+            </svg></span></h1>
+            <p className="fish-lead">{h.rich("inleiding", {
+              shop: text => <Link prefetch={false} href={`/${locale}/viswinkel-leiden`}>{text}</Link>,
+              market: text => <Link prefetch={false} href={`/${locale}/marktkraam-leiden`}>{text}</Link>,
+              stall: text => <Link prefetch={false} href={`/${locale}/viswinkel-voorschoten`}>{text}</Link>,
+            })}</p>
+            <div className="fish-status">
+              <WinkelStatus />
+              <a href={BEDRIJF.maps.route} target="_blank" rel="noopener noreferrer"><MapPin size={17} aria-hidden />{h("routeShop")}</a>
             </div>
-            <h1 className="text-[2.3rem] md:text-[3.4rem] leading-[1.08] mb-6">{locale === "nl" ? "Schaap’s Vishandel in Leiden en Voorschoten" : locale === "de" ? "Schaap’s Fischgeschäft in Leiden und Voorschoten" : "Schaap’s fish shop in Leiden and Voorschoten"}</h1>
-            <p
-              className="text-[1.1rem] leading-relaxed max-w-xl mb-8"
-              style={{ color: "var(--charcoal)" }}
-            >
-              {h.rich("inleiding", {
-                shop: text => <Link prefetch={false} href={`/${locale}/viswinkel-leiden`} className="underline underline-offset-4">{text}</Link>,
-                market: text => <Link prefetch={false} href={`/${locale}/marktkraam-leiden`} className="underline underline-offset-4">{text}</Link>,
-                stall: text => <Link prefetch={false} href={`/${locale}/viswinkel-voorschoten`} className="underline underline-offset-4">{text}</Link>,
-              })}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link prefetch={false} href={`/${locale}/bezoek-ons`} className="knop knop-navy">{locale === "nl" ? "Route en openingstijden" : locale === "de" ? "Anfahrt und Öffnungszeiten" : "Directions and opening hours"} →</Link>
-              <Link prefetch={false} href={`/${locale}/assortiment`} className="knop knop-lijn">{h("knopVandaag")}</Link>
+            <div className="fish-actions">
+              <a className="fish-order" href={whatsappLink(h("whatsappDraft"))} target="_blank" rel="noopener noreferrer"><MessageCircle size={21} aria-hidden />{h("whatsappOrder")}</a>
+              <Link prefetch={false} href={`/${locale}/assortiment`}>{h("knopVandaag")}</Link>
             </div>
-
+            <a className="fish-rating" href="#reviews">
+              <span aria-hidden>{[1,2,3,4,5].map(i => <Star key={i} size={18} fill="currentColor"/>)}</span>
+              <span><strong>{Number(googleRating).toLocaleString(locale)}</strong> {h("reviewCount", {count:googleReviewCount})}</span>
+            </a>
           </div>
-
-          {/* De winkel zelf, zodra die foto er is. Geen close-up van vis: die
-              heeft elke vishandel, een gevel aan de Herenstraat niet. */}
-          <div className="home-hero-image-wrap">
-            <Image storefrontHero src={heroBeeld.src} alt={heroBeeld.alt} width={1280} height={720} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 48vw, 810px" className="home-hero-image" loading="eager" decoding="sync" fetchPriority="high" />
-            <span className="home-hero-image-label">{heroBeeld.caption}</span>
-          </div>
+          <CounterSlider locale={locale}>
+            {photos.map(([photo, width, height], i) => (
+              <Image key={photo.bestand} src={photo.bestand}
+                alt={locale === "en" || locale === "de" ? photo.vertalingen[locale].alt : photo.alt}
+                width={width} height={height} sizes="(max-width: 860px) 94vw, (max-width: 1350px) 50vw, 640px"
+                loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} preloadAvif={i === 0} />
+            ))}
+          </CounterSlider>
         </div>
       </section>
+
+      <Week locale={locale} places={locations}>
+        <details className="fish-all-hours">
+          <summary>{h("locatiesKop")} · {h("winkelUren")}</summary>
+          <div>
+            <div>
+              <Link href={`/${locale}/viswinkel-leiden`}>{h("winkelPagina")}</Link>
+              <ShopHours locale={locale} />
+              <a href={`tel:${BEDRIJF.telefoon.e164}`}>{BEDRIJF.telefoon.weergave}</a>
+            </div>
+            <div>
+              <strong>{h("marktdagen")}</strong>
+              {["markt-woensdag", "voorschoten", "markt"].map(id => {
+                const place = locations.find(item => item.id === id)!;
+                return <p key={id}>{place.dagen}<br />
+                  <Link prefetch={false} href={`/${locale}/${id === "voorschoten" ? "viswinkel-voorschoten" : "marktkraam-leiden#" + id}`}>{place.adres}, {place.plaats}</Link>
+                </p>;
+              })}
+            </div>
+          </div>
+        </details>
+      </Week>
 
       <Sectie grond="wit">
         <header id="aan-de-toonbank" className="home-counter-banner">
@@ -109,7 +138,7 @@ export default async function HomePage({
             <h2>{h("kerstKop")}</h2>
             <p className="home-christmas-description">{h("kerstTekst")}</p>
             <a href={`/${locale}/kerstbestellingen`} className="home-counter-link">
-              {h("kerstLink")} <span aria-hidden="true">→</span>
+              {h("kerstLink")}
             </a>
           </div>
           <div className="home-counter-photo">
@@ -117,7 +146,14 @@ export default async function HomePage({
               sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1720px) 63vw, 1050px" loading="lazy" fetchPriority="low" />
           </div>
         </header>
-          <ul className="home-products grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8">
+          <div className="fish-heading" id="toonbank">
+            <h2>{h("fishCounter")}</h2>
+            <form role="search" action={`/${locale}/assortiment#assortiment`} className="fish-finder">
+              <input type="search" name="zoek" placeholder={h("fishSearch")} aria-label={h("fishSearch")} />
+              <button type="submit" aria-label={h("fishSearch")}><Search size={22} /></button>
+            </form>
+          </div>
+          <ul className="home-products">
             {UITGELICHT.map((slug) => {
               const bron = products.find((x) => x.slug === slug);
               if (!bron) return null;
@@ -126,8 +162,6 @@ export default async function HomePage({
               return (
                 <li key={slug}>
                   <Link prefetch={false} href={productHref(locale, p.slug)} className="home-product-card block group">
-                    {/* Geen kader en geen eigen achtergrond: de uitsnede staat
-                        al op wit, dus zo lijkt de vis op de pagina te liggen. */}
                     <Image
                       src={photo.src}
                       alt={photo.alt}
@@ -135,23 +169,15 @@ export default async function HomePage({
                       height={933}
                       sizes="auto, (max-width: 639px) calc((100vw - 58px) / 2), (max-width: 1720px) 31vw, 535px"
                       loading="lazy"
-                      className="w-full aspect-[3/2] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="w-full aspect-[3/2] object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
-                    <span
-                      className="block mt-3 pt-2.5 text-[1rem] group-hover:underline underline-offset-4"
-                      style={{
-                        color: "var(--ink)",
-                        fontFamily: "var(--font-display)",
-                        borderTop: "1px solid var(--linen)",
-                      }}
-                    >
-                      {p.naam}
-                    </span>
+                    <span>{p.naam}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
+          <div className="counter-all"><Link className="knop knop-lijn" href={`/${locale}/assortiment`}>{h("assortimentLink")}</Link></div>
       </Sectie>
       {/* ── Visschalen ────────────────────────────────────────────────────── */}
       {seasonalCatalogOpen && <Sectie grond="zand">
@@ -168,49 +194,12 @@ export default async function HomePage({
             <Link href={`/${locale}/visschalen`} className="knop knop-navy">
               {h("visschaalLink")}
             </Link>
-            <div className="mt-5 flex flex-wrap gap-5"><Link href={`/${locale}/feestdagen`} className="season-link">{locale === "nl" ? "Feestdagen" : locale === "de" ? "Festtage" : "Festive season"} →</Link><Link href={`/${locale}/barbecue-gourmet`} className="collection-text-link">Barbecue & gourmet →</Link></div>
+            <div className="mt-5 flex flex-wrap gap-5"><Link href={`/${locale}/feestdagen`} className="season-link">{locale === "nl" ? "Feestdagen" : locale === "de" ? "Festtage" : "Festive season"}</Link><Link href={`/${locale}/barbecue-gourmet`} className="collection-text-link">Barbecue & gourmet</Link></div>
           </div>
         </div>
       </Sectie>}
 
-      <Sectie grond="wit" id="locaties">
-        <div className="home-visit">
-          <div>
-            <h2 className="text-[1.85rem] md:text-[2.5rem] leading-tight">{h("locatiesKop")}</h2>
-            <p className="mt-2">{BEDRIJF.adres.straat}, {BEDRIJF.adres.plaats}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <a href={BEDRIJF.maps.route} className="knop knop-navy">
-                {h("winkelRoute")} <span aria-hidden="true">↗</span>
-              </a>
-              <Link className="home-visit-link" href={`/${locale}/viswinkel-leiden`}>
-                {h("winkelPagina")} <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-          <div className="home-visit-details">
-            <details>
-              <summary>{h("winkelUren")}</summary>
-              <ShopHours locale={locale} />
-            </details>
-            <details>
-              <summary>{h("marktdagen")}</summary>
-              <ul className="home-visit-markets">
-                {markets.map(punt => (
-                  <li key={punt.id}>
-                    <strong>{punt.dagen}</strong>
-                    <Link
-                      className="home-visit-link"
-                      href={`/${locale}/${punt.id === "voorschoten" ? "viswinkel-voorschoten" : "marktkraam-leiden"}`}
-                    >
-                      {`${punt.adres}, ${punt.plaats}`} <span aria-hidden="true">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          </div>
-        </div>
-      </Sectie>
+
 
       {/* ── Sinds 1938 ────────────────────────────────────────────────────── */}
       <Sectie grond="zand">
@@ -219,7 +208,7 @@ export default async function HomePage({
           <div className="home-story-narrative">
             <Kop label={h("verhaalLabel")} titel={h("verhaalKop")} />
             <p className="lees mb-6">{h("verhaalTekst")}</p>
-            <Link href={`/${locale}/ons-verhaal`} className="font-semibold underline underline-offset-4">{h("verhaalLink")} →</Link>
+            <Link href={`/${locale}/ons-verhaal`} className="font-semibold underline underline-offset-4">{h("verhaalLink")}</Link>
           </div>
           <figure className="home-story-quote">
             <blockquote>&ldquo;{h("verhaalCitaat")}&rdquo;</blockquote>
@@ -228,13 +217,8 @@ export default async function HomePage({
         </div>
       </Sectie>
 
-      <section className="home-student"><div className="section-wrap">
-        <strong className="home-student-discount">10<span>%</span></strong>
-        <div><p className="kapitaal">{nav("studentenkorting")}</p><h2>{locale === "nl" ? "Ben jij mbo-, hbo- of wo-student?" : locale === "de" ? "Studierst du an einer MBO, HBO oder Universität?" : "Are you an MBO, HBO or university student?"}</h2><p>{studentMarket[locale as keyof typeof studentMarket].offer}</p></div>
-        <Link href={`/${locale}/studentenkorting`} className="knop knop-navy">{nav("studentenkorting")} →</Link>
-      </div></section>
       {/* ── Beoordelingen ─────────────────────────────────────────────────── */}
-      <Sectie grond="papier">
+      <Sectie grond="papier" id="reviews">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <Kop label={h("reviewLabel")} titel={h("reviewKop")} />
           <p className="mb-8" style={{ color: "var(--charcoal)" }}>
@@ -248,9 +232,9 @@ export default async function HomePage({
           </p>
         </div>
 
-        <ul className="grid md:grid-cols-3 gap-x-8">
+        <ul className="grid md:grid-cols-3 gap-5">
           {googleReviews.slice(0, 3).map((review) => localizeReview(review, locale)).map((review) => (
-            <li key={review.name} className="pt-4" style={{ borderTop: "2px solid var(--navy)" }}>
+            <li key={review.name} className="shop-review">
               <blockquote
                 className="text-[0.98rem] leading-relaxed mb-3"
                 style={{ color: "var(--charcoal)" }}
@@ -272,7 +256,7 @@ export default async function HomePage({
           className="inline-block mt-8 font-semibold underline underline-offset-4"
           style={{ color: "var(--navy)" }}
         >
-          {h("reviewAlle", { aantal: googleReviewCount })} &rarr;
+          {h("reviewAlle", { aantal: googleReviewCount })}
         </a>
       </Sectie>
 
@@ -288,4 +272,3 @@ export default async function HomePage({
     </div>
   );
 }
-

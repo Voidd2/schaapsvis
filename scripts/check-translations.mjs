@@ -60,6 +60,7 @@ for(const l of locales){
  const home = messages[l].home;
  const locations = load('local-pages-copy').localLocations(l);
  const homeTexts = [
+  home.introTitle, home.introCity, home.whatsappOrder, home.fishCounter,
   home.locatiesKop, home.winkelUren, home.winkelPagina, home.marktdagen,
   ...locations.map(p => p.adres),
   ...locations.filter(p => p.id !== 'winkel').map(p => p.dagen),
@@ -98,6 +99,13 @@ if(origin&&!errors.length){
     check(res.status===200,p.path+' HTTP '+res.status);
     check(html.includes('rel="canonical" href="https://schaapsvishandel.nl'+p.path+'"'),p.path+' self-canonical');
     if(p.title)check(visible.includes(decode(p.title)),p.path+' title not rendered');
+    if (/^\/(nl|en|de)$/.test(p.path)) {
+      check((main.match(/class="fish-slide"/g) ?? []).length === 4, p.path+' counter slideshow');
+      check(!html.includes('/studentenkorting"') && !main.includes('fish-pin'), p.path+' no discount promotion or counter tags');
+    }
+    if (p.path === '/nl/assortiment/dorade') {
+      check(visible.includes('Bestellen via WhatsApp') && !visible.includes('→'), p.path+' order action without arrows');
+    }
     for(const text of p.texts)check(visible.includes(decode(text)),p.path+' text not rendered: '+text.slice(0,75));
     const alternates=[...html.matchAll(/<link[^>]*rel="alternate"[^>]*>/g)].map(m=>m[0]);
     for(const l of locales){

@@ -379,8 +379,7 @@ export function productPhoto(product:Product,locale="nl"):ProductPhoto|null{
   const localeIndex=l==="nl"?0:l==="en"?1:2;
   const translatedAlt=ALTS[product.slug];
   const alt=translatedAlt?translatedAlt[localeIndex]:{nl:`${product.naam} op een lichte ondergrond`,en:`${product.naam} on a light background`,de:`${product.naam} auf hellem Hintergrund`}[l];
-  const caption=["gerookte-zalm-high-seas","hollandse-garnalen","gerookte-zalm-snippers"].includes(product.slug) ? undefined : {nl:"Productfoto; herkomst en beschikbaarheid staan bij de productinformatie.",en:"Product photo; origin and availability are listed in the product information.",de:"Produktfotos; Herkunft und Verfügbarkeit stehen in den Produktinformationen."}[l];
-  return {src:`/images/dirks/${source}.webp`,alt:accessiblePhotoAlt(alt),caption,editorial:true,whole:false};
+  return {src:`/images/dirks/${source}.webp`,alt:accessiblePhotoAlt(alt),editorial:true,whole:false};
  }
  const inHouseImage=PRODUCT_BEELDEN[product.slug];
  if(inHouseImage&&["bot","schar","surimisalade","wijtingfilet","victoriabaars","gerookte-zalmmoot","gerookte-sprotfilet"].includes(product.slug)){

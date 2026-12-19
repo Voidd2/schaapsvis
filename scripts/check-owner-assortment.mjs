@@ -15,6 +15,7 @@ function load(name){
 const decisions=JSON.parse(fs.readFileSync('src/lib/assortiment-besluiten.json','utf8'));
 const {products}=load('assortiment-data'),{productPhoto}=load('product-beeld');
 const {productAvailability}=load('product-availability');
+const {productHref}=load('product-href');
 const recipes=load('recepten').recepten,blogs=load('blog').blogPosts;
 const slugs=new Set(products.map(p=>p.slug));
 assert.equal(slugs.size,products.length,'Unique catalogue entries');
@@ -65,8 +66,19 @@ if(origin){
     assert.ok(!sitemap.includes('<loc>https://schaapsvishandel.nl/'+task.l+'/assortiment/'+task.slug+'</loc>'),'Retired sitemap URL');
     const target=decisions.aliases[task.slug];
     assert.equal(r.status,target?308:404,url);
-    if(target){assert.equal(new URL(r.headers.get('location'),origin).pathname,'/'+task.l+target);redirects++;}
+    if(target){assert.equal(new URL(r.headers.get('location'),origin).href,new URL('/'+task.l+target,origin).href);redirects++;}
     removedRoutes++;await r.text();continue;
+   }
+   if(task.slug==='varlaks-zalm'){
+    const film='/'+task.l+'/varlaks#film';
+    assert.equal(productHref(task.l,task.slug),film);
+    assert.equal(r.status,308,url);
+    assert.equal(new URL(r.headers.get('location'),origin).href,new URL(film,origin).href);
+    await r.text();
+    const page=await fetch(new URL(film,origin),{redirect:'manual'});
+    assert.equal(page.status,200,film);
+    assert.match(await page.text(),/id="film"/);
+    redirects++;continue;
    }
    assert.equal(r.status,200,url);const html=await r.text();
    const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]??'';

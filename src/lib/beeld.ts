@@ -132,6 +132,10 @@ export const BEELD = {
     waar: "Viswinkel Leiden, bij de vragen aan de toonbank",
     wat: "Een medewerker laat een oester zien in de winkel.",
     bestand: "/images/schaaps/oesters-in-de-winkel.webp",
+    vertalingen: {
+      en: { alt: "A member of our team holding an oyster and a box of oysters behind the fish counter" },
+      de: { alt: "Ein Mitarbeiter zeigt hinter der Fischtheke eine Auster und eine Kiste Austern" },
+    },
     alt: "Een medewerker achter de vistoonbank laat een oester en een kistje oesters zien",
     verhouding: "liggend",
     terugval: "Aan de toonbank",

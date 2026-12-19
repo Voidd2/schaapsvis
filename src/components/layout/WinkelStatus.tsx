@@ -64,8 +64,8 @@ export function WinkelStatus() {
         }}
       />
       <span>
-        <span className="inline">{t("winkel")}: </span>
-        <strong style={{ color: "rgba(250,246,239,0.95)", fontWeight: 600 }}>{zin}</strong>
+        <span className="shop-name">{t("winkel")} </span>
+        <strong style={{ color: "var(--status-text, rgba(250,246,239,0.95))", fontWeight: 600 }}>{zin}</strong>
       </span>
     </span>
   );

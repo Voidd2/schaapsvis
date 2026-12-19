@@ -90,7 +90,7 @@ test("Only VÅRLAKS opens at six seconds or 25% depth, with priority for cookie 
     hidden:false,
     getElementById:()=>({getBoundingClientRect:()=>({top:win.innerHeight-bottom, height:1000})}),
     querySelector:selector=>selector==="#film iframe" ?
-      (video ? {getBoundingClientRect:()=>({top:30,bottom:400})} : null) : banner,
+      (video ? {getBoundingClientRect:()=>({top:30,bottom:400})} : null) : banner && selector.split(", ").includes(".cookie-choice-banner"),
   });
   globalThis.window=win;
   globalThis.document=doc;
@@ -108,8 +108,9 @@ test("Only VÅRLAKS opens at six seconds or 25% depth, with priority for cookie 
   start();scroll();tick(6000);assert.equal(shown,2);
   banner=false;video=true;tick(750);assert.equal(shown,2);
   video=false;tick(750);assert.equal(shown,3);
-  start(false);scroll();tick(6000);assert.equal(shown,3);
-  tick(6000);assert.equal(shown,4);
+  banner=true;
+  start(false);scroll();tick(12000);assert.equal(shown,3);
+  banner=false;tick(12000);assert.equal(shown,4);
   const cancel=start();cancel();scroll();tick(6000);assert.equal(shown,4);
 });
 

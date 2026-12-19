@@ -26,7 +26,15 @@ for (const locale of ["nl", "en", "de"]) {
     assert.ok(main.includes('href="' + base + '/kerstbestellingen"'), path);
     assert.match(main, /Herenstraat 48 in Leiden/);
   }
-  await page("/kerstbestellingen");
+  const christmas = await page("/kerstbestellingen");
+  const orders = [...christmas.main.matchAll(/href="https:\/\/wa\.me\/([^"]+)"/g)];
+  assert.equal(orders.length, 1, locale + " one general Christmas order link");
+  assert.match(orders[0][1], /^31625194111\?text=/);
+  assert.doesNotMatch(christmas.main, /type="checkbox"/);
+  if (locale === "nl") {
+    assert.match(christmas.main, /Geef uw kerstbestelling door/);
+    assert.match(decodeURIComponent(orders[0][1]), /Ik ben op zoek naar\.\.\.$/);
+  }
   await page("/viswinkel-leiden");
   for (const slug of ["kabeljauw-zeekraal-venkel", "kibbeling-bakken", "vissoep-rouille-croutons"]) {
     const { main } = await page("/recepten/" + slug);

@@ -12,12 +12,12 @@ const copy = {
   nl: {
     title: "10% studentenkorting in Leiden | Schaap's Vis",
     description:
-      "Vraag je studentenpas aan voor 10% korting op het hele assortiment bij Schaap’s op de woensdagmarkt aan de Botermarkt in Leiden.",
+      "Vraag je SchaapsVis-studentenpas aan voor 10% korting op het hele assortiment bij Schaap’s op de woensdagmarkt aan de Botermarkt in Leiden.",
     eyebrow: "Voor Nederlandse én internationale studenten",
     heading: "10% studentenkorting, elke woensdag!",
     intro:
-      "Volg je een mbo-, hbo- of wo-opleiding? Vraag je studentenpas aan.",
-    card: "Je digitale studentenpas",
+      "Volg je een mbo-, hbo- of wo-opleiding? Vraag je SchaapsVis-studentenpas aan.",
+    card: "Je digitale SchaapsVis-studentenpas",
     cardText:
       "Na goedkeuring staat je persoonlijke pas in je account. Open de pas op je telefoon en laat hem vóór het afrekenen zien. De pas is één studiejaar geldig; daarna vraag je opnieuw aan met een actueel studentenbewijs.",
     steps: "Zo werkt aanmelden",
@@ -88,7 +88,7 @@ const landing = {
       ["Waarmee log ik later in?", "Met je privé-e-mailadres, niet je schoolmail. Je schoolmail gebruik je om te bevestigen dat je student bent. Zie je de verificatiemail niet? Controleer ook je spammap."],
     ],
     visit: "Bezoek onze woensdagmarkt", visitText: "Je vindt onze kraam op de Botermarkt, bij Dille & Kamille.",
-    directions: "Route naar de woensdagmarkt", locations: "De Leidse marktkraam", final: "Klaar voor jouw studentenpas?", finalText: "Maak je account, bevestig je privé-e-mail en dien je aanvraag in. Na goedkeuring staat je pas klaar.",
+    directions: "Route naar de woensdagmarkt", locations: "De Leidse marktkraam", final: "Klaar voor je SchaapsVis-studentenpas?", finalText: "Maak je account, bevestig je privé-e-mail en dien je aanvraag in. Na goedkeuring staat je pas klaar.",
   },
   en: {
     local: "Schaap’s Vishandel · Leiden since 1938", login: "Already have an account? Sign in", how: "How does it work?",
@@ -151,11 +151,10 @@ export default async function StudentenkortingPage({ params }: { params: Promise
         <div>
           <p className="kapitaal">{l.local}</p>
           <h1>{c.heading}</h1>
-          <div className="student-market-notice"><strong>{offer.pass}</strong><p>{offer.offer}</p><a href="#marktdag">{l.directions} ↓</a></div>
-          <p>{offer.future}</p>
+          <div className="student-market-notice"><strong>{offer.pass}</strong><p>{offer.offer}</p><a href="#marktdag">{l.directions}</a></div>
           <p className="student-fine">{l.fine}</p>
-          <div className="student-actions"><Link href={registerHref} className="knop knop-rood">{c.account} →</Link><a href="#aanmelden" className="knop knop-lijn">{l.how} ↓</a></div>
-          <Link href={loginHref} className="student-login">{l.login} →</Link>
+          <div className="student-actions"><Link href={registerHref} className="knop knop-rood">{c.account}</Link><a href="#aanmelden" className="knop knop-lijn">{l.how}</a></div>
+          <Link href={loginHref} className="student-login">{l.login}</Link>
           {siteOpSlot() && <p className="student-preview">{l.preview}</p>}
         </div>
         <figure className="student-kibbeling">
@@ -169,7 +168,7 @@ export default async function StudentenkortingPage({ params }: { params: Promise
         <p className="kapitaal">{c.eyebrow}</p><h2 id="student-steps-heading">{c.steps}</h2>
         <p className="student-ready">{c.intro} {l.ready}</p>
         <ol className="student-step-grid">{[c.step1,c.step2,c.step3].map((step,index) => <li key={step}><span className="student-step-number" aria-hidden="true">{index+1}</span><h3>{l.stepTitles[index]}</h3><p>{step}</p></li>)}</ol>
-        <div className="student-actions"><Link href={registerHref} className="knop knop-navy">{c.account} →</Link></div>
+        <div className="student-actions"><Link href={registerHref} className="knop knop-navy">{c.account}</Link></div>
       </div>
     </section>
     <section id="voorwaarden" className="section-wrap student-section student-eligibility" aria-labelledby="student-eligible-heading">
@@ -182,10 +181,10 @@ export default async function StudentenkortingPage({ params }: { params: Promise
       </div>
     </section>
     <section id="marktdag" className="student-section student-local scroll-mt-36" aria-labelledby="student-local-heading"><div className="section-wrap student-local-grid">
-      <div><p className="kapitaal">{l.local}</p><h2 id="student-local-heading">{l.visit}</h2><p>{l.visitText}</p><div className="student-actions"><Link className="knop knop-navy" href={`/${locale}/marktkraam-leiden`}>{l.locations} →</Link><Link className="knop knop-lijn" href={`/${locale}/assortiment`}>{c.home} →</Link></div></div>
-      <div className="student-shop"><h3>{offer.market}</h3><p>{offer.hours} · <time>08:30</time>–<time>17:00</time></p><a className="knop knop-lijn" href={market.mapsUrl} target="_blank" rel="noopener noreferrer">{l.directions} ↗</a></div>
+      <div><p className="kapitaal">{l.local}</p><h2 id="student-local-heading">{l.visit}</h2><p>{l.visitText}</p><div className="student-actions"><Link className="knop knop-navy" href={`/${locale}/marktkraam-leiden`}>{l.locations}</Link><Link className="knop knop-lijn" href={`/${locale}/assortiment`}>{c.home}</Link></div></div>
+      <div className="student-shop"><h3>{offer.market}</h3><p>{offer.hours} · <time>08:30</time>–<time>17:00</time></p><a className="knop knop-lijn" href={market.mapsUrl} target="_blank" rel="noopener noreferrer">{l.directions}</a></div>
     </div></section>
-    <section className="section-wrap student-section student-faq" aria-labelledby="student-faq-heading"><h2 id="student-faq-heading">{l.faq}</h2>{l.questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}<Link className="student-login" href={`/${locale}/privacyverklaring`}>{c.privacyPage} →</Link></section>
-    <section className="student-section student-final"><div className="section-wrap"><h2>{l.final}</h2><p>{l.finalText}</p><div className="student-actions"><Link className="knop knop-rood" href={registerHref}>{c.account} →</Link><Link className="knop knop-lijn" href={loginHref}>{l.login} →</Link></div><p className="student-fine">{l.fine}</p></div></section>
+    <section className="section-wrap student-section student-faq" aria-labelledby="student-faq-heading"><h2 id="student-faq-heading">{l.faq}</h2>{l.questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}<Link className="student-login" href={`/${locale}/privacyverklaring`}>{c.privacyPage}</Link></section>
+    <section className="student-section student-final"><div className="section-wrap"><h2>{l.final}</h2><p>{l.finalText}</p><div className="student-actions"><Link className="knop knop-rood" href={registerHref}>{c.account}</Link><Link className="knop knop-lijn" href={loginHref}>{l.login}</Link></div><p className="student-fine">{l.fine}</p></div></section>
   </div>;
 }

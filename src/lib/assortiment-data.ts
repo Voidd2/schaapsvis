@@ -95,7 +95,7 @@ export const products: Product[] = [
     "bevat": [
       "VIS"
     ],
-    "beschikbaar": "shop-and-cart-usually"
+    "beschikbaar": "always"
   },
   {
     "slug": "dorade",

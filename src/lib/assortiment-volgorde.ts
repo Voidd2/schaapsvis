@@ -4,7 +4,7 @@ import { products } from "./assortiment-data";
 export const FAVORIETEN = ["kabeljauwfilet", "lekkerbek", "zeebaarsfilet", "creuse-oesters"];
 const VOORRAADSGROEP: Record<string, number> = {
   always: 0, dagelijks: 0, "shop-always": 0,
-  usually: 1, "shop-and-cart-usually": 1, "shop-often": 1, "shop-only": 1,
+  usually: 1, "shop-often": 1, "shop-only": 1,
   current: 2, sometimes: 2, "shop-often-cart-request": 2, "shop-sometimes-or-request": 2,
   "oyster-choice": 2, quality: 2, "smokehouse-quality": 2, "sometimes-request": 2,
   "op bestelling": 3, request: 3, "live-request": 3, "rare-request": 3, "request-bunch": 3,

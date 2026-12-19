@@ -11,8 +11,29 @@ import { localizeRecipe } from "@/lib/recipe-localization";
 import { recipeCopy } from "@/lib/recipe-copy";
 import { BEDRIJF } from "@/lib/bedrijf";
 type Props={params:Promise<{locale:string}>;searchParams:Promise<{pagina?:string|string[]}>};
+// Redactionele volgorde op basis van belangstelling en herkenbare gerechten.
+// Sorteer vóór paginering zodat filters, omschrijvingen en ItemList overeenkomen.
+const featured = [
+  "teriyaki-zalm-rijst",
+  "kibbeling-bakken",
+  "pasta-gerookte-zalm-roomsaus",
+  "kabeljauw-zeekraal-venkel",
+  "zalm-citroen-dille",
+  "roggebrood-paling-appelsalsa",
+  "vissoep-rouille-croutons",
+  "tonijntartaar-avocado",
+  "hollandse-garnalencocktail",
+];
+function recipeRank(slug: string) {
+  const index = featured.indexOf(slug);
+  if (index >= 0) return index;
+  return slug === "haringsalade-appel-biet" ? featured.length + 1 : featured.length;
+}
+
 function orderedItems(locale: string) {
-  return recepten.map(r=>localizeRecipe(r,locale)).sort((a,b)=>Number(Boolean(b.fotoUrl))-Number(Boolean(a.fotoUrl)));
+  return recepten.map(r => localizeRecipe(r, locale)).sort((a, b) =>
+    Number(Boolean(b.fotoUrl)) - Number(Boolean(a.fotoUrl)) || recipeRank(a.slug) - recipeRank(b.slug)
+  );
 }
 
 export async function generateMetadata({params, searchParams}: Props): Promise<Metadata> {
