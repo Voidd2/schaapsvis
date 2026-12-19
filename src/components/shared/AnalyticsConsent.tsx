@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { metaChoice, saveMetaChoice, reportMetaPage, observeMeta } from "@/lib/meta-pageview.mjs";
 import { routeTarget } from "@/lib/route-links";
 import { usePathname } from "next/navigation";
-import { flushVisitErasures, recordVisitPage, setVisitChoice, sharedVisitVersion, visitChanged } from "@/lib/signup-visit";
+import { flushVisitErasures, recordVisitPage, retryVisitGrant, setVisitChoice, sharedVisitVersion, visitChanged } from "@/lib/signup-visit";
 import { visitConsentVersion } from "@/lib/signup-visit-path.mjs";
 import { cookiePolicyLabel } from "@/lib/signup-visit-notice";
 import { analyticsConsentKey, analyticsConsentEvent } from "@/lib/journey-shared.mjs";
@@ -105,7 +105,10 @@ export function AnalyticsConsent({ locale }: { locale: string }) {
 
   useEffect(() => {
     const record = () => recordVisitPage(pathname);
-    const retry = () => { void flushVisitErasures().catch(()=>{}); };
+    const retry = () => {
+      void flushVisitErasures().catch(()=>{});
+      void retryVisitGrant().catch(()=>{});
+    };
     record();
     retry();
     window.addEventListener(visitChanged,record);

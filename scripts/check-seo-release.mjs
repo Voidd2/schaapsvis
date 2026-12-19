@@ -1,12 +1,17 @@
 // Read-only release checks. Never sends a message or submits an order.
+import { registerHooks } from 'node:module';
+
 const origin = process.argv[2] || 'http://localhost:3000';
+const canonicalOrigin = 'https://schaapsvishandel.nl';
+const locales = ['nl','en','de'];
+const decodeUrl = value => value.replaceAll('&amp;', '&');
+const pathWithQuery = url => url.pathname + url.search;
 const locked = process.argv.includes('--locked');
 const attr=(tag,name)=>tag.match(new RegExp('\\b'+name+'="([^"]*)"','i'))?.[1];
 const images=new Set();
 // Regenerate with audit-content-data.mjs after changing the canonical product source.
 const inventory=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../docs/seo/content-inventory.json',import.meta.url),'utf8'));
 const expectedPrices=new Map(inventory.festive.map(p=>[p.slug,p.priceCents]));
-const expectedArticles=new Map(inventory.blogs.map(p=>[p.slug,p]));
 const failures = [];
 const warnings = [];
 const titles = new Map();
@@ -14,7 +19,8 @@ const descriptions = new Map();
 const pageResults = [];
 const sitemapResponse = await fetch(origin + '/sitemap.xml');
 const xml = await sitemapResponse.text();
-const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+const sitemapUrls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(decodeUrl(m[1])));
+const paths = sitemapUrls.map(pathWithQuery);
 if (locked) {
   if (paths.length) failures.push('Locked sitemap exposes URLs');
   const robots = await (await fetch(origin + '/robots.txt')).text();
@@ -29,7 +35,42 @@ if (locked) {
   process.exit(failures.length?1:0);
 }
 if (!xml.includes('<urlset') || !paths.length) throw new Error('Public sitemap unavailable');
-if (paths.some(p => /\/(bestellen|bezorgen)(\/|$)/.test(p))) failures.push('Checkout or delivery in sitemap');
+// Read the same current posts as the site, including editorial corrections.
+// Node's native TypeScript loader needs explicit extensions for local imports.
+const library = new URL('../src/lib/', import.meta.url);
+const resolver = registerHooks({
+  resolve(specifier, context, next) {
+    if (context.parentURL?.startsWith(library.href) && /^\.\/[\w-]+$/.test(specifier)) specifier += '.ts';
+    return next(specifier, context);
+  },
+});
+const { blogPosts } = await import('../src/lib/blog.ts').finally(() => resolver.deregister());
+const { seasonalCatalogOpen, seasonalPathPaused } = await import('../src/lib/seasonal-availability.ts');
+const { listPage, pagePath } = await import('../src/lib/list-page.ts');
+const expectedArticles = new Map(blogPosts.map(post => [post.slug, post]));
+const publicPaths = new Set(paths);
+if (publicPaths.size !== paths.length) failures.push('Duplicate sitemap URLs');
+for (const url of sitemapUrls) {
+  const path = pathWithQuery(url);
+  if (url.origin !== canonicalOrigin || url.hash) failures.push({path,issue:'Invalid canonical sitemap URL'});
+  if (/\/(?:account|beheer|bestellen|bezorgen)(?:\/|$)/.test(url.pathname) || seasonalPathPaused(url.pathname)) {
+    failures.push({path,issue:'Private, retired or paused route in sitemap'});
+  }
+}
+for (const locale of locales) {
+  for (const slug of expectedArticles.keys()) {
+    const path = `/${locale}/blog/${slug}`;
+    if (!publicPaths.has(path)) failures.push({path,issue:'Blog article absent from sitemap'});
+  }
+  for (const section of ['blog','recepten']) {
+    const base = `/${locale}/${section}`;
+    const { last } = listPage(undefined, paths.filter(path => path.startsWith(base + '/')).length);
+    for (let n = 1; n <= last; n++) {
+      const path = pagePath(base,n);
+      if (!publicPaths.has(path)) failures.push({path,issue:'Missing list page in sitemap'});
+    }
+  }
+}
 const robotsResponse = await fetch(origin + '/robots.txt');
 const robots = await robotsResponse.text();
 if (!robots.includes('Sitemap:') || /Disallow: \/\s*(?:\n|$)/.test(robots)) failures.push('Robots blocks public site');
@@ -58,13 +99,13 @@ await Promise.all(Array.from({length: concurrency}, async () => {
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
     const language = html.match(/<html[^>]*\blang="([^"]+)"/)?.[1];
     if (language !== path.split('/')[1]) problems.push('Incorrect HTML language');
-    const alternates=Object.fromEntries([...html.matchAll(/<link\b[^>]*>/gi)].map(m=>[attr(m[0],'hreflang'),attr(m[0],'href')]).filter(([lang])=>lang));
+    const alternates=Object.fromEntries([...html.matchAll(/<link\b[^>]*>/gi)].map(m=>[attr(m[0],'hreflang'),decodeUrl(attr(m[0],'href')||'')]).filter(([lang])=>lang));
     for(const locale of ['nl','en','de','x-default']) {
       const target=`https://schaapsvishandel.nl/${locale==='x-default'?'nl':locale}${path.slice(3)}`;
       if(alternates[locale]!==target)problems.push('Incorrect hreflang '+locale);
-      if(!paths.includes(new URL(target).pathname))problems.push('Hreflang target outside canonical sitemap '+locale);
+      if(!publicPaths.has(pathWithQuery(new URL(target))))problems.push('Hreflang target outside canonical sitemap '+locale);
     }
-    if (canonical && new URL(canonical).pathname !== path) problems.push('Sitemap URL differs from canonical');
+    if (decodeUrl(canonical || '') !== canonicalOrigin + path) problems.push('Sitemap URL differs from canonical');
     for (const [map, value, kind] of [[titles, title, 'title'], [descriptions, description, 'description']]) {
       if (value && map.has(value)) warnings.push({path, issue: `Duplicate ${kind}`, alsoAt: map.get(value)});
       else if (value) map.set(value, path);
@@ -83,8 +124,17 @@ await Promise.all(Array.from({length: concurrency}, async () => {
     if (/content="noindex/.test(html)) problems.push('Page noindex');
     for (const [,href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
       if (/^\/(nl|en|de)\/bezorgen(?:\/|$)/.test(href)) problems.push('Obsolete delivery link ' + href);
-      if (href.startsWith('/') && !href.startsWith('//')) links.add(href.split('#')[0].split('?')[0]);
+      if ((href.startsWith('/') && !href.startsWith('//')) || href.startsWith('?') || href.startsWith(canonicalOrigin + '/')) {
+        const url = new URL(decodeUrl(href), canonicalOrigin + path);
+        const link = pathWithQuery(url);
+        if (url.origin !== canonicalOrigin) problems.push('Unexpected internal link origin ' + href);
+        else links.add(link);
+        if (/^\/(?:nl|en|de)\/(?:blog|recepten)$/.test(url.pathname) && url.searchParams.has('pagina') && !publicPaths.has(link)) {
+          problems.push('Pagination link outside canonical sitemap ' + link);
+        }
+      }
     }
+    let articleCount = 0;
     for (const [,body] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       const data = JSON.parse(body);
       const schemas = Array.isArray(data) ? data : [data];
@@ -100,13 +150,15 @@ await Promise.all(Array.from({length: concurrency}, async () => {
           if(expected===undefined||Math.round(Number(schema.offers.price)*100)!==expected)problems.push('Offer differs from canonical price inventory');
         }
         if(schema['@type']==='Article'){
+          articleCount++;
           const article=expectedArticles.get(path.split('/').at(-1));
-          if(article&&(schema.datePublished!==article.published||schema.dateModified!==(article.modified||article.published)))problems.push('Article dates differ from source');
+          if(!article || schema.datePublished!==article.datum || schema.dateModified!==(article.bijgewerkt??article.datum))problems.push('Article dates differ from source');
         }
         if (schema['@type'] === 'Recipe' && schema.image?.length) dishSchemas++;
         if (path.endsWith('/gravlaks') && schema['@type'] === 'Recipe' && schema.totalTime !== 'PT48H25M') problems.push('Incorrect gravlaks duration');
       }
     }
+    if (/^\/(?:nl|en|de)\/blog\/[^/]+$/.test(path) && articleCount !== 1) problems.push('Expected one Article schema');
     if (problems.length) failures.push({path, problems});
     // Keep the outline for editorial review. Dialog/aside headings need human context;
     // do not blindly fail valid pages merely because a level is skipped.
@@ -116,36 +168,64 @@ await Promise.all(Array.from({length: concurrency}, async () => {
     pagesChecked++;
   }
 }));
-const linkQueue = [...links];
+// Each exact sitemap URL, including its query string, already had a direct HTTP check.
+const linkQueue = [...links].filter(path => !publicPaths.has(path));
 await Promise.all(Array.from({length: concurrency}, async () => {
   while (linkQueue.length) {
     const path = linkQueue.shift();
-    const response = await fetch(origin + path);
+    const response = await fetch(origin + path, {redirect:'manual'});
     await response.text();
     if (response.status !== 200) failures.push({link:path, status:response.status});
   }
 }));
-for (const locale of ['nl','en','de']) {
+async function checkRedirect(path, status, target) {
+  const response = await fetch(origin + path, {redirect:'manual'});
+  await response.text();
+  const location = response.headers.get('location');
+  if (response.status !== status || !location || new URL(location, origin).href !== new URL(target, origin).href) {
+    failures.push({path, status:response.status, location, expectedStatus:status, target});
+  }
+}
+async function checkPrivate(path) {
+  const response = await fetch(origin + path, {redirect:'manual'});
+  const html = await response.text();
+  const noindex = /name="robots" content="noindex/.test(html) || response.headers.get('x-robots-tag')?.includes('noindex');
+  if (response.status !== 200 || !noindex) failures.push({path,status:response.status,issue:'Expected private page with noindex'});
+}
+for (const locale of locales) {
+  const base = '/' + locale;
   for(const kind of ['assortiment','feestdagen','recepten','blog']){
     const path=`/${locale}/${kind}/audit-nonexistent-verify-404`;
+    if (seasonalPathPaused(path)) {
+      await checkRedirect(path, 307, base + '/assortiment');
+      continue;
+    }
     const response=await fetch(origin+path,{redirect:'manual'});await response.text();
     if(response.status!==404)failures.push({path,status:response.status,issue:'Unknown resource must be 404'});
   }
-  const former=await fetch(`${origin}/${locale}/frischer-fisch-leiden`,{redirect:'manual'});await former.text();
-  if(former.status!==308||!former.headers.get('location')?.endsWith(`/${locale}/viswinkel-leiden`))failures.push('German former landing redirect: '+locale);
-  for(const path of ['account','account/klant','beheer/start']){
-    const response=await fetch(`${origin}/${locale}/${path}`),html=await response.text();
-    if(!/name="robots" content="noindex/.test(html)&&!response.headers.get('x-robots-tag')?.includes('noindex'))failures.push('Private route not noindex: '+locale+'/'+path);
+  await checkRedirect(base + '/frischer-fisch-leiden', 308, base + '/viswinkel-leiden');
+  await checkRedirect(base + '/account/klant', 308, base + '/aanbiedingen');
+  await checkRedirect(base + '/beheer/emaildeals', 308, base + '/beheer/emailadressen');
+  for(const path of ['account','beheer/start','beheer/beveiliging','beheer/emailadressen','beheer/klanten','beheer/overzicht','beheer/studenten']){
+    await checkPrivate(base + '/' + path);
   }
-  const filtered=await fetch(`${origin}/${locale}/assortiment?category=vis&utm_source=audit`),filteredHtml=await filtered.text();
-  if(!filteredHtml.includes(`rel="canonical" href="https://schaapsvishandel.nl/${locale}/assortiment"`))failures.push('Filter canonical: '+locale);
-  for (const suffix of ['', '/leiden', '/voorschoten']) {
-    const response = await fetch(origin + '/' + locale + '/bezorgen' + suffix, {redirect:'manual'});
-    if (response.status !== 308 || !response.headers.get('location')?.endsWith('/' + locale + '/visschalen')) failures.push({redirect:locale+suffix,status:response.status});
-    await response.text();
+  for (const query of ['category=vis&utm_source=audit','zoek=zalm&categorie=verse-vis']) {
+    const path = base + '/assortiment?' + query;
+    const filtered = await fetch(origin + path, {redirect:'manual'});
+    const filteredHtml = await filtered.text();
+    if(filtered.status !== 200 || !filteredHtml.includes(`rel="canonical" href="${canonicalOrigin}${base}/assortiment"`))failures.push({path, issue:'Filter canonical'});
   }
-  const checkout = await (await fetch(origin + '/' + locale + '/bestellen')).text();
-  if (!/name="robots" content="noindex/.test(checkout)) failures.push('Checkout not noindex: ' + locale);
+  await checkRedirect(base + '/bezorgen', 308, base + '/visschalen');
+  for (const city of ['leiden','voorschoten']) {
+    await checkRedirect(base + '/bezorgen/' + city, 308, base + '/viswinkel-' + city);
+  }
+  if (seasonalCatalogOpen) {
+    await checkPrivate(base + '/bestellen');
+  } else {
+    for (const route of ['bestellen','visschalen','feestdagen','barbecue-gourmet','gourmetschotel','relatiegeschenken']) {
+      await checkRedirect(base + '/' + route, 307, base + '/assortiment');
+    }
+  }
 }
 for(const image of images){const response=await fetch(origin+image,{method:'HEAD'});if(response.status!==200)failures.push({image,status:response.status});}
 const result = {pagesChecked, internalLinksChecked:links.size, imagesChecked:images.size, recipesWithDishImage: dishSchemas, deliveryRedirectsChecked:9, publicRobots:!robots.includes('Disallow: /\n'), failures, warnings};

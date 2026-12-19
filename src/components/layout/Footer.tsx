@@ -43,7 +43,7 @@ export function Footer() {
       links: [
         { href: p("/ons-verhaal"), label: nav("verhaal") },
         { href: p("/varlaks"), label: locale === "de" ? "VÅRLAKS-Lachs" : locale === "en" ? "VÅRLAKS salmon" : "VÅRLAKS-zalm" },
-        { href: p("/account"), label: locale === "de" ? "Mein Konto" : locale === "en" ? "My account" : "Mijn account" },
+        { href: p("/account"), label: locale === "de" ? "Studentenkonto" : locale === "en" ? "Student account" : "Studentenaccount" },
         { href: p("/recepten"), label: nav("recepten") },
         { href: p("/blog"), label: nav("blog") },
         { href: p("/beeldverantwoording"), label: locale === "de" ? "Bildnachweise" : locale === "en" ? "Image credits" : "Beeldverantwoording" },

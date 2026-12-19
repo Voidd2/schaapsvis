@@ -7,7 +7,8 @@ const TRAIL = "sv-signup-visit-tab";
 const ERASE = "sv-forget-visit:";
 export const visitChanged = "sv-signup-visit-change";
 type Grant = {token:string; expires:string; version:string};
-type VisitChoice = Omit<Grant, "token"> & {token?:string; selectedVersion?:string};
+type Retry = {remaining:number; until:number; after:number};
+type VisitChoice = Omit<Grant, "token"> & {token?:string; selectedVersion?:string; retry?:Retry};
 type Trail = {token:string; pages:string[]; last:number; linkedUntil:number; captureId?:string; entryPath?:string; trafficSource?:string};
 let pendingGrant: Promise<void> | undefined;
 
@@ -33,9 +34,10 @@ export function sharedVisitVersion() {
 }
 
 async function post(action:string, data:object) {
-  const response = await fetch("/api/members/signup-visit/"+action, {method:"POST",credentials:"same-origin",
+  const response = await fetch("/api/members/signup-visit/"+action, {method:"POST",credentials:"same-origin",referrerPolicy:"origin",
     headers:{"Content-Type":"application/json"},body:JSON.stringify(data),keepalive:true,cache:"no-store",
     signal:action === "grant" ? AbortSignal.timeout(4000) : undefined});
+  if (response.status >= 500) throw new TemporaryFailure();
   if (!response.ok) throw new Error("visit_request_failed");
   return response.json();
 }
@@ -67,16 +69,48 @@ export async function setVisitChoice(allow:boolean, requestedVersion = legacyVis
   try {await request;} finally {if (pendingGrant === request) pendingGrant = undefined;}
 }
 
-async function obtainGrant(old: Grant | null, requestedVersion: string) {
+class TemporaryFailure extends Error {}
+
+function isWorkerPreview() {
+  return /(^|\.)workers\.dev\.?$/i.test(window.location?.hostname ?? "");
+}
+
+// Only a recent explicit opt-in with a transient failure gets another attempt.
+// Never infer consent from general analytics or from an old tokenless preference.
+export async function retryVisitGrant() {
+  if (isWorkerPreview() || !signupVisitPath(window.location.pathname) || window.navigator?.onLine === false) return;
+  const choice = readChoice();
+  if (!choice?.retry || choice.token || choice.selectedVersion !== visitConsentVersion || choice.version !== visitConsentVersion) return;
+  const {remaining, until, after} = choice.retry;
+  const now = Date.now();
+  if (!(remaining > 0 && now < until && now >= after)) return;
+  // Reserve the attempt across tabs before starting. Never delay a signup on a background retry.
+  const retry = {remaining:remaining - 1, until, after:now + 10000};
+  localStorage.setItem(GRANT, JSON.stringify({...choice, retry}));
+  await obtainGrant(null, visitConsentVersion, {...choice, retry});
+}
+
+async function obtainGrant(old: Grant | null, requestedVersion: string, recovery?: {expires:string; retry:Retry}) {
   const intent = crypto.randomUUID();
   localStorage.setItem(INTENT,intent);
   // The optional server grant can be unavailable (for instance on a preview).
   // Keep the explicit preference locally, but never invent a tracking token.
-  const grant = await post("grant",{consent:true,version:requestedVersion,previousToken:old?.token}).catch(() => null);
+  let temporary = false;
+  const grant = isWorkerPreview() ? null : await post("grant",{consent:true,version:requestedVersion,previousToken:old?.token}).catch(error => {
+    temporary = error instanceof TemporaryFailure || error instanceof TypeError ||
+      error?.name === "TimeoutError" || error?.name === "AbortError";
+    return null;
+  });
+  if (recovery && localStorage.getItem(INTENT) === intent && (!readChoice()?.retry || Date.now() >= recovery.retry.until)) {
+    localStorage.removeItem(INTENT);
+  }
   if (!grant?.token) {
     if (localStorage.getItem(INTENT) === intent) {
-      const choice = old ?? {version:requestedVersion, expires:new Date(Date.now() + 30 * 86400000).toISOString()};
-      localStorage.setItem(GRANT, JSON.stringify({...choice, selectedVersion:requestedVersion}));
+      const choice = old ?? {version:requestedVersion, expires:recovery?.expires ?? new Date(Date.now() + 30 * 86400000).toISOString()};
+      const retry = temporary && !old && requestedVersion === visitConsentVersion
+        ? recovery?.retry ?? {remaining:2, until:Date.now() + visitMinutes * 60000, after:0}
+        : undefined;
+      localStorage.setItem(GRANT, JSON.stringify({...choice, selectedVersion:requestedVersion, retry}));
       localStorage.removeItem(INTENT);
     }
     return;

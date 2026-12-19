@@ -1,6 +1,7 @@
 "use client";
 
 import studentMarket from "@/lib/student-market.json";
+import { isWorkerPreview } from "@/lib/preview-host";
 import { visitAtSignup, signupVisitComplete } from "@/lib/signup-visit";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -54,7 +55,7 @@ const translations = {
     invalidLogin: "Het e-mailadres of wachtwoord klopt niet. Probeer het opnieuw of stel uw wachtwoord opnieuw in.",
     rateLimited: "Te veel pogingen. Probeer het later opnieuw.",
     title: "Uw Schaap's account",
-    intro: "Maak een account aan, bekijk uw studentenaanvraag en toon na goedkeuring uw kortingspas in de winkel.",
+    intro: "Vraag uw SchaapsVis-studentenpas aan en volg hier uw aanvraag. Na goedkeuring kunt u de pas elke woensdag laten zien bij onze kraam op de Botermarkt in Leiden.",
     login: "Inloggen",
     register: "Account maken",
     firstName: "Voornaam",
@@ -103,7 +104,8 @@ const translations = {
     qrLabel: "QR-code van uw studentenpas",
     qrRefreshing: "Beveiligde QR-code vernieuwen…",
     holder: "Studentenpas van",
-    unavailable: "De accountomgeving wordt nog gekoppeld. Probeer het later opnieuw.",
+    unavailable: "Uw account kan nu niet worden geladen. Probeer het later opnieuw.",
+    preview: "Dit is de testsite. Inloggen en registreren voor uw studentenpas kan op schaapsvishandel.nl.",
     accountCreated: "We sturen één code naar uw privé-e-mailadres en één naar uw schoolmail. Controleer zo nodig ook Ongewenste e-mail.",
     verificationFailed: "Uw account is aangemaakt, maar een of beide e-mails konden niet worden verstuurd. Vraag de codes opnieuw aan.",
     verificationDeliveryFailed: "Uw account is aangemaakt, maar de verificatiemails konden niet worden bezorgd. Gebruik hieronder ‘Nieuwe verificatiecodes sturen’ om het opnieuw te proberen.",
@@ -134,7 +136,7 @@ const translations = {
     invalidLogin: "The email or password is incorrect. Try again or reset your password.",
     rateLimited: "Too many attempts. Please try again later.",
     title: "Your Schaap's account",
-    intro: "Create an account, check your student application and show your discount pass in store after approval.",
+    intro: "Apply for your SchaapsVis student pass and track your application here. Once approved, you can show your pass every Wednesday at our stall on the Botermarkt in Leiden.",
     login: "Log in",
     register: "Create account",
     firstName: "First name",
@@ -182,7 +184,8 @@ const translations = {
     qrLabel: "QR code for your student pass",
     qrRefreshing: "Refreshing secure QR code…",
     holder: "Student pass for",
-    unavailable: "The account area is still being connected. Please try again later.",
+    unavailable: "Your account could not be loaded. Please try again later.",
+    preview: "This is a test site. You can sign in or register for your student pass on schaapsvishandel.nl.",
     accountCreated: "We will send one code to your personal email and one to your school email. Check your spam folder if needed.",
     verificationFailed: "Your account was created, but one or both emails could not be sent. Request new codes.",
     verificationDeliveryFailed: "Your account was created, but the verification emails could not be delivered. Use ‘Resend verification codes’ below to try again.",
@@ -208,7 +211,7 @@ const translations = {
     invalidLogin: "Die E-Mail-Adresse oder das Passwort ist falsch. Versuchen Sie es erneut oder setzen Sie Ihr Passwort zurück.",
     rateLimited: "Zu viele Versuche. Bitte versuchen Sie es später erneut.",
     title: "Ihr Schaap's-Konto",
-    intro: "Erstellen Sie ein Konto, verfolgen Sie Ihren Studentenantrag und zeigen Sie nach der Freigabe Ihren Rabattpass im Geschäft.",
+    intro: "Beantragen Sie Ihren SchaapsVis-Studentenpass und verfolgen Sie hier Ihren Antrag. Nach der Freigabe können Sie den Pass jeden Mittwoch an unserem Stand auf dem Botermarkt in Leiden vorzeigen.",
     login: "Anmelden",
     register: "Konto erstellen",
     firstName: "Vorname",
@@ -256,7 +259,8 @@ const translations = {
     qrLabel: "QR-Code Ihres Studentenpasses",
     qrRefreshing: "Sicheren QR-Code aktualisieren…",
     holder: "Studentenpass für",
-    unavailable: "Der Kontobereich wird noch angebunden. Bitte versuchen Sie es später erneut.",
+    unavailable: "Ihr Konto konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
+    preview: "Dies ist eine Testseite. Auf schaapsvishandel.nl können Sie sich anmelden oder für Ihren Studentenpass registrieren.",
     accountCreated: "Wir senden einen Code an Ihre private E-Mail und einen an Ihre Schul-E-Mail. Prüfen Sie bei Bedarf auch den Spamordner.",
     verificationFailed: "Ihr Konto wurde erstellt, aber eine oder beide E-Mails konnten nicht gesendet werden. Fordern Sie neue Codes an.",
     verificationDeliveryFailed: "Ihr Konto wurde erstellt, aber die Bestätigungsmails konnten nicht zugestellt werden. Verwenden Sie unten ‘Neue Bestätigungscodes senden’, um es erneut zu versuchen.",
@@ -551,7 +555,9 @@ export function AccountPortal({ locale, initialMode = "login" }: { locale: strin
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-700">{t.intro}</p>
 
         {!apiAvailable ? (
-          <p role="status" aria-live="polite" className="mt-10 rounded-2xl border border-sky-200 bg-sky-50 p-6 leading-relaxed text-slate-700">{t.unavailable}</p>
+          <p role="status" aria-live="polite" className="mt-10 rounded-2xl border border-sky-200 bg-sky-50 p-6 leading-relaxed text-slate-700">
+            {typeof window !== "undefined" && isWorkerPreview(window.location.hostname) ? t.preview : t.unavailable}
+          </p>
         ) : data.user ? (
           <section className="mt-10 space-y-8">
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-sky-50 p-5">

@@ -76,7 +76,7 @@ export function Header() {
   ];
   const childrenFor = (href: string) => href === p("/assortiment") ? productLinks.filter(publicLink) : href === p("/visschalen") ? platterLinks.filter(publicLink) : [];
   const accountLinks = [
-    { href: p("/account"), label: locale === "de" ? "Mein Konto" : locale === "en" ? "My account" : "Mijn account" },
+    { href: p("/account"), label: locale === "de" ? "Studentenkonto" : locale === "en" ? "Student account" : "Studentenaccount" },
     { href: p("/aanbiedingen"), label: discountSignupCopy(locale).title },
   ];
   const extraLinks = [

@@ -108,6 +108,7 @@ export default async function Page({ params }: Props) {
             <Link href={`/${lang}/varlaks#certificaten`}>{ui.cert}</Link>
             <Link href={`/${lang}/recepten`}>{ui.recipes}</Link>
             <Link href={`/${lang}/viskalender`}>{ui.calendar}</Link>
+            <Link href={`/${lang}/studentenkorting`}>{lang === "nl" ? "Voorwaarden studentenpas" : lang === "en" ? "Student pass terms" : "Bedingungen für den Studentenpass"}</Link>
           </div>
         </div>
       </div>
