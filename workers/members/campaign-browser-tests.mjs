@@ -122,7 +122,7 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
     }
     for(const w of [1440,390]){
       const {p}=await setup(8,w);
-      await p.goto(origin+"/nl/beheer/overzicht");
+      await p.goto(origin+"/nl/beheer/overzicht#facebook-varlaks");
       const panel=p.locator("#facebook-varlaks");
       await panel.waitFor();
       await p.evaluate(()=>document.fonts.ready);
@@ -157,7 +157,7 @@ export async function checkCampaignBrowser({call, sessionCookie, sqlite}) {
       for(const key of ["locations","directions","whatsapp","phone"]) await check(key,"7");
       if(w>400)await panel.screenshot({path:resolve(output,"contact.png")});
       await panel.getByRole("button",{name:"Alles",exact:true}).click();
-      assert.equal(await total.locator("td").count(),18);
+      assert.equal(await total.locator("td").count(),27);
       await p.close();
     }
     assert.deepEqual(errors,[]);

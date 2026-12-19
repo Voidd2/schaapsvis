@@ -1282,19 +1282,7 @@ body:has(#mobile-navigation) .catalog-cart-trigger { visibility: hidden; }
 
 
 /* Consistent navigation across every protected administration page. */
-.admin-navigation { padding-top:24px; }
-.admin-navigation-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:12px; color:var(--navy); }
-.admin-navigation-heading > strong { font-family:var(--font-display); font-size:1.5rem; }
-.admin-navigation-heading > a { display:inline-flex; align-items:center; gap:8px; min-height:48px; font-weight:600; }
-.admin-navigation nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; padding:12px; background:var(--sand); border:1px solid var(--linen); border-radius:12px; }
-.admin-navigation nav a { display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px; padding:12px; border:1px solid var(--linen); border-radius:8px; background:var(--cream); color:var(--navy); font-weight:600; line-height:1.3; }
-.admin-navigation nav a svg { flex-shrink:0; }
-.admin-navigation nav a:hover { border-color:var(--navy); }
-.admin-navigation nav a[aria-current="page"] { background:var(--navy); color:white; border-color:var(--navy); }
-.admin-navigation a:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
-.admin-workspace > main,.admin-workspace > .section-wrap:not(.admin-navigation) { padding-top:32px; }
-@media(max-width:900px) { .admin-navigation nav { grid-template-columns:repeat(2,minmax(0,1fr)); } .admin-navigation nav a { justify-content:flex-start; } }
-@media(max-width:520px) { .catalog-intro-links { display:grid; grid-template-columns:1fr; } .catalog-intro-links .knop { width:100%; justify-content:space-between; } .admin-navigation nav { grid-template-columns:1fr; } }
+@media(max-width:520px) { .catalog-intro-links { display:grid; grid-template-columns:1fr; } .catalog-intro-links .knop { width:100%; justify-content:space-between; } }
 
 .holiday-cover {
   background: linear-gradient(110deg, #fff7e9, #fffcf6 56%, #f6ede4);

@@ -1,6 +1,7 @@
 "use client";
 import {useState} from "react";
 import {ArrowDown, ArrowUp, ArrowUpDown} from "lucide-react";
+import styles from "./ReportDetails.module.css";
 import {varlaksVariants} from "@/lib/journey-shared.mjs";
 
 const names:Record<string,string> = {
@@ -100,49 +101,50 @@ export function CampaignComparison({data,language}:{data:CampaignData;language:k
  function header(field:Field|"ad"){
    const selected=field===sort.field;
    const Icon=selected?(sort.desc?ArrowDown:ArrowUp):ArrowUpDown;
-   return <th key={field} scope="col" aria-sort={selected?(sort.desc?"descending":"ascending"):"none"}
-     className={field==="ad"?"sticky left-0 z-10 bg-sky-950 text-left":"text-right"}>
-     <button type="button" className="inline-flex min-h-12 items-center gap-1 whitespace-nowrap px-3 text-sm hover:underline"
+   return <th key={field} scope="col" aria-sort={selected?(sort.desc?"descending":"ascending"):"none"}>
+     <button type="button" className={styles.sort}
        onClick={()=>setSort({field,desc:selected?!sort.desc:field!=="ad"})}>
-       {field==="ad"?c.ad:labels[fields.indexOf(field)]}<Icon aria-hidden size={15} className={selected?"text-emerald-200":"opacity-60"}/>
+       <span>{field==="ad"?c.ad:labels[fields.indexOf(field)]}</span><Icon aria-hidden size={15} className={selected?"text-emerald-200":"opacity-60"}/>
      </button>
    </th>;
  }
- return <section id="facebook-varlaks" className="my-6 min-w-0 rounded-2xl border border-sky-100 bg-white p-4 sm:p-6">
-   <div className="flex flex-wrap items-end justify-between gap-4">
+ return <section id="facebook-varlaks" className={styles.report}>
+   <div className={styles.toolbar}>
      <div><h2 className="text-2xl">{c.title}</h2><p className="mt-1 break-all font-mono text-xs text-slate-600">{data.campaign} · UTC</p></div>
-     <div className="flex flex-wrap items-end gap-2 text-sm">
-       <label>{c.from}<input className="mt-1 block min-h-10 rounded-lg border border-sky-200 bg-white px-2" type="date" min={data.since} max={end} value={start}
+     <div className={styles.dates}>
+       <label>{c.from}<input type="date" min={data.since} max={end} value={start}
          onChange={e=>{const d=e.target.value;if(d>=data.since&&d<=end)setStart(d)}}/></label>
-       <label>{c.to}<input className="mt-1 block min-h-10 rounded-lg border border-sky-200 bg-white px-2" type="date" min={start} max={data.until} value={end}
+       <label>{c.to}<input type="date" min={start} max={data.until} value={end}
          onChange={e=>{const d=e.target.value;if(d>=start&&d<=data.until)setEnd(d)}}/></label>
-       <button type="button" className="min-h-10 px-2 underline" onClick={()=>{setStart(data.since);setEnd(data.until)}}>{c.reset}</button>
+       <button type="button" className={styles.reset} onClick={()=>{setStart(data.since);setEnd(data.until)}}>{c.reset}</button>
      </div>
    </div>
-   <div className="my-4 flex flex-wrap gap-1.5">{c.views.map((label,i)=><button key={i} type="button" aria-pressed={i===view}
-     className={"min-h-10 rounded-lg px-3 text-sm font-semibold "+(i===view?"bg-sky-900 text-white":"bg-sky-50 text-sky-900")}
+   <div className={styles.tabs}>{c.views.map((label,i)=><button key={i} type="button" aria-pressed={i===view}
      onClick={()=>{setView(i);if(sort.field!=="ad"&&!views[i].includes(sort.field))setSort({field:views[i][1],desc:true})}}>{label}</button>)}</div>
-   <p className="mb-3 max-w-5xl text-sm text-slate-700">{c.info}</p>
-   {(view===3||view===4)&&<p className="mb-3 max-w-5xl text-sm text-slate-700">
-     {language==="nl"?"Een bezoek telt één keer bij contact, ook bij meerdere klikken of gebruik van beide knoppen. De klikkolommen tellen iedere klik. Eén persoon kan meerdere bezoeken hebben. Een klik bevestigt geen gesprek of verzonden bericht.":language==="de"?"Pro Besuch zählt ein Kontakt, auch bei Klicks auf beide Schaltflächen. Die Klickspalten zählen jeden Klick. Besuche sind keine eindeutigen Personen. Ein Klick bestätigt kein Gespräch und keine Nachricht.":"Each visit counts once for contact, even if both buttons were used. Click columns count every click. One person can visit more than once. A click does not confirm a call or message."}
-   </p>}
    {total.counts.landings>0&&!total.counts.visits&&<p role="status" className="mb-3 rounded-lg bg-amber-50 p-3 text-sm">
     {language==="nl"?"Wel landingen, geen gemeten advertentiebezoeken. Contactklikken en inschrijvingen via deze advertenties zijn onbekend.":language==="de"?"Aufrufe ohne gemessene Anzeigenbesuche. Kontaktklicks und Anmeldungen sind unbekannt.":"Landings without measured ad visits. Contact clicks and signups are unknown."}
    </p>}
    {!total.counts.landings&&!total.counts.visits&&<p role="status" className="mb-3 text-sm text-slate-700">{c.empty}</p>}
-   <div className="overflow-x-auto rounded-lg border border-sky-100" tabIndex={0} role="region" aria-label={c.title}>
-    <table className="w-full border-separate border-spacing-0 text-right text-sm tabular-nums" aria-label={c.title}>
-      <thead className="bg-sky-950 text-white"><tr>{header("ad")}{columns.map(header)}</tr></thead>
-      <tbody>{[total,...items].map(({key,name,counts})=><tr key={key} data-ad={key||"total"} className={key?"group hover:bg-sky-50":"bg-emerald-50 font-bold text-emerald-950"}>
-        <th scope="row" className={"sticky left-0 border-b border-sky-100 px-3 py-2.5 text-left "+(key?"bg-white group-hover:bg-sky-50":"bg-emerald-50")}>
+   <div key={view} className={styles.scroll} tabIndex={0} role="region" aria-label={c.title}>
+    <table className={styles.table} aria-label={c.title}>
+      <thead><tr>{header("ad")}{columns.map(header)}</tr></thead>
+      <tbody>{[total,...items].map(({key,name,counts})=><tr key={key} data-ad={key||"total"}>
+        <th scope="row">
           {name}{key&&<span className="block font-mono text-xs font-normal text-slate-600">{key}</span>}
         </th>
-        {columns.map(k=><td key={k} data-field={k} className={"whitespace-nowrap border-b border-sky-100 px-3 py-3 "+(k==="signups"||k==="converted"?"font-bold text-emerald-900":"")}>{format(counts,k)}</td>)}
+        {columns.map(k=><td key={k} data-field={k} className={k==="signups"||k==="converted"?styles.keyFigure:undefined}>{format(counts,k)}</td>)}
       </tr>)}</tbody>
     </table>
    </div>
-   <p className="mt-4 max-w-5xl text-sm text-slate-700">{c.note} {language==="nl"?"Een streepje betekent dat meetgegevens ontbreken. WhatsApp en telefoon tellen klikken, geen bestellingen.":language==="de"?"Ein Strich bedeutet fehlende Messdaten. Kontaktklicks sind keine Bestellungen.":"A dash means missing measurements. Contact clicks are not orders."}</p>
-   <details className="mt-2 text-sm"><summary className="cursor-pointer font-semibold text-sky-900">{c.help}</summary><p className="mt-2 max-w-5xl">{c.since} {c.details} {language==="nl"?"Scrolldiepte is het verste punt in beeld, ook na een sprong naar de film. Bereik telt alleen onderdelen op VÅRLAKS die minstens voor de helft in beeld kwamen. Sinds 16 december 2026 sluit ook de landingteller de ingestelde beheeradressen uit. Eerdere landingen kunnen eigen verkeer bevatten. Bekende linkvoorvertoningen worden eruit gefilterd.":language==="de"?"Die Tiefe umfasst Sprünge. Reichweite zählt zu mindestens 50 % sichtbare Elemente.":"Depth includes jumps. Reach counts elements at least 50% in view."}</p>
+   <p className="mt-2 text-sm text-slate-600">{language==="nl"?"Een streepje betekent dat meetgegevens ontbreken. WhatsApp en telefoon tellen klikken, geen bestellingen.":language==="de"?"Ein Strich bedeutet fehlende Messdaten. Kontaktklicks sind keine Bestellungen.":"A dash means missing measurements. Contact clicks are not orders."}</p>
+   <details className={styles.notes}>
+     <summary>{c.help}</summary>
+     <p>{c.info}</p>
+     {(view===3||view===4)&&<p>
+       {language==="nl"?"Een bezoek telt één keer bij contact, ook bij meerdere klikken of gebruik van beide knoppen. De klikkolommen tellen iedere klik. Eén persoon kan meerdere bezoeken hebben. Een klik bevestigt geen gesprek of verzonden bericht.":language==="de"?"Pro Besuch zählt ein Kontakt, auch bei Klicks auf beide Schaltflächen. Die Klickspalten zählen jeden Klick. Besuche sind keine eindeutigen Personen. Ein Klick bestätigt kein Gespräch und keine Nachricht.":"Each visit counts once for contact, even if both buttons were used. Click columns count every click. One person can visit more than once. A click does not confirm a call or message."}
+     </p>}
+     <p>{c.note}</p>
+     <p>{c.since} {c.details} {language==="nl"?"Scrolldiepte is het verste punt in beeld, ook na een sprong naar de film. Bereik telt alleen onderdelen op VÅRLAKS die minstens voor de helft in beeld kwamen. Sinds 16 december 2026 sluit ook de landingteller de ingestelde beheeradressen uit. Eerdere landingen kunnen eigen verkeer bevatten. Bekende linkvoorvertoningen worden eruit gefilterd.":language==="de"?"Die Tiefe umfasst Sprünge. Reichweite zählt zu mindestens 50 % sichtbare Elemente.":"Depth includes jumps. Reach counts elements at least 50% in view."}</p>
      {checks>0&&<p className="mt-2">{c.tests} · {number.format(checks)} ({checkedAds.size}/{items.length} {language==="nl"?"advertenties":language==="de"?"Anzeigen":"ads"})</p>}</details>
  </section>;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./ReportDetails.module.css";
 import { useState } from "react";
 import { trafficSourceLabel } from "@/lib/signup-source";
 
@@ -73,20 +74,18 @@ export function VarlaksPageReport({rows,saved,language,days,networkExcluded}:Pro
   const metrics=[visits,avg("activeMs"),avg("visibleMs"),sum("starts"),sum("signups"),rate(sum("converted"))];
   function bars(title:string,keys:readonly Field[],labels:string[]) {
     return <div className="min-w-0">
-      <h4 className="mb-4 text-base font-semibold">{title}</h4>
-      <ul className="space-y-3">{keys.map((key,i)=>{
+      <h4 className={styles.chartTitle}>{title}</h4>
+      <ul className={styles.bars}>{keys.map((key,i)=>{
         const value=sum(key);
         return <li key={key}>
-          <div className="mb-1 flex justify-between gap-2 text-sm"><span>{labels[i]}</span>
-            <span className="shrink-0 tabular-nums">{value} · <strong>{rate(value)}</strong></span></div>
-          <div aria-hidden className="h-2 overflow-hidden rounded-full bg-sky-50">
-            <div className="h-full rounded-full bg-teal-700" style={{width:value*100/visits+"%"}}/>
-          </div>
+          <span>{labels[i]}</span>
+          <span aria-hidden className={styles.bar}><span style={{width:value*100/visits+"%"}}/></span>
+          <span>{value} · <strong>{rate(value)}</strong></span>
         </li>;
       })}</ul>
     </div>;
   }
-  return <section id="varlaks-pagina" className="my-6 min-w-0 scroll-mt-32 rounded-2xl border border-sky-100 bg-white p-4 sm:p-6">
+  return <section id="varlaks-pagina" className={styles.report}>
     <h2 className="text-2xl">{c.title}</h2>
     {networkExcluded===true && <p className="mt-2 text-sm font-medium text-emerald-800">
       {language==="nl"?"Je huidige IP-adres is uitgesloten. Nieuwe bezoeken en klikken vanaf dit adres tellen niet mee.":language==="de"?"Ihre aktuelle IP-Adresse ist ausgeschlossen. Neue Besuche und Klicks von dieser Adresse werden nicht gezählt.":"Your current IP address is excluded. New visits and clicks from this address are not counted."}
@@ -100,8 +99,8 @@ export function VarlaksPageReport({rows,saved,language,days,networkExcluded}:Pro
         <span>{saved.popup} {c.popup}</span><span>{saved.total-saved.popup} {c.footer}</span></p>
       <p className="text-sm">{c.savedNote}</p>
     </div>}
-    <div className="flex flex-wrap items-end gap-3">
-      <h3 className="mr-auto pb-2 text-xl">{c.intro} · {Math.min(30,days)} {c.period}</h3>
+    <div className={styles.toolbar}>
+      <h3 className="mr-auto pb-1 text-lg">{c.intro} · {Math.min(30,days)} {c.period}</h3>
       <label className="grid max-w-full gap-1 text-sm">{c.source}
         <select className="min-h-10 min-w-0 rounded-lg border border-sky-200 px-2" value={channel} onChange={e=>setChannel(e.target.value)}>
           <option value="">{c.all}</option>
@@ -117,19 +116,22 @@ export function VarlaksPageReport({rows,saved,language,days,networkExcluded}:Pro
       </label>
     </div>
     {!visits ? <p className="my-4 rounded-lg bg-sky-50 p-4">{c.empty}</p> : <>
-      <dl className="my-5 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">{metrics.map((v,i)=>
-        <div key={i} className="rounded-xl bg-sky-50 p-3"><dt className="text-sm">{c.metrics[i]}</dt><dd className="text-2xl font-bold tabular-nums">{v}</dd></div>)}</dl>
-      <div className="grid gap-7 lg:grid-cols-2">
-        <div className="space-y-6">
+      <dl className={styles.metrics}>{metrics.map((v,i)=>
+        <div key={i}><dt>{c.metrics[i]}</dt><dd>{v}</dd></div>)}</dl>
+      <div className={styles.charts}>
+        <div className="space-y-4">
           {bars(c.reach,depths,["25%","50%","75%","100%"])}
           {bars(c.time,times,["≥ 10 s","≥ 30 s","≥ 60 s"])}
         </div>
         {bars(c.seen,sections,c.parts)}
       </div>
-      <p className="my-5 flex flex-wrap gap-x-6 text-sm">{(["played","whatsapp","fieldClicks"] as const).map(k=>
+      <p className={styles.highlights}>{(["played","whatsapp","fieldClicks"] as const).map(k=>
         <span key={k}>{k==="played"?c.play:k==="whatsapp"?c.click:c.fieldClick} · <strong>{sum(k)} ({rate(sum(k))})</strong></span>)}</p>
     </>}
-    <p className="mt-4 max-w-5xl text-sm text-slate-700">{c.note}</p>
-    <details className="mt-2 text-sm"><summary className="cursor-pointer font-semibold text-sky-900">{c.how}</summary><p className="mt-2 max-w-5xl">{c.detail}</p></details>
+    <details className={styles.notes}>
+      <summary>{c.how}</summary>
+      <p>{c.note}</p>
+      <p>{c.detail}</p>
+    </details>
   </section>;
 }

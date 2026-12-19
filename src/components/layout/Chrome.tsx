@@ -46,7 +46,8 @@ export function Chrome({
   const inWebshop = /^\/(nl|en|de)\/bestellen(\/|$)/.test(pathname);
 
   const newsletterLanding = /^\/(nl|en|de)\/nieuwsbrief\/?$/.test(pathname);
-  if (inWebshop || newsletterLanding) return children;
+  const inAdmin = /^\/(nl|en|de)\/beheer(\/|$)/.test(pathname);
+  if (inWebshop || newsletterLanding || inAdmin) return children;
 
   return (
     <>

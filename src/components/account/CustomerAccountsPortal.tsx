@@ -1,7 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { LockKeyhole, LockKeyholeOpen } from "lucide-react";
 import { CustomerDetails } from "./CustomerDetails";
+import { DirectoryPanel } from "./DirectoryPanel";
+import styles from "./EmailDirectory.module.css";
 
 type Customer = {
   id: string;
@@ -19,8 +22,8 @@ type CustomerPage = { customers: Customer[]; hasMore: boolean; nextCursor: strin
 export function CustomerAccountsPortal({ locale }: { locale: string }) {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
+  const [request, setRequest] = useState<{ after: string | null }>({ after: null });
   const [hasMore, setHasMore] = useState(false);
-  const [search, setSearch] = useState("");
   const [selected,setSelected] = useState<Customer|null>(null);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
@@ -29,7 +32,8 @@ export function CustomerAccountsPortal({ locale }: { locale: string }) {
 
   const copy = locale === "en"
     ? {
-        title: "Customer accounts", intro: "Select a name or email address to see the email addresses, student applications and any shared visit details.",
+        title: "Customer accounts", intro: "Select a customer to view email addresses, student applications and any shared visit details.",
+        action: "Action", retry: "Try again", loadError: "Could not load accounts.",
         name: "Name", email: "Email", verified: "Email verified", notVerified: "Not verified", created: "Account created",
         account: "Account", active: "Active", locked: "Locked", newsletter: "Email offers", pass: "Student discount",
         subscribed: "Subscribed", pending: "Confirmation pending", unsubscribed: "Unsubscribed", noSubscription: "Not subscribed",
@@ -42,7 +46,8 @@ export function CustomerAccountsPortal({ locale }: { locale: string }) {
       }
     : locale === "de"
       ? {
-          title: "Kundenkonten", intro: "Wählen Sie einen Namen oder eine E-Mail-Adresse, um Adressen, Anträge und gegebenenfalls freigegebene Besuchsdaten zu sehen.",
+          title: "Kundenkonten", intro: "Wählen Sie ein Konto, um E-Mail-Adressen, Anträge und freigegebene Besuchsdaten zu sehen.",
+          action: "Aktion", retry: "Erneut versuchen", loadError: "Konten konnten nicht geladen werden.",
           name: "Name", email: "E-Mail", verified: "E-Mail bestätigt", notVerified: "Nicht bestätigt", created: "Konto erstellt",
           account: "Konto", active: "Aktiv", locked: "Gesperrt", newsletter: "E-Mail-Angebote", pass: "Studentenrabatt",
           subscribed: "Abonniert", pending: "Bestätigung ausstehend", unsubscribed: "Abgemeldet", noSubscription: "Nicht angemeldet",
@@ -54,7 +59,8 @@ export function CustomerAccountsPortal({ locale }: { locale: string }) {
           confirmRestore: "Dieses Kundenkonto wiederherstellen? Der Kunde muss sich erneut anmelden.", yes: "Ja", no: "Nein",
         }
       : {
-          title: "Klantaccounts", intro: "Klik op een naam of e-mailadres voor de privémail, schoolmail, studentenaanvragen en eventuele gedeelde bezoekgegevens.",
+          title: "Klantaccounts", intro: "Klik op een klant voor e-mailadressen, studentenaanvragen en gedeelde bezoekgegevens.",
+          action: "Actie", retry: "Opnieuw proberen", loadError: "Accounts laden is niet gelukt.",
           name: "Naam", email: "E-mail", verified: "E-mail bevestigd", notVerified: "Niet bevestigd", created: "Account aangemaakt",
           account: "Account", active: "Actief", locked: "Geblokkeerd", newsletter: "E-maildeals", pass: "Studentenkorting",
           subscribed: "Aangemeld", pending: "Bevestiging open", unsubscribed: "Afgemeld", noSubscription: "Niet aangemeld",
@@ -66,49 +72,44 @@ export function CustomerAccountsPortal({ locale }: { locale: string }) {
           confirmRestore: "Dit klantaccount herstellen? De klant moet opnieuw inloggen.", yes: "Ja", no: "Nee",
         };
 
-  const loadPage = useCallback(async (next: string | null, append: boolean) => {
-    setError("");
-    try {
-      const query = next ? `?cursor=${encodeURIComponent(next)}` : "";
-      const response = await fetch(`/api/members/admin/customers${query}`, { credentials: "same-origin", cache: "no-store" });
-      if (!response.ok) throw new Error("forbidden");
-      const page = await response.json() as CustomerPage;
-      setCustomers((current) => append ? [...current, ...page.customers] : page.customers);
-      setCursor(page.nextCursor);
-      setHasMore(page.hasMore);
-    } catch {
-      setError(copy.denied);
-    } finally {
-      setLoading(false);
-    }
-  }, [copy.denied]);
-
   useEffect(() => {
-    let active = true;
-    const loadInitialPage = async () => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function read() {
       try {
-        const response = await fetch("/api/members/admin/customers", { credentials: "same-origin", cache: "no-store" });
-        if (!response.ok) throw new Error("forbidden");
+        const query = request.after ? `?cursor=${encodeURIComponent(request.after)}` : "";
+        const response = await fetch(`/api/members/admin/customers${query}`, { credentials: "same-origin", cache: "no-store", signal });
+        if (signal.aborted) return;
+        if (response.status === 401 || response.status === 403) {
+          setCustomers([]);
+          setSelected(null);
+          setCursor(null);
+          setHasMore(false);
+          setError(copy.denied);
+          return;
+        }
+        if (!response.ok) throw new Error("load-failed");
         const page = await response.json() as CustomerPage;
-        if (!active) return;
-        setCustomers(page.customers);
+        if (signal.aborted) return;
+        setError("");
+        setCustomers(current => request.after ? [...current, ...page.customers] : page.customers);
         setCursor(page.nextCursor);
         setHasMore(page.hasMore);
       } catch {
-        if (active) setError(copy.denied);
+        if (!signal.aborted) setError(copy.loadError);
       } finally {
-        if (active) setLoading(false);
+        if (!signal.aborted) setLoading(false);
       }
-    };
-    void loadInitialPage();
-    return () => { active = false; };
-  }, [copy.denied]);
+    }
+    void read();
+    return () => controller.abort();
+  }, [request, copy.denied, copy.loadError]);
 
-  const visible = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase();
-    if (!query) return customers;
-    return customers.filter((customer) => `${customer.full_name} ${customer.email}`.toLocaleLowerCase().includes(query));
-  }, [customers, search]);
+  function loadNext() {
+    setError("");
+    setLoading(true);
+    setRequest({ after: cursor });
+  }
 
   const updateStatus = async (customer: Customer) => {
     const nextStatus = customer.account_status === "active" ? "locked" : "active";
@@ -139,34 +140,72 @@ export function CustomerAccountsPortal({ locale }: { locale: string }) {
     : status === "pending" ? copy.pending : status === "unsubscribed" ? copy.unsubscribed : copy.noSubscription;
   const passLabel = (status: string | null) => status === "active" ? copy.active : copy.noPass;
 
-  return <main className="section-wrap max-w-6xl py-12 md:py-16">
-    <p className="kapitaal">Schaap’s Vishandel · intern</p>
-    <h1 className="text-4xl">{copy.title}</h1>
-    <p className="mt-3 max-w-3xl">{copy.intro}</p>
-    <label className="my-6 block max-w-lg text-sm font-semibold">
-      {copy.search}
-      <input className="mt-2 w-full rounded-lg border border-sky-200 bg-white p-3 font-normal" value={search} onChange={(event) => setSearch(event.target.value)} type="search" autoComplete="off" />
-    </label>
-    {error && <p role="alert" className="mb-5 rounded-xl bg-amber-50 p-4">{error}</p>}
-    {notice && <p role="status" className="mb-5 rounded-xl bg-emerald-50 p-4">{notice}</p>}
-    {loading && customers.length === 0 ? <p role="status">{copy.loading}</p> : visible.length === 0 ? <p className="rounded-xl bg-sky-50 p-5">{copy.empty}</p> : <div className="overflow-x-auto rounded-2xl border border-sky-100 bg-white">
-      <table className="w-full min-w-[940px] text-left text-sm">
-        <thead className="bg-sky-50"><tr>
-          {[copy.name, copy.email, copy.verified, copy.created, copy.account, copy.newsletter, copy.pass, ""].map((heading, index) => <th className="px-4 py-3 font-semibold" key={heading || index}>{heading}</th>)}
-        </tr></thead>
-        <tbody>{visible.map((customer) => <tr className="border-t border-sky-100 align-top" key={customer.id}>
-          <th scope="row" className="px-4 py-4 font-semibold"><button type="button" aria-haspopup="dialog" className="text-left text-sky-800 underline" onClick={()=>setSelected(customer)}>{customer.full_name}</button></th>
-          <td className="px-4 py-4"><button type="button" aria-haspopup="dialog" className="text-left text-sky-800 underline" onClick={()=>setSelected(customer)}>{customer.email}</button></td>
-          <td className="px-4 py-4">{customer.email_verified ? copy.verified : copy.notVerified}</td>
-          <td className="px-4 py-4">{new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(customer.created_at))}</td>
-          <td className="px-4 py-4">{customer.account_status === "active" ? copy.active : copy.locked}</td>
-          <td className="px-4 py-4">{newsletterLabel(customer.newsletter_status)}</td>
-          <td className="px-4 py-4">{passLabel(customer.student_pass_status)}</td>
-          <td className="px-4 py-4"><button className="text-left font-semibold text-sky-800 underline disabled:opacity-50" type="button" disabled={busyId === customer.id} onClick={() => void updateStatus(customer)}>{busyId === customer.id ? "…" : customer.account_status === "active" ? copy.lock : copy.restore}</button></td>
-        </tr>)}</tbody>
-      </table>
-    </div>}
-    {selected && <CustomerDetails key={selected.id} id={selected.id} name={selected.full_name} locale={locale} onClose={()=>setSelected(null)} />}
-    {hasMore && <button className="mt-5 rounded-lg bg-sky-700 px-5 py-3 font-semibold text-white disabled:opacity-60" disabled={loading || !cursor} onClick={() => { setLoading(true); void loadPage(cursor, true); }} type="button">{loading ? copy.loading : copy.more}</button>}
+  const date = new Intl.DateTimeFormat(locale, {dateStyle: "medium", timeZone: "Europe/Amsterdam"});
+
+  return <main className="section-wrap py-10">
+    <h1 className="text-3xl">{copy.title}</h1>
+    <p className={styles.intro}>{copy.intro}</p>
+    {error === copy.denied ? <p role="alert" className={styles.alert}>{error}</p> :
+      <DirectoryPanel
+        locale={locale}
+        rows={customers}
+        search={copy.search}
+        searchText={customer => `${customer.full_name} ${customer.email}`}
+        statusLabel={copy.account}
+        status={customer => customer.account_status}
+        options={{active: copy.active, locked: copy.locked}}
+        disabled={loading || Boolean(busyId)}
+        more={copy.more}
+        loadMore={hasMore && cursor && error !== copy.loadError ? loadNext : undefined}
+        empty={loading || error ? "" : copy.empty}
+        message={<>
+          {error && <p role="alert" className={styles.alert}>
+            {error} {error === copy.loadError && <button className="underline" type="button" onClick={loadNext}>{copy.retry}</button>}
+          </p>}
+          {notice && <p role="status" className={styles.message}>{notice}</p>}
+          {loading && <p role="status" className={styles.message}>{copy.loading}</p>}
+        </>}
+      >
+        {rows => <table className={`${styles.directory} ${styles.customers}`}>
+          <thead><tr>
+            <th scope="col">{copy.name} · {copy.email}</th>
+            <th scope="col">{copy.account}</th>
+            <th scope="col">{copy.newsletter}</th>
+            <th scope="col">{copy.pass}</th>
+            <th scope="col">{copy.action}</th>
+          </tr></thead>
+          <tbody>{rows.map(customer => {
+            const active = customer.account_status === "active";
+            const Icon = active ? LockKeyhole : LockKeyholeOpen;
+            return <tr className={styles.entry} key={customer.id}>
+              <th scope="row">
+                <button type="button" aria-haspopup="dialog" className={styles.identity} onClick={() => setSelected(customer)}>
+                  {customer.full_name}<small>{customer.email}</small>
+                </button>
+              </th>
+              <td data-label={copy.account}>
+                <span>
+                  <span className={styles.badge} data-status={customer.account_status}>{active ? copy.active : copy.locked}</span>
+                  <small>{customer.email_verified ? copy.verified : copy.notVerified}</small>
+                  <time dateTime={customer.created_at} title={copy.created}>
+                    <span className="sr-only">{copy.created} </span>{date.format(new Date(customer.created_at))}
+                  </time>
+                </span>
+              </td>
+              <td data-label={copy.newsletter}>
+                <span><span className={styles.badge} data-status={customer.newsletter_status}>{newsletterLabel(customer.newsletter_status)}</span></span>
+              </td>
+              <td data-label={copy.pass}>{passLabel(customer.student_pass_status)}</td>
+              <td>
+                <button className={styles.action} type="button" disabled={Boolean(busyId) || loading} onClick={() => void updateStatus(customer)}>
+                  <Icon size={15} aria-hidden="true" />
+                  {busyId === customer.id ? "…" : active ? copy.lock : copy.restore}
+                </button>
+              </td>
+            </tr>;
+          })}</tbody>
+        </table>}
+      </DirectoryPanel>}
+    {selected && <CustomerDetails key={selected.id} id={selected.id} name={selected.full_name} locale={locale} onClose={() => setSelected(null)} />}
   </main>;
 }

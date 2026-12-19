@@ -1,4 +1,6 @@
 "use client";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import styles from "./ReportDetails.module.css";
 import { useState } from "react";
 import { trafficSourceLabel } from "@/lib/signup-source";
 import { journeySources } from "@/lib/journey-shared.mjs";
@@ -11,7 +13,13 @@ const texts = {
  en:{title:"From visit to signup",intro:"See which sources and pages lead to action. Only visits with analytics consent count here, per tab. This is not the total number of email subscriptions.",visits:"Measured visits",entered:"Measured email entries",subscribed:"Completed forms (including existing)",duration:"Avg. visible visit time",short:"Short visits without action",contacts:"Contact clicked",sources:"Which source works?",landings:"Where do visits start?",source:"Source",first:"First measured page",conversion:"Completion %",optional:"Intermediate steps in the footer form",draft:"Email draft saved",region:"Area saved",errors:"Visits with signup errors",recent:"Recent visits",filter:"Filter recent visits by source",all:"All sources",route:"View pages and steps",last:"Last measured page",seen:"Last measured",active:"Recently measured",ended:"No activity for 30 min.",yes:"Yes",no:"Not measured",clicks:"Link clicks",time:"Visible time",empty:"No measured visits yet. This report starts collecting new visits after visitors consent.",limits:"Only consented visits are measured. Refusals, blockers, network failures and the excluded shop network are absent; their counts are unknown here. The source may be missing. First and last measured pages may differ from actual entry and exit pages. Visible time is an estimate, not proof of attention. A short visit is counted after 30 minutes without a signal: one page, under 10 seconds and no measured action.",retention:"Routes are kept for up to 30 days. The list shows the 100 latest visits; totals cover all measured visits in the period (up to 30 days). ‘Not measured’ means no signal was received. A successful signup can include an existing subscriber.",truncated:"Only the first 50 pages are included in this route.",fb:"Recognisable Facebook link",fbText:"Use this link in your Facebook post to identify the source even when Facebook sends no referrer. Measurement still requires consent.",page:"Destination page",home:"Homepage",locations:"Locations",copy:"Copy link",copied:"Copied",copyFailed:"Copy the link from the field.",nothing:"No recent visits from this source."},
  de:{title:"Vom Besuch zur Anmeldung",intro:"Sehen Sie, welche Quellen und Seiten zu Aktionen führen. Hier zählen nur Besuche mit Messeinwilligung, pro Tab. Dies ist nicht die Gesamtzahl der E-Mail-Anmeldungen.",visits:"Gemessene Besuche",entered:"Gemessene E-Mail-Eingaben",subscribed:"Abschlüsse (auch bestehende)",duration:"Ø sichtbare Besuchszeit",short:"Kurzer Besuch ohne Aktion",contacts:"Kontakt angeklickt",sources:"Welche Quelle funktioniert?",landings:"Wo beginnen die Besuche?",source:"Quelle",first:"Erste gemessene Seite",conversion:"Abschluss %",optional:"Zwischenschritte im Formular am Seitenende",draft:"E-Mail vorläufig gespeichert",region:"Region gespeichert",errors:"Besuche mit Anmeldefehlern",recent:"Letzte Besuche",filter:"Letzte Besuche nach Quelle filtern",all:"Alle Quellen",route:"Seiten und Schritte ansehen",last:"Letzte gemessene Seite",seen:"Zuletzt gemessen",active:"Kürzlich gemessen",ended:"30 Min. ohne Aktivität",yes:"Ja",no:"Nicht gemessen",clicks:"Linkklicks",time:"Sichtbare Zeit",empty:"Noch keine gemessenen Besuche. Neue Besuche erscheinen nach Einwilligung der Besucher.",limits:"Nur Besuche mit Einwilligung werden gemessen. Ablehnungen, Blocker, Netzwerkfehler und das ausgeschlossene Ladennetz fehlen; ihre Anzahl ist hier unbekannt. Die Quelle kann fehlen. Erste und letzte gemessene Seite können vom tatsächlichen Ein- und Ausstieg abweichen. Sichtbare Zeit ist eine Schätzung, kein Aufmerksamkeitsnachweis. Ein kurzer Besuch zählt erst nach 30 Minuten ohne Signal: eine Seite, unter 10 Sekunden und keine gemessene Aktion.",retention:"Besuchsverläufe bleiben höchstens 30 Tage gespeichert. Die Liste zeigt die letzten 100 Besuche; Summen umfassen alle gemessenen Besuche im Zeitraum (höchstens 30 Tage). ‘Nicht gemessen’ bedeutet, dass kein Signal vorliegt. Erfolgreiche Anmeldungen können bestehende Abonnenten umfassen.",truncated:"Nur die ersten 50 Seiten sind in diesem Verlauf enthalten.",fb:"Erkennbarer Facebook-Link",fbText:"Verwenden Sie diesen Link im Facebook-Beitrag, damit die Quelle auch ohne Referrer erkannt wird. Die Messung erfordert weiterhin Einwilligung.",page:"Zielseite",home:"Startseite",locations:"Standorte",copy:"Link kopieren",copied:"Kopiert",copyFailed:"Kopieren Sie den Link aus dem Feld.",nothing:"Keine aktuellen Besuche aus dieser Quelle."}
 };
-const panel="rounded-2xl border border-sky-100 bg-white p-5 sm:p-7";
+const controls = {
+ nl:{sources:"Bronnen",landings:"Instappagina’s",link:"Facebook-link",previous:"Vorige pagina",next:"Volgende pagina",pages:"pagina’s",help:"Hoe tellen we?",range:"Assortiment",short:"Korte bezoeken als deel van alle bezoeken zonder activiteit in de laatste 30 minuten."},
+ en:{sources:"Sources",landings:"Entry pages",link:"Facebook link",previous:"Previous page",next:"Next page",pages:"pages",help:"How we count",range:"Products",short:"Short visits out of all visits with no activity in the last 30 minutes."},
+ de:{sources:"Quellen",landings:"Einstiegsseiten",link:"Facebook-Link",previous:"Vorherige Seite",next:"Nächste Seite",pages:"Seiten",help:"Wie zählen wir?",range:"Sortiment",short:"Kurze Besuche von allen Besuchen ohne Aktivität in den letzten 30 Minuten."},
+};
+const pageSize=8;
+type View = "sources" | "landings" | "recent" | "link";
 function duration(ms:number) {const seconds=Math.floor(ms/1000);return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}`;}
 
 export function VisitorJourneyReport({report,locale}:{report:JourneyReportData;locale:string}) {
@@ -21,24 +29,103 @@ export function VisitorJourneyReport({report,locale}:{report:JourneyReportData;l
  const source=(value:string)=>trafficSourceLabel(value,language);
  const percent=(n:number,total:number)=>total?`${new Intl.NumberFormat(language,{maximumFractionDigits:1}).format(n/total*100)}%`:"—";
  const link=`https://schaapsvishandel.nl${destination}?utm_source=facebook&utm_medium=social`;
- const rows=report.recent.filter(row=>!filter||row.source===filter);
- return <section className="my-7 space-y-6" aria-label={t.title}>
-  <div><h2 className="text-3xl">{t.title}</h2><p className="mt-2 max-w-4xl">{t.intro}</p></div>
-  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{[
+
+ const c=controls[language];
+ const [view,setView]=useState<View>("sources");
+ const [page,setPage]=useState(0);
+ const recent=report.recent.filter(row=>!filter||row.source===filter);
+ const count=view==="link"?0:view==="recent"?recent.length:report[view].length;
+ const offset=Math.min(page,Math.max(0,Math.ceil(count/pageSize)-1))*pageSize;
+ const end=Math.min(offset+pageSize,count);
+ const titles={sources:t.sources,landings:t.landings,recent:t.recent,link:t.fb};
+ const first=view==="sources"?t.source:t.first;
+ const pager=count>pageSize&&<div className={styles.pager}>
+   <span aria-live="polite" aria-atomic="true">{number.format(offset+1)}–{number.format(end)} / {number.format(count)}</span>
+   <button type="button" aria-label={c.previous} disabled={!offset} onClick={()=>setPage(offset/pageSize-1)}><ChevronLeft aria-hidden size={18}/></button>
+   <button type="button" aria-label={c.next} disabled={end===count} onClick={()=>setPage(offset/pageSize+1)}><ChevronRight aria-hidden size={18}/></button>
+ </div>;
+ return <section className={styles.report} aria-label={t.title}>
+  <h2 className="text-2xl">{t.title}</h2>
+  <p className="mt-1 text-sm text-slate-600">{t.intro}</p>
+  <dl className={styles.metrics}>{[
    [t.visits,number.format(m.visits)],[t.entered,number.format(m.emailEntered)],[t.subscribed,`${number.format(m.subscribed)} · ${percent(m.subscribed,m.visits)}`],
    [t.duration,duration(m.averageMs)],[t.short,`${m.shortExits} / ${m.ended}`],[t.contacts,number.format(m.contacts)],
-  ].map(([label,value])=><div key={label} className={panel}><h3 className="font-body text-base font-semibold">{label}</h3><p className="mt-2 text-3xl font-bold tabular-nums">{value}</p>{label===t.short&&<p className="mt-2 text-xs">{language==="nl"?"Van de bezoeken zonder activiteit in de laatste 30 minuten.":language==="en"?"Out of visits with no activity in the last 30 minutes.":"Von Besuchen ohne Aktivität in den letzten 30 Minuten."}</p>}</div>)}</div>
-  {!m.visits&&<p className="rounded-xl bg-sky-50 p-5">{t.empty}</p>}
-  <div className={panel}><h3 className="text-xl">{t.optional}</h3><ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2">{[[t.draft,m.draftSaved],[t.region,m.regionSelected],[t.errors,m.signupErrors]].map(([label,value])=><li key={label}>{label}: <strong>{value}</strong></li>)}</ul></div>
-  {[{title:t.sources,label:t.source,rows:report.sources.map(row=>({...row,label:source(row.source)}))},{title:t.landings,label:t.first,rows:report.landings.map(row=>({...row,label:row.landing}))}].map(table=><section className={panel} key={table.title}>
-   <h3 className="text-2xl">{table.title}</h3><div className="mt-4 overflow-x-auto"><table className="w-full min-w-[800px] text-left text-sm"><thead><tr>{[table.label,t.visits,t.entered,t.subscribed,t.conversion,t.duration,t.short].map(label=><th className="p-3" key={label}>{label}</th>)}</tr></thead><tbody>{table.rows.map(row=><tr className="border-t border-sky-100" key={row.label}><th className="max-w-sm break-words p-3 font-normal">{row.label}</th>{[row.visits,row.emailEntered,row.subscribed,percent(row.subscribed,row.visits),duration(row.averageMs),`${row.shortExits} / ${row.ended}`].map((value,i)=><td className="p-3 tabular-nums" key={i}>{value}</td>)}</tr>)}</tbody></table></div>
-  </section>)}
-  <section className={panel}><h3 className="text-2xl">{t.recent}</h3><label className="my-4 block text-sm font-semibold">{t.filter}<select value={filter} onChange={e=>setFilter(e.target.value)} className="ml-3 min-h-11 rounded-lg border border-sky-200 bg-white p-2"><option value="">{t.all}</option>{journeySources.map(value=><option key={value} value={value}>{source(value)}</option>)}</select></label>
-   {!rows.length&&<p>{t.nothing}</p>}<div className="divide-y divide-sky-100">{rows.map((row,index)=><details className="py-3" key={`${row.started_at}:${index}`}><summary className="cursor-pointer py-2"><strong>{date(row.started_at)} · {source(row.source)}</strong><span className="ml-3">{duration(row.visible_ms)} · {row.views} {language==="nl"?"pagina’s":language==="de"?"Seiten":"pages"} · {row.ended?t.ended:t.active}</span><span className="mt-1 block break-all text-sm">{row.landing}</span><span className="text-sm underline">{t.route}</span></summary>
-    <div className="space-y-2 rounded-xl bg-sky-50 p-4"><p>{t.last}: <strong className="break-all">{row.last_page}</strong></p><p>{t.seen}: {date(row.last_seen_at)}</p><p>{t.time}: {duration(row.visible_ms)} · {t.clicks}: {row.clicks}</p><ul className="flex flex-wrap gap-x-6 gap-y-2">{[[t.entered,row.email_entered],[t.draft,row.draft_saved],[t.region,row.region_selected],[t.subscribed,row.subscribed],[t.contacts,row.contact],[t.errors,row.signup_error]].map(([label,flag])=><li key={String(label)}>{label}: <strong>{flag?t.yes:t.no}</strong></li>)}</ul><ol className="list-decimal pl-6">{row.pages.map((path,i)=><li className="break-all" key={i}>{path}</li>)}</ol>{row.views>row.pages.length&&<p className="text-sm">{t.truncated}</p>}</div>
-   </details>)}</div>
-  </section>
-  <div className="rounded-xl bg-sky-50 p-5 text-sm leading-7"><p>{t.limits}</p><p className="mt-2">{t.retention}</p></div>
-  <section className={panel}><h3 className="text-2xl">{t.fb}</h3><p className="mt-2 max-w-3xl">{t.fbText}</p><label className="mt-4 block">{t.page}<select value={destination} onChange={e=>{setDestination(e.target.value);setCopyNotice("");}} className="ml-3 min-h-11 rounded-lg border border-sky-200 bg-white p-2"><option value="/nl">{t.home}</option><option value="/nl/varlaks">VÅRLAKS</option><option value="/nl/bezoek-ons">{t.locations}</option><option value="/nl/assortiment">Assortiment</option></select></label><input aria-label={t.fb} readOnly value={link} className="mt-3 block w-full rounded-lg border border-sky-200 p-3 text-sm" onFocus={event=>event.target.select()}/><button type="button" className="knop knop-lijn mt-3" onClick={async()=>{try{await navigator.clipboard.writeText(link);setCopyNotice(t.copied);}catch{setCopyNotice(t.copyFailed);}}}>{t.copy}</button><span role="status" className="ml-3 text-sm">{copyNotice}</span></section>
+  ].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+  {!m.visits&&<p className="rounded-lg bg-sky-50 p-3 text-sm">{t.empty}</p>}
+  <div className={styles.tabs}>
+    {(["sources","landings","recent","link"] as const).map(key=>
+      <button key={key} type="button" aria-pressed={key===view}
+        onClick={()=>{if(view!==key){setView(key);setPage(0)}}}>{key==="recent"?t.recent:c[key]}</button>)}
+  </div>
+  <div className={styles.toolbar}>
+    <h3 className="mr-auto text-lg">{titles[view]}</h3>
+    {view==="recent"&&<label className="min-w-0">
+      <span className="sr-only">{t.filter}</span>
+      <select value={filter} onChange={e=>{setFilter(e.target.value);setPage(0)}}>
+        <option value="">{t.all}</option>
+        {journeySources.map(value=><option key={value} value={value}>{source(value)}</option>)}
+      </select>
+    </label>}
+    {pager}
+  </div>
+  {(view==="sources"||view==="landings")&&<div key={view} className={styles.scroll} role="region" aria-label={titles[view]} tabIndex={0}>
+    <table className={styles.table} aria-label={titles[view]}>
+      <thead><tr>{[first,t.visits,t.entered,t.subscribed,t.conversion,t.duration,t.short].map(label=>
+        <th scope="col" key={label}>{label}</th>)}</tr></thead>
+      <tbody>{report[view].slice(offset,end).map(row=>{
+        const label="source" in row?source(row.source):row.landing;
+        return <tr key={"source" in row?row.source:row.landing}>
+          <th scope="row">{label}</th>
+          {[row.visits,row.emailEntered,row.subscribed,percent(row.subscribed,row.visits),duration(row.averageMs),`${row.shortExits} / ${row.ended}`].map((value,i)=>
+            <td key={i}>{value}</td>)}
+        </tr>;
+      })}</tbody>
+    </table>
+  </div>}
+  {view==="recent"&&<>
+    {!recent.length&&<p>{t.nothing}</p>}
+    {recent.slice(offset,end).map((row,index)=><details className={styles.visit} key={`${filter}:${row.started_at}:${offset+index}`}>
+      <summary>
+        <strong>{source(row.source)}</strong>
+        <span>{date(row.started_at)}</span>
+        <span className="truncate" title={row.landing}>{row.landing}</span>
+        <span>{duration(row.visible_ms)} · {row.views} {c.pages}</span>
+        <span className="sr-only">{t.route}</span>
+        <ChevronDown aria-hidden size={18}/>
+      </summary>
+      <div className="space-y-2 bg-slate-50 p-3">
+        <p>{t.last} <strong className="break-all">{row.last_page}</strong></p>
+        <p>{t.seen} {date(row.last_seen_at)} · {row.ended?t.ended:t.active}</p>
+        <p>{t.time} {duration(row.visible_ms)} · {t.clicks} {row.clicks}</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {[[t.entered,row.email_entered],[t.draft,row.draft_saved],[t.region,row.region_selected],[t.subscribed,row.subscribed],[t.contacts,row.contact],[t.errors,row.signup_error]].map(([label,flag])=>
+            <li key={String(label)}>{label} · <strong>{flag?t.yes:t.no}</strong></li>)}
+        </ul>
+        <ol className="max-h-60 list-decimal overflow-y-auto pl-6">{row.pages.map((path,i)=><li className="break-all" key={i}>{path}</li>)}</ol>
+        {row.views>row.pages.length&&<p className="text-sm">{t.truncated}</p>}
+      </div>
+    </details>)}
+  </>}
+  {view==="link"&&<>
+    <p className="mb-3 max-w-3xl text-sm">{t.fbText}</p>
+    <div className={styles.links}>
+      <label>{t.page}<select value={destination} onChange={e=>{setDestination(e.target.value);setCopyNotice("");}}>
+        <option value="/nl">{t.home}</option><option value="/nl/varlaks">VÅRLAKS</option>
+        <option value="/nl/bezoek-ons">{t.locations}</option><option value="/nl/assortiment">{c.range}</option>
+      </select></label>
+      <input aria-label={t.fb} readOnly value={link} onFocus={event=>event.target.select()}/>
+      <button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(link);setCopyNotice(t.copied);}catch{setCopyNotice(t.copyFailed);}}}>{t.copy}</button>
+    </div>
+    <span role="status" className="text-sm">{copyNotice}</span>
+  </>}
+  <details className={styles.notes}>
+    <summary>{t.optional}</summary>
+    <ul className={styles.highlights}>{[[t.draft,m.draftSaved],[t.region,m.regionSelected],[t.errors,m.signupErrors]].map(([label,value])=>
+      <li key={label}>{label} · <strong>{value}</strong></li>)}</ul>
+  </details>
+  <details className={styles.notes}>
+    <summary>{c.help}</summary>
+    <p>{c.short}</p><p>{t.limits}</p><p>{t.retention}</p>
+  </details>
  </section>;
 }
