@@ -4,7 +4,7 @@ export const christmasCopy = {
     "title": "Visschotel bestellen voor kerst in Leiden | Schaap’s Vishandel",
     "description": "Bestel een visschaal, coquilles of oesters voor kerst via WhatsApp. We adviseren over porties en prijs. Afhalen in Leiden, ook als u uit Voorschoten komt.",
     "heading": "Heeft u uw kerstbestelling al doorgegeven?",
-    "intro": "Voor uw kerstdiner kunnen we bijna alles regelen. Denk aan een visschaal om te delen, oesters voor bij de borrel of een mooi stuk vis voor de oven. Geef uw wensen op tijd door via WhatsApp, samen met de afhaaldatum en het aantal personen. Wij denken graag mee en laten u weten wat het kost.",
+    "intro": "Voor uw kerstdiner kunnen we bijna alles regelen. Denk aan een visschaal om te delen, oesters voor bij de borrel of een mooi stuk vis voor de oven. Geef uw wensen op tijd door via WhatsApp, samen met de afhaaldatum en het aantal personen. Wij denken graag met u mee en geven u een prijsindicatie.",
     "action": "Geef uw kerstbestelling door",
     "image": "Visschaal van Schaap’s met gerookte vis, zalmrolletjes, gevulde eieren en Nederlandse vlaggetjes",
     "menu": "Voor op de kersttafel",
@@ -12,8 +12,8 @@ export const christmasCopy = {
     "pickup": "Afhalen bij de viswinkel in Leiden",
     "pickupText": "Komt u uit Voorschoten of woont u in Leiden? Alle kerstbestellingen haalt u af in onze viswinkel aan de Herenstraat 48, 2313 AL Leiden. We spreken de afhaaldatum en het tijdstip met u af via WhatsApp.",
     "shop": "Viswinkel Leiden · Herenstraat 48",
-    "price": "Wat kost uw kerstbestelling?",
-    "priceText": "Bij sommige vissoorten kan de prijs rond kerst wisselen. App ons de gewenste datum, het aantal personen en wat u wilt serveren. U krijgt van ons de actuele prijs voordat u beslist.",
+    "price": "Geschatte prijs van uw kerstbestelling",
+    "priceText": "Rond kerst kunnen de visprijzen flink schommelen. App ons uw wensen, de afhaaldatum en het aantal personen. We geven u vooraf een geschatte prijs. De uiteindelijke prijs kan afwijken.",
     "message": "Hallo Schaap’s Vishandel,\n\nIk wil graag vis voor kerst afhalen in de winkel aan de Herenstraat 48 in Leiden. Ik ben op zoek naar",
     "cards": {
       "platter": [
@@ -38,7 +38,7 @@ export const christmasCopy = {
     "title": "Order fish for Christmas in Leiden | Schaap’s Vishandel",
     "description": "Order scallops, seafood platters, oysters or caviar for Christmas. Collect at our Leiden fish shop, also if you’re coming from Voorschoten. Ask for prices on WhatsApp.",
     "heading": "Have you placed your Christmas order yet?",
-    "intro": "We can arrange almost anything for your Christmas fish dinner, from a seafood platter to share or oysters with drinks to a whole piece of fish for the oven. Send us your wish list on WhatsApp well ahead of time, along with your collection date and guest count. We’ll help you choose and let you know the price.",
+    "intro": "We can arrange almost anything for your Christmas fish dinner, from a seafood platter to share or oysters with drinks to a whole piece of fish for the oven. Send us your wish list on WhatsApp well ahead of time, along with your collection date and guest count. We’ll help you choose and give you a price estimate.",
     "action": "Place your Christmas order",
     "image": "Schaap’s seafood platter with smoked fish, salmon rolls, filled eggs and Dutch flags",
     "menu": "For your Christmas table",
@@ -46,8 +46,8 @@ export const christmasCopy = {
     "pickup": "Collect at our fish shop in Leiden",
     "pickupText": "Collect your Christmas order at Herenstraat 48, 2313 AL Leiden. If you know us from our Friday stall by Hoogvliet in Voorschoten, Christmas collection is at the Leiden shop too. We’ll agree on a date and time with you on WhatsApp.",
     "shop": "Leiden fish shop · Herenstraat 48",
-    "price": "How much will your Christmas order cost?",
-    "priceText": "Prices for some fish can vary around Christmas. Message us with your date, the number of guests and what you’d like to serve. We’ll give you the current price before you decide.",
+    "price": "Estimated cost of your Christmas order",
+    "priceText": "Fish prices can change considerably around Christmas. Tell us on WhatsApp what you’d like to order, how many people you’re serving and when you’d like to collect it. We’ll give you an estimate in advance. The final price may differ.",
     "message": "Hello Schaap’s Vishandel,\n\nI’d like to pick up some fish for Christmas at your shop at Herenstraat 48 in Leiden. I’m looking for",
     "cards": {
       "platter": [
@@ -72,7 +72,7 @@ export const christmasCopy = {
     "title": "Fisch zu Weihnachten in Leiden bestellen | Schaap’s Vishandel",
     "description": "Jakobsmuscheln, Fischplatten, Austern oder Kaviar zu Weihnachten bestellen. Abholung im Fischgeschäft in Leiden, auch für Gäste aus Voorschoten. Preise per WhatsApp.",
     "heading": "Haben Sie schon für Weihnachten bestellt?",
-    "intro": "Für Ihr Weihnachtsessen mit Fisch können wir fast alles besorgen. Wie wäre es mit einer Fischplatte zum Teilen, Austern zum Aperitif oder einem schönen Stück Fisch für den Ofen? Schreiben Sie uns rechtzeitig per WhatsApp, was Sie sich wünschen, wann Sie Ihre Bestellung abholen möchten und für wie viele Personen Sie planen. Wir beraten Sie gern und nennen Ihnen den Preis.",
+    "intro": "Für Ihr Weihnachtsessen mit Fisch können wir fast alles besorgen. Wie wäre es mit einer Fischplatte zum Teilen, Austern zum Aperitif oder einem schönen Stück Fisch für den Ofen? Schreiben Sie uns rechtzeitig per WhatsApp, was Sie sich wünschen, wann Sie Ihre Bestellung abholen möchten und für wie viele Personen Sie planen. Wir beraten Sie gern und nennen Ihnen einen ungefähren Preis.",
     "action": "Weihnachtsbestellung aufgeben",
     "image": "Fischplatte von Schaap’s mit Räucherfisch, Lachsröllchen, gefüllten Eiern und niederländischen Fähnchen",
     "menu": "Für Ihre Weihnachtstafel",
@@ -80,8 +80,8 @@ export const christmasCopy = {
     "pickup": "Abholung im Fischgeschäft in Leiden",
     "pickupText": "Sie holen Ihre Weihnachtsbestellung an der Herenstraat 48, 2313 AL Leiden ab. Kennen Sie uns vom Freitagsstand bei Hoogvliet in Voorschoten? Auch Ihre Weihnachtsbestellung liegt im Leidener Geschäft bereit. Tag und Uhrzeit der Abholung vereinbaren wir per WhatsApp.",
     "shop": "Fischgeschäft in Leiden · Herenstraat 48",
-    "price": "Was kostet Ihre Weihnachtsbestellung?",
-    "priceText": "Bei manchen Fischarten können die Preise rund um Weihnachten schwanken. Schreiben Sie uns, an welchem Tag und für wie viele Personen Sie kochen und was Sie servieren möchten. Sie erfahren den aktuellen Preis, bevor Sie sich entscheiden.",
+    "price": "Geschätzter Preis für Ihre Weihnachtsbestellung",
+    "priceText": "Rund um Weihnachten können die Fischpreise stark schwanken. Schicken Sie uns Ihre Wünsche, den Abholtag und die Personenzahl per WhatsApp. Wir nennen Ihnen vorab einen ungefähren Preis. Der endgültige Preis kann abweichen.",
     "message": "Hallo Schaap’s Vishandel,\n\nich möchte für Weihnachten Fisch in Ihrem Geschäft in der Herenstraat 48 in Leiden abholen. Ich suche",
     "cards": {
       "platter": [
