@@ -295,7 +295,8 @@ export const counterTranslations: Record<string,{en:BlogTranslation;de:BlogTrans
         {
           "kop": "For a hearty bowl",
           "alineas": [
-            "Combine salmon and cod for two textures. Ask for fillets thick enough to cut into cubes. Our creamy fish soup and our soup with rouille offer two ways to start."
+            "Combine salmon and cod for two textures. Ask for fillets thick enough to cut into cubes. Our creamy fish soup and our soup with rouille offer two ways to start.",
+            "Prefer to take some soup home? Our fish shop in Leiden offers a different selection of homemade fish soups each week."
           ]
         }
       ]
@@ -314,7 +315,8 @@ export const counterTranslations: Record<string,{en:BlogTranslation;de:BlogTrans
         {
           "kop": "Für eine sättigende Mahlzeit",
           "alineas": [
-            "Lachs und Kabeljau bringen zwei Texturen in die Schale. Fragen Sie nach Filets, die sich gut würfeln lassen. Unsere cremige Fischsuppe und die Variante mit Rouille sind zwei passende Rezepte."
+            "Lachs und Kabeljau bringen zwei Texturen in die Schale. Fragen Sie nach Filets, die sich gut würfeln lassen. Unsere cremige Fischsuppe und die Variante mit Rouille sind zwei passende Rezepte.",
+            "Möchten Sie lieber eine Suppe mitnehmen? Unser Fischgeschäft in Leiden bietet jede Woche eine andere Auswahl an hausgemachten Fischsuppen."
           ]
         }
       ]

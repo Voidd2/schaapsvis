@@ -9,7 +9,8 @@ import { Schema } from "./Schema";
 import { Sectie, Vragen } from "./ui/Sectie";
 import { PaginaKop, PaginaSlot } from "./ui/PaginaKop";
 import { localLocations, localPageCopy, localUI, type LocalPageKind } from "@/lib/local-pages-copy";
-import { BEDRIJF } from "@/lib/bedrijf";
+import { BEDRIJF, whatsappLink } from "@/lib/bedrijf";
+import { siteLanguage } from "@/lib/language";
 import { kruimelSchema } from "@/lib/seo";
 import { bestelContact } from "@/lib/bestel-contact";
 import { directionsLink } from "@/lib/route-links";
@@ -18,6 +19,11 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
  const c = localPageCopy(kind, locale);
  const u = localUI(locale);
  const app = kind === "too-good-to-go";
+ const pickup = {
+   nl: ["Bestellen via WhatsApp", "Hallo Schaap’s Vishandel, ik wil graag vis afhalen aan de Herenstraat 48 in Leiden. Ik ben op zoek naar…"],
+   en: ["Order via WhatsApp", "Hello Schaap’s Vishandel, I’d like to pick up fish at Herenstraat 48 in Leiden. I’m looking for…"],
+   de: ["Per WhatsApp bestellen", "Hallo Schaap’s Vishandel, ich möchte Fisch in der Herenstraat 48 in Leiden abholen. Ich suche…"],
+ }[siteLanguage(locale)];
  const locations = localLocations(locale);
  const locationIds = app ? ["winkel", "markt-woensdag", "markt"] : ["markt-woensdag", "markt"];
  const listedLocations = locationIds.flatMap(id => locations.filter(p => p.id === id));
@@ -55,7 +61,11 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
       <Link href="#toonbank">{locale === "en" ? "See what’s on our fish counter" : locale === "de" ? "Blick in unsere Fischtheke" : "Bekijk onze vistoonbank"}</Link>
       <Link href="#leidse-markten">{c.shop.marketShortcut}</Link>
     </div>
-  </div> : undefined} knoppen={kind==="viswinkel-leiden" && shop ? [{label:u.route,href:shop.mapsUrl,extern:true},{label:BEDRIJF.telefoon.weergave,href:`tel:${BEDRIJF.telefoon.e164}`,extern:true,soort:"lijn"}] : app?[{label:u.app,href:appUrl,extern:true},{label:u.locations,href:"#afhalen",soort:"lijn"}]:[{label:u.range,href:`/${locale}/assortiment`},{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true,soort:"lijn"}]}/>
+  </div> : undefined} knoppen={kind==="viswinkel-leiden" && shop ? [
+    {label:u.route,href:shop.mapsUrl,extern:true},
+    {label:pickup[0],href:whatsappLink(pickup[1]),extern:true,soort:"lijn"},
+    {label:BEDRIJF.telefoon.weergave,href:`tel:${BEDRIJF.telefoon.e164}`,extern:true,soort:"lijn"},
+  ] : app?[{label:u.app,href:appUrl,extern:true},{label:u.locations,href:"#afhalen",soort:"lijn"}]:[{label:u.range,href:`/${locale}/assortiment`},{label:bestelContact(locale).label,href:bestelContact(locale).href,extern:true,soort:"lijn"}]}/>
   {kind !== "viswinkel-leiden" && locatieKaarten}
   <Sectie smal={app}><div className={app ? "" : "grid items-center gap-8 lg:grid-cols-2 lg:gap-14"}>
     {kind === "viswinkel-leiden" && <div id="toonbank" className="min-w-0 scroll-mt-44"><ShopArchive locale={locale} /></div>}
@@ -63,13 +73,17 @@ export function LocalLandingPage({kind,locale}:{kind:Exclude<LocalPageKind, "mar
       <h2 className="text-3xl mb-4">{c.heading}</h2>
       <div className="lees">{c.paragraphs.map(p => <p key={p}>{p}</p>)}</div>
       {c.shop ? <>
-        <ProductLinks locale={locale} slugs={["scholfilet", "kabeljauwfilet", "varlaks-zalm", "creuse-oesters"]} />
+        <ProductLinks locale={locale} slugs={["scholfilet", "kabeljauwfilet", "zeebaarsfilet", "varlaks-zalm", "creuse-oesters"]} />
         <Link prefetch={false} className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/assortiment`}>{u.range} →</Link>
         <div><a className="mt-4 inline-block font-semibold underline underline-offset-4" href={`/${locale}/kerstbestellingen`}>{locale === "nl" ? "Een visschaal of coquilles bestellen voor kerst" : locale === "de" ? "Fischplatte oder Jakobsmuscheln zu Weihnachten bestellen" : "Order a seafood platter or scallops for Christmas"} →</a></div>
         <h2 className="text-3xl mt-8 mb-4">{c.shop.lunchHeading}</h2>
         <p className="leading-relaxed">{c.shop.lunchText}</p>
         <ProductLinks locale={locale} slugs={["broodje-haring", "kibbeling", "lekkerbek"]} />
         <Link className="mt-4 inline-block underline underline-offset-4" href={`/${locale}/blog/kibbeling-vs-lekkerbek-het-verschil`}>{c.shop.guideLink} →</Link>
+        <p className="mt-4 leading-relaxed">
+          {locale === "en" ? "Prefer a hot bowl of soup? Each week we offer a different selection of " : locale === "de" ? "Lieber eine warme Suppe? Jede Woche gibt es eine wechselnde Auswahl an " : "Liever een kom warme soep? In de winkel vindt u elke week een andere selectie "}
+          <Link className="underline underline-offset-4" href={`/${locale}/assortiment/vissoep`}>{locale === "en" ? "homemade fish soups" : locale === "de" ? "hausgemachten Fischsuppen" : "huisgemaakte vissoepen"}</Link>.
+        </p>
       </> : <div className="flex flex-wrap gap-5 mt-7">
         <Link className="underline" href={`/${locale}/varlaks#certificaten`}>{u.cert}</Link>
         {!app && <><Link className="underline" href={`/${locale}/recepten`}>{u.recipes}</Link><Link className="underline" href={`/${locale}/viskalender`}>{u.calendar}</Link></>}

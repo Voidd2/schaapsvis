@@ -55,6 +55,12 @@ export default async function ProductDetailPage({params}: Props) {
   const c = productCopy(lang), category = CATEGORY_NAMES[lang][product.categorie], photo = productPhoto(product,lang), voeding = getVoeding(slug);
   const seizoen = productNote(getSeizoen(slug), lang);
   const availability = productAvailability(product,lang);
+  const marketLunch = ["haring", "broodje-haring", "kibbeling", "lekkerbek"].includes(slug);
+  const arrangePickup = ["vissoep", "zeebaars", "dorade"].includes(slug);
+  const marketLink = !availability.unavailable && (marketLunch || arrangePickup);
+  const locationPaths = new Set(availability.regular ? ["viswinkel-leiden", "viswinkel-voorschoten"] : ["bezoek-ons"]);
+  if (marketLink) locationPaths.add("marktkraam-leiden");
+  if (marketLink && arrangePickup) locationPaths.add("viswinkel-voorschoten");
   const guide = productGuide(slug, lang);
   const relatedProducts = guide.related.map(relatedSlug => localizedProduct(relatedSlug, lang)).filter(p => p !== undefined);
   const contact = availability.regular
@@ -132,8 +138,7 @@ export default async function ProductDetailPage({params}: Props) {
     relatedLink: [
       ...relatedProducts.map(item => BEDRIJF.domein + productHref(lang, item.slug)),
       ...recipeIdeas.map(item => BEDRIJF.domein + "/" + lang + "/recepten/" + item.slug),
-      ...(availability.regular ? ["viswinkel-leiden", "viswinkel-voorschoten"] : ["bezoek-ons"])
-        .map(path => BEDRIJF.domein + "/" + lang + "/" + path),
+      ...[...locationPaths].map(path => BEDRIJF.domein + "/" + lang + "/" + path),
     ],
     name: product.naam,
     description: product.desc,
@@ -170,6 +175,22 @@ export default async function ProductDetailPage({params}: Props) {
               <Link className={styles.hours} href={`/${lang}/bezoek-ons`}><MapPin size={18} aria-hidden />{c.hours}</Link>
             </div>
             {availability.note && <p className={styles.note}>{availability.note}</p>}
+            {marketLink && <p className={`${styles.note} flex flex-wrap gap-x-5 gap-y-2 font-semibold underline-offset-4`}>
+              <Link className="underline" href={`/${lang}/marktkraam-leiden`}>
+                {marketLunch ? {
+                  nl: `${product.naam} op de Leidse markt · woensdag en zaterdag`,
+                  en: `${product.naam} at Leiden market · Wednesdays and Saturdays`,
+                  de: `${product.naam} auf dem Leidener Markt · mittwochs und samstags`,
+                }[lang] : {
+                  nl: "Leidse markt · woensdag en zaterdag",
+                  en: "Leiden market · Wednesdays and Saturdays",
+                  de: "Leidener Markt · mittwochs und samstags",
+                }[lang]}
+              </Link>
+              {arrangePickup && <Link className="underline" href={`/${lang}/viswinkel-voorschoten`}>
+                {{nl: "Vrijdagkraam bij Hoogvliet in Voorschoten", en: "Friday stall at Hoogvliet in Voorschoten", de: "Freitagsstand bei Hoogvliet in Voorschoten"}[lang]}
+              </Link>}
+            </p>}
             {["coquilles", "creuse-oesters"].includes(slug) && !availability.unavailable && (
               <Link className={styles.christmas} href={`/${lang}/kerstbestellingen`}>
                 {lang === "nl" ? "Bestel voor kerst en haal af in Leiden" : lang === "de" ? "Zu Weihnachten bestellen und in Leiden abholen" : "Order for Christmas and collect in Leiden"}

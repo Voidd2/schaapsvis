@@ -6,11 +6,11 @@ export const LOCAL_UI={nl:{route:"Route op Google Maps",locations:"Waar en wanne
 const LEIDEN = {
   nl: {
     meta: "Viswinkel in Leiden | Schaap’s Vishandel, Herenstraat 48",
-    description: "Vis kopen in Leiden? Bij onze viswinkel aan de Herenstraat 48 kunt u terecht voor verse vis, haring en warme kibbeling. Bekijk de openingstijden en route.",
+    description: "Verse vis kopen in Leiden? Kom dinsdag t/m zaterdag naar Schaap’s aan de Herenstraat 48 voor haring, kibbeling en visfilet. Bekijk de route of bestel via WhatsApp.",
     name: "Viswinkel Leiden",
     title: "Viswinkel in Leiden aan de Herenstraat",
-    intro: "Al sinds 1938 is Schaap’s uw visboer in Leiden. Aan de Herenstraat 48 vindt u verse vis voor thuis en snijden we de haring waar u bij staat. Neem een portie warme kibbeling mee of kies samen met ons de vis voor vanavond.",
-    heading: "Verse vis in Leiden voor thuis",
+    intro: "Verse vis halen in Leiden? Van dinsdag tot en met zaterdag bent u welkom aan de Herenstraat 48. We snijden uw haring waar u bij staat, bakken kibbeling en fileren de vis voor vanavond. Schaap’s is al sinds 1938 uw visboer in Leiden.",
+    heading: "Welke vis ligt er in de toonbank?",
     paragraphs: ["Wilt u vanavond vis bakken? Haal een scholfilet door een beetje bloem en bak hem in boter voor een licht, krokant korstje. Voor een ovenschotel raden we een dikker stuk kabeljauwfilet aan.", "Aan de toonbank vindt u ook oesters en VÅRLAKS-zalm uit Noord-Noorwegen. Vertel ons met hoeveel mensen u eet. We snijden de zalm voor u op maat, in losse porties of aan één stuk voor in de oven."],
     shop: {
       lunchHeading: "Haring, kibbeling en lekkerbek",
@@ -30,11 +30,11 @@ const LEIDEN = {
   },
   en: {
     meta: "Fish shop in Leiden | Schaap’s Vishandel, Herenstraat 48",
-    description: "Looking for fresh fish in Leiden? Visit our shop at Herenstraat 48 for fresh fillets, herring and hot kibbeling. See opening hours and directions.",
+    description: "Buy fresh fish in Leiden at Herenstraat 48, Tuesday to Saturday. Find directions to Schaap’s for herring, kibbeling and fresh fillets or order via WhatsApp.",
     name: "Fish shop Leiden",
     title: "Fish shop on Herenstraat in Leiden",
-    intro: "Looking for fresh fish in Leiden? We’ve been serving herring at Herenstraat 48 since 1938. Stop by for hot kibbeling or let us help you choose fish for dinner.",
-    heading: "Buying fresh fish in Leiden",
+    intro: "Looking for fresh fish in Leiden? Visit us at Herenstraat 48 from Tuesday to Saturday. We cut herring to order, fry kibbeling and fillet fish for dinner. Schaap’s has been a Leiden fishmonger since 1938.",
+    heading: "What’s on our fish counter?",
     paragraphs: ["Pan-frying fish tonight? Lightly dust a plaice fillet with flour and fry it in butter for a delicate, crisp crust. For a fish pie, we recommend a thicker cut of cod.", "We also have oysters and VÅRLAKS salmon from northern Norway. Tell us how many people you’re cooking for and we’ll cut the salmon into individual portions or leave it in one piece for the oven."],
     shop: {
       lunchHeading: "Herring, kibbeling and lekkerbek",
@@ -54,11 +54,11 @@ const LEIDEN = {
   },
   de: {
     meta: "Fischgeschäft in Leiden | Schaap’s Vishandel, Herenstraat 48",
-    description: "Frischen Fisch in Leiden kaufen? In der Herenstraat 48 gibt es frische Filets, Matjes und heißen Kibbeling. Hier finden Sie Öffnungszeiten und Anfahrt.",
+    description: "Frischen Fisch in Leiden kaufen? Von Dienstag bis Samstag gibt es Matjes, Kibbeling und Filets in der Herenstraat 48. Anfahrt und Bestellung per WhatsApp.",
     name: "Fischgeschäft Leiden",
     title: "Fischgeschäft an der Herenstraat in Leiden",
-    intro: "Wo gibt es frischen Fisch in Leiden? Seit 1938 schneiden wir in der Herenstraat 48 Matjes an der Theke. Nehmen Sie warmen Kibbeling mit oder lassen Sie sich bei der Auswahl für das Abendessen beraten.",
-    heading: "Frischen Fisch in Leiden kaufen",
+    intro: "Sie suchen frischen Fisch in Leiden? Besuchen Sie uns von Dienstag bis Samstag in der Herenstraat 48. Wir schneiden Matjes frisch auf, backen Kibbeling und filetieren den Fisch für Ihr Abendessen. Seit 1938 ist Schaap’s Ihr Fischhändler in Leiden.",
+    heading: "Was gibt es an unserer Fischtheke?",
     paragraphs: ["Möchten Sie heute Fisch braten? Wenden Sie ein Schollenfilet in etwas Mehl und braten Sie es in Butter. So bekommt es eine feine, knusprige Kruste. Für einen Auflauf empfehlen wir ein dickeres Stück Kabeljaufilet.", "An unserer Theke finden Sie auch Austern und VÅRLAKS-Lachs aus Nordnorwegen. Sagen Sie uns, für wie viele Personen Sie kochen. Wir schneiden den Lachs in Portionen oder geben Ihnen ein ganzes Stück für den Ofen."],
     shop: {
       lunchHeading: "Hering, Kibbeling und Lekkerbek",

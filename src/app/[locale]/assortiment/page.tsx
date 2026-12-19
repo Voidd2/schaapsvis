@@ -22,7 +22,8 @@ import styles from "./Assortiment.module.css";
 const copy = {
   nl: {
     label: "Schaap’s Vishandel · Leiden", title: "Vis uit onze Leidse toonbank",
-    intro: "Van verse vis en gerookte paling tot Hollandse garnalen en gebakken kibbeling. Bekijk ons assortiment en ontdek wat er bij ons in de toonbank ligt.",
+    intro: "Van gerookte paling en Hollandse garnalen tot goudbruine kibbeling. Kom voor verse vis in Leiden naar onze",
+    shop: "viswinkel aan de Herenstraat 48", or: "of bezoek ons op de", market: "Leidse markt",
     browse: "Ontdek het assortiment", platter: "Bekijk visschalen",
     policy: "Visschalen en barbecue op aanvraag via WhatsApp.", policySub: "Vertel ons met hoeveel u aan tafel gaat. We helpen u de soorten en hoeveelheid kiezen.",
     question: "Iets in gedachten?", note: "Een bepaalde vis, een speciale wens of iets wat u hier niet ziet? App ons gerust. We bespreken de mogelijkheden en beschikbaarheid met u.",
@@ -30,7 +31,8 @@ const copy = {
   },
   en: {
     label: "Schaap’s Vishandel · Leiden", title: "From our fish counter in Leiden",
-    intro: "Explore our fish counter, from fresh fish and smoked eel to Dutch brown shrimp and freshly fried kibbeling.",
+    intro: "From smoked eel and Dutch brown shrimp to golden kibbeling. For fresh fish in Leiden, visit our",
+    shop: "shop at Herenstraat 48", or: "or find us at", market: "Leiden market",
     browse: "Explore our range", platter: "View seafood platters",
     policy: "Seafood platters and barbecue selections by WhatsApp request.", policySub: "We can help you put together a selection to suit your guests and occasion. Tell us what you have in mind.",
     question: "Something in mind?", note: "A particular fish, a special request or something you can't find here? Ask us on WhatsApp about availability and options.",
@@ -38,7 +40,8 @@ const copy = {
   },
   de: {
     label: "Schaap’s Vishandel · Leiden", title: "Aus unserer Fischtheke in Leiden",
-    intro: "Entdecken Sie unsere Fischtheke mit frischem Fisch, geräuchertem Aal, Nordseegarnelen und frisch frittiertem Kibbeling.",
+    intro: "Von Räucheraal und Nordseegarnelen bis zu goldbraunem Kibbeling. Frischen Fisch in Leiden finden Sie in unserem",
+    shop: "Fischgeschäft in der Herenstraat 48", or: "oder auf dem", market: "Leidener Markt",
     browse: "Sortiment entdecken", platter: "Fischplatten ansehen",
     policy: "Fischplatten und Grillauswahl auf Anfrage per WhatsApp.", policySub: "Wir stellen gemeinsam eine Auswahl für Ihre Gäste und Ihren Anlass zusammen. Erzählen Sie uns von Ihren Wünschen.",
     question: "Einen besonderen Wunsch?", note: "Ein bestimmter Fisch, ein besonderer Wunsch oder etwas, das Sie hier nicht finden? Fragen Sie uns per WhatsApp nach Verfügbarkeit und Möglichkeiten.",
@@ -77,7 +80,10 @@ export default async function AssortimentPage({ params }: { params: Promise<{ lo
         <div>
           <p className="kapitaal">{c.label}</p>
           <h1>{c.title}</h1>
-          <p className={styles.lead}>{c.intro}</p>
+          <p className={styles.lead}>{c.intro}{" "}
+            <Link className="underline underline-offset-4" href={`/${locale}/viswinkel-leiden`}>{c.shop}</Link>{" "}{c.or}{" "}
+            <Link className="underline underline-offset-4" href={`/${locale}/marktkraam-leiden`}>{c.market}</Link>.
+          </p>
           <a className="sr-only focus:not-sr-only" href="#assortiment">{c.browse}</a>
           {seasonalCatalogOpen && <div className={styles.seasonal}>
             <Link href={`/${locale}/visschalen`}>{c.platter}</Link>

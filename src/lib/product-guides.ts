@@ -153,7 +153,7 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Coquilles zijn geschikt als klein voorgerecht of als onderdeel van een visgerecht. Dep ze voor het bakken goed droog: zo krijgen ze makkelijker een mooie bakrand. Combineer met bloemkoolpuree, doperwten of een frisse citrusdressing. Houd de porties overzichtelijk en vermijd een te zware saus, zodat de zachte smaak behouden blijft.",
     "Scallops work as a small starter or part of a fish dish. Pat them dry before frying to encourage a golden surface. Pair with cauliflower purée, peas or a citrus dressing. Keep the sauce light so it complements their delicate flavour.",
     "Jakobsmuscheln eignen sich als kleine Vorspeise oder Teil eines Fischgerichts. Vor dem Braten gut trocken tupfen, damit eine schöne Bräunung entsteht. Blumenkohlpüree, Erbsen oder ein Zitrusdressing passen dazu. Eine leichte Sauce lässt den feinen Geschmack zur Geltung kommen."
-  ], related:["creuse-oesters","blacktiger-garnalen"] },
+  ], related:["creuse-oesters","blacktiger-garnalen","hele-kreeft"] },
   inktvis: { text:[
     "Inktvis kunt u in ringen snijden, vullen of grillen, afhankelijk van de vorm waarin u hem koopt. Knoflook, citroen en peterselie passen goed bij een eenvoudige bereiding. Geef bij uw aanvraag aan welk gerecht u wilt maken en of u hele inktvis of schoongemaakte stukken nodig heeft. Voor direct gebakken inktvisringen kijkt u bij calamares.",
     "Squid can be sliced into rings, stuffed or grilled, depending on the form you buy. Garlic, lemon and parsley suit a simple preparation. When enquiring, explain your dish and whether you need whole or cleaned squid. For fried squid rings, see calamares.",
@@ -203,7 +203,7 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Vissoep past als voorgerecht, maar met brood erbij ook als lunch. Warm de soep rustig op en roer af en toe, zodat de inhoud gelijkmatig warm wordt. Vraag aan de toonbank naar de samenstelling van de actuele soep en de hoeveelheid per persoon. De vissoep is verkrijgbaar in de winkel; bespreek ophalen bij de markt vooraf.",
     "Fish soup suits a starter or, with bread, a lunch. Warm gently and stir occasionally for even heating. Ask at the counter about the current recipe and portions per person. It is sold in our shop; discuss market collection in advance.",
     "Fischsuppe eignet sich als Vorspeise oder mit Brot als Mittagessen. Behutsam erwärmen und gelegentlich umrühren. Fragen Sie an der Theke nach aktueller Zusammensetzung und Portionsgröße. Die Suppe erhalten Sie im Geschäft; eine Abholung am Markt bitte vorab besprechen."
-  ], related:["vispotje","kabeljauwfilet"] },
+  ], related:["vispotje","kabeljauwfilet","rode-poon"] },
   vispotje: { text:[
     "Een vispotje is bedoeld als makkelijke basis voor een warme maaltijd. Met rijst, aardappelen of brood erbij maakt u de maaltijd compleet. Vraag bij aankoop naar de actuele samenstelling en het opwarmadvies voor het bakje dat u meekrijgt. Zo stemt u de bereiding af op het product en voorkomt u dat de vis onnodig lang verwarmt.",
     "A fish casserole is a convenient basis for a warm meal. Add rice, potatoes or bread. Ask about the current ingredients and reheating advice for the container you receive, so you can prepare it appropriately without heating the fish longer than needed.",
@@ -223,7 +223,7 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Garnalenkroketten combineren een krokante buitenkant met een zachte vulling. Ze passen als warme snack, als voorgerecht met een salade of bij de lunch. Serveer kort na het bakken en leg saus apart, zodat de korst knapperig blijft. Wilt u garnalen in een koud gerecht gebruiken, bekijk dan onze Hollandse of Noorse garnalen.",
     "Shrimp croquettes combine a crisp coating with a soft filling. Enjoy as a warm snack, a starter with salad or part of lunch. Serve soon after frying with sauce on the side to preserve the crust. For cold dishes, see our Dutch brown shrimp or northern prawns.",
     "Garnelenkroketten verbinden eine knusprige Hülle mit weicher Füllung. Sie passen als warmer Snack, Vorspeise mit Salat oder zum Mittagessen. Frisch gebacken mit Sauce daneben servieren, damit die Kruste knusprig bleibt. Für kalte Gerichte finden Sie auch Nordsee- und Eismeergarnelen bei uns."
-  ], related:["hollandse-garnalen","kibbeling"] },
+  ], related:["hollandse-garnalen","kibbeling","gamba-kroketten"] },
   calamares: { text:[
     "Calamares zijn gebakken inktvisringen met een krokant laagje. Ze zijn makkelijk te delen bij de borrel of te combineren met een frisse salade. Een partje citroen en een dip passen erbij. Voor het knapperigste resultaat serveert u ze direct na het bakken. Wilt u inktvis zelf vullen, grillen of stoven, kijk dan bij inktvis.",
     "Calamares are fried squid rings with a crisp coating. Share them as a snack or pair with fresh salad, lemon and a dip. Serve straight after frying for the crunchiest texture. For squid to stuff, grill or stew yourself, see our squid page.",
@@ -298,7 +298,7 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Heilbotfilet is geschikt om rustig te garen in de oven, in een lichte saus of in de pan. De dikte verschilt per stuk; stem de bereiding daarop af en voorkom uitdrogen. Citroen, kruidenboter en groene groenten passen erbij. Wilt u een groter stuk heilbot voor een speciaal gerecht, bespreek dan de gewenste vorm met ons.",
     "Halibut fillet suits gentle oven cooking, a light sauce or pan-frying. Thickness varies, so adjust cooking accordingly to avoid drying it out. Lemon, herb butter and green vegetables pair well. Discuss your preferred cut if you need a larger piece for a particular dish.",
     "Heilbuttfilet lässt sich behutsam im Ofen, in einer leichten Sauce oder in der Pfanne garen. Die Dicke variiert; passen Sie die Zubereitung an, damit es nicht austrocknet. Zitrone, Kräuterbutter und grünes Gemüse passen dazu. Besprechen Sie größere Zuschnitte gern mit uns."
-  ], related:["verse-heilbot","tarbotfilet"] },
+  ], related:["verse-heilbot","tarbotfilet","gerookte-heilbot"] },
   "gamba-kroketten": { text:[
     "Gambakroketten combineren een zachte garnalenvulling met een krokante korst. Dit product is momenteel niet beschikbaar. Voor een gebakken snack kunt u onze garnalenkroketten bekijken. Wilt u juist grotere garnalen gebruiken in een zelfgemaakt gerecht, dan passen gepelde Black Tiger-garnalen beter bij die bereiding.",
     "Prawn croquettes combine a soft prawn filling with a crisp crust. This product is currently unavailable. For a fried snack, see our shrimp croquettes. If you want larger prawns for a homemade dish, peeled Black Tiger prawns are the more suitable choice.",
@@ -318,7 +318,7 @@ export const PRODUCT_GUIDES: Record<string, Guide> = {
     "Zeekraal is een verse groente met een knapperige beet. Spoel hem af en bak hem kort, bijvoorbeeld in wat boter naast zalm of kabeljauw. Proef voordat u zout toevoegt: zeekraal smaakt van zichzelf al zilt. Wij hebben verse zeekraal altijd in het assortiment. De bereide zeewiersalade is een ander product en hoeft u niet zelf te bakken.",
     "Samphire is a fresh vegetable with a crisp bite. Rinse and briefly sauté, for example in butter alongside salmon or cod. Taste before adding salt because it is naturally salty. Fresh samphire is always in our range. Prepared seaweed salad is a different product that does not need frying.",
     "Queller ist ein frisches Gemüse mit knackigem Biss. Abspülen und kurz anbraten, etwa in Butter zu Lachs oder Kabeljau. Vor dem Salzen probieren, da er von Natur aus salzig schmeckt. Frischen Queller haben wir immer im Sortiment. Zubereiteter Algensalat ist ein anderes Produkt."
-  ], related:["kabeljauwfilet","varlaks-zalm"] },
+  ], related:["kabeljauwfilet","varlaks-zalm","wilde-zalmfilet"] },
 };
 
 export function productGuide(slug: string, locale: string) {

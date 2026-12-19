@@ -51,6 +51,7 @@ const revisions:Record<string,Revision>={
     ]
   },
   "hoeveel-vis-per-persoon": {
+    updated: "2026-12-19",
     "heading": [
       "Drie of vier personen aan het gourmetstel",
       "Three or four at a tabletop grill",

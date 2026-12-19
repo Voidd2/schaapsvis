@@ -208,7 +208,11 @@ export default async function HomePage({
           <div className="home-story-narrative">
             <Kop label={h("verhaalLabel")} titel={h("verhaalKop")} />
             <p className="lees mb-6">{h("verhaalTekst")}</p>
-            <Link href={`/${locale}/ons-verhaal`} className="font-semibold underline underline-offset-4">{h("verhaalLink")}</Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-3 font-semibold underline-offset-4">
+              <Link href={`/${locale}/ons-verhaal`} className="underline">{h("verhaalLink")}</Link>
+              <Link href={`/${locale}/blog`} className="underline">{locale === "en" ? "Tips from the fish counter" : locale === "de" ? "Tipps von der Fischtheke" : "Tips van de visboer"}</Link>
+              <Link href={`/${locale}/recepten`} className="underline">{locale === "en" ? "Fish recipes" : locale === "de" ? "Fischrezepte" : "Visrecepten"}</Link>
+            </div>
           </div>
           <figure className="home-story-quote">
             <blockquote>&ldquo;{h("verhaalCitaat")}&rdquo;</blockquote>

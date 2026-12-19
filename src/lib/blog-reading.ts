@@ -22,6 +22,8 @@ export function relatedBlogPosts(post: BlogPost, posts: BlogPost[]) {
 
 type ContextLink = { href: string; terms: [string[], string[], string[]] };
 const targets: Record<string, ContextLink> = {
+  soep: { href: "/assortiment/vissoep", terms: [["huisgemaakte vissoep"], ["homemade fish soups"], ["hausgemachten Fischsuppen"]] },
+  viswinkel: { href: "/viswinkel-leiden", terms: [["viswinkel in Leiden"], ["fish shop in Leiden"], ["Fischgeschäft in Leiden"]] },
   haringbroodje: { href: "/assortiment/broodje-haring", terms: [["broodje haring"], ["herring roll"], ["Matjesbrötchen"]] },
   rookzalm: { href: "/assortiment/gerookte-zalm-high-seas", terms: [["gerookte zalm"], ["smoked salmon"], ["Räucherlachs"]] },
   kibbeling: { href: "/assortiment/kibbeling", terms: [["kibbeling"], ["kibbeling"], ["Kibbeling"]] },
@@ -46,7 +48,7 @@ const selections: Record<string, string[]> = {
   "hele-schol-of-scholfilet": ["schol", "scholfilet"],
   "creuse-fine-de-claire-oester-etiket": ["creuse", "fine"],
   "vis-op-rooster-of-in-pakketje": ["zeebaars"],
-  "vis-kiezen-voor-vissoep": ["kabeljauw"],
+  "vis-kiezen-voor-vissoep": ["kabeljauw", "soep", "viswinkel"],
   "kibbeling-voorschoten-vrijdag": ["kibbeling"],
   "vis-avondeten-voorschoten": ["kabeljauw"],
   "kibbeling-vs-lekkerbek-het-verschil": ["kibbeling", "lekkerbek"],

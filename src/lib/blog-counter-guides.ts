@@ -2,10 +2,11 @@ import type { BlogPost } from "./blog";
 export const counterGuides: BlogPost[] = [
   {
     "slug": "welke-vis-voor-gourmet",
+    "bijgewerkt": "2026-12-19",
     "title": "Welke vis past in een gourmetpannetje?",
     "excerpt": "Zalm en kabeljauw zijn een fijne combinatie voor twee pannetjes: de zalm is wat voller, de kabeljauw valt in zachte vlokken uiteen.",
     "datum": "2026-11-09",
-    "datumLabel": "9 november 2026",
+    "datumLabel": "Bijgewerkt 19 december 2026",
     "leestijd": "2 min",
     "categorie": "Visweetjes",
     "fotoUrl": "/images/editorial/gourmet-3-4-studio.webp",
@@ -277,10 +278,11 @@ export const counterGuides: BlogPost[] = [
   },
   {
     "slug": "vis-kiezen-voor-vissoep",
+    "bijgewerkt": "2026-12-19",
     "title": "Welke stukjes vis houden vorm in vissoep?",
     "excerpt": "Neem liever stukken van gelijke dikte dan dunne snippers. Ook een mooie kabeljauwfilet valt uit elkaar als u flink door de pan roert.",
     "datum": "2026-11-09",
-    "datumLabel": "9 november 2026",
+    "datumLabel": "Bijgewerkt 19 december 2026",
     "leestijd": "2 min",
     "categorie": "Visweetjes",
     "fotoUrl": "/images/recepten/romige-vissoep.webp",
@@ -295,7 +297,8 @@ export const counterGuides: BlogPost[] = [
       {
         "kop": "Voor een gevulde maaltijdsoep",
         "alineas": [
-          "Combineer zalm met kabeljauw voor twee structuren in één kom. Vraag aan de toonbank om filets die dik genoeg zijn om in blokjes te snijden. Onze romige vissoep en de soep met rouille geven twee verschillende vertrekpunten."
+          "Combineer zalm met kabeljauw voor twee structuren in één kom. Vraag aan de toonbank om filets die dik genoeg zijn om in blokjes te snijden. Onze romige vissoep en de soep met rouille geven twee verschillende vertrekpunten.",
+          "Liever een pan soep mee naar huis? In onze viswinkel in Leiden kunt u elke week kiezen uit verschillende soorten huisgemaakte vissoep."
         ]
       }
     ],

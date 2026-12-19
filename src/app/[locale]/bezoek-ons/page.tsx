@@ -139,6 +139,7 @@ export default async function BezoekOnsPage({ params }: Props) {
     <PaginaSlot titel={t("rangeTitle")} tekst={t("rangeIntro")} knoppen={[
       { label: t("range"), href: `/${locale}/assortiment` },
       { ...bestelContact(locale), extern: true, soort: "lijn" },
+      { label: locale === "de" ? "Too Good To Go abholen" : locale === "en" ? "Too Good To Go pickup" : "Too Good To Go afhalen", href: `/${locale}/too-good-to-go`, soort: "lijn" },
     ]} />
   </>;
 }

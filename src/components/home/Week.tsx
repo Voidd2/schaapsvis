@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { StaticResponsiveImage } from "@/components/StaticResponsiveImage";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { MapPin } from "lucide-react";
@@ -56,7 +56,11 @@ export function Week({ locale, places, children }: { locale: string; places: Ver
           {rows.map(place => {
             const slot = place.times.find(t => t.day === selected);
             return <article key={place.id} hidden={!slot}>
-              <Image src={"/images/schaaps/" + photos[place.id] + ".webp"} alt="" width={196} height={144} loading="lazy" />
+              <StaticResponsiveImage
+                src={"/images/schaaps/" + photos[place.id] + ".webp"}
+                alt="" width={196} height={144} loading="lazy" fetchPriority="low"
+                sizes="auto, (max-width: 500px) calc(100vw - 72px), (max-width: 660px) calc(92vw - 32px), 178px"
+              />
               <div>
                 <h3>{place.id === "winkel" ? store : place.naam}</h3>
                 <Link prefetch={false} href={`/${locale}/${place.target}`}>{place.adres + ", " + place.plaats}</Link>
