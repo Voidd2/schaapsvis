@@ -23,7 +23,12 @@ for (const locale of ["nl", "en", "de"]) {
   const home = await check("", ["/blog", "/recepten", "/viswinkel-leiden"]);
   const hours = home.match(/<div id="day-places"[\s\S]*?<\/article>\s*<div|<div id="day-places"[\s\S]*?<details/)?.[0];
   assert(hours, "No opening hours");
-  assert.equal((hours.match(/<source type="image\/webp"/g) || []).length, 4, "All four locations have responsive photos");
+  const photos = [...hours.matchAll(/<img\b[^>]+>/g)].map(m => m[0]);
+  assert.equal(photos.length, 4, "Four location photos");
+  assert.doesNotMatch(hours, /<source\b|\bsrcset=/i, "Keep the original photos when enlarging");
+  assert.deepEqual(photos.map(tag => tag.match(/\bsrc="\/images\/schaaps\/([^"]+)\.webp"/)?.[1]).sort(),
+    ["schaaps-viskraam", "schaaps-viskraam", "viskraam-hoogvliet-voorschoten", "winkel-herenstraat"]);
+  assert.equal((hours.match(/aria-haspopup="dialog"/g) || []).length, 4, "Each photo can be enlarged");
   for (const section of ["/blog", "/recepten"]) {
     const paths = urls.filter(url => url.startsWith(prefix + section + "/")).map(url => url.slice(prefix.length));
     assert(paths.length, section);

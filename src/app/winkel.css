@@ -198,15 +198,29 @@ body:has(.site-header) {
 #day-places { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,475px),1fr)); gap: 16px; margin-top: 20px; }
 #day-places:not(:has(article:not([hidden]) ~ article:not([hidden]))) article { grid-column: 1 / -1; }
 #day-places article:not([hidden]) {
-  display: flex; align-items: center; gap: clamp(14px,1.5vw,24px); padding: 16px;
+  display: grid; grid-template-columns: min(45%, 310px) minmax(0, 1fr);
+  align-items: center; gap: 12px clamp(14px,1.5vw,24px); padding: 16px;
   border-radius: 20px; background: white; box-shadow: 0 2px 6px #0f375107;
 }
-#day-places article img { width: 25%; max-width: 178px; aspect-ratio: 1.42; object-fit: cover; border-radius: 13px; }
+.week-photo { position: relative; grid-row: span 2; cursor: zoom-in; border-radius: 13px; }
+.week-photo img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.week-photo svg { position: absolute; right: 8px; bottom: 8px; padding: 7px; color: white; background: #0a2945d9; border-radius: 50%; }
+.week-photo:hover svg { background: var(--navy); }
+.week-viewer { margin: auto; padding: 0; border: 0; border-radius: 14px; width: min(96vw,1600px); max-width: 96vw; max-height: 96dvh; background: #092438; color: white; }
+.week-viewer::backdrop { background: rgb(3 18 32 / 85%); }
+html:has(.week-viewer[open]) { overflow: hidden; }
+.week-tools { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; }
+.week-tools button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 12px; color: white; cursor: pointer; }
+.week-tools button:is(:hover,:focus-visible) { background: #ffffff24; }
+.week-full-photo { overflow: auto; max-height: calc(96dvh - 56px); }
+.week-full-photo img { margin: auto; width: auto; height: auto; max-width: 100%; max-height: calc(96dvh - 56px); }
+.week-full-photo[data-zoom=true] img { max-width: none; max-height: none; }
+#day-places article > div { align-self: end; }
 #day-places h3 { font-size: clamp(21px,1.65vw,26px); margin-bottom: 6px; }
 #day-places article div a { font-size: .98rem; color: var(--navy); font-weight: 550; }
 #day-places article p { margin-top: 7px; color: var(--charcoal); }
 #day-places article > a {
-  margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 12px 14px;
+  align-self: start; justify-self: start; display: flex; align-items: center; gap: 6px; padding: 12px 14px;
   border: 1px solid var(--linen); border-radius: 12px; font-size: .91rem; font-weight: 700; white-space: nowrap;
 }
 #day-places a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -238,9 +252,6 @@ body:has(.site-header) {
   .fish-days mark { position: absolute; top: -11px; left: 3px; }
   .fish-days button { padding: 12px; }
   .fish-days small { font-size: .8rem; }
-  #day-places article:not([hidden]) { flex-wrap: wrap; }
-  #day-places article > a { margin-left: 0; }
-  #day-places article > div { flex: 1 1 190px; }
 }
 @media (max-width: 900px) {
   .fish-hero .fish-width { grid-template-columns: minmax(0,1fr); gap: 28px; }
@@ -274,9 +285,9 @@ body:has(.site-header) {
   .fish-days button:has(mark)::after { content: ""; height: 4px; width: 14px; position: absolute; bottom: 5px; background: var(--lemon); border-radius: 4px; }
   .fish-closed { margin: 10px 0 0; }
   #day-places { margin-top: 14px; gap: 10px; }
-  #day-places article:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
-  #day-places article img { width: 100%; max-width: none; aspect-ratio: 2.5; }
-  #day-places article > a { justify-content: center; }
+  #day-places article:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+  .week-photo { grid-row: auto; }
+  #day-places article > a { justify-self: stretch; justify-content: center; }
   .home-page .home-counter-banner { border-radius: 18px; margin-bottom: 36px; }
   .home-page .home-counter-intro { padding: 24px 20px; }
   .home-products { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 14px; }
