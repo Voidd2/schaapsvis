@@ -7,46 +7,31 @@ export const christmasCopy = {
     "intro": "Voor uw kerstdiner kunnen we bijna alles regelen. Denk aan een visschaal om te delen, oesters voor bij de borrel of een mooi stuk vis voor de oven. Geef uw wensen op tijd door via WhatsApp, samen met de afhaaldatum en het aantal personen. Wij denken graag mee en laten u weten wat het kost.",
     "action": "Geef uw kerstbestelling door",
     "image": "Visschaal van Schaap’s met gerookte vis, zalmrolletjes, gevulde eieren en Nederlandse vlaggetjes",
-    "menu": "Ideeën voor uw kersttafel",
-    "special": "Heeft u al een recept of zoekt u een andere vissoort? Stuur het gerust mee. We kijken graag wat we voor u kunnen meenemen.",
+    "menu": "Voor op de kersttafel",
+    "special": "Liever een andere vis of een schaal naar eigen wens? Vertel ons wat u in gedachten heeft. We denken graag met u mee.",
     "pickup": "Afhalen bij de viswinkel in Leiden",
     "pickupText": "Komt u uit Voorschoten of woont u in Leiden? Alle kerstbestellingen haalt u af in onze viswinkel aan de Herenstraat 48, 2313 AL Leiden. We spreken de afhaaldatum en het tijdstip met u af via WhatsApp.",
     "shop": "Viswinkel Leiden · Herenstraat 48",
     "price": "Wat kost uw kerstbestelling?",
     "priceText": "Bij sommige vissoorten kan de prijs rond kerst wisselen. App ons de gewenste datum, het aantal personen en wat u wilt serveren. U krijgt van ons de actuele prijs voordat u beslist.",
     "message": "Hallo Schaap’s Vishandel,\n\nIk wil graag vis voor kerst afhalen in de winkel aan de Herenstraat 48 in Leiden. Ik ben op zoek naar",
-    "platter": "Een visschaal voor kerst bestellen",
-    "platterText": "Wilt u een koude visschotel bij de borrel of als voorgerecht? Geef door voor hoeveel mensen de schaal is en welke vis u graag lust. Wij adviseren u over de samenstelling en geven vooraf de prijs door.",
-    "platterLink": "Bijgerechten voor een koude visschaal",
-    "scallops": "Coquilles kopen in Leiden",
-    "scallopsText": "Hoeveel coquilles heeft u nodig voor uw kerstdiner? Vertel ons met hoeveel mensen u eet en of de coquilles het voorgerecht zijn of een van de hapjes bij de borrel. Dan adviseren we u over het aantal per persoon.",
-    "scallopsLink": "Bekijk onze coquilles",
-    "ideas": "Meer vis voor het kerstdiner",
     "cards": {
-      "oysters": [
-        "Een doosje oesters",
-        "Een doosje oesters voor bij het aperitief? Geef door voor hoeveel gasten u bestelt. Wij adviseren u over het aantal en laten u weten wat een doosje op uw afhaaldatum kost.",
-        "Oesters met citroen en zeekraal"
+      "platter": [
+        "Een visschaal om te delen",
+        "Zachte gerookte zalm, paling en Hollandse garnalen op één schaal. U kiest de vis, wij maken de schaal op voor uw gezelschap.",
+        "Visschaal met gerookte zalm, paling, haring, makreel en Hollandse garnalen"
       ],
-      "caviar": [
-        "Kaviaar",
-        "Een klein lepeltje kaviaar op een blini maakt een feestelijk hapje. Vertel ons met hoeveel mensen u bent, dan bespreken we de hoeveelheid en de actuele prijs.",
-        "Een schaaltje zwarte kaviaar met een lepel"
+      "gourmet": [
+        "Samen gourmetten",
+        "Malse zalm, stevige tonijn, witvis en garnalen in kleine porties. Zo kiest iedereen aan tafel zijn favoriete stukje vis van de gourmetschaal.",
+        "Stukjes zalm, tonijn en witvis met gepelde garnalen voor de gourmet"
       ],
-      "tuna": [
-        "Tonijn met sesam",
-        "Geef een tonijnsteak een korstje van sesam. In plakken gesneden kunt u hem mooi verdelen over de borden.",
-        "In plakken gesneden tonijnsteak met sesam",
-        "Zo bereidt u tonijn met sesam"
-      ],
-      "cod": [
-        "Kabeljauw met botersaus",
-        "Liever een mild hoofdgerecht? Serveer kabeljauwfilet met warme botersaus. Wij adviseren u graag over porties voor uw gezelschap.",
-        "Kabeljauw in een pan met botersaus en kruiden",
-        "Bekijk het kabeljauwrecept"
+      "scallops": [
+        "Coquilles als voorgerecht",
+        "Met hun fijne, lichtzoete smaak en zachte structuur zijn coquilles een feestelijk begin van het diner.",
+        "Coquilles naast een open sint-jakobsschelp en zeekraal"
       ]
-    },
-    "scallopAlt": "Coquilles voor de zwarte verpakking met het opschrift Premium Quality Scallops"
+    }
   },
   "en": {
     "name": "Christmas orders",
@@ -56,46 +41,31 @@ export const christmasCopy = {
     "intro": "We can arrange almost anything for your Christmas fish dinner, from a seafood platter to share or oysters with drinks to a whole piece of fish for the oven. Send us your wish list on WhatsApp well ahead of time, along with your collection date and guest count. We’ll help you choose and let you know the price.",
     "action": "Place your Christmas order",
     "image": "Schaap’s seafood platter with smoked fish, salmon rolls, filled eggs and Dutch flags",
-    "menu": "Ideas for your Christmas table",
-    "special": "Already have a recipe or a different fish in mind? Send us the details and we’ll check what we can bring in for you.",
+    "menu": "For your Christmas table",
+    "special": "Have a different fish or a special platter in mind? Tell us what you’d like and we’ll help you put it together.",
     "pickup": "Collect at our fish shop in Leiden",
     "pickupText": "Collect your Christmas order at Herenstraat 48, 2313 AL Leiden. If you know us from our Friday stall by Hoogvliet in Voorschoten, Christmas collection is at the Leiden shop too. We’ll agree on a date and time with you on WhatsApp.",
     "shop": "Leiden fish shop · Herenstraat 48",
     "price": "How much will your Christmas order cost?",
     "priceText": "Prices for some fish can vary around Christmas. Message us with your date, the number of guests and what you’d like to serve. We’ll give you the current price before you decide.",
     "message": "Hello Schaap’s Vishandel,\n\nI’d like to pick up some fish for Christmas at your shop at Herenstraat 48 in Leiden. I’m looking for",
-    "platter": "A seafood platter for the Christmas table",
-    "platterText": "Will you serve the platter with drinks or as a starter? Tell us your preferences in your WhatsApp message. We’ll help you choose the fish and quantities for your platter.",
-    "platterLink": "Sides for a cold seafood platter",
-    "scallops": "Pan-seared scallops",
-    "scallopsText": "Sear the scallops briefly in a hot pan for a golden crust. Serve them on cauliflower purée with a spoonful of butter from the pan. Tell us how many courses you have planned and we’ll suggest how many scallops you’ll need.",
-    "scallopsLink": "Explore our scallops",
-    "ideas": "More fish for Christmas dinner",
     "cards": {
-      "oysters": [
-        "A box of oysters",
-        "Serving oysters with drinks? Tell us how many guests you’re expecting. We’ll suggest a quantity and quote the price for a box on your collection date.",
-        "Oysters with lemon and samphire"
+      "platter": [
+        "A platter to share",
+        "Silky smoked salmon, smoked eel and sweet Dutch brown shrimp. Choose your favourite fish and we’ll arrange a platter to suit your party.",
+        "Seafood platter with smoked salmon, eel, herring, mackerel and Dutch brown shrimp"
       ],
-      "caviar": [
-        "Caviar",
-        "A small spoonful of caviar on a blini makes a festive canapé. Tell us how many people are coming and we’ll help with quantities and the current price.",
-        "A small bowl of black caviar with a spoon"
+      "gourmet": [
+        "For the tabletop grill",
+        "Tender salmon, firm tuna, white fish and prawns, all in bite-sized pieces. Everyone can pick their favourites from the platter.",
+        "Salmon, tuna, white fish and peeled prawns for a tabletop grill"
       ],
-      "tuna": [
-        "Sesame tuna steak",
-        "Coat a tuna steak in sesame seeds. Slice it before serving so it’s easy to share between plates.",
-        "Sliced sesame tuna steak",
-        "Cook sesame tuna"
-      ],
-      "cod": [
-        "Cod with butter sauce",
-        "For a mild main course, pair cod fillet with warm butter sauce. Ask us how much to buy for your guests.",
-        "Cod in a pan with herb butter sauce",
-        "See the cod recipe"
+      "scallops": [
+        "Scallops to start",
+        "Delicately sweet and tender, scallops make a lovely light first course for Christmas dinner.",
+        "Scallops beside an open shell and a sprig of samphire"
       ]
-    },
-    "scallopAlt": "Shelled scallops in front of their black Premium Quality Scallops tub"
+    }
   },
   "de": {
     "name": "Weihnachtsbestellungen",
@@ -105,45 +75,30 @@ export const christmasCopy = {
     "intro": "Für Ihr Weihnachtsessen mit Fisch können wir fast alles besorgen. Wie wäre es mit einer Fischplatte zum Teilen, Austern zum Aperitif oder einem schönen Stück Fisch für den Ofen? Schreiben Sie uns rechtzeitig per WhatsApp, was Sie sich wünschen, wann Sie Ihre Bestellung abholen möchten und für wie viele Personen Sie planen. Wir beraten Sie gern und nennen Ihnen den Preis.",
     "action": "Weihnachtsbestellung aufgeben",
     "image": "Fischplatte von Schaap’s mit Räucherfisch, Lachsröllchen, gefüllten Eiern und niederländischen Fähnchen",
-    "menu": "Ideen für Ihr Weihnachtsessen",
-    "special": "Haben Sie schon ein Rezept oder suchen Sie eine andere Fischart? Schicken Sie uns Ihre Wünsche. Wir schauen, was wir für Sie besorgen können.",
+    "menu": "Für Ihre Weihnachtstafel",
+    "special": "Sie wünschen sich eine andere Fischsorte oder eine ganz eigene Zusammenstellung? Erzählen Sie uns von Ihren Plänen. Wir beraten Sie gern.",
     "pickup": "Abholung im Fischgeschäft in Leiden",
     "pickupText": "Sie holen Ihre Weihnachtsbestellung an der Herenstraat 48, 2313 AL Leiden ab. Kennen Sie uns vom Freitagsstand bei Hoogvliet in Voorschoten? Auch Ihre Weihnachtsbestellung liegt im Leidener Geschäft bereit. Tag und Uhrzeit der Abholung vereinbaren wir per WhatsApp.",
     "shop": "Fischgeschäft in Leiden · Herenstraat 48",
     "price": "Was kostet Ihre Weihnachtsbestellung?",
     "priceText": "Bei manchen Fischarten können die Preise rund um Weihnachten schwanken. Schreiben Sie uns, an welchem Tag und für wie viele Personen Sie kochen und was Sie servieren möchten. Sie erfahren den aktuellen Preis, bevor Sie sich entscheiden.",
     "message": "Hallo Schaap’s Vishandel,\n\nich möchte für Weihnachten Fisch in Ihrem Geschäft in der Herenstraat 48 in Leiden abholen. Ich suche",
-    "platter": "Eine Fischplatte für die Festtafel",
-    "platterText": "Reichen Sie die Platte zum Aperitif oder als Vorspeise? Teilen Sie uns Ihre Wünsche per WhatsApp mit. Wir helfen Ihnen gern bei der Auswahl der Fische und der passenden Menge.",
-    "platterLink": "Beilagen zur kalten Fischplatte",
-    "scallops": "Jakobsmuscheln aus der Pfanne",
-    "scallopsText": "Braten Sie die Jakobsmuscheln in einer heißen Pfanne kurz an, bis sie eine goldbraune Kruste haben. Servieren Sie sie auf Blumenkohlpüree mit etwas Butter aus der Pfanne. Wenn wir die Zahl der Gäste und der Gänge kennen, können wir Ihnen die passende Menge empfehlen.",
-    "scallopsLink": "Unsere Jakobsmuscheln ansehen",
-    "ideas": "Weitere Fischgerichte für Weihnachten",
     "cards": {
-      "oysters": [
-        "Eine Schachtel Austern",
-        "Möchten Sie zum Aperitif Austern servieren? Nennen Sie uns die Gästezahl. Wir empfehlen Ihnen die passende Menge und nennen Ihnen den Preis für eine Schachtel an Ihrem Abholtag.",
-        "Austern mit Zitrone und Queller"
+      "platter": [
+        "Eine Fischplatte zum Teilen",
+        "Zarter Räucherlachs, Räucheraal und Nordseegarnelen auf einer Platte. Sie wählen den Fisch aus, wir richten ihn für Ihre Gäste an.",
+        "Fischplatte mit Räucherlachs, Aal, Hering, Makrele und Nordseegarnelen"
       ],
-      "caviar": [
-        "Kaviar",
-        "Ein kleiner Löffel Kaviar auf einem Blini passt gut zum Aperitif. Nennen Sie uns die Zahl Ihrer Gäste. Wir beraten Sie zur Menge und teilen Ihnen den aktuellen Preis mit.",
-        "Schale mit schwarzem Kaviar und einem Löffel"
+      "gourmet": [
+        "Rund um den Tischgrill",
+        "Zarter Lachs, fester Thunfisch, weißer Fisch und Garnelen in mundgerechten Stücken. So findet jeder am Tisch seinen Lieblingsfisch.",
+        "Lachs, Thunfisch, weißer Fisch und geschälte Garnelen für den Tischgrill"
       ],
-      "tuna": [
-        "Thunfisch mit Sesamkruste",
-        "Wenden Sie ein Thunfischsteak in Sesam. In Scheiben geschnitten lässt es sich am Tisch gut aufteilen.",
-        "Aufgeschnittenes Thunfischsteak mit Sesam",
-        "Thunfisch mit Sesam zubereiten"
-      ],
-      "cod": [
-        "Kabeljau mit Buttersauce",
-        "Für einen milden Hauptgang servieren Sie Kabeljaufilet mit warmer Buttersauce. Wir beraten Sie gern zur Menge für Ihre Gäste.",
-        "Kabeljau in einer Pfanne mit Kräuterbuttersauce",
-        "Zum Kabeljaurezept"
+      "scallops": [
+        "Jakobsmuscheln als Vorspeise",
+        "Mit ihrem zarten Fleisch und der feinen Süße sind Jakobsmuscheln ein festlicher Auftakt zum Weihnachtsessen.",
+        "Jakobsmuschelfleisch neben einer offenen Schale und Queller"
       ]
-    },
-    "scallopAlt": "Ausgelöste Jakobsmuscheln vor ihrer schwarzen Verpackung mit der Aufschrift Premium Quality Scallops"
+    }
   }
 };

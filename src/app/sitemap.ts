@@ -1,4 +1,5 @@
 import { CONTENT_DATES } from "@/lib/content-dates";
+import { christmasHero, christmasPhotos } from "@/lib/christmas-photos";
 import { seasonalCatalogOpen, seasonalPathPaused } from "@/lib/seasonal-availability";
 import { headers } from "next/headers";
 import { isWorkerPreview } from "@/lib/preview-host";
@@ -35,7 +36,7 @@ const basis = BEDRIJF.domein;
 const locatieBeelden: Record<string, string[]> = {
   "": [BEELD.winkelGevel.bestand, BEELD.kraamToonbank.bestand],
   "/bezoek-ons": [BEELD.winkelGevel.bestand, BEELD.hoogvlietVoorschoten.bestand],
-  "/kerstbestellingen": ["/images/kerst/visschaal-schaaps-leiden.webp", "/images/kerst/coquilles.webp", "/images/kerst/oesters.webp", "/images/kerst/kaviaar.webp"],
+  "/kerstbestellingen": [christmasHero, ...christmasPhotos.map(({ photo }) => photo)],
   "/viswinkel-leiden": [BEELD.winkelToonbank.bestand],
   "/marktkraam-leiden": [BEELD.historieNu.bestand, BEELD.vitrineMarktkraam.bestand, BEELD.marktVoorschoten.bestand],
   "/viswinkel-voorschoten": [

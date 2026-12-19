@@ -7,15 +7,9 @@ import { siteLanguage } from "@/lib/language";
 import { kruimelSchema, paginaMetadata } from "@/lib/seo";
 import { christmasCopy } from "./copy";
 import styles from "./page.module.css";
+import { christmasHero as image, christmasPhotos } from "@/lib/christmas-photos";
 
 const pad = "/kerstbestellingen";
-const image = "/images/kerst/visschaal-schaaps-leiden.webp";
-const dishes = [
-  { key: "oysters", photo: "/images/kerst/oesters.webp", width: 780, height: 780, recipe: null },
-  { key: "caviar", photo: "/images/kerst/kaviaar.webp", width: 350, height: 350, recipe: null },
-  { key: "tuna", photo: "/images/recepten/tonijnsteak-grillen-sesam.webp", width: 1400, height: 1050, recipe: "tonijnsteak-grillen-sesam" },
-  { key: "cod", photo: "/images/recepten/gebakken-kabeljauw-botersaus-v2.webp", width: 1400, height: 1050, recipe: "gebakken-kabeljauw-botersaus" },
-] as const;
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
@@ -39,39 +33,29 @@ export default async function ChristmasOrders({ params }: Props) {
           <a className={styles.chat} href={orderLink}><MessageCircle size={20} aria-hidden="true" />{c.action}</a>
         </div>
         <div>
-          <StaticResponsiveImage src={image} alt={c.image} width={1200} height={800} sizes="(max-width: 760px) 100vw, (max-width: 1280px) 52vw, 640px" loading="eager" fetchPriority="high" className={styles.photo} />
+          <StaticResponsiveImage src={image} alt={c.image} width={1440} height={960} sizes="(max-width: 760px) 100vw, (max-width: 1280px) 52vw, 640px" loading="eager" fetchPriority="high" className={styles.photo} />
         </div>
       </div>
     </header>
     <div className={styles.body}>
       <section>
         <h2>{c.menu}</h2>
-        <div className={styles.feature}>
-          <div className={styles.grid}>
-            {[
-              { heading: c.platter, text: c.platterText, path: "blog/bijgerechten-bij-een-koude-visschaal", label: c.platterLink },
-              { heading: c.scallops, text: c.scallopsText, path: "assortiment/coquilles", label: c.scallopsLink },
-            ].map(({ heading, text, path, label }) => (
-              <div key={path}>
-                <h3>{heading}</h3>
-                <p>{text}</p>
-                <Link href={`/${locale}/${path}`}>{label}</Link>
-              </div>
-            ))}
-          </div>
-          <StaticResponsiveImage src="/images/kerst/coquilles.webp" alt={c.scallopAlt} width={650} height={650} sizes="(max-width: 760px) 80vw, 260px" className={styles.scallops} />
-        </div>
-      </section>
-      <section>
-        <h2>{c.ideas}</h2>
-        <div className={styles.recipes}>
-          {dishes.map(({key, photo, width, height, recipe}) => {
-            const [heading, text, alt, label] = c.cards[key];
-            return <div key={key}>
-              <StaticResponsiveImage src={photo} alt={alt} width={width} height={height} sizes="(max-width: 760px) 90vw, (max-width: 1050px) 45vw, 310px" className={styles.dish} />
-              <h3>{heading}</h3><p>{text}</p>
-              {recipe && <Link href={`/${locale}/recepten/${recipe}`}>{label}</Link>}
-            </div>;
+        <div className={styles.gallery}>
+          {christmasPhotos.map(({ key, photo, width, height }) => {
+            const [heading, text, alt] = c.cards[key];
+            return (
+              <figure key={key}>
+                <StaticResponsiveImage
+                  src={photo} alt={alt} width={width} height={height}
+                  sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1264px) 31vw, 384px"
+                  className={styles.dish}
+                />
+                <figcaption>
+                  <h3>{heading}</h3>
+                  <p>{text}</p>
+                </figcaption>
+              </figure>
+            );
           })}
         </div>
         <p className={styles.special}>{c.special}</p>

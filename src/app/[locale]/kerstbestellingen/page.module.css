@@ -12,25 +12,21 @@
 .page .chat:hover { background: #123a9f; }
 .body { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
 .body h2 { font-size: clamp(1.75rem, 3.2vw, 2.8rem); line-height: 1.16; margin-bottom: 1.35rem; }
-.grid, .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); }
-.grid > div { border-top: 1px solid #bbcec5; padding-top: 1.2rem; }
-.feature { display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; }
-.feature .grid { flex: 1; gap: 2rem; }
-.scallops { width: min(22%, 16rem); height: auto; border-radius: 20px; }
-.recipes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
-@media (max-width: 1050px) { .recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.dish { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; margin-bottom: 1rem; }
-.body h3 { font-size: 1.45rem; line-height: 1.25; margin-bottom: .65rem; }
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4.5rem); }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+.gallery figure { margin: 0; min-width: 0; }
+.gallery figcaption { margin-top: 1.15rem; text-wrap: pretty; }
+.dish { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; }
+.body h3 { font-size: 1.45rem; line-height: 1.25; margin-bottom: .65rem; text-wrap: balance; overflow-wrap: anywhere; }
 .body a { display: inline-block; font-weight: 650; color: #175541; text-decoration: underline; text-underline-offset: .2em; margin-top: .65rem; }
-.special { margin-block: 1.5rem 2rem; max-width: 57rem; }
+.special { margin-block: 2rem; padding-top: 1.5rem; border-top: 1px solid #bbcec5; text-wrap: pretty; }
 .details { padding: clamp(1.25rem, 3vw, 2.75rem); background: #edf4ee; border-radius: 20px; }
 .details h2 { font-size: clamp(1.55rem, 2.4vw, 2.1rem); }
 @media (max-width: 760px) {
   .heroGrid, .body { width: calc(100% - 2.5rem); }
-  .heroGrid, .grid, .details { grid-template-columns: 1fr; gap: 1.5rem; }
-  .feature { flex-direction: column; align-items: start; gap: .75rem; }
-  .scallops { width: min(80%, 16rem); align-self: center; }
-  .recipes { grid-template-columns: 1fr; }
+  .heroGrid, .details { grid-template-columns: 1fr; gap: 1.5rem; }
+  .gallery { grid-template-columns: 1fr; gap: 2rem; }
+  .gallery figcaption { margin-top: .9rem; }
   .heroGrid > div { min-width: 0; }
   .hero h1 { overflow-wrap: anywhere; }
 }
