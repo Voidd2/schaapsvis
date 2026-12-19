@@ -50,6 +50,27 @@ function altijdToegestaan(pathname: string): boolean {
 
 import { isWorkerPreview } from "./lib/preview-host";
 
+// Only this design-review alias serves the public storefront without a password.
+// Keep opSlot set so crawler restrictions and private routes stay in effect.
+const reviewHost = "winkelkijk-1912-schaapsvis.schaapsvis.workers.dev";
+const reviewSections = new Set([
+  "aanbiedingen", "assortiment", "barbecue-gourmet", "beeldverantwoording",
+  "bestellen", "bezoek-ons", "bezorgen", "blog", "contact", "feestdagen",
+  "frischer-fisch-leiden", "gourmetschotel", "kerstbestellingen", "marktkraam-leiden",
+  "nieuwsbrief", "ons-verhaal", "privacyverklaring", "recepten", "relatiegeschenken",
+  "studentenkorting", "too-good-to-go", "varlaks", "viskalender", "visschalen",
+  "viswinkel-leiden", "viswinkel-voorschoten",
+]);
+
+function isStorefrontReview(request: NextRequest) {
+  if (request.nextUrl.hostname !== reviewHost || request.headers.get("host") !== reviewHost ||
+      siteOpSlot() || !["GET", "HEAD"].includes(request.method)) return false;
+  const { pathname } = request.nextUrl;
+  if (pathname === "/" || pathname.startsWith("/images/") || pathname === "/og-image.png") return true;
+  const storefront = /^\/(?:nl|de|en)(?:\/([^/]+)(?:\/.*)?)?\/?$/.exec(pathname);
+  return !!storefront && (!storefront[1] || reviewSections.has(storefront[1]));
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -64,7 +85,7 @@ export function proxy(request: NextRequest) {
   const platform = process.env.VERCEL === "1" ? "vercel" : "cloudflare";
   const heeftIpToegang = heeftToegestaanIp(ipVanVertrouwdeProxy(request.headers, platform));
 
-  if (opSlot && !heeftToegang && !heeftIpToegang && !altijdToegestaan(pathname)) {
+  if (opSlot && !heeftToegang && !heeftIpToegang && !altijdToegestaan(pathname) && !isStorefrontReview(request)) {
     // API-verzoeken krijgen geen inlogscherm maar een duidelijk antwoord. Een
     // bestelling die "gelukt" lijkt terwijl de site op slot staat is erger dan
     // een foutmelding.
