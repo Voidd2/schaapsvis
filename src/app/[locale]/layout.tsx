@@ -8,6 +8,7 @@ import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Chrome } from "@/components/layout/Chrome";
+import { christmasWeek } from "@/lib/openingHours";
 import { cookies } from "next/headers";
 import { ACCESS_COOKIE, heeftGeldigeSiteToegang, siteOpSlot } from "@/lib/siteAccess";
 import { BEDRIJF } from "@/lib/bedrijf";
@@ -103,7 +104,8 @@ export default async function LocaleLayout({
           <a href="#inhoud" className="sv-skip">
             {locale === "en" ? "Skip to content" : locale === "de" ? "Zum Inhalt springen" : "Naar de inhoud"}
           </a>
-          <Chrome header={<Header />} footer={<Footer />} offerLocale={isPreview ? undefined : locale}>
+          <Chrome header={<Header />} footer={<Footer />} offerLocale={isPreview ? undefined : locale}
+            initialChristmasWeek={christmasWeek(new Date())}>
             {isPreview && <OwnerMediaGuide />}
             {children}
           </Chrome>

@@ -66,58 +66,70 @@ export type LocationStatus = {
   dag?: number;
 };
 
-const amsterdamClock = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Europe/Amsterdam", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+// Eenmalige sluitingsdagen voor de winkel en alle marktkramen.
+export const closedDates = ["2026-12-25", "2026-12-26"] as const;
+export function isClosedDate(iso: string): boolean {
+  return closedDates.some(date => date === iso);
+}
+
+// Show the one-off exception during Christmas week, including Saturday itself.
+export function christmasWeek(now: Date): boolean {
+  const date = amsterdamDate(now);
+  return date >= "2026-12-20" && date <= closedDates[1];
+}
+
+const timeZone = "Europe/Amsterdam";
+const calendar = new Intl.DateTimeFormat("sv-SE", { timeZone });
+const clock = new Intl.DateTimeFormat("en-GB", {
+  timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
 
+export function amsterdamDate(now: Date): string {
+  return calendar.format(now);
+}
+
+// Zowel de openmelding als de planner rekenen met dezelfde lokale kalenderdagen.
+function* upcomingDays(now: Date) {
+  const time = clock.format(now);
+  const start = new Date(amsterdamDate(now) + "T12:00:00Z");
+  // Een overgeslagen vrijdag kan de eerstvolgende kraam een volle week opschuiven.
+  for (let offset = 0; offset <= 7 * (1 + closedDates.length); offset++) {
+    const date = new Date(start);
+    date.setUTCDate(start.getUTCDate() + offset);
+    if (isClosedDate(date.toISOString().slice(0, 10))) continue;
+    const day = date.getUTCDay();
+    const slotFor = (location: Location) => openingHours[location].find(slot =>
+      slot.days.includes(day) && (offset > 0 || time < slot.close)
+    );
+    yield { date, day, offset, time, slotFor };
+  }
+}
+
 export function getLocationStatus(location: Location, nu = new Date()): LocationStatus {
-  const parts = amsterdamClock.formatToParts(nu);
-  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find(item => item.type === type)!.value;
-  const dagVanDeWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(part("weekday"));
-  const klok = `${part("hour")}:${part("minute")}`;
-
-  const vandaag = openingHours[location].find((h) => h.days.includes(dagVanDeWeek));
-
-  if (vandaag && klok >= vandaag.open && klok < vandaag.close) {
-    return { isOpen: true, soort: "openTot", tijd: vandaag.close };
-  }
-
-  // Vandaag nog open, maar de deur gaat later pas van het slot.
-  if (vandaag && klok < vandaag.open) {
-    return { isOpen: false, soort: "vandaagVanaf", tijd: vandaag.open };
-  }
-
-  for (let i = 1; i <= 7; i++) {
-    const volgendeDag = (dagVanDeWeek + i) % 7;
-    const slot = openingHours[location].find((h) => h.days.includes(volgendeDag));
-    if (slot) {
-      return i === 1
-        ? { isOpen: false, soort: "morgenVanaf", tijd: slot.open }
-        : { isOpen: false, soort: "dagVanaf", tijd: slot.open, dag: volgendeDag };
+  for (const { day, offset, time, slotFor } of upcomingDays(nu)) {
+    const slot = slotFor(location);
+    if (!slot) continue;
+    if (offset === 0) {
+      return time >= slot.open
+        ? { isOpen: true, soort: "openTot", tijd: slot.close }
+        : { isOpen: false, soort: "vandaagVanaf", tijd: slot.open };
     }
+    return offset === 1
+      ? { isOpen: false, soort: "morgenVanaf", tijd: slot.open }
+      : { isOpen: false, soort: "dagVanaf", tijd: slot.open, dag: day };
   }
-
   return { isOpen: false, soort: "onbekend" };
 }
 
-// Upcoming ordinary opening day; use the Amsterdam calendar, also around DST.
 export function scheduledCounters(now: Date) {
-  const parts = amsterdamClock.formatToParts(now);
-  const part = (key: Intl.DateTimeFormatPartTypes) => parts.find(p=>p.type===key)!.value;
-  const weekday=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(part("weekday"));
-  const time=part("hour")+":"+part("minute");
-  for(let offset=0;offset<8;offset++){
-    const day=(weekday+offset)%7, hours:Record<string,string>={};
-    for(const id of ["winkel","markt","voorschoten"] as const){
-      const slot=openingHours[id].find(s=>s.days.includes(day));
-      if(slot && (offset>0 || time<slot.close)) hours[id==="markt" && day===3?"markt-woensdag":id]=slot.open+"–"+slot.close;
+  for (const { date, day, offset, slotFor } of upcomingDays(now)) {
+    const hours: Record<string, string> = {};
+    for (const id of ["winkel", "markt", "voorschoten"] as const) {
+      const slot = slotFor(id);
+      if (slot) hours[id === "markt" && day === 3 ? "markt-woensdag" : id] = slot.open + "–" + slot.close;
     }
-    if(Object.keys(hours).length) {
-      // Noon UTC stays on the intended Amsterdam calendar date across clock changes.
-      const iso=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Amsterdam"}).format(now);
-      const date=new Date(iso+"T12:00:00Z");date.setUTCDate(date.getUTCDate()+offset);
-      return {ids:Object.keys(hours),hours,date,today:offset===0};
-    }
+    const ids = Object.keys(hours);
+    if (ids.length) return { ids, hours, date, today: offset === 0 };
   }
   throw new Error("Opening hours contain no trading day");
 }

@@ -420,4 +420,7 @@ assert.equal(dates.validPickupDate("2026-11-03",new Date("2026-11-03T23:30:00Z")
 assert.equal(dates.validPickupDate("2026-11-04",new Date("2026-11-03T23:30:00Z")),true);
 assert.equal(dates.calendarDate("2027-02-29"),false); assert.equal(dates.calendarDate("2028-02-29"),true);
 assert.equal(dates.validPickupDate(""),true);
+for (const day of ["24","25","26","29"]) {
+  assert.equal(dates.validPickupDate("2026-12-"+day, new Date("2026-12-20T12:00:00Z")), day==="24"||day==="29");
+}
 console.log("Legacy cart migration/reload/removal/session isolation and Amsterdam pickup-date boundaries passed.");

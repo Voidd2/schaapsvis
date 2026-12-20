@@ -9,6 +9,7 @@ import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { ADRES_REGEL, BEDRIJF } from "@/lib/bedrijf";
 import { BEELD } from "@/lib/beeld";
 import { ShopHours } from "@/components/shared/ShopHours";
+import { ChristmasNotice } from "@/components/shared/ChristmasHours";
 import { SectionBoundary } from "./Chrome";
 import { FooterPanel } from "./FooterPanel";
 import styles from "./footer.module.css";
@@ -82,6 +83,7 @@ export function Footer() {
         </address>
 
         <FooterPanel className={styles.panel} title={t("kopTijden")}>
+          <ChristmasNotice variant="short" />
           <dl className={styles.hours}>
             <div><dt><Link prefetch={false} href={p("/viswinkel-leiden")}>{t("winkel")}</Link></dt><dd><ShopHours locale={locale} /></dd></div>
             {[
