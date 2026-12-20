@@ -15,7 +15,7 @@
 .address { width: fit-content; min-height: 44px; gap: 4px; text-decoration: underline; text-underline-offset: 3px; }
 .address svg, .phone svg { flex: none; }
 .contactActions { flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.phone, .contactActions :global(.sv-whatsapp) {
+.phone {
   min-height: 44px;
   gap: 8px;
   padding: 6px 14px;
@@ -75,19 +75,6 @@
   outline-offset: 2px;
 }
 @media (max-width: 767px) {
-  .contactActions :global(.sv-whatsapp) {
-    position: static;
-    width: auto;
-    height: auto;
-    margin: 0;
-    border: 1px solid #80a6b4;
-    background: transparent;
-    color: white;
-    box-shadow: none;
-    transform: none;
-    z-index: auto;
-  }
-  .contactActions :global(.sv-whatsapp) svg { width: 18px; height: 18px; }
   .bottom small span { display: none; }
 }
 @media (min-width: 768px) {
@@ -95,7 +82,6 @@
   .contact { padding: 0; }
   .identity { flex-wrap: wrap; }
   .identity img { width: 60px; height: 60px; }
-  .contactActions :global(.sv-whatsapp) { padding: 0; border-radius: 50%; }
   .directory, .bottom { grid-column: 1 / -1; }
   .grid > .panel { border-top: none; }
   .panel > summary { font: 700 1.18rem/1.3 var(--font-display); }

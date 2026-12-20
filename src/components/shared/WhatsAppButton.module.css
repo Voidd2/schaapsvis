@@ -1,0 +1,36 @@
+.shortcut {
+  --chat-inset: 24px;
+  position: fixed;
+  right: calc(var(--chat-inset) + env(safe-area-inset-right));
+  bottom: calc(var(--chat-bottom, var(--chat-inset)) + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #087d49;
+  box-shadow: 0 3px 14px #04253838;
+  touch-action: manipulation;
+}
+.shortcut:hover { background: #06683d; }
+.shortcut:focus-visible { outline: 3px solid #092f4c; outline-offset: 3px; }
+
+@media (min-width: 768px) and (pointer: fine) {
+  .mobileOnly { display: none; }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  .shortcut { --chat-inset: 16px; }
+}
+/* Leave room for the basket or the VÅRLAKS locations shortcut, when visible. */
+:global(body:has(.catalog-cart-trigger)) .shortcut { --chat-bottom: 100px; }
+@media (max-width: 760px) {
+  :global(body:has(#varlaks > a[href="#locaties"])) .shortcut { --chat-bottom: 84px; }
+}
+:global(body:has(.cookie-choice-banner, #mobile-navigation, dialog[open], [role="dialog"], input:focus, textarea:focus, select:focus)) .shortcut {
+  display: none;
+}
+@media print {
+  .shortcut { display: none; }
+}

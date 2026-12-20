@@ -2,7 +2,6 @@ import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { StaticResponsiveImage } from "@/components/StaticResponsiveImage";
 import { Schema } from "@/components/Schema";
-import { ChristmasNotice } from "@/components/shared/ChristmasHours";
 import { BEDRIJF, whatsappLink } from "@/lib/bedrijf";
 import { siteLanguage } from "@/lib/language";
 import { kruimelSchema, paginaMetadata } from "@/lib/seo";
@@ -48,7 +47,7 @@ export default async function ChristmasOrders({ params }: Props) {
               <figure key={key}>
                 <StaticResponsiveImage
                   src={photo} alt={alt} width={width} height={height}
-                  sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1264px) 31vw, 384px"
+                  sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1264px) calc(50vw - 40px), 592px"
                   className={styles.dish}
                 />
                 <figcaption>
@@ -63,7 +62,7 @@ export default async function ChristmasOrders({ params }: Props) {
       </section>
       <div className={styles.details}>
         <section><h2>{c.price}</h2><p>{c.priceText}</p></section>
-        <section><h2>{c.pickup}</h2><ChristmasNotice variant="pickup" /><p>{c.pickupText}</p><Link href={`/${locale}/viswinkel-leiden`}>{c.shop}</Link></section>
+        <section><h2>{c.pickup}</h2><p>{c.pickupText}</p><Link href={`/${locale}/viswinkel-leiden`}>{c.shop}</Link></section>
       </div>
     </div>
   </article>;

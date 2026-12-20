@@ -7,7 +7,6 @@ import { MapPin, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { openingRows, scheduledCounters } from "@/lib/openingHours";
 import type { Verkooppunt } from "@/lib/bedrijf";
 import { siteLanguage } from "@/lib/language";
-import { ChristmasNotice, useChristmasWeek } from "@/components/shared/ChristmasHours";
 
 const labels = {
   nl: ["Openingstijden", "Kies een dag", "Zondag en maandag gesloten", "Route plannen", "Alle locaties", "Vandaag", "Winkel", "Markt", "Winkel in Leiden"],
@@ -18,11 +17,6 @@ const photoLabels = {
   nl: ["Vergroot foto", "Ware grootte", "Passend maken", "Sluiten"],
   en: ["Enlarge photo", "Actual size", "Fit to screen", "Close"],
   de: ["Foto vergrößern", "Originalgröße", "An Bildschirm anpassen", "Schließen"],
-};
-const holidayLabels = {
-  nl: ["Gesloten", "25 dec", "26 dec"],
-  en: ["Closed", "25 Dec", "26 Dec"],
-  de: ["Geschlossen", "25. Dez.", "26. Dez."],
 };
 const marketPhoto = { src: "/images/schaaps/schaaps-viskraam.webp", width: 1600, height: 900 };
 const photos = {
@@ -46,9 +40,6 @@ export function Week({ locale, places, children }: { locale: string; places: Ver
   const [selection, select] = useState<number>();
   const selected = selection ?? Math.abs(current);
   const days = openingRows("winkel", locale);
-  const christmas = useChristmasWeek();
-  const [unavailable, friday, saturday] = holidayLabels[siteLanguage(locale)];
-  const holiday = (day: number) => christmas && (day === 5 || day === 6);
   const [enlarge, original, fit, close] = photoLabels[siteLanguage(locale)];
   const viewer = useRef<HTMLDialogElement>(null);
   const [photo, setPhoto] = useState<{ id: Verkooppunt["id"]; name: string }>();
@@ -67,21 +58,18 @@ export function Week({ locale, places, children }: { locale: string; places: Ver
         <div>
           <div className="fish-days" role="group" aria-label={choose}>
             {days.map(({day, label}) => <button key={day} type="button" aria-pressed={day === selected}
-              className={holiday(day) ? "fish-day-closed" : undefined}
               aria-controls="day-places" onClick={() => select(day)}>
               <b aria-hidden="true">{label.slice(0,2).toLowerCase()}</b>
-              <span>{label}{holiday(day) && (day === 5 ? " " + friday : " " + saturday)}{day === current && <mark>{today}</mark>}</span>
-              <small>{holiday(day) ? unavailable : rows.filter(place => place.times.some(t => t.day === day))
+              <span>{label}{day === current && <mark>{today}</mark>}</span>
+              <small>{rows.filter(place => place.times.some(t => t.day === day))
                 .map(place => place.id === "winkel" ? shop : place.id === "voorschoten" ? "Voorschoten" : market).join(" + ")}</small>
             </button>)}
           </div>
           <p className="fish-closed">{closed}</p>
-          {christmas && !holiday(selected) && <ChristmasNotice variant="short" />}
         </div>
         <div id="day-places" aria-live="polite">
-          {holiday(selected) && <ChristmasNotice variant="short" />}
           {rows.map(place => {
-            const slot = !holiday(selected) && place.times.find(t => t.day === selected);
+            const slot = place.times.find(t => t.day === selected);
             const name = place.id === "winkel" ? store : place.naam;
             return <article key={place.id} hidden={!slot}>
               <button type="button" className="week-photo" aria-label={enlarge + " · " + name}

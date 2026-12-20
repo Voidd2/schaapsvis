@@ -77,11 +77,17 @@ try {
   await page.setViewportSize({width,height:width<768?844:1080});
   for(const route of ["visschalen","feestdagen",`feestdagen/${small}`]){
    await page.goto(origin+"/nl/"+route);await expect(trigger).toBeVisible();
-   await expect(page.locator(".sv-whatsapp")).toHaveCount(0);
+   const chat = page.locator(".sv-whatsapp");
+   if(width<768){
+    await expect(chat).toBeVisible();
+    await expect(chat).toHaveAttribute("href","https://wa.me/31625194111");
+    const bubble = await chat.boundingBox(), basket = await trigger.boundingBox();
+    assert.ok(bubble.y+bubble.height<basket.y && bubble.x+bubble.width<=width,`${width}/${route} WhatsApp clear of basket`);
+   }else await expect(chat).toBeHidden();
    const size=await page.evaluate(()=>({view:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(size.scroll<=size.view+1,`${width}/${route} overflow`);
    const hit=await trigger.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));});assert.equal(hit,true,`${width}/${route} unobstructed basket`);
    if(width===390){await shot(route==="visschalen"?"catalog-after-390.png":route==="feestdagen"?"festive-after-390.png":"detail-after-390.png");if(route.includes("/")){const r=await page.locator(".product-detail-heading").boundingBox();assert.ok(r.y+r.height<800,"Name and price above mobile fold");}}
-   await open();assert.ok(await cart.evaluate(el=>el.scrollWidth<=el.clientWidth+1));await expect(cart.locator(".cart-submit")).toBeEnabled();
+   await open();await expect(chat).toBeHidden();assert.ok(await cart.evaluate(el=>el.scrollWidth<=el.clientWidth+1));await expect(cart.locator(".cart-submit")).toBeEnabled();
    await cart.locator(".cart-submit").scrollIntoViewIfNeeded();await expect(cart.locator(".cart-submit")).toBeInViewport();await close();matrix.push({width,route});
   }
  }
@@ -91,7 +97,7 @@ try {
  await page.setViewportSize({width:360,height:844});await page.getByRole("button",{name:"Cookie-instellingen",exact:true}).click();
  const a=await trigger.boundingBox(),b=await page.locator(".cookie-choice-banner").boundingBox();assert.ok(a.y+a.height<=b.y||b.y+b.height<=a.y);
  await page.getByRole("button",{name:"Weigeren",exact:true}).click();await page.getByRole("button",{name:"Menu",exact:true}).click();await expect(trigger).toBeHidden();await page.keyboard.press("Escape");await expect(trigger).toBeVisible();
- results.push("H: 18 route/width combinations (360/390/768/1366/1440/1920), no overflow, reachable checkout, no floating WhatsApp; cookie/menu coexistence, close/outside/Escape/focus.");
+ results.push("H: 18 route/width combinations (360/390/768/1366/1440/1920), no overflow, reachable checkout, mobile WhatsApp above basket; cookie/menu coexistence, close/outside/Escape/focus.");
  for(const locale of ["en","de"]){
   await page.goto(origin+`/${locale}/visschalen`);await open();message=await draft();assert.ok(message.includes(locale==="en"?"Luxury seafood trio":"Luxus-Fischtrio"));assert.ok(message.includes(locale==="en"?"Known subtotal":"Bekannte Zwischensumme"));assert.ok(!message.includes("personen"));await close();
   await page.goto(origin+`/${locale}/feestdagen/luxe-vistrio`);await expect(page.locator("h1")).toHaveText(locale==="en"?"Luxury seafood trio":"Luxus-Fischtrio");

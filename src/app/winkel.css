@@ -179,23 +179,6 @@ body:has(.site-header) {
 @media (prefers-reduced-motion: reduce) { .fish-slide { transition: none; } }
 
 .home-page > section.fish-week { padding-block: clamp(32px,3.8vw,56px); }
-.christmas-hours {
-  display: flex; justify-content: center; align-items: center; gap: 10px;
-  padding: 11px 16px; background: #fff3ef; color: var(--ink);
-  line-height: 1.4; font-weight: 500; font-size: .98rem; text-align: center;
-}
-.christmas-hours svg, .christmas-hours strong { color: #962036; }
-.christmas-hours span { margin-inline-start: .45em; }
-.christmas-note { margin: 8px 0 12px; line-height: 1.45; }
-.fish-week .christmas-note { color: #962036; }
-#day-places > .christmas-note { grid-column: 1 / -1; margin: 0; padding: 18px; border-radius: 14px; background: white; }
-.fish-days .fish-day-closed[aria-pressed=false] small { color: #962036; font-weight: 700; }
-@media (max-width: 900px) {
-  .christmas-hours svg { display: none; }
-  .christmas-hours { padding-block: 9px; font-size: .9rem; }
-  .christmas-hours span { display: block; margin-inline-start: 0; }
-  .fish-days .fish-day-closed[aria-pressed=false] { color: #962036; background: #fff3ef; }
-}
 .fish-week { background: var(--sand); scroll-margin-top: 114px; }
 .fish-heading { display: flex; gap: 14px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 26px; }
 .fish-heading h2 { font-size: clamp(32px,3.3vw,48px); line-height: 1.13; }

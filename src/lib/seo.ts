@@ -1,4 +1,4 @@
-import { closedDates, openingHours } from "@/lib/openingHours";
+import { openingHours } from "@/lib/openingHours";
 import { localLocations } from "@/lib/local-pages-copy";
 import { CONTENT_DATES } from "@/lib/content-dates";
 import type { Metadata } from "next";
@@ -92,10 +92,6 @@ const GEO = {
 } as const;
 
 const SCHEMA_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const specialOpeningHoursSpecification = closedDates.map(date => ({
-  "@type": "OpeningHoursSpecification",
-  validFrom: date, validThrough: date, opens: "00:00", closes: "00:00",
-}));
 const OPENINGSTIJDEN = openingHours.winkel.map(slot => ({
   "@type": "OpeningHoursSpecification",
   dayOfWeek: slot.days.map(day => SCHEMA_DAYS[day]),
@@ -131,7 +127,6 @@ export function winkelSchema(locale: string) {
     currenciesAccepted: "EUR",
     paymentAccepted: "Cash, Debit card, Maestro, V Pay",
     openingHoursSpecification: OPENINGSTIJDEN,
-    specialOpeningHoursSpecification,
     sameAs: [BEDRIJF.socials.facebook, BEDRIJF.socials.instagram, BEDRIJF.maps.profiel],
     knowsLanguage: ["nl", "en", "de"],
   };
@@ -154,7 +149,6 @@ export function voorschotenSchema(locale: string) {
     hasMap: BEDRIJF.maps.kraamVoorschoten,
     parentOrganization: { "@id": `${BEDRIJF.domein}/#organisatie` },
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Friday"], opens: hours.open, closes: hours.close }],
-    specialOpeningHoursSpecification,
   };
 }
 
@@ -177,7 +171,6 @@ export function leidseMarktenSchema(locale: string) {
         addressLocality: place.plaats, addressRegion: "Zuid-Holland", addressCountry: "NL",
       },
       description: place.adres,
-      specialOpeningHoursSpecification,
       openingHoursSpecification: hours.map(slot => ({
         "@type": "OpeningHoursSpecification", dayOfWeek: [SCHEMA_DAYS[day]],
         opens: slot.open, closes: slot.close,

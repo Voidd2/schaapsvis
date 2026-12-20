@@ -137,16 +137,10 @@
   .collection-item-actions > a { min-height: 40px; font-size: .76rem; }
 }
 
-/* De desktopnavigatie krijgt pas ruimte vanaf xl; op tablet blijft het menu
-   bewust compact en valt de navigatie niet over de merknaam heen. */
-@media(min-width:1024px) and (max-width:1279px) {
-  .sv-whatsapp { right: 20px; bottom: 20px; }
+/* Laat ook de laatste links boven de mobiele WhatsApp-knop scrollen. */
+@media (max-width: 767px), (pointer: coarse) {
+  body:has(.sv-whatsapp) footer:not(main footer) { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
-
-/* De privacykeuze en geopende mobiele navigatie krijgen voorrang op de
-   zwevende WhatsApp-snelkoppeling, zodat vaste knoppen nooit over elkaar vallen. */
-body:has(aside[aria-label="Privacykeuze"]) .sv-whatsapp,
-body:has(#mobile-navigation) .sv-whatsapp { opacity: 0; visibility: hidden; pointer-events: none; }
 
 .product-page-heading { padding-block: 1.5rem !important; }
 .product-page-heading h1 { font-size: clamp(1.8rem, 5vw, 2.6rem) !important; margin-bottom: .75rem !important; }

@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { Component, lazy, Suspense, type ReactNode } from "react";
-import { ChristmasHours, ChristmasNotice } from "@/components/shared/ChristmasHours";
 
 // Catch failed client chunks as well as render errors, without retrying
 // denied resources or falling back to another measurement mechanism.
@@ -35,13 +34,11 @@ const OptionalOffer = lazy(() =>
 export function Chrome({
   header,
   footer,
-  initialChristmasWeek,
   offerLocale,
   children,
 }: {
   header: ReactNode;
   footer: ReactNode;
-  initialChristmasWeek: boolean;
   offerLocale?: string;
   children: ReactNode;
 }) {
@@ -53,9 +50,8 @@ export function Chrome({
   if (inWebshop || newsletterLanding || inAdmin) return children;
 
   return (
-    <ChristmasHours initial={initialChristmasWeek}>
+    <>
       <SectionBoundary>{header}</SectionBoundary>
-      <ChristmasNotice />
       <main id="inhoud" className="flex-1">
         {children}
         {offerLocale && pathname && !excludedPath.test(pathname) && (
@@ -63,6 +59,6 @@ export function Chrome({
         )}
       </main>
       <SectionBoundary>{footer}</SectionBoundary>
-    </ChristmasHours>
+    </>
   );
 }

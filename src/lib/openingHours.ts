@@ -67,15 +67,9 @@ export type LocationStatus = {
 };
 
 // Eenmalige sluitingsdagen voor de winkel en alle marktkramen.
-export const closedDates = ["2026-12-25", "2026-12-26"] as const;
+const closedDates = ["2026-12-25", "2026-12-26"] as const;
 export function isClosedDate(iso: string): boolean {
   return closedDates.some(date => date === iso);
-}
-
-// Show the one-off exception during Christmas week, including Saturday itself.
-export function christmasWeek(now: Date): boolean {
-  const date = amsterdamDate(now);
-  return date >= "2026-12-20" && date <= closedDates[1];
 }
 
 const timeZone = "Europe/Amsterdam";

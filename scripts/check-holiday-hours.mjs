@@ -1,18 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { amsterdamDate, christmasWeek, getLocationStatus, isClosedDate, scheduledCounters } from "../src/lib/openingHours.ts";
+import { amsterdamDate, getLocationStatus, isClosedDate, scheduledCounters } from "../src/lib/openingHours.ts";
 
 const shop = { winkel: "09:00–18:00" };
 const nextShop = { isOpen: false, soort: "dagVanaf", tijd: "09:00", dag: 2 };
 const nextFriday = { isOpen: false, soort: "dagVanaf", tijd: "08:30", dag: 5 };
-
-test("Kerstmelding verschijnt en verdwijnt op Nederlandse middernacht", () => {
-  assert.equal(christmasWeek(new Date("2026-12-19T22:59:59Z")), false);
-  assert.equal(christmasWeek(new Date("2026-12-19T23:00:00Z")), true);
-  assert.equal(christmasWeek(new Date("2026-12-26T22:59:59Z")), true);
-  assert.equal(christmasWeek(new Date("2026-12-26T23:00:00Z")), false);
-  assert.equal(christmasWeek(new Date("2027-12-25T10:00:00Z")), false);
-});
 
 function expectPlanner(instant, date, today, hours) {
   assert.deepEqual(scheduledCounters(new Date(instant)), {

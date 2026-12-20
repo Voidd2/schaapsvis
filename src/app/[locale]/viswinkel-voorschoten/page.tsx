@@ -42,13 +42,13 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
     locale, pad: "/viswinkel-voorschoten",
     title: t("Visboer Voorschoten | Vrijdag 08.30–17.30 bij Hoogvliet"),
     image: kraamFoto.bestand,
-    description: t("Verse vis kopen in Voorschoten? Haal op vrijdag haring, kibbeling of verse vis bij Hoogvliet aan de Veurseweg 18. Bestel vooraf via WhatsApp."),
+    description: t("Verse vis kopen in Voorschoten? Haal op vrijdag zalmfilet, haring of warme kibbeling bij de kraam van Schaap’s op de parkeerplaats van Hoogvliet, Veurseweg 18."),
   });
 }
 
 const FAQNL = [
   { v: "Wilt u vrijdag vis ophalen in Voorschoten?", a: "Stuur ons via WhatsApp welke vis u wilt, voor hoeveel personen en hoe laat u vrijdag bij Hoogvliet wilt langskomen. We bespreken de beschikbaarheid en de prijs met u. Uw bestelling staat vast zodra we die hebben bevestigd." },
-  { v: "Waar staat jullie visboer in Voorschoten?", a: "Schaap’s Vishandel staat elke vrijdag op de parkeerplaats bij Hoogvliet aan de Veurseweg 18, 2252 AA Voorschoten. Onze viskraam is open van 08:30 tot 17:30. Het is een wekelijkse kraam, geen vaste winkel die iedere dag open is." },
+  { v: "Waar vind ik de visboer in Voorschoten?", a: "Ga naar de parkeerplaats van Hoogvliet aan de Veurseweg 18, 2252 AA Voorschoten. Daar herkent u onze kraam aan de blauw-witte kleuren. We staan er elke vrijdag van 08:30 tot 17:30." },
   { v: "De vrijdagkraam gemist? Waar kan ik zaterdag vis halen?", a: "Op zaterdag kunt u bij ons terecht in Leiden. Onze kraam aan de Aalmarkt bij De Waag is open van 08:30 tot 17:00 en onze winkel aan de Herenstraat 48 van 09:00 tot 17:00. In Voorschoten staan we de volgende vrijdag weer bij Hoogvliet." },
   { v: "Kan ik kibbeling en haring halen bij Hoogvliet?", a: "Ja, kibbeling en haring horen bij ons vaste assortiment. Bij de kibbeling kunt u kiezen uit ravigottesaus, knoflooksaus of cocktailsaus." },
   { v: "Waar kan ik verse zalm kopen in Voorschoten?", a: "Elke vrijdag van 08:30 tot 17:30 verkopen we verse zalm bij Hoogvliet aan de Veurseweg 18 in Voorschoten. Wilt u één stuk voor in de oven of losse porties voor de pan? Geef via WhatsApp door voor hoeveel mensen u kookt, dan bespreken we de hoeveelheid en de prijs." },
@@ -108,7 +108,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <div className="lees">
           <p>{t("Wilt u vanavond vis uit de oven maken? Vraag bij onze blauw-witte kraam om een stuk zalm of kabeljauwfilet. Vertel ons met hoeveel mensen u eet en wat u erbij serveert. Dan helpen we u de porties te kiezen.")}</p>
           <p>{t("Eet u de kibbeling meteen? Dan bakken we die graag vers voor u. Voor later raden we aan om de kibbeling koud mee te nemen. Zo blijven de stukjes in de zak minder aan elkaar plakken.")}</p>
-          <ProductLinks locale={locale} slugs={["kibbeling", "haring", "kabeljauwfilet"]} />
+          <ProductLinks locale={locale} slugs={["kibbeling", "haring", "varlaks-zalm", "kabeljauwfilet"]} />
           <p>
             {t("In Leiden vindt u onze")} <Link className="underline" href={`/${locale}/viswinkel-leiden`}>{t("viswinkel aan de Herenstraat 48")}</Link>.{" "}
             {t("Op woensdag en zaterdag staan we ook op de")} <Link className="underline" href={`/${locale}/marktkraam-leiden`}>{t("Leidse markt")}</Link>.

@@ -4,7 +4,7 @@ export const christmasCopy = {
     "title": "Visschotel bestellen voor kerst in Leiden | Schaap’s Vishandel",
     "description": "Bestel een visschaal, coquilles of oesters voor kerst via WhatsApp. We adviseren over porties en prijs. Afhalen in Leiden, ook als u uit Voorschoten komt.",
     "heading": "Heeft u uw kerstbestelling al doorgegeven?",
-    "intro": "Voor uw kerstdiner kunnen we bijna alles regelen. Denk aan een visschaal om te delen, oesters voor bij de borrel of een mooi stuk vis voor de oven. Geef uw wensen op tijd door via WhatsApp, samen met de afhaaldatum en het aantal personen. Wij denken graag met u mee en geven u een prijsindicatie.",
+    "intro": "Een feestelijke visschaal om te delen of oesters bij de borrel? Voor uw kerstdiner kunnen we bijna alles regelen. App ons op tijd uw wensen, de afhaaldatum en het aantal personen.",
     "action": "Geef uw kerstbestelling door",
     "image": "Visschaal van Schaap’s met gerookte vis, zalmrolletjes, gevulde eieren en Nederlandse vlaggetjes",
     "menu": "Voor op de kersttafel",
@@ -16,15 +16,20 @@ export const christmasCopy = {
     "priceText": "Rond kerst kunnen de visprijzen flink schommelen. App ons uw wensen, de afhaaldatum en het aantal personen. We geven u vooraf een geschatte prijs. De uiteindelijke prijs kan afwijken.",
     "message": "Hallo Schaap’s Vishandel,\n\nIk wil graag vis voor kerst afhalen in de winkel aan de Herenstraat 48 in Leiden. Ik ben op zoek naar",
     "cards": {
-      "platter": [
-        "Een visschaal om te delen",
-        "Zachte gerookte zalm, paling en Hollandse garnalen op één schaal. U kiest de vis, wij maken de schaal op voor uw gezelschap.",
-        "Visschaal met gerookte zalm, paling, haring, makreel en Hollandse garnalen"
-      ],
       "gourmet": [
-        "Samen gourmetten",
-        "Malse zalm, stevige tonijn, witvis en garnalen in kleine porties. Zo kiest iedereen aan tafel zijn favoriete stukje vis van de gourmetschaal.",
-        "Stukjes zalm, tonijn en witvis met gepelde garnalen voor de gourmet"
+        "Een gourmetschaal om te delen",
+        "We leggen zalm, tonijn, kabeljauw en garnalen voor u op een schaal, in kleine porties om aan tafel te bakken. Zo is er voor ieder wat wils.",
+        "Ronde gourmetschaal met stukjes vis en garnalen in het midden"
+      ],
+      "oysters": [
+        "Heerlijke oesters naar keuze",
+        "Houdt u van een frisse, zilte oester of liever van een milde, nootachtige smaak? We helpen u graag kiezen tussen Franse creuses en Fines de Claire.",
+        "Onze visboer met een oester in de hand en een mandje vol oesters aan de Herenstraat"
+      ],
+      "salmon": [
+        "Zalm van hoge kwaliteit",
+        "Wilt u graag biologische zalm voor uw kerstdiner? Vertel ons met hoeveel mensen u aan tafel gaat. We adviseren u graag over een hele zalmzijde of losse porties.",
+        "Een dik stuk zalmfilet met een fijne witte marmering"
       ],
       "scallops": [
         "Coquilles als voorgerecht",
@@ -38,7 +43,7 @@ export const christmasCopy = {
     "title": "Order fish for Christmas in Leiden | Schaap’s Vishandel",
     "description": "Order scallops, seafood platters, oysters or caviar for Christmas. Collect at our Leiden fish shop, also if you’re coming from Voorschoten. Ask for prices on WhatsApp.",
     "heading": "Have you placed your Christmas order yet?",
-    "intro": "We can arrange almost anything for your Christmas fish dinner, from a seafood platter to share or oysters with drinks to a whole piece of fish for the oven. Send us your wish list on WhatsApp well ahead of time, along with your collection date and guest count. We’ll help you choose and give you a price estimate.",
+    "intro": "A seafood platter to share or oysters with drinks? We can arrange almost anything for your Christmas dinner. Send us your wish list, collection date and guest count on WhatsApp well ahead of time.",
     "action": "Place your Christmas order",
     "image": "Schaap’s seafood platter with smoked fish, salmon rolls, filled eggs and Dutch flags",
     "menu": "For your Christmas table",
@@ -50,15 +55,20 @@ export const christmasCopy = {
     "priceText": "Fish prices can change considerably around Christmas. Tell us on WhatsApp what you’d like to order, how many people you’re serving and when you’d like to collect it. We’ll give you an estimate in advance. The final price may differ.",
     "message": "Hello Schaap’s Vishandel,\n\nI’d like to pick up some fish for Christmas at your shop at Herenstraat 48 in Leiden. I’m looking for",
     "cards": {
-      "platter": [
-        "A platter to share",
-        "Silky smoked salmon, smoked eel and sweet Dutch brown shrimp. Choose your favourite fish and we’ll arrange a platter to suit your party.",
-        "Seafood platter with smoked salmon, eel, herring, mackerel and Dutch brown shrimp"
-      ],
       "gourmet": [
-        "For the tabletop grill",
-        "Tender salmon, firm tuna, white fish and prawns, all in bite-sized pieces. Everyone can pick their favourites from the platter.",
-        "Salmon, tuna, white fish and peeled prawns for a tabletop grill"
+        "A platter for the tabletop grill",
+        "We arrange bite-sized pieces of salmon, tuna and cod around a helping of prawns. Everyone can pick their favourites and grill them at the table.",
+        "Round platter of fish for grilling with prawns in the centre"
+      ],
+      "oysters": [
+        "Your choice of oysters",
+        "Fresh and briny or mild and slightly nutty? We’ll help you choose between French creuse oysters and Fines de Claire.",
+        "Our fishmonger holding up an oyster and a basket of oysters at the Herenstraat shop"
+      ],
+      "salmon": [
+        "Premium salmon",
+        "Looking for organic salmon for Christmas dinner? Tell us how many people you’re serving and we’ll help you choose between a whole side of salmon and individual portions.",
+        "A thick cut of salmon fillet with fine white marbling"
       ],
       "scallops": [
         "Scallops to start",
@@ -72,7 +82,7 @@ export const christmasCopy = {
     "title": "Fisch zu Weihnachten in Leiden bestellen | Schaap’s Vishandel",
     "description": "Jakobsmuscheln, Fischplatten, Austern oder Kaviar zu Weihnachten bestellen. Abholung im Fischgeschäft in Leiden, auch für Gäste aus Voorschoten. Preise per WhatsApp.",
     "heading": "Haben Sie schon für Weihnachten bestellt?",
-    "intro": "Für Ihr Weihnachtsessen mit Fisch können wir fast alles besorgen. Wie wäre es mit einer Fischplatte zum Teilen, Austern zum Aperitif oder einem schönen Stück Fisch für den Ofen? Schreiben Sie uns rechtzeitig per WhatsApp, was Sie sich wünschen, wann Sie Ihre Bestellung abholen möchten und für wie viele Personen Sie planen. Wir beraten Sie gern und nennen Ihnen einen ungefähren Preis.",
+    "intro": "Eine Fischplatte zum Teilen oder Austern zum Aperitif? Für Ihr Weihnachtsessen können wir fast alles besorgen. Schicken Sie uns rechtzeitig Ihre Wünsche, den Abholtag und die Personenzahl per WhatsApp.",
     "action": "Weihnachtsbestellung aufgeben",
     "image": "Fischplatte von Schaap’s mit Räucherfisch, Lachsröllchen, gefüllten Eiern und niederländischen Fähnchen",
     "menu": "Für Ihre Weihnachtstafel",
@@ -84,15 +94,20 @@ export const christmasCopy = {
     "priceText": "Rund um Weihnachten können die Fischpreise stark schwanken. Schicken Sie uns Ihre Wünsche, den Abholtag und die Personenzahl per WhatsApp. Wir nennen Ihnen vorab einen ungefähren Preis. Der endgültige Preis kann abweichen.",
     "message": "Hallo Schaap’s Vishandel,\n\nich möchte für Weihnachten Fisch in Ihrem Geschäft in der Herenstraat 48 in Leiden abholen. Ich suche",
     "cards": {
-      "platter": [
-        "Eine Fischplatte zum Teilen",
-        "Zarter Räucherlachs, Räucheraal und Nordseegarnelen auf einer Platte. Sie wählen den Fisch aus, wir richten ihn für Ihre Gäste an.",
-        "Fischplatte mit Räucherlachs, Aal, Hering, Makrele und Nordseegarnelen"
-      ],
       "gourmet": [
-        "Rund um den Tischgrill",
-        "Zarter Lachs, fester Thunfisch, weißer Fisch und Garnelen in mundgerechten Stücken. So findet jeder am Tisch seinen Lieblingsfisch.",
-        "Lachs, Thunfisch, weißer Fisch und geschälte Garnelen für den Tischgrill"
+        "Eine Platte für den Tischgrill",
+        "Wir richten Lachs, Thunfisch, Kabeljau und Garnelen in mundgerechten Stücken für Sie an. So ist für jeden am Tisch etwas dabei.",
+        "Runde Grillplatte mit Fischstücken und Garnelen in der Mitte"
+      ],
+      "oysters": [
+        "Austern nach Ihrem Geschmack",
+        "Mögen Sie es frisch und salzig oder lieber mild und leicht nussig? Wir helfen Ihnen bei der Wahl zwischen französischen Creuse-Austern und Fines de Claire.",
+        "Unser Fischhändler zeigt eine Auster und einen Austernkorb im Geschäft an der Herenstraat"
+      ],
+      "salmon": [
+        "Lachs in bester Qualität",
+        "Wünschen Sie sich Bio-Lachs zum Weihnachtsessen? Sagen Sie uns, für wie viele Personen Sie planen. Wir beraten Sie gern, ob eine ganze Lachsseite oder einzelne Portionen besser passen.",
+        "Ein dickes Stück Lachsfilet mit feiner weißer Marmorierung"
       ],
       "scallops": [
         "Jakobsmuscheln als Vorspeise",
