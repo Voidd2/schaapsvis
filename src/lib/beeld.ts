@@ -218,13 +218,17 @@ export const BEELD = {
     verhouding: "liggend",
     terugval: "Foto uit 2018 aanleveren",
   },
-  historie1980: {
-    waar: "Ons verhaal, bij 1980",
-    wat: "De zaak, de kraam of het gezin in de jaren tachtig.",
-    bestand: "",
-    alt: "Schaap's Vishandel in Leiden in de jaren tachtig",
+  historie1983: {
+    waar: "Ons verhaal, boven de tijdlijn",
+    wat: "Gemeente Leiden, Afdeling Monumentenzorg. Erfgoed Leiden en Omstreken, MO_1062_0025 (CC0).",
+    bestand: "/images/schaaps/herenstraat-48-leiden-1983.jpg",
+    alt: "Zwart-witfoto van Schaap’s Vishandel in 1983 met een bloemenkar voor het raam en het uithangbord boven de deur",
+    vertalingen: {
+      en: { alt: "Black-and-white photo of Schaap’s fish shop in 1983 with a flower cart by the window and the shop sign above the door" },
+      de: { alt: "Schwarz-Weiß-Foto von Schaap’s Fischgeschäft 1983 mit einem Blumenwagen vor dem Fenster und dem Ladenschild über der Tür" },
+    },
     verhouding: "liggend",
-    terugval: "1980",
+    terugval: "Herenstraat 48, Leiden, 1983",
   },
   historie2000: {
     waar: "Ons verhaal, bij 2000–2009",

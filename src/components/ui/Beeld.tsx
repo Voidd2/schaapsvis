@@ -101,7 +101,7 @@ marktVoorschoten:[BEELD.marktVoorschoten.vertalingen.en.alt, BEELD.marktVoorscho
 historie1938:["Schaap’s Vishandel in Leiden around its founding in 1938","Schaap’s Vishandel in Leiden um die Gründung 1938"],
 nelInDeWinkel:["Aldert Haasnoot on the left behind the counter, with his mother Nel on the right in a blue apron","Aldert Haasnoot links hinter der Theke, rechts seine Mutter Nel in blauer Schürze"],
 historie2018:["Schaap’s Vishandel in 2018","Schaap’s Vishandel im Jahr 2018"],
-historie1980:["Schaap’s Vishandel, Leiden, in the 1980s","Schaap’s Vishandel in Leiden in den 1980er Jahren"],
+historie1983:[BEELD.historie1983.vertalingen.en.alt, BEELD.historie1983.vertalingen.de.alt],
 historie2000:["Aldert Haasnoot in his red apron at the counter when he took over the shop in 2009", "Aldert Haasnoot mit roter Schürze an der Theke bei der Übernahme des Geschäfts 2009"],
 historieNu:["Customers at the Schaap’s fish stall at Leiden market", "Kundschaft am Fischstand von Schaap’s auf dem Leidener Markt"],
 schaalBorrel:["Serving suggestion: seafood platter with smoked fish, shrimp and salads","Serviervorschlag: Fischplatte mit Räucherfisch, Garnelen und Salaten"],

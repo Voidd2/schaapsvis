@@ -27,6 +27,7 @@ const homepagePhotos = [
 const sources = [...new Set([
  '/images/schaaps/oesters-in-de-winkel.webp',
  '/images/schaaps/winkel-herenstraat.webp',
+ '/images/schaaps/herenstraat-48-leiden-1983.jpg',
  '/images/schaaps/viskraam-hoogvliet-voorschoten.webp',
  '/images/schaaps/parkeerplaats-viskraam-voorschoten.webp',
  ...counterPhotos,

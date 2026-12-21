@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Maximize2 } from "lucide-react";
 import { bestelContact } from "@/lib/bestel-contact";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
@@ -8,7 +9,8 @@ import { PaginaKop, PaginaSlot } from "@/components/ui/PaginaKop";
 import { paginaMetadata } from "@/lib/seo";
 import { BEDRIJF } from "@/lib/bedrijf";
 import { Beeld } from "@/components/ui/Beeld";
-import { heeftBeeld } from "@/lib/beeld";
+import { StaticResponsiveImage } from "@/components/StaticResponsiveImage";
+import { BEELD, heeftBeeld } from "@/lib/beeld";
 import type { BeeldNaam } from "@/lib/beeld";
 
 export async function generateMetadata({
@@ -59,6 +61,8 @@ export default async function OnsVerhaalPage({
   const t = await getTranslations({ locale, namespace: "verhaalPage" });
   const nav = await getTranslations({ locale, namespace: "nav" });
   const gedeeld = await getTranslations({ locale, namespace: "gedeeld" });
+  const archief = BEELD.historie1983;
+  const foto = locale === "en" || locale === "de" ? archief.vertalingen[locale] : archief;
 
   return (
     <>
@@ -83,12 +87,31 @@ export default async function OnsVerhaalPage({
         ]}
       />
 
-      {/* Eén grote historische foto direct onder de kop: dat zegt in één oogopslag
-          dat deze zaak er al lang staat. */}
       <Sectie grond="zand">
-        <div className={`grid ${heeftBeeld("historie1938") ? "lg:grid-cols-[1.1fr_0.9fr]" : "max-w-3xl"} gap-10 lg:gap-16 items-center`}>
-          <Beeld naam="historie1938" verhouding="liggend" streep="var(--navy)" />
-          <p className="citaat">{t("intro")}</p>
+        <div id="herenstraat-1983" className="grid scroll-mt-44 items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          <figure className="min-w-0">
+            <a href={archief.bestand} className="group relative block cursor-zoom-in rounded-2xl focus-visible:outline-offset-4"
+              aria-label={t("vergrootFoto")}>
+              <StaticResponsiveImage src={archief.bestand} alt={foto.alt} width={3615} height={2399}
+                className="block h-auto w-full rounded-2xl" sizes="(min-width: 1720px) 906px, (min-width: 1024px) 53vw, 94vw" />
+              <span className="absolute right-3 top-3 rounded-full bg-black/65 p-3 text-white group-hover:bg-black/85">
+                <Maximize2 size={18} aria-hidden />
+              </span>
+            </a>
+            <figcaption className="mt-3 text-sm leading-relaxed">
+              {t("fotoLocatie")}<span className="hidden sm:inline"> · </span>
+              <a className="block w-fit underline underline-offset-4 sm:inline"
+                href="https://collecties.erfgoedleiden.nl/collecties/beeldmateriaal/zoeken-in-beeldmateriaal/detail/54221e3e-26bd-11e3-a711-3cd92befe4f8/media/3425239">
+                Erfgoed Leiden en Omstreken
+              </a>
+            </figcaption>
+          </figure>
+          <div className="max-w-lg">
+            <Kop label="Leiden · 1983" titel={t("fotoTitel")} intro={t("intro")} />
+            <Link className="font-semibold underline underline-offset-4" href={`/${locale}/viswinkel-leiden#fotoarchief`}>
+              {t("winkelNu")}
+            </Link>
+          </div>
         </div>
       </Sectie>
 

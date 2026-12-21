@@ -38,6 +38,7 @@ const locatieBeelden: Record<string, string[]> = {
   "/bezoek-ons": [BEELD.winkelGevel.bestand, BEELD.hoogvlietVoorschoten.bestand],
   "/kerstbestellingen": [christmasHero, ...christmasPhotos.map(({ photo }) => photo)],
   "/viswinkel-leiden": [BEELD.winkelToonbank.bestand],
+  "/ons-verhaal": [BEELD.historie1983.bestand],
   "/marktkraam-leiden": [BEELD.historieNu.bestand, BEELD.vitrineMarktkraam.bestand, BEELD.marktVoorschoten.bestand],
   "/viswinkel-voorschoten": [
     BEELD.marktVoorschoten.bestand,

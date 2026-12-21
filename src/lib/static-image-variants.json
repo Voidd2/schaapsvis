@@ -83,6 +83,32 @@
       }
     ]
   },
+  "/images/schaaps/herenstraat-48-leiden-1983.jpg": {
+    "sha256": "a841f8eb8248d775c3a36d19e7ab0e5efc1b4066a64e85d1757338f003395a9c",
+    "originalBytes": 1132490,
+    "variants": [
+      {
+        "src": "/images/responsive/herenstraat-48-leiden-1983-a841f8eb8248-320.webp",
+        "width": 320,
+        "bytes": 9880
+      },
+      {
+        "src": "/images/responsive/herenstraat-48-leiden-1983-a841f8eb8248-640.webp",
+        "width": 640,
+        "bytes": 32554
+      },
+      {
+        "src": "/images/responsive/herenstraat-48-leiden-1983-a841f8eb8248-960.webp",
+        "width": 960,
+        "bytes": 71266
+      },
+      {
+        "src": "/images/responsive/herenstraat-48-leiden-1983-a841f8eb8248-1280.webp",
+        "width": 1280,
+        "bytes": 121954
+      }
+    ]
+  },
   "/images/schaaps/viskraam-hoogvliet-voorschoten.webp": {
     "sha256": "b5b671c502bfede3cd7346acf70cd1e7531b85b60abb0df618f8b53ec807c4a5",
     "originalBytes": 492366,
